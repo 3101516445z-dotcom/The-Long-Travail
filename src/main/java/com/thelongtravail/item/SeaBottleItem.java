@@ -11,7 +11,7 @@ import top.theillusivec4.curios.api.SlotContext;
 
 import java.util.List;
 
-public final class SeaBottleItem extends Item implements UniversalAccessoryItem, ItemDescription {
+public final class SeaBottleItem extends Item implements UniversalAccessoryItem {
     public SeaBottleItem() {
         super(new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
@@ -39,12 +39,6 @@ public final class SeaBottleItem extends Item implements UniversalAccessoryItem,
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
-    }
-
-    @Override
-    public void appendDetails(
-            ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ThemeItemText.details(stack, lines);
+        ItemSummary.append(stack, lines);
     }
 }

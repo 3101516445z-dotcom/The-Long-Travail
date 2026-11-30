@@ -25,7 +25,7 @@ public final class RainEvents {
 
     private static final class Progress {
         int heal, food;
-        long castTick = Long.MIN_VALUE, configRevision = -1;
+        long castTick = Long.MIN_VALUE;
         RainPacket last;
     }
 
@@ -108,7 +108,6 @@ public final class RainEvents {
     }
 
     private static void sync(ServerPlayer p, Progress s, boolean force, Boolean observedPassive) {
-        var config = RainTooltips.serverSnapshot(p.server.getTickCount());
         boolean weather = RainWeather.active(p.level()),
                 dry = RainConfig.DRY_RAIN.get(),
                 snow = RainConfig.SNOW_RAIN.get();
@@ -119,7 +118,6 @@ public final class RainEvents {
         var last = s.last;
         if (!force
                 && last != null
-                && s.configRevision == config.revision()
                 && last.playerId() == p.getId()
                 && last.weather() == weather
                 && last.dry() == dry
@@ -128,14 +126,19 @@ public final class RainEvents {
                 && last.fire() == fire) return;
         RainPacket packet =
                 new RainPacket(
-                        p.getId(), weather, dry, snow, speed, fire, config.eki(), config.tokaido());
+                        p.getId(),
+                        weather,
+                        dry,
+                        snow,
+                        speed,
+                        fire,
+                        java.util.List.of(),
+                        java.util.List.of());
         s.last = packet;
-        s.configRevision = config.revision();
         TravailNetwork.sendRain(p, packet);
     }
 
     public static void configReloaded(net.minecraft.server.MinecraftServer server) {
-        RainTooltips.invalidateServer();
         for (ServerPlayer p : server.getPlayerList().getPlayers())
             sync(p, PLAYERS.computeIfAbsent(p, unused -> new Progress()), true);
     }
@@ -191,7 +194,6 @@ public final class RainEvents {
     public static void stop(ServerStoppedEvent e) {
         PLAYERS.clear();
         RainState.clear();
-        RainTooltips.invalidateServer();
     }
 
     private RainEvents() {}

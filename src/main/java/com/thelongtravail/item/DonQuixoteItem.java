@@ -11,7 +11,7 @@ import top.theillusivec4.curios.api.SlotContext;
 
 import java.util.List;
 
-public final class DonQuixoteItem extends Item implements UniversalAccessoryItem, ItemDescription {
+public final class DonQuixoteItem extends Item implements UniversalAccessoryItem {
     public DonQuixoteItem() {
         super(new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
@@ -38,11 +38,6 @@ public final class DonQuixoteItem extends Item implements UniversalAccessoryItem
 
     @Override
     public void appendHoverText(ItemStack s, Level l, List<Component> out, TooltipFlag f) {
-        ItemDescription.summary(s, out);
-    }
-
-    @Override
-    public void appendDetails(ItemStack s, Level l, List<Component> out, TooltipFlag f) {
-        com.thelongtravail.farreach.FarRelicText.details(out, true);
+        ItemSummary.append(s, out);
     }
 }

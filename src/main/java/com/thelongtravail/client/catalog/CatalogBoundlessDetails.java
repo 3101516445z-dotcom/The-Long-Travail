@@ -41,6 +41,8 @@ public final class CatalogBoundlessDetails {
     }
 
     public static List<Component> details(String id) {
+        if (id.equals("holy_fool"))
+            return CatalogThemeItemDetails.details(id, CatalogEntries.byId(id).stack());
         var out = new ArrayList<Component>();
         switch (id) {
             case "free_and_easy_wandering" -> {

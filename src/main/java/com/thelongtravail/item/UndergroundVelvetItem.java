@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-public final class UndergroundVelvetItem extends Item implements ItemDescription {
+public final class UndergroundVelvetItem extends Item {
     public UndergroundVelvetItem() {
         super(new Properties().stacksTo(64).rarity(Rarity.UNCOMMON));
     }
@@ -34,11 +34,6 @@ public final class UndergroundVelvetItem extends Item implements ItemDescription
 
     @Override
     public void appendHoverText(ItemStack s, Level l, List<Component> out, TooltipFlag f) {
-        ItemDescription.summary(s, out);
-    }
-
-    @Override
-    public void appendDetails(ItemStack s, Level l, List<Component> out, TooltipFlag f) {
-        out.addAll(com.thelongtravail.valley.DeepValleyItemText.details("underground_velvet"));
+        ItemSummary.append(s, out);
     }
 }

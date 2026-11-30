@@ -22,5 +22,18 @@
   "tooltip.the_long_travail.maid_compat.banner.souls": "女侍戮生，魂數止入其所佩萬魂幡",
   "tooltip.the_long_travail.maid_compat.banner.diary": "主人未佩苦旅，仍可聚魂，惟冥府狀態之屬性加成不生",
   "message.the_long_travail.configscreens.failed": "設定未存",
-  "message.the_long_travail.configscreens.reopen": "設定之檔已易、不可寫，或所填有誤。請返設定之列，重啟此頁而再試。"
+  "message.the_long_travail.configscreens.reopen": "設定之檔已易、不可寫，或所填有誤。請返設定之列，重啟此頁而再試。",
+  "jei.the_long_travail.ancient_strange_tales.details.0": "以「古今語怪」、一件物品與1個下界石英無序合成，可將物品附魔移入本書。",
+  "jei.the_long_travail.ancient_strange_tales.details.1": "以下界石英易為1個青金石，則將本書附魔移入目標物品。",
+  "jei.the_long_travail.ancient_strange_tales.details.2": "目標未有同種附魔，依原等級轉移。\n目標已有同種附魔，取兩者較高等級再增1級，至多255級。",
+  "jei.the_long_travail.ancient_strange_tales.details.3": "轉移涉同種附魔，合成須依兩者等級之差添材：\n- 相差不逾10級，毋須添材；\n- 相差11～100級，須1個回響碎片與1個任意唱片；\n- 相差逾100級，須1個回響碎片、1個任意唱片、1個下界之星與1個龍首。",
+  "jei.the_long_travail.ancient_strange_tales.details.4": "所添之材供此次合成諸附魔共用，不隨附魔之數重複耗用。\n某附魔所需之材若缺，則該附魔留於來源而不轉移，其餘合條件者仍可轉移。",
+  "jei.the_long_travail.ancient_strange_tales.details.5": "合成可另添一種篩選之材：\n- 添1個蜂蜜瓶，唯轉移非詛咒附魔；\n- 添1個發酵蜘蛛眼，唯轉移詛咒附魔。",
+  "jei.the_long_travail.ancient_strange_tales.details.6": "轉移限制：\n- 目標之同種附魔已達255級，則不再轉移該附魔；\n- 唯轉移目標所能受且與既有附魔不衝突者，其餘留於來源；\n- 古今語怪可錄各類附魔，然兩本古今語怪不可互轉。",
+  "jei.the_long_travail.immortal_bud.details.0": "永生芽與有耐久之物無序合成，可盡復其耐久，授以「恆久長青」之記。",
+  "jei.the_long_travail.immortal_bud.details.1": "每合成一次，耗芽一枚；已有此記者，不可再授。",
+  "jei.the_long_travail.immortal_bud.details.2": "合成僅添此記，原物之名、附魔及餘資料皆存。",
+  "jei.the_long_travail.immortal_bud.details.3": "有「恆久長青」者，耐久不減，亦不因一次耗損過甚而毀。",
+  "jei.the_long_travail.immortal_bud.details.4": "永生芽及受護之物，落地不畏火、岩漿、爆炸與仙人掌，亦不隨時消散。",
+  "jei.the_long_travail.immortal_bud.details.5": "合成用料、置物及使用之耗，不在「恆久長青」所護之列。受護之物若墜虛空，亦不可尋回。"
 }

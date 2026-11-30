@@ -13,7 +13,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-public final class ThemedFoodItem extends Item implements ItemDescription {
+public final class ThemedFoodItem extends Item {
     private final boolean flesh;
 
     public ThemedFoodItem(boolean flesh) {
@@ -83,12 +83,6 @@ public final class ThemedFoodItem extends Item implements ItemDescription {
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
-    }
-
-    @Override
-    public void appendDetails(
-            ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ThemeItemText.details(stack, lines);
+        ItemSummary.append(stack, lines);
     }
 }

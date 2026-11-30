@@ -1,17 +1,14 @@
 package com.thelongtravail.client.catalog;
 
-import com.thelongtravail.client.CarryingConditions;
-import com.thelongtravail.equipment.AccessoryEquipRules;
 import static com.thelongtravail.registry.ModRegistry.*;
 
 import com.thelongtravail.TravailAspect;
-import com.thelongtravail.abyss.rain.RainTooltips;
-import com.thelongtravail.client.RainClient;
+import com.thelongtravail.client.CarryingConditions;
+import com.thelongtravail.equipment.AccessoryEquipRules;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.item.*;
 
 import java.util.*;
@@ -431,7 +428,7 @@ public final class CatalogEntries {
                 Category.THEME,
                 TravailAspect.FLOURISHING,
                 "yuechansu|ycs|moontoadpastry",
-                CatalogEntries::ordinary);
+                s -> CatalogFlourishingDetails.details("moon_toad_pastry"));
         add(
                 entries,
                 "sea_in_a_bottle",
@@ -439,7 +436,7 @@ public final class CatalogEntries {
                 Category.THEME,
                 TravailAspect.ABYSS,
                 "pingzhonghai|pzh|seainabottle",
-                CatalogEntries::ordinary);
+                s -> CatalogAbyssDetails.details("sea_in_a_bottle"));
         add(
                 entries,
                 "horizon_theory",
@@ -447,7 +444,7 @@ public final class CatalogEntries {
                 Category.THEME,
                 TravailAspect.FAR_REACH,
                 "dipinglun|dpl|horizontheory",
-                CatalogEntries::ordinary);
+                s -> CatalogFarReachDetails.details("horizon_theory"));
         add(
                 entries,
                 "last_affairs",
@@ -455,7 +452,7 @@ public final class CatalogEntries {
                 Category.THEME,
                 TravailAspect.DEEP_VALLEY,
                 "shenhoushi|shs|lastaffairs",
-                CatalogEntries::ordinary);
+                s -> CatalogValleyDetails.details("last_affairs"));
         add(
                 entries,
                 "living_flesh",
@@ -463,7 +460,7 @@ public final class CatalogEntries {
                 Category.THEME,
                 TravailAspect.UNDERWORLD,
                 "huoxuerou|hxr|livingflesh",
-                CatalogEntries::ordinary);
+                s -> CatalogUnderworldDetails.details("living_flesh"));
         add(
                 entries,
                 "holy_fool",
@@ -471,7 +468,7 @@ public final class CatalogEntries {
                 Category.THEME,
                 TravailAspect.BOUNDLESS,
                 "shengyu|sy|holyfool",
-                CatalogEntries::ordinary);
+                s -> CatalogBoundlessDetails.details("holy_fool"));
         if (entries.stream().map(Entry::id).distinct().count() != entries.size())
             throw new IllegalStateException("Duplicate catalogue entry");
         return List.copyOf(entries);
@@ -488,32 +485,6 @@ public final class CatalogEntries {
         if (category == Category.THEME
                 && !com.thelongtravail.config.ItemRegistrationConfig.enabled(id)) return;
         list.add(new Entry(id, item, category, theme, aliases, details));
-    }
-
-    private static List<Component> ordinary(ItemStack stack) {
-        List<Component> lines = new ArrayList<>();
-        if (stack.getItem() instanceof com.thelongtravail.item.ItemDescription detailed)
-            detailed.appendDetails(stack, Minecraft.getInstance().level, lines, TooltipFlag.NORMAL);
-        else
-            stack.getItem()
-                    .appendHoverText(
-                            stack, Minecraft.getInstance().level, lines, TooltipFlag.NORMAL);
-        lines.removeIf(
-                line ->
-                        line.getContents() instanceof TranslatableContents t
-                                && t.getKey()
-                                        .equals(com.thelongtravail.item.ItemDescription.CATALOG));
-        lines.replaceAll(
-                line ->
-                        line.getContents() instanceof TranslatableContents t
-                                        && t.getKey().equals(RainTooltips.CAST_KEY)
-                                ? Component.translatable(
-                                                RainTooltips.CAST_KEY,
-                                                com.thelongtravail.client.ThemeTooltips.keyName(
-                                                        RainClient.CAST))
-                                        .withStyle(line.getStyle())
-                                : line);
-        return lines;
     }
 
     public static List<Component> details(Entry entry, ItemStack actual) {

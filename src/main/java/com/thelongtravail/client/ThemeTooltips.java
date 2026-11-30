@@ -4,7 +4,6 @@ import com.thelongtravail.client.catalog.*;
 import com.thelongtravail.equipment.AccessoryEquipRules;
 import com.thelongtravail.farreach.icarus.IcarusFlight;
 import com.thelongtravail.flourishing.*;
-import com.thelongtravail.item.ItemDescription;
 import com.thelongtravail.text.TooltipStyle;
 import com.thelongtravail.valley.lantern.LanternSources;
 
@@ -78,9 +77,7 @@ public final class ThemeTooltips {
     private static final String SUMMARY_BLOCK = "the_long_travail:summary_block";
 
     private static boolean summaryLine(Component line) {
-        return SUMMARY_BLOCK.equals(line.getStyle().getInsertion())
-                || key(line, ItemDescription.SUMMARY::equals)
-                || ItemDescription.SUMMARY.equals(line.getString());
+        return SUMMARY_BLOCK.equals(line.getStyle().getInsertion());
     }
 
     public static void append(ItemStack stack, List<Component> lines) {
@@ -107,12 +104,6 @@ public final class ThemeTooltips {
                             com.thelongtravail.client.TooltipTranslations.text(
                                     "tooltip.the_long_travail.immortal_bud.mark")));
         }
-        lines.replaceAll(
-                line ->
-                        (key(line, ItemDescription.CATALOG::equals)
-                                        || ItemDescription.CATALOG.equals(line.getString()))
-                                ? catalogPrompt()
-                                : line);
         rebuild(stack, viewer, lines);
     }
 

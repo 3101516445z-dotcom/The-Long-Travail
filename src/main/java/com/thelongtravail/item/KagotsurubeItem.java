@@ -13,7 +13,7 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.List;
 
-public final class KagotsurubeItem extends Item implements ICurioItem, ItemDescription {
+public final class KagotsurubeItem extends Item implements ICurioItem {
     public KagotsurubeItem() {
         super(new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
@@ -51,11 +51,6 @@ public final class KagotsurubeItem extends Item implements ICurioItem, ItemDescr
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> out, TooltipFlag flag) {
-        ItemDescription.summary(stack, out);
-    }
-
-    @Override
-    public void appendDetails(ItemStack stack, Level level, List<Component> out, TooltipFlag flag) {
-        out.addAll(SunBladeText.details(false));
+        ItemSummary.append(stack, out);
     }
 }

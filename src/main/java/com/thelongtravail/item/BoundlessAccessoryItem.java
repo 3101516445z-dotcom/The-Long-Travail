@@ -41,6 +41,6 @@ public final class BoundlessAccessoryItem extends Item implements UniversalAcces
 
     @Override
     public void appendHoverText(ItemStack s, Level l, List<Component> lines, TooltipFlag f) {
-        ItemDescription.summary(s, lines);
+        ItemSummary.append(s, lines);
     }
 }

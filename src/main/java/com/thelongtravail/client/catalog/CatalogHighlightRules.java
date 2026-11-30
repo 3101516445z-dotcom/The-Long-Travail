@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-// 拾遗详情使用的固定词表和匹配模式，按主题保存原有条目顺序。
+// 词表按主题保存匹配优先顺序。
 final class CatalogHighlightRules {
     static final Pattern VALUES =
             Pattern.compile(
@@ -232,43 +232,6 @@ final class CatalogHighlightRules {
                     "elytra flight",
                     "rainstorm",
                     "Wither");
-    // 逐日与籠釣瓶详情专用，复用通用句内限额与段内去重。
-    static final List<String> SUN_BLADE_TERMS =
-            List.of(
-                    "火焰、岩浆伤害",
-                    "火焰、熔岩傷害",
-                    "火焰、熔岩之傷",
-                    "fire and lava damage",
-                    "归墟之恶意",
-                    "歸墟之惡意",
-                    "歸墟惡意",
-                    "Abyss Malice",
-                    "流体伤害",
-                    "流體傷害",
-                    "fluid damage",
-                    "反弹",
-                    "反彈",
-                    "Reflects",
-                    "弹射物伤害",
-                    "彈射物傷害",
-                    "projectile damage",
-                    "正常治疗",
-                    "正常治療",
-                    "常規治療",
-                    "normal healing",
-                    "无敌帧",
-                    "無敵幀",
-                    "damage invulnerability frames",
-                    "直击伤害",
-                    "直擊傷害",
-                    "direct strike damage",
-                    "凋零",
-                    "Wither",
-                    "见切",
-                    "見切",
-                    "Insight",
-                    "霸主",
-                    "Overlord");
     static final Set<String> SUN_CONDITION_ROWS =
             Set.of(
                     "gui.the_long_travail.catalog.far.sun.3",
@@ -284,127 +247,6 @@ final class CatalogHighlightRules {
                             TERMS.stream(),
                             java.util.stream.Stream.of("直击伤害", "直擊傷害", "Direct Strike damage"))
                     .toList();
-    static final Pattern SUN_BLADE_VALUES =
-            Pattern.compile("\\b\\d+(?:\\.\\d+)?\\s+health\\b", Pattern.CASE_INSENSITIVE);
-
-    // 词表仅用于液化丰饶，不改变其他物品页面。
-    static final List<String> ABUNDANCE_TERMS =
-            List.of(
-                    "液化丰饶",
-                    "液化豐饒",
-                    "Liquefied Abundance",
-                    "随机药水",
-                    "隨機藥水",
-                    "random potion",
-                    "状态效果",
-                    "狀態效果",
-                    "status effect",
-                    "status effects",
-                    "普通药水",
-                    "普通藥水",
-                    "喷溅型药水",
-                    "噴濺型藥水",
-                    "飛濺型藥水",
-                    "滞留型药水",
-                    "滯留型藥水",
-                    "splash",
-                    "lingering",
-                    "瞬时效果",
-                    "瞬時效果",
-                    "Instant",
-                    "黑名单",
-                    "黑名單",
-                    "blacklist");
-    static final Pattern ABUNDANCE_VALUES =
-            Pattern.compile(
-                    "长按右键|長按右鍵|点按右键|點按右鍵|Ⅰ级|Ⅰ級|四分之一|无限持续|無限持續"
-                            + "|right-click|level I\\b|one quarter|infinite|每次长按|每次長按",
-                    Pattern.CASE_INSENSITIVE);
-    // 仅用于永生芽条目，避免术语匹配改变其他页面的染色。
-    static final List<String> IMMORTAL_BUD_TERMS =
-            List.of(
-                    "永生芽",
-                    "恒久长青",
-                    "恆久長青",
-                    "Immortal Bud",
-                    "Evergreen",
-                    "重复赋予",
-                    "重複賦予",
-                    "再授",
-                    "receive it again",
-                    "名称",
-                    "原物之名",
-                    "名稱",
-                    "附魔",
-                    "original name",
-                    "enchantments",
-                    "耐久保护",
-                    "耐久保護",
-                    "耐久不減",
-                    "durability loss",
-                    "一次性消耗",
-                    "耗損過甚",
-                    "single durability cost",
-                    "防火",
-                    "防岩浆",
-                    "防岩漿",
-                    "防爆",
-                    "不畏火",
-                    "岩漿",
-                    "爆炸",
-                    "fire",
-                    "lava",
-                    "explosions",
-                    "自然消失",
-                    "消散",
-                    "naturally despawn",
-                    "合成消耗",
-                    "物品放置",
-                    "使用消耗",
-                    "合成用料",
-                    "置物",
-                    "使用之耗",
-                    "crafting",
-                    "placement",
-                    "use",
-                    "虚空",
-                    "虛空",
-                    "void");
-    static final Pattern IMMORTAL_BUD_SCOPE =
-            Pattern.compile(
-                    "有耐久的物品|有耐久之物|掉落物状态下|掉落物狀態下|落地|a damageable item|when dropped|\\bone(?="
-                            + " Immortal Bud)|一個|一枚",
-                    Pattern.CASE_INSENSITIVE);
-
-    // 古今语怪限定词表，沿用句内限额与段内去重。
-    static final List<String> TALES_TERMS =
-            List.of(
-                    "下界石英",
-                    "青金石",
-                    "蜂蜜瓶",
-                    "发酵蜘蛛眼",
-                    "發酵蜘蛛眼",
-                    "诅咒附魔",
-                    "詛咒附魔",
-                    "非诅咒附魔",
-                    "非詛咒附魔",
-                    "雕纹书架",
-                    "雕紋書架",
-                    "附魔台",
-                    "铁砧",
-                    "鐵砧",
-                    "附魔书",
-                    "附魔書",
-                    "nether quartz",
-                    "lapis lazuli",
-                    "honey bottle",
-                    "fermented spider eye",
-                    "curse enchantments",
-                    "chiseled bookshelf",
-                    "enchanting table",
-                    "anvil",
-                    "enchanted book");
-    static final Pattern TALES_VALUES = Pattern.compile("无序合成|無序合成|等级直接相加|等級直接相加|任何类型|任何類型|改名");
 
     private CatalogHighlightRules() {}
 }

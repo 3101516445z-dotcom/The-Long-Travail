@@ -10,7 +10,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-public final class HorizonTheoryItem extends Item implements ItemDescription {
+public final class HorizonTheoryItem extends Item {
     public HorizonTheoryItem() {
         super(new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
@@ -30,12 +30,6 @@ public final class HorizonTheoryItem extends Item implements ItemDescription {
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
-    }
-
-    @Override
-    public void appendDetails(
-            ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ThemeItemText.details(stack, lines);
+        ItemSummary.append(stack, lines);
     }
 }

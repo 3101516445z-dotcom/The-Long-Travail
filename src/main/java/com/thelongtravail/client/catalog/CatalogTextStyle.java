@@ -1,15 +1,7 @@
 package com.thelongtravail.client.catalog;
 
-import static com.thelongtravail.client.catalog.CatalogHighlightRules.ABUNDANCE_TERMS;
-import static com.thelongtravail.client.catalog.CatalogHighlightRules.ABUNDANCE_VALUES;
-import static com.thelongtravail.client.catalog.CatalogHighlightRules.IMMORTAL_BUD_SCOPE;
-import static com.thelongtravail.client.catalog.CatalogHighlightRules.IMMORTAL_BUD_TERMS;
 import static com.thelongtravail.client.catalog.CatalogHighlightRules.KEYS;
 import static com.thelongtravail.client.catalog.CatalogHighlightRules.STACK_SCOPE;
-import static com.thelongtravail.client.catalog.CatalogHighlightRules.SUN_BLADE_TERMS;
-import static com.thelongtravail.client.catalog.CatalogHighlightRules.SUN_BLADE_VALUES;
-import static com.thelongtravail.client.catalog.CatalogHighlightRules.TALES_TERMS;
-import static com.thelongtravail.client.catalog.CatalogHighlightRules.TALES_VALUES;
 import static com.thelongtravail.client.catalog.CatalogHighlightRules.TERMS;
 import static com.thelongtravail.client.catalog.CatalogHighlightRules.UTILITY_TERMS;
 import static com.thelongtravail.client.catalog.CatalogHighlightRules.UTILITY_VALUES;
@@ -161,15 +153,6 @@ public final class CatalogTextStyle {
                 || color(s) == 0xDC143C;
     }
 
-    private static boolean matchesParameterLine(String text, String key) {
-        String template =
-                plain(Component.translatable("tooltip.the_long_travail." + key, "\u0001"));
-        int at = template.indexOf('\u0001');
-        return at >= 0
-                && text.startsWith(template.substring(0, at))
-                && text.endsWith(template.substring(at + 1));
-    }
-
     private static boolean sunConditionRow(Component source) {
         // 拾遗的项目符号包在外层，实际条目的翻译键在参数中。
         return source.getContents() instanceof TranslatableContents wrapper
@@ -182,7 +165,6 @@ public final class CatalogTextStyle {
     public static List<Component> apply(List<Component> paragraphs) {
         List<Component> out = new ArrayList<>();
         HighlightState highlights = new HighlightState();
-        boolean blacklistNamesNext = false;
         for (Component source : paragraphs) {
             boolean abyss =
                     source.getContents()
@@ -221,94 +203,17 @@ public final class CatalogTextStyle {
                                     .getKey()
                                     .startsWith("gui.the_long_travail.catalog.details.");
             boolean sunCondition = sunConditionRow(source);
-            boolean sunBlade =
-                    source.getContents()
-                                    instanceof
-                                    net.minecraft.network.chat.contents.TranslatableContents
-                                                    sunBladeTranslation
-                            && (sunBladeTranslation
-                                            .getKey()
-                                            .startsWith("tooltip.the_long_travail.sun_chaser.")
-                                    || sunBladeTranslation
-                                            .getKey()
-                                            .startsWith("tooltip.the_long_travail.kagotsurube."));
-            boolean abundance =
-                    source.getContents()
-                                    instanceof
-                                    net.minecraft.network.chat.contents.TranslatableContents
-                                                    abundanceTranslation
-                            && abundanceTranslation
-                                    .getKey()
-                                    .startsWith("tooltip.the_long_travail.abundance.");
-            boolean immortalBud =
-                    source.getContents()
-                                    instanceof
-                                    net.minecraft.network.chat.contents.TranslatableContents
-                                                    translation
-                            && translation
-                                    .getKey()
-                                    .startsWith("tooltip.the_long_travail.immortal_bud.details.");
-            boolean tales =
-                    source.getContents()
-                                    instanceof
-                                    net.minecraft.network.chat.contents.TranslatableContents
-                                                    talesTranslation
-                            && (talesTranslation
-                                            .getKey()
-                                            .startsWith(
-                                                    "tooltip.the_long_travail.ancient_strange_tales.")
-                                    || talesTranslation
-                                            .getKey()
-                                            .startsWith(
-                                                    "tooltip.the_long_travail.summary.ancient_strange_tales."));
             Flat f = flatten(source);
-            // 高频战栗沿用译文的分段染色，不再套用通用关键词强调规则。
-            if (source.getContents()
-                            instanceof
-                            net.minecraft.network.chat.contents.TranslatableContents tremor
-                    && tremor.getKey()
-                            .startsWith("tooltip.the_long_travail.high_frequency_tremor.")) {
-                MutableComponent line = Component.empty();
-                for (int i = 0; i < f.text.length(); i++) {
-                    int original = color(f.styles.get(i));
-                    int mapped =
-                            original == 0xFF55FF || original == CONDITION
-                                    ? CONDITION
-                                    : original == 0x55FF55 || original == VALUE
-                                            ? VALUE
-                                            : original == 0xFFAA00
-                                                    ? GOLD
-                                                    : original == 0x555555 ? MUTED : BODY;
-                    line.append(
-                            Component.literal(f.text.substring(i, i + 1))
-                                    .withStyle(
-                                            Style.EMPTY
-                                                    .withColor(mapped)
-                                                    .withBold(mapped == CONDITION)));
-                }
-                out.add(line);
-                highlights.reset();
-                continue;
-            }
             String text = f.text;
-            // 高频战栗各项能力独立计算强调额度，保留其他列表的原有规则。
+            // 高频战栗的基础能力列表逐项重置句内强调额度。
             if (text.startsWith("- ")
                     && Pattern.compile(
                                     "采掘能力|採掘能力|挖掘速度|掘速|不会损耗耐久|不會損耗耐久|不損耐久|出现在持有者脚边|出現在持有者腳邊|皆至持者足下|Harvests"
-                                        + " like a netherite pickaxe|Mines at twice|Loses no"
-                                        + " durability|appear at your feet",
+                                            + " like a netherite pickaxe|Mines at twice|Loses no"
+                                            + " durability|appear at your feet",
                                     Pattern.CASE_INSENSITIVE)
                             .matcher(text)
                             .find()) highlights.sentenceCount = 0;
-            boolean objectList =
-                    blacklistNamesNext
-                            || matchesParameterLine(text, "abyss_items.fluid.blacklist_current")
-                            || abundance && matchesParameterLine(text, "abundance.effects");
-            blacklistNamesNext =
-                    text.equals(
-                            plain(
-                                    Component.translatable(
-                                            "tooltip.the_long_travail.abyss_items.fluid.blacklist")));
             if (text.isBlank()) {
                 out.add(Component.literal(text));
                 highlights.reset();
@@ -335,19 +240,7 @@ public final class CatalogTextStyle {
             boolean heading =
                     (text.endsWith("：") || text.endsWith(":")) && !VALUES.matcher(text).find();
             if (heading) Arrays.fill(result, Style.EMPTY.withColor(GOLD));
-            boolean supplement =
-                    text.equals(
-                                    plain(
-                                            Component.translatable(
-                                                    "tooltip.the_long_travail.star_voice.lock")))
-                            || text.equals(
-                                    plain(
-                                            Component.translatable(
-                                                    "tooltip.the_long_travail.star_voice.allies")));
-            boolean numbersOnly =
-                    matchesParameterLine(text, "star_voice.range")
-                            || matchesParameterLine(text, "star_voice.group");
-            if (!heading && !supplement && !numbersOnly && !objectList) {
+            if (!heading) {
                 highlightTerms(
                         text,
                         f.styles,
@@ -409,21 +302,12 @@ public final class CatalogTextStyle {
                                                 .toList()
                                         : utility
                                                 ? UTILITY_TERMS
-                                                : tales
-                                                        ? TALES_TERMS
-                                                        : sunBlade
-                                                                ? SUN_BLADE_TERMS
-                                                                : abundance
-                                                                        ? ABUNDANCE_TERMS
-                                                                        : immortalBud
-                                                                                ? IMMORTAL_BUD_TERMS
-                                                                                : sunCondition
-                                                                                        ? CatalogHighlightRules
-                                                                                                .SUN_ROW_TERMS
-                                                                                        : TERMS);
+                                                : sunCondition
+                                                        ? CatalogHighlightRules.SUN_ROW_TERMS
+                                                        : TERMS);
             } else if (heading) highlights.sentenceCount = 0;
             else highlights.advance(text, 0, text.length());
-            if (!supplement && !objectList) {
+            {
                 var values = VALUES.matcher(text);
                 while (values.find()) paint(result, f.styles, values.start(), values.end(), VALUE);
                 var keys = KEYS.matcher(text);
@@ -431,37 +315,10 @@ public final class CatalogTextStyle {
                 var scope = STACK_SCOPE.matcher(text);
                 while (scope.find()) paint(result, f.styles, scope.start(), scope.end(), VALUE);
             }
-            // 仅为这句并列药水类型补色，不放宽通用强调数量限制。
-            if (source.getContents()
-                            instanceof
-                            net.minecraft.network.chat.contents.TranslatableContents translation
-                    && translation.getKey().equals("tooltip.the_long_travail.abundance.switch")) {
-                var lingering =
-                        Pattern.compile("滞留型药水|滯留型藥水|\\blingering\\b", Pattern.CASE_INSENSITIVE)
-                                .matcher(text);
-                while (lingering.find())
-                    paint(result, f.styles, lingering.start(), lingering.end(), GOLD);
-            }
             if (sunCondition) {
                 var conditions = CatalogHighlightRules.SUN_CONDITIONS.matcher(text);
                 while (conditions.find())
                     paint(result, f.styles, conditions.start(), conditions.end(), VALUE);
-            }
-            if (sunBlade) {
-                var values = SUN_BLADE_VALUES.matcher(text);
-                while (values.find()) paint(result, f.styles, values.start(), values.end(), VALUE);
-            }
-            if (abundance && !objectList) {
-                var values = ABUNDANCE_VALUES.matcher(text);
-                while (values.find()) paint(result, f.styles, values.start(), values.end(), VALUE);
-            }
-            if (tales) {
-                var values = TALES_VALUES.matcher(text);
-                while (values.find()) paint(result, f.styles, values.start(), values.end(), VALUE);
-            }
-            if (immortalBud) {
-                var scope = IMMORTAL_BUD_SCOPE.matcher(text);
-                while (scope.find()) paint(result, f.styles, scope.start(), scope.end(), VALUE);
             }
             if (utility) {
                 var translation =
@@ -484,14 +341,14 @@ public final class CatalogTextStyle {
                                 .matcher(text);
                 while (values.find()) paint(result, f.styles, values.start(), values.end(), VALUE);
             }
-            // 高度差与附魔等级分支沿用条件绿色；数值与完整单位保持连续着色。
-            if (!heading && !supplement && !objectList) {
+            // 条件阈值覆盖术语强调，数值与完整单位连续着色。
+            if (!heading) {
                 var conditions =
                         Pattern.compile(
                                         "高度差(?:超过|超過|逾)[0-9.]+格|height difference from the"
-                                            + " (?:attacker|target) exceeds [0-9.]+ blocks"
-                                            + "|目标(?:没有|已有)同种附魔|目標(?:沒有|已有|未有)同種附魔|the target"
-                                            + " (?:does not have|already has) the enchantment",
+                                                + " (?:attacker|target) exceeds [0-9.]+ blocks"
+                                                + "|目标(?:没有|已有)同种附魔|目標(?:沒有|已有|未有)同種附魔|the target"
+                                                + " (?:does not have|already has) the enchantment",
                                         Pattern.CASE_INSENSITIVE)
                                 .matcher(text);
                 while (conditions.find())
@@ -517,7 +374,7 @@ public final class CatalogTextStyle {
                 int start = text.indexOf("twice");
                 paint(result, f.styles, start, start + "twice".length(), VALUE);
             }
-            // 物品名苦旅保持强调，红色提示与整行紫色标题仍沿用原样式。
+            // 苦旅物品名统一强调；红色警告保持其优先级。
             var diaryName =
                     Pattern.compile("苦旅|The Long Travail", Pattern.CASE_INSENSITIVE).matcher(text);
             while (diaryName.find()) {

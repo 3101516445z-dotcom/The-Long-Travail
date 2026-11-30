@@ -2,13 +2,13 @@ package com.thelongtravail.item;
 
 import com.thelongtravail.AspectTheme;
 import com.thelongtravail.api.CarryingApi;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Entity;
-import com.thelongtravail.equipment.AccessoryEquipRules;
 import com.thelongtravail.boundless.*;
+import com.thelongtravail.equipment.AccessoryEquipRules;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.Level;
@@ -18,7 +18,7 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.*;
 
-public class BoundlessRelicItem extends Item implements ItemDescription {
+public class BoundlessRelicItem extends Item {
     public static final class Prince extends BoundlessRelicItem {
         public Prince() {
             super(true);
@@ -81,11 +81,6 @@ public class BoundlessRelicItem extends Item implements ItemDescription {
 
     @Override
     public void appendHoverText(ItemStack s, Level l, List<Component> out, TooltipFlag f) {
-        ItemDescription.summary(s, out);
-    }
-
-    @Override
-    public void appendDetails(ItemStack s, Level l, List<Component> out, TooltipFlag f) {
-        out.addAll(BoundlessRelicText.details(prince));
+        ItemSummary.append(s, out);
     }
 }

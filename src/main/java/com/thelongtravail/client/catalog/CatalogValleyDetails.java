@@ -77,6 +77,8 @@ public final class CatalogValleyDetails {
     }
 
     public static List<Component> details(String id) {
+        if (id.equals("last_affairs"))
+            return CatalogThemeItemDetails.details(id, CatalogEntries.byId(id).stack());
         var out = new ArrayList<Component>();
         switch (id) {
             case "azrael" -> {

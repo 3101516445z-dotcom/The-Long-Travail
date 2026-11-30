@@ -11,6 +11,7 @@
 | diary | 苦旅界面、绑定、探索与反转规则 |
 | catalog | 拾遗界面、通用图鉴说明 |
 | catalog_floral / catalog_abyss / catalog_far_reach / catalog_valley / catalog_underworld / catalog_boundless | 六主题拾遗正文及相关术语卡片 |
+| catalog_theme_items | 月蟾酥、瓶中海、地平论、身后事、活血肉、圣愚的拾遗正文及食物效果行 |
 | utility_items | 归乡、全修、路引等通用物品 |
 | compatibility | 女仆、JEI、Jade、Curios 等专用兼容文本 |
 | aspects/flourishing | 繁茂及关联物品、花朵、生长效果 |
@@ -37,3 +38,9 @@
 非法 JSON、重复键、非文本或空译文、缺少任一语言文件、键或顺序不一致、占位参数、颜色代码不一致、未列入清单的源文件都会导致生成失败。新增占位参数时同步检查全部 5 种语言；保留颜色代码，换行按实际显示需求调整，颜色应对应相同含义的文本，编号参数可随语序调整。翻译须保留触发条件、数值、范围与限制；文言表述也须明确区分当前生命值、最大生命值和已损生命比例。
 
 英文沿用现有独立排版；台湾繁体、香港繁体及文言的颜色代码种类与数量须与简体中文一致。
+
+## 物品显示路径
+
+物品悬浮窗统一调用 `ItemSummary.append()`，由客户端安装的 `ThemeTooltips` 生成简述；简述继续使用 `tooltip.the_long_travail.summary.*` 等实际在用的键。拾遗统一由 `CatalogEntries` 显式注册到 `CatalogUtilityDetails` 或对应主题的 `Catalog…Details`。六件补充主题物品通过 `CatalogThemeItemDetails` 共用配置数值与食物效果格式，其正文维护在 `catalog_theme_items.json`。
+
+物品类中不再提供 `appendDetails()`，也不存在 `CatalogEntries::ordinary` 回退路径。修改拾遗时请直接定位 `gui.the_long_travail.catalog.*`；JEI 独立信息页使用 `compatibility.json` 中的 `jei.the_long_travail.*`。不要重新添加已经删除的旧 `tooltip.…details` 长描述键。

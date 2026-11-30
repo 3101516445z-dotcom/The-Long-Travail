@@ -1,10 +1,11 @@
 package com.thelongtravail.compat.jei;
 
-import com.thelongtravail.flourishing.*;
 import com.thelongtravail.compat.jei.FloralRecipeDisplays.*;
 import com.thelongtravail.config.FlourishingItemsConfig;
+import com.thelongtravail.flourishing.*;
 import com.thelongtravail.network.TooltipConfigSync;
 import com.thelongtravail.registry.ModRegistry;
+
 import mezz.jei.api.*;
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
@@ -17,6 +18,7 @@ import mezz.jei.api.recipe.category.IRecipeCategory;
 import mezz.jei.api.recipe.category.extensions.vanilla.crafting.ICraftingCategoryExtension;
 import mezz.jei.api.registration.*;
 import mezz.jei.api.runtime.IJeiRuntime;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -25,6 +27,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
+
 import java.util.*;
 
 @JeiPlugin
@@ -62,12 +65,12 @@ public final class FloralJeiPlugin implements IModPlugin {
         if (ModRegistry.IMMORTAL_BUD.isPresent())
             r.addItemStackInfo(
                     new ItemStack(ModRegistry.IMMORTAL_BUD.get()),
-                    Component.translatable("tooltip.the_long_travail.immortal_bud.details.0"),
-                    Component.translatable("tooltip.the_long_travail.immortal_bud.details.1"),
-                    Component.translatable("tooltip.the_long_travail.immortal_bud.details.2"),
-                    Component.translatable("tooltip.the_long_travail.immortal_bud.details.3"),
-                    Component.translatable("tooltip.the_long_travail.immortal_bud.details.4"),
-                    Component.translatable("tooltip.the_long_travail.immortal_bud.details.5"));
+                    Component.translatable("jei.the_long_travail.immortal_bud.details.0"),
+                    Component.translatable("jei.the_long_travail.immortal_bud.details.1"),
+                    Component.translatable("jei.the_long_travail.immortal_bud.details.2"),
+                    Component.translatable("jei.the_long_travail.immortal_bud.details.3"),
+                    Component.translatable("jei.the_long_travail.immortal_bud.details.4"),
+                    Component.translatable("jei.the_long_travail.immortal_bud.details.5"));
         snapshots.clear();
         active = null;
         if (ModRegistry.SPRING_CORNER.isPresent())

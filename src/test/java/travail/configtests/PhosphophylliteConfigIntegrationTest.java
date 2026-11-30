@@ -46,6 +46,19 @@ public final class PhosphophylliteConfigIntegrationTest {
         key.set(value);
     }
 
+    // 拾遗列表的翻译组件位于 row/last 参数内，连同子组件递归检查实际选用的键。
+    private static boolean containsTranslation(
+            net.minecraft.network.chat.Component component, String key) {
+        if (component.getContents()
+                instanceof net.minecraft.network.chat.contents.TranslatableContents text) {
+            if (text.getKey().equals(key)) return true;
+            for (Object argument : text.getArgs())
+                if (argument instanceof net.minecraft.network.chat.Component child
+                        && containsTranslation(child, key)) return true;
+        }
+        return component.getSiblings().stream().anyMatch(child -> containsTranslation(child, key));
+    }
+
     private void check(boolean value, String description) {
         if (!value) throw new AssertionError(description);
         checks.add(description);
@@ -219,15 +232,13 @@ public final class PhosphophylliteConfigIntegrationTest {
                 DeepValleyItemsConfig.healingRequiresHealthLossDisplay(),
                 "server trigger overrides local trigger in display");
         check(
-                com.thelongtravail.valley.DeepValleyItemText.details("phosphophyllite").stream()
+                com.thelongtravail.client.catalog.CatalogValleyDetails.details("phosphophyllite")
+                        .stream()
                         .anyMatch(
                                 line ->
-                                        line.getContents()
-                                                        instanceof
-                                                        net.minecraft.network.chat.contents
-                                                                                .TranslatableContents
-                                                                        t
-                                                && t.getKey().endsWith("witness.health_loss")),
+                                        containsTranslation(
+                                                line,
+                                                "gui.the_long_travail.catalog.valley.phos.heal.health_loss")),
                 "catalog uses independent synced trigger");
         com.thelongtravail.network.TooltipConfigSync.reset();
         check(

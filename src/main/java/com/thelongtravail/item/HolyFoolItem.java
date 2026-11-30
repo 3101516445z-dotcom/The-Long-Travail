@@ -12,7 +12,7 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.List;
 
-public final class HolyFoolItem extends Item implements ICurioItem, ItemDescription {
+public final class HolyFoolItem extends Item implements ICurioItem {
     public HolyFoolItem() {
         super(new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
@@ -40,12 +40,6 @@ public final class HolyFoolItem extends Item implements ICurioItem, ItemDescript
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
-    }
-
-    @Override
-    public void appendDetails(
-            ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ThemeItemText.details(stack, lines);
+        ItemSummary.append(stack, lines);
     }
 }

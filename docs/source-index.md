@@ -9,4 +9,4 @@
 | 伤害确认、诊断 | [DamageHealthLossEvent](../src/main/java/com/thelongtravail/combat/DamageHealthLossEvent.java) · [DamageTrace](../src/main/java/com/thelongtravail/diagnostics/DamageTrace.java) | 服务端实际扣除普通生命值时触发事件。仅消耗伤害吸收时不触发。 |
 | 网络与旧配置升级 | [TravailNetwork](../src/main/java/com/thelongtravail/network/TravailNetwork.java) · [ConfigUpgrade](../src/main/java/com/thelongtravail/migration/config/ConfigUpgrade.java) | 分别查找消息注册和旧配置键迁移。 |
 | 战利品配置 | [UnifiedLootConfig](../src/main/java/com/thelongtravail/loot/UnifiedLootConfig.java) | 按战利品表定位配置入口。 |
-| 条件提示、拾遗与翻译 | [CarryingConditions](../src/main/java/com/thelongtravail/client/CarryingConditions.java) · [CatalogEntries](../src/main/java/com/thelongtravail/client/catalog/CatalogEntries.java) · [语言源](../src/main/lang/README.md) | 条件提示与拾遗共用翻译。五种语言按分组生成。 |
+| 条件提示、拾遗与翻译 | [CarryingConditions](../src/main/java/com/thelongtravail/client/CarryingConditions.java) · [CatalogEntries](../src/main/java/com/thelongtravail/client/catalog/CatalogEntries.java) · [语言源](../src/main/lang/README.md) | 物品悬浮通过 `ItemSummary.append` 生成简述；拾遗由 `CatalogEntries` 登记正文构建器。五种语言按分组生成。 |

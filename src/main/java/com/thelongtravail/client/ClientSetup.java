@@ -30,7 +30,7 @@ final class ClientSetup {
                     AbundanceUseClient.initialize();
                     com.thelongtravail.network.InsertedEffectPacket.receiver =
                             InsertedEffectClient::receive;
-                    com.thelongtravail.item.ItemSummary.append = ThemeTooltips::append;
+                    com.thelongtravail.item.ItemSummary.generator = ThemeTooltips::append;
                     com.thelongtravail.item.ThemeItemText.whisperKey =
                             () ->
                                     ThemeTooltips.keyName(BoundlessClient.WHISPER)

@@ -29,6 +29,6 @@ public final class EkiItem extends Item {
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
+        ItemSummary.append(stack, lines);
     }
 }

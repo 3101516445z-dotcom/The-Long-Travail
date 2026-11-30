@@ -48,8 +48,5 @@
   "effect.the_long_travail.mara_transformation": "波旬變生",
   "effect.the_long_travail.among_all_things": "我於萬物之中",
   "effect.the_long_travail.revival": "還魂",
-  "tooltip.the_long_travail.theme_food.effect": "- %s%s，持續%s秒；",
-  "tooltip.the_long_travail.theme_food.effect.last": "- %s%s，持續%s秒。",
-  "tooltip.the_long_travail.theme_food.always_edible": "飽食度已滿時仍可食用。",
   "tooltip.the_long_travail.summary.requires_diary_use": "未佩戴「苦旅」，無法使用"
 }

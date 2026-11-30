@@ -46,6 +46,8 @@ public final class CatalogUnderworldDetails {
     }
 
     public static List<Component> details(String id) {
+        if (id.equals("living_flesh"))
+            return CatalogThemeItemDetails.details(id, CatalogEntries.byId(id).stack());
         var out = new ArrayList<Component>();
         switch (id) {
             case "a_thousand_years_later" -> {

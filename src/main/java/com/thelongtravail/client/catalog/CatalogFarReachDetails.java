@@ -43,6 +43,8 @@ public final class CatalogFarReachDetails {
     }
 
     public static List<Component> details(String id) {
+        if (id.equals("horizon_theory"))
+            return CatalogThemeItemDetails.details(id, CatalogEntries.byId(id).stack());
         var out = new ArrayList<Component>();
         switch (id) {
             case "golden_age" -> {
@@ -76,26 +78,27 @@ public final class CatalogFarReachDetails {
             }
             case "don_quixote" -> {
                 out.add(line("quixote.0"));
-                out.add(
-                        line(
-                                "quixote.1",
-                                n("don_quixote.sizeFactor", 100),
-                                n("don_quixote.maxBonus", 100)));
+                bullets(
+                        out,
+                        line("quixote.1", n("don_quixote.sizeFactor", 100)),
+                        line("quixote.size_cap", n("don_quixote.maxBonus", 100)));
                 section(out, "malice");
-                out.add(
+                bullets(
+                        out,
                         line(
                                 "quixote.2",
                                 n("don_quixote.healthRatio", 1),
-                                n("don_quixote.trueFraction", 100),
-                                n("don_quixote.strikeInterval", 1)));
+                                n("don_quixote.trueFraction", 100)),
+                        line("quixote.4", n("don_quixote.strikeInterval", 1)));
                 section(out, "witness");
-                out.add(
+                bullets(
+                        out,
                         line(
                                 "quixote.3",
                                 n("don_quixote.witnessThreshold", 100),
                                 n("don_quixote.reduction", 100),
-                                n("don_quixote.duration", 1)));
-                out.add(line("quixote.4", n("don_quixote.cooldown", 1)));
+                                n("don_quixote.duration", 1)),
+                        line("quixote.4", n("don_quixote.cooldown", 1)));
             }
             case "tower_of_babel" -> {
                 out.add(line("babel.0"));

@@ -28,7 +28,7 @@ public final class BoundlessJeiPlugin implements IModPlugin {
                         .mapToObj(
                                 i ->
                                         Component.translatable(
-                                                "tooltip.the_long_travail.ancient_strange_tales.details."
+                                                "jei.the_long_travail.ancient_strange_tales.details."
                                                         + i))
                         .toArray(Component[]::new));
     }

@@ -65,6 +65,6 @@ public final class EverlastingFlowerItem extends Item implements UniversalAccess
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
+        ItemSummary.append(stack, lines);
     }
 }

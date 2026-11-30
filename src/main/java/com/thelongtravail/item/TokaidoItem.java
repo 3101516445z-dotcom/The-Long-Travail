@@ -1,9 +1,7 @@
 package com.thelongtravail.item;
 
-import com.thelongtravail.equipment.AccessoryEquipRules;
-
-import com.thelongtravail.abyss.rain.RainTooltips;
 import com.thelongtravail.abyss.rain.RainState;
+import com.thelongtravail.equipment.AccessoryEquipRules;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
@@ -14,7 +12,7 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.List;
 
-public final class TokaidoItem extends Item implements ICurioItem, ItemDescription {
+public final class TokaidoItem extends Item implements ICurioItem {
     public TokaidoItem() {
         super(new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
@@ -42,12 +40,6 @@ public final class TokaidoItem extends Item implements ICurioItem, ItemDescripti
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
-    }
-
-    @Override
-    public void appendDetails(
-            ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        RainTooltips.tokaido(lines);
+        ItemSummary.append(stack, lines);
     }
 }

@@ -59,6 +59,8 @@ public final class CatalogFlourishingDetails {
     }
 
     public static List<Component> details(String id) {
+        if (id.equals("moon_toad_pastry"))
+            return CatalogThemeItemDetails.details(id, CatalogEntries.byId(id).stack());
         var out = new ArrayList<Component>();
         switch (id) {
             case "spring_corner" -> {
@@ -85,7 +87,7 @@ public final class CatalogFlourishingDetails {
                             FlourishingItemsConfig.shownEnabled(flower)
                                     ? Component.empty()
                                     : com.thelongtravail.client.TooltipTranslations.text(
-                                            "tooltip.the_long_travail.flower.catalog_disabled");
+                                            "gui.the_long_travail.catalog.floral.flower.disabled");
                     out.add(
                             line(
                                     i == flowers.length - 1 ? "flower.last" : "flower.row",

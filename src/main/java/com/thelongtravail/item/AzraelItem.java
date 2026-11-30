@@ -48,6 +48,6 @@ public final class AzraelItem extends Item implements ICurioItem {
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
+        ItemSummary.append(stack, lines);
     }
 }

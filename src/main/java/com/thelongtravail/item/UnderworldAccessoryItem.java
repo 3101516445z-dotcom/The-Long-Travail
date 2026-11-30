@@ -48,6 +48,6 @@ public final class UnderworldAccessoryItem extends Item implements ICurioItem {
 
     @Override
     public void appendHoverText(ItemStack s, Level l, List<Component> lines, TooltipFlag f) {
-        ItemDescription.summary(s, lines);
+        ItemSummary.append(s, lines);
     }
 }

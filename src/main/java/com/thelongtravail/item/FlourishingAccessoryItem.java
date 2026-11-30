@@ -1,7 +1,6 @@
 package com.thelongtravail.item;
 
 import com.thelongtravail.AspectTheme;
-import com.thelongtravail.config.FlourishingItemsConfig;
 import com.thelongtravail.equipment.AccessoryEquipRules;
 import com.thelongtravail.flourishing.*;
 
@@ -10,7 +9,6 @@ import net.minecraft.world.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 
 import top.theillusivec4.curios.api.SlotContext;
@@ -18,7 +16,7 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.*;
 
-public final class FlourishingAccessoryItem extends Item implements ICurioItem, ItemDescription {
+public final class FlourishingAccessoryItem extends Item implements ICurioItem {
     private final boolean spring;
 
     public FlourishingAccessoryItem(boolean spring) {
@@ -94,70 +92,6 @@ public final class FlourishingAccessoryItem extends Item implements ICurioItem, 
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
-    }
-
-    @Override
-    public void appendDetails(
-            ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        lines.add(Component.empty());
-        addLines(lines, spring ? "spring_corner.rules" : "affection.rules", spring ? 4 : 2);
-        if (spring) {
-            lines.add(Component.empty());
-            for (Flower flower : Flower.values()) {
-                if (flower.item() == Items.AIR) continue;
-                Component name =
-                        FloralText.gold(flower.item().getDescription())
-                                .copy()
-                                .withStyle(
-                                        style ->
-                                                style.withInsertion(
-                                                        "the_long_travail:flower_name"));
-                var row =
-                        Component.translatable(
-                                        "tooltip.the_long_travail.flower.catalog_entry",
-                                        name,
-                                        FlowerDescriptions.describe(flower))
-                                .withStyle(style -> style.withColor(FloralText.BODY));
-                if (!FlourishingItemsConfig.shownEnabled(flower))
-                    row.append(
-                            Component.translatable(
-                                            "tooltip.the_long_travail.flower.catalog_disabled")
-                                    .withStyle(style -> style.withColor(0xC7A474)));
-                lines.add(row);
-            }
-        } else {
-            lines.add(Component.empty());
-            addLines(lines, "affection.companion", 2);
-            affectionFormula(lines, "companion.2", "servantDamageBonus");
-            affectionFormula(lines, "companion.3", "servantDamageReduction");
-            lines.add(Component.empty());
-            addLines(lines, "affection.owner", 2);
-            affectionFormula(lines, "owner.2", "playerDamageBonus");
-            affectionFormula(lines, "owner.3", "playerDamageReduction");
-            affectionFormula(lines, "owner.4", "playerSpeedBonus");
-            lines.add(Component.empty());
-            lines.add(FloralText.text("tooltip.the_long_travail.affection.calculation"));
-            lines.add(Component.empty());
-            lines.add(
-                    FloralText.text(
-                            "tooltip.the_long_travail.affection.range",
-                            FlowerDescriptions.number(
-                                    FlourishingItemsConfig.shown("affection.range"))));
-        }
-    }
-
-    private static void affectionFormula(List<Component> lines, String key, String config) {
-        lines.add(
-                FloralText.text(
-                        "tooltip.the_long_travail.affection." + key,
-                        FlowerDescriptions.percent(
-                                FlourishingItemsConfig.shown("affection." + config))));
-    }
-
-    private static void addLines(List<Component> lines, String key, int count) {
-        for (int i = 0; i < count; i++) {
-            lines.add(FloralText.text("tooltip.the_long_travail." + key + "." + i));
-        }
+        ItemSummary.append(stack, lines);
     }
 }

@@ -1,11 +1,7 @@
 package com.thelongtravail.item;
 
-import com.thelongtravail.text.TooltipStyle;
-
 import com.thelongtravail.AspectTheme;
 import com.thelongtravail.equipment.AccessoryEquipRules;
-import com.thelongtravail.network.TooltipConfigSync;
-import com.thelongtravail.config.SwordLanternConfig;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.*;
@@ -16,7 +12,7 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.List;
 
-public final class SwordLanternItem extends Item implements ICurioItem, ItemDescription {
+public final class SwordLanternItem extends Item implements ICurioItem {
     public SwordLanternItem() {
         super(new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
@@ -60,54 +56,8 @@ public final class SwordLanternItem extends Item implements ICurioItem, ItemDesc
         return net.minecraft.world.InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
     }
 
-    private static String num(String key, double fallback, double scale) {
-        return java.math.BigDecimal.valueOf(
-                        TooltipConfigSync.decimal("swordLantern." + key, fallback) * scale)
-                .stripTrailingZeros()
-                .toPlainString();
-    }
-
-    private static void line(List<Component> out, String key, Object... args) {
-        for (String text :
-                Component.translatable("tooltip.the_long_travail.sword_lantern." + key, args)
-                        .getString()
-                        .split("\\n"))
-            out.add(
-                    TooltipStyle.coloredLine(
-                            Component.literal(text)
-                                    .withStyle(s -> s.withColor(TooltipStyle.BODY_COLOR))));
-    }
-
     @Override
     public void appendHoverText(ItemStack s, Level l, List<Component> out, TooltipFlag f) {
-        ItemDescription.summary(s, out);
-    }
-
-    @Override
-    public void appendDetails(ItemStack s, Level l, List<Component> out, TooltipFlag f) {
-        out.add(Component.empty());
-        line(out, "light");
-        line(out, "light_toggle");
-        out.add(Component.empty());
-        line(out, "immunity");
-        line(out, "bonus");
-        line(out, "radius", num("radius", SwordLanternConfig.RADIUS.get(), 1));
-        line(out, "alone", num("aloneBonus", SwordLanternConfig.ALONE_BONUS.get(), 100));
-        line(
-                out,
-                "crowd",
-                num("crowdMinimum", SwordLanternConfig.CROWD_MINIMUM.get(), 1),
-                num("crowdBonus", SwordLanternConfig.CROWD_BONUS.get(), 100));
-        line(out, "undead", num("undeadBonus", SwordLanternConfig.UNDEAD_BONUS.get(), 100));
-        line(
-                out,
-                "duration",
-                num("duration", SwordLanternConfig.DURATION.get(), 1D / 60),
-                num("prolongedBonus", SwordLanternConfig.PROLONGED_BONUS.get(), 100));
-        line(
-                out,
-                "health",
-                num("health", SwordLanternConfig.HEALTH.get(), 100),
-                num("lowHealthBonus", SwordLanternConfig.LOW_HEALTH_BONUS.get(), 100));
+        ItemSummary.append(s, out);
     }
 }

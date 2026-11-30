@@ -22,5 +22,18 @@
   "tooltip.the_long_travail.maid_compat.banner.souls": "女仆击杀生物时，魂数仅计入女仆佩戴的万魂幡",
   "tooltip.the_long_travail.maid_compat.banner.diary": "主人未佩戴苦旅时，仍可积累魂数，但不提供依赖冥府状态的属性加成",
   "message.the_long_travail.configscreens.failed": "配置未保存",
-  "message.the_long_travail.configscreens.reopen": "配置文件已变化、不可写或输入无效。请返回配置列表并重新打开后再试。"
+  "message.the_long_travail.configscreens.reopen": "配置文件已变化、不可写或输入无效。请返回配置列表并重新打开后再试。",
+  "jei.the_long_travail.ancient_strange_tales.details.0": "将「古今语怪」与一件物品、1个下界石英无序合成，可将物品上的附魔转移至本书。",
+  "jei.the_long_travail.ancient_strange_tales.details.1": "将下界石英替换为1个青金石，则将本书上的附魔转移至目标物品。",
+  "jei.the_long_travail.ancient_strange_tales.details.2": "目标没有同种附魔时，按原等级转移。\n目标已有同种附魔时，取双方较高等级并提高1级，上限为255级。",
+  "jei.the_long_travail.ancient_strange_tales.details.3": "转移涉及同种附魔时，合成中按双方等级差添加额外材料：\n- 相差不超过10级，无需额外材料；\n- 相差11～100级，需要1个回响碎片和1个任意唱片；\n- 相差超过100级，需要1个回响碎片、1个任意唱片、1个下界之星和1个龙首。",
+  "jei.the_long_travail.ancient_strange_tales.details.4": "额外材料对本次合成中的所有附魔共同生效，不按附魔数量重复消耗。\n若缺少某项附魔所需的额外材料，该附魔不进行转移，保留在来源物品上，其他符合条件的附魔仍可正常转移。",
+  "jei.the_long_travail.ancient_strange_tales.details.5": "合成时可额外加入一种筛选材料：\n- 加入1个蜂蜜瓶，仅转移非诅咒附魔；\n- 加入1个发酵蜘蛛眼，仅转移诅咒附魔。",
+  "jei.the_long_travail.ancient_strange_tales.details.6": "转移限制：\n- 目标的同种附魔已达255级时，不再转移该附魔；\n- 仅能转移目标物品能够接受、且与其已有附魔不冲突的附魔，其余附魔留在来源物品上；\n- 古今语怪支持收录任何类型的附魔，但两本古今语怪不能互相转移附魔。",
+  "jei.the_long_travail.immortal_bud.details.0": "将永生芽与一件有耐久的物品无序合成，可修满目标耐久并赋予「恒久长青」标记。",
+  "jei.the_long_travail.immortal_bud.details.1": "每次合成将消耗一个永生芽，已被赋予的物品无法重复赋予。",
+  "jei.the_long_travail.immortal_bud.details.2": "合成仅为物品添加标记，物品原有的名称、附魔及其他数据将会被保留。",
+  "jei.the_long_travail.immortal_bud.details.3": "带有「恒久长青」的物品受到耐久保护，不会降低耐久，同样也不会被过高的一次性消耗破坏。",
+  "jei.the_long_travail.immortal_bud.details.4": "永生芽自身及受保护的物品，在掉落物状态下防火、防岩浆、防爆、防仙人掌、不会自然消失。",
+  "jei.the_long_travail.immortal_bud.details.5": "合成消耗、物品放置或使用消耗不受「恒久长青」保护。另外，受保护物品若坠入虚空，也无法找回。"
 }

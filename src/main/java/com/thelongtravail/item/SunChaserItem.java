@@ -9,7 +9,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-public final class SunChaserItem extends Item implements ItemDescription {
+public final class SunChaserItem extends Item {
     public SunChaserItem() {
         super(new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
@@ -29,11 +29,6 @@ public final class SunChaserItem extends Item implements ItemDescription {
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> out, TooltipFlag flag) {
-        ItemDescription.summary(stack, out);
-    }
-
-    @Override
-    public void appendDetails(ItemStack stack, Level level, List<Component> out, TooltipFlag flag) {
-        out.addAll(com.thelongtravail.item.SunBladeText.details(true));
+        ItemSummary.append(stack, out);
     }
 }

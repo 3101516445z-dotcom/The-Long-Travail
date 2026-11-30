@@ -1,0 +1,12 @@
+{
+  "gui.the_long_travail.catalog.theme_items.food.effect": "- %s%s, for %s seconds;",
+  "gui.the_long_travail.catalog.theme_items.food.effect.last": "- %s%s, for %s seconds.",
+  "gui.the_long_travail.catalog.theme_items.food.always_edible": "Can be eaten even when fully fed.",
+  "gui.the_long_travail.catalog.theme_items.sea_in_a_bottle.details": "Equipping Sea in a Bottle grants +%1$s general-purpose Curios slots.\n\n§dWith The Long Travail equipped and Abyss Malice active:§r\n- Healing received increases by %2$s%%;\n- Newly acquired harmful effects are reapplied to their source;\n- When an existing harmful effect is upgraded, it is reapplied to its source.\n\n§dWith The Long Travail equipped and Abyss witnessed:§r\n- Gain a %3$s%% damage bonus to magic-class damage.",
+  "gui.the_long_travail.catalog.theme_items.holy_fool.details": "After equipping Holy Fool, press [%3$s] to Whisper and gain Among All Things for %1$s seconds.\nThe skill cooldown is %2$s seconds, starting when the effect is granted.",
+  "gui.the_long_travail.catalog.theme_items.last_affairs.details": "While holding Last Affairs, sneak-right-click to switch the teleport destination between your spawn point and your most recent death location.\nHold right-click for %1$s seconds to consume one Last Affairs, teleport to the destination, and gain Revival for %2$s seconds.",
+  "gui.the_long_travail.catalog.theme_items.horizon_theory.details": "Carry Horizon Theory and equip The Long Travail for its effects to apply.\n\n§dWith The Long Travail equipped and Far Reach Malice active:§r\n- Health lost from a single instance of damage cannot exceed %1$s%% of maximum health;\n- When hit, if the height difference from the attacker exceeds %3$s blocks, become immune to damage from that attacker.\n\n§dWith The Long Travail equipped and Far Reach witnessed:§r\n- After taking damage, gain %2$s seconds of independent invulnerability frames;\n- When the height difference from the target exceeds %4$s blocks, gain a %5$s%% damage bonus against that target.",
+  "gui.the_long_travail.catalog.theme_items.moon_toad_pastry.details": "Eating Moon Toad Pastry restores %s nutrition and %s saturation and grants the following effects:",
+  "gui.the_long_travail.catalog.theme_items.moon_toad_pastry.harvest": "Right-click a frog with shears to obtain 1 Moon Toad Pastry, consuming 1 durability and dealing 1 damage to the frog.",
+  "gui.the_long_travail.catalog.theme_items.living_flesh.details": "Eating Living Flesh restores %s nutrition and %s saturation and grants the following effects:"
+}

@@ -54,6 +54,6 @@ public final class ColoringItem extends BrushItem {
     @Override
     public void appendHoverText(
             ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
+        ItemSummary.append(stack, lines);
     }
 }

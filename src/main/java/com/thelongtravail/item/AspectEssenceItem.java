@@ -1,9 +1,9 @@
 package com.thelongtravail.item;
 
 import com.thelongtravail.TravailAspect;
-import com.thelongtravail.text.ActionMessages;
 import com.thelongtravail.journey.JourneyService;
 import com.thelongtravail.network.*;
+import com.thelongtravail.text.ActionMessages;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,7 +32,7 @@ public final class AspectEssenceItem extends Item {
     @Override
     public void appendHoverText(
             ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        ItemDescription.summary(stack, tooltip);
+        ItemSummary.append(stack, tooltip);
     }
 
     @Override

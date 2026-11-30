@@ -1,21 +1,20 @@
 package com.thelongtravail.client;
 
-import com.thelongtravail.abyss.rain.RainState;
-import com.thelongtravail.abyss.rain.RainTooltips;
-
 import com.mojang.blaze3d.platform.InputConstants;
 import com.thelongtravail.TheLongTravail;
+import com.thelongtravail.abyss.*;
+import com.thelongtravail.abyss.rain.RainState;
 import com.thelongtravail.config.TravailClientConfig;
 import com.thelongtravail.network.*;
-import com.thelongtravail.abyss.*;
+
 import net.minecraft.client.*;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.*;
 import net.minecraftforge.client.settings.KeyConflictContext;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+
 import org.lwjgl.glfw.GLFW;
-import java.util.List;
 
 public final class RainClient {
     public static final KeyMapping CAST =
@@ -59,8 +58,6 @@ public final class RainClient {
         @SubscribeEvent
         public static void logout(ClientPlayerNetworkEvent.LoggingOut e) {
             RainState.resetClient();
-            RainTooltips.clientEki = List.of();
-            RainTooltips.clientTokaido = List.of();
         }
     }
 

@@ -12,7 +12,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-public final class AncientStrangeTalesItem extends BookItem implements ItemDescription {
+public final class AncientStrangeTalesItem extends BookItem {
     public AncientStrangeTalesItem() {
         super(new Properties().stacksTo(1).rarity(Rarity.RARE));
     }
@@ -31,17 +31,6 @@ public final class AncientStrangeTalesItem extends BookItem implements ItemDescr
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
-    }
-
-    @Override
-    public void appendDetails(
-            ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        for (int i = 0; i < 7; i++) {
-            if (i == 3 || i == 6) lines.add(Component.empty());
-            lines.add(
-                    Component.translatable(
-                            "tooltip.the_long_travail.ancient_strange_tales.details." + i));
-        }
+        ItemSummary.append(stack, lines);
     }
 }

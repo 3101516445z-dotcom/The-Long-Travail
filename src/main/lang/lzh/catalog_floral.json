@@ -86,5 +86,6 @@
   "gui.the_long_travail.catalog.glossary.evergreen.aliases": "恆久長青",
   "gui.the_long_travail.catalog.glossary.evergreen.body": "有此標記之物：\n- 不損耗耐久；\n- 不因單次耐久消耗過高而毀；\n- 落地則防火、防岩漿、防爆、防仙人掌；\n- 落地不自然消失。\n合成、放置及使用之消耗不受保護。\n若墜虛空，仍不可尋回。",
   "gui.the_long_travail.catalog.glossary.growth.every_second": "促植物自然生長。\n每秒至多予各株1次額外自然生長之機，仍須合其自身生長條件。",
-  "gui.the_long_travail.catalog.floral.bud.separator": "、"
+  "gui.the_long_travail.catalog.floral.bud.separator": "、",
+  "gui.the_long_travail.catalog.floral.flower.disabled": "（此服已禁此花之效）"
 }

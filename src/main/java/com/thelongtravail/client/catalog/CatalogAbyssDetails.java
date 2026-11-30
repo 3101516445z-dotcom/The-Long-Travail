@@ -1,8 +1,7 @@
 package com.thelongtravail.client.catalog;
 
-import static com.thelongtravail.text.DisplayNumbers.percent;
-
 import static com.thelongtravail.text.DisplayNumbers.number;
+import static com.thelongtravail.text.DisplayNumbers.percent;
 
 import com.thelongtravail.abyss.AbyssItemText;
 import com.thelongtravail.client.RainClient;
@@ -17,7 +16,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 import java.util.*;
 
-// 拾遗专用文稿。配置经现有 TooltipConfigSync 同步，不改变物品行为。
+// 拾遗正文通过 TooltipConfigSync 读取服务端配置。
 public final class CatalogAbyssDetails {
     private static final String PREFIX = "gui.the_long_travail.catalog.abyss.";
 
@@ -53,6 +52,8 @@ public final class CatalogAbyssDetails {
     }
 
     public static List<Component> details(String id) {
+        if (id.equals("sea_in_a_bottle"))
+            return CatalogThemeItemDetails.details(id, CatalogEntries.byId(id).stack());
         var out = new ArrayList<Component>();
         switch (id) {
             case "eki" -> {

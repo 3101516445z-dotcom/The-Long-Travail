@@ -30,7 +30,7 @@ public final class WayguideItem extends Item {
     @Override
     public void appendHoverText(
             ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        ItemDescription.summary(stack, tooltip);
+        ItemSummary.append(stack, tooltip);
     }
 
     @Override

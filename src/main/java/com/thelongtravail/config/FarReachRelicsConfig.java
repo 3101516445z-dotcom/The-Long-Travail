@@ -23,7 +23,7 @@ public final class FarReachRelicsConfig {
         n(
                 b,
                 "don_quixote.maxBonus",
-                1,
+                2,
                 0,
                 100,
                 "体型增伤的上限；1表示增加100%。\n"

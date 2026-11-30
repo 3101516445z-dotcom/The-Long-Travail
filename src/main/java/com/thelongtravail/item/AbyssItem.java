@@ -1,7 +1,6 @@
 package com.thelongtravail.item;
 
 import com.thelongtravail.AspectTheme;
-import com.thelongtravail.abyss.AbyssItemText;
 import com.thelongtravail.equipment.AccessoryEquipRules;
 
 import net.minecraft.network.chat.Component;
@@ -13,7 +12,7 @@ import top.theillusivec4.curios.api.type.capability.ICurioItem;
 
 import java.util.List;
 
-public class AbyssItem extends Item implements ItemDescription {
+public class AbyssItem extends Item {
     private final boolean accessory;
 
     public AbyssItem(boolean accessory) {
@@ -29,13 +28,7 @@ public class AbyssItem extends Item implements ItemDescription {
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
-    }
-
-    @Override
-    public void appendDetails(
-            ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        lines.addAll(AbyssItemText.details(accessory));
+        ItemSummary.append(stack, lines);
     }
 
     public static final class Lafite extends AbyssItem implements ICurioItem {

@@ -1,7 +1,6 @@
 package com.thelongtravail.item;
 
 import com.thelongtravail.AspectTheme;
-import com.thelongtravail.abyss.abundance.AbundanceText;
 import com.thelongtravail.abyss.abundance.LiquefiedAbundance;
 
 import net.minecraft.network.chat.Component;
@@ -13,7 +12,7 @@ import net.minecraft.world.level.Level;
 
 import java.util.List;
 
-public final class LiquefiedAbundanceItem extends Item implements ItemDescription {
+public final class LiquefiedAbundanceItem extends Item {
     public LiquefiedAbundanceItem() {
         super(new Properties().stacksTo(64).rarity(Rarity.RARE));
     }
@@ -59,12 +58,6 @@ public final class LiquefiedAbundanceItem extends Item implements ItemDescriptio
     @Override
     public void appendHoverText(
             ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        ItemDescription.summary(stack, lines);
-    }
-
-    @Override
-    public void appendDetails(
-            ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
-        lines.addAll(AbundanceText.details());
+        ItemSummary.append(stack, lines);
     }
 }

@@ -1,10 +1,11 @@
 package com.thelongtravail.network;
 
 import com.thelongtravail.abyss.rain.RainState;
-import com.thelongtravail.abyss.rain.RainTooltips;
+
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraftforge.network.NetworkEvent;
+
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -24,9 +25,10 @@ public record RainPacket(
         b.writeBoolean(p.snow);
         b.writeFloat(p.speed);
         b.writeBoolean(p.fire);
+        // 保留旧正文列表的协议位置；当前正文由客户端读取同步配置生成，列表保持为空。
         b.writeCollection(p.eki, FriendlyByteBuf::writeComponent);
         b.writeCollection(p.tokaido, FriendlyByteBuf::writeComponent);
-        // Retain the trailing slot list for older clients.
+        // 保留末尾槽位列表的编码布局。
         b.writeVarInt(1);
         b.writeUtf(RainState.DECLARED_SLOT);
     }
@@ -56,8 +58,6 @@ public record RainPacket(
                     RainState.clientSnow = p.snow;
                     RainState.clientSpeed = p.speed;
                     RainState.clientFire = p.fire;
-                    RainTooltips.clientEki = p.eki;
-                    RainTooltips.clientTokaido = p.tokaido;
                 });
         c.setPacketHandled(true);
     }
