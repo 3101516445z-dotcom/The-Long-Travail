@@ -78,12 +78,12 @@ public final class MaidAccessories {
         return loaded() ? MaidAccessoryRuntime.quixoteOwner(e) : null;
     }
 
-    public static int quixoteCooldown(LivingEntity e) {
-        return loaded() ? MaidAccessoryRuntime.quixoteCooldown(e, -1) : 0;
+    public static int quixoteCooldown(LivingEntity e, String key) {
+        return loaded() ? MaidAccessoryRuntime.quixoteCooldown(e, key, -1) : 0;
     }
 
-    public static void quixoteCooldown(LivingEntity e, int ticks) {
-        if (loaded()) MaidAccessoryRuntime.quixoteCooldown(e, ticks);
+    public static void quixoteCooldown(LivingEntity e, String key, int ticks) {
+        if (loaded()) MaidAccessoryRuntime.quixoteCooldown(e, key, ticks);
     }
 
     public static int phosphophyllitePhase(LivingEntity entity) {

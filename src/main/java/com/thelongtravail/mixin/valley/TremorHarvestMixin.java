@@ -31,8 +31,7 @@ public abstract class TremorHarvestMixin {
                     @At(
                             value = "INVOKE",
                             target =
-                                    "Lnet/minecraft/world/level/block/Block;popExperience(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;I)V"),
-            index = 1)
+                                    "Lnet/minecraft/world/level/block/Block;popExperience(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/core/BlockPos;I)V"))
     private BlockPos travail$experiencePosition(BlockPos original) {
         return player.getMainHandItem().getItem() instanceof HighFrequencyTremorItem
                 ? player.blockPosition()

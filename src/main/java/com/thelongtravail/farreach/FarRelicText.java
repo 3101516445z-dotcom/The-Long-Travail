@@ -39,7 +39,8 @@ public final class FarRelicText {
                     out,
                     "don_quixote.malice",
                     n("don_quixote.healthRatio", 1),
-                    n("don_quixote.trueFraction", 100));
+                    n("don_quixote.trueFraction", 100),
+                    n("don_quixote.strikeInterval", 1));
             out.add(Component.empty());
             line(out, "golden_age.witness_heading");
             line(

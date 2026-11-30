@@ -49,6 +49,14 @@ public final class FarReachRelicsConfig {
                         + " outgoing damage bonuses are not applied again.");
         n(
                 b,
+                "don_quixote.strikeInterval",
+                2,
+                .05,
+                3600,
+                "恶意追加直击伤害的全局间隔，单位：秒；离线时暂停计时。\n"
+                        + "Global interval between Malice direct strikes, in seconds; paused while offline.");
+        n(
+                b,
                 "don_quixote.witnessThreshold",
                 .05,
                 0,

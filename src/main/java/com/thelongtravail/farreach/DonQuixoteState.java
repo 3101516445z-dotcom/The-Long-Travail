@@ -18,6 +18,7 @@ import java.util.*;
 @Mod.EventBusSubscriber(modid = "the_long_travail")
 public final class DonQuixoteState {
     public static final String COOLDOWN = "TravailDonQuixoteCooldown";
+    public static final String STRIKE_INTERVAL = "TravailDonQuixoteStrikeInterval";
 
     private record Guard(
             UUID target,
@@ -27,9 +28,16 @@ public final class DonQuixoteState {
 
     private static final Map<LivingEntity, Guard> GUARDS = new WeakHashMap<>();
 
+    public static boolean tryStartStrikeInterval(LivingEntity actor) {
+        // 在追加伤害尝试前占用间隔，后续伤害取消也不回退。
+        if (cooldown(actor, STRIKE_INTERVAL) > 0) return false;
+        cooldown(actor, STRIKE_INTERVAL, FarReachRelicsConfig.ticks("don_quixote.strikeInterval"));
+        return true;
+    }
+
     public static void trigger(LivingEntity p, LivingEntity target) {
-        if (DonQuixoteCombat.phase(p) != 2 || cooldown(p) > 0) return;
-        cooldown(p, FarReachRelicsConfig.ticks("don_quixote.cooldown"));
+        if (DonQuixoteCombat.phase(p) != 2 || cooldown(p, COOLDOWN) > 0) return;
+        cooldown(p, COOLDOWN, FarReachRelicsConfig.ticks("don_quixote.cooldown"));
         GUARDS.put(
                 p,
                 new Guard(
@@ -59,11 +67,12 @@ public final class DonQuixoteState {
     }
 
     public static void tick(LivingEntity p) {
-        if (p instanceof ServerPlayer player) {
-            PlayerCooldowns.tick(player, COOLDOWN);
-        } else {
-            int ticks = MaidIntegration.quixoteCooldown(p);
-            if (ticks > 0) MaidIntegration.quixoteCooldown(p, ticks - 1);
+        for (String key : List.of(COOLDOWN, STRIKE_INTERVAL)) {
+            if (p instanceof ServerPlayer player) PlayerCooldowns.tick(player, key);
+            else {
+                int ticks = cooldown(p, key);
+                if (ticks > 0) cooldown(p, key, ticks - 1);
+            }
         }
         Guard guard = GUARDS.get(p);
         if (!DonQuixoteCombat.equipped(p)
@@ -76,15 +85,15 @@ public final class DonQuixoteState {
         GUARDS.remove(e);
     }
 
-    private static int cooldown(LivingEntity e) {
+    private static int cooldown(LivingEntity e, String key) {
         return e instanceof ServerPlayer player
-                ? PlayerCooldowns.remainingTicks(player, COOLDOWN)
-                : MaidIntegration.quixoteCooldown(e);
+                ? PlayerCooldowns.remainingTicks(player, key)
+                : MaidIntegration.quixoteCooldown(e, key);
     }
 
-    private static void cooldown(LivingEntity e, int ticks) {
-        if (e instanceof ServerPlayer player) PlayerCooldowns.startTicks(player, COOLDOWN, ticks);
-        else MaidIntegration.quixoteCooldown(e, ticks);
+    private static void cooldown(LivingEntity e, String key, int ticks) {
+        if (e instanceof ServerPlayer player) PlayerCooldowns.startTicks(player, key, ticks);
+        else MaidIntegration.quixoteCooldown(e, key, ticks);
     }
 
     @SubscribeEvent
@@ -94,8 +103,9 @@ public final class DonQuixoteState {
 
     @SubscribeEvent
     public static void clone(PlayerEvent.Clone e) {
-        PlayerCooldowns.startTicks(
-                e.getEntity(), COOLDOWN, PlayerCooldowns.storedTicks(e.getOriginal(), COOLDOWN));
+        for (String key : List.of(COOLDOWN, STRIKE_INTERVAL))
+            PlayerCooldowns.startTicks(
+                    e.getEntity(), key, PlayerCooldowns.storedTicks(e.getOriginal(), key));
         if (e.getOriginal() instanceof ServerPlayer p) GUARDS.remove(p);
     }
 

@@ -79,7 +79,12 @@ final class MaidRuntimeState {
         if (RegisteredItems.is(changed, ModRegistry.SWORD_AND_LANTERN)) MaidLanternCombat.forget(m);
     }
 
-    public static int quixoteCooldown(LivingEntity e, int ticks) {
+    public static int quixoteCooldown(LivingEntity e, String key, int ticks) {
+        // 见证冷却沿用既有账本键，新增间隔按调用方的键分开存储。
+        String cooldownKey =
+                com.thelongtravail.farreach.DonQuixoteState.COOLDOWN.equals(key)
+                        ? "QuixoteCooldown"
+                        : key;
         if (!(e instanceof EntityMaid m)) return 0;
         var store = MaidAccessoryLedger.get(m.getServer());
         var data =
@@ -90,10 +95,10 @@ final class MaidRuntimeState {
                         : store.entry(identity(m));
         if (data == null) return 0;
         if (ticks >= 0) {
-            data.putInt("QuixoteCooldown", ticks);
+            data.putInt(cooldownKey, ticks);
             store.setDirty();
         }
-        return data.getInt("QuixoteCooldown");
+        return data.getInt(cooldownKey);
     }
 
     static CompoundTag ledger(EntityMaid m) {

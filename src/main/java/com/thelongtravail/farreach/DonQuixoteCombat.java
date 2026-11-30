@@ -144,6 +144,7 @@ public final class DonQuixoteCombat {
                 && !(p instanceof ServerPlayer sp
                         ? sp.canHarmPlayer(player)
                         : MaidIntegration.canHarm(p, player))) return;
+        if (!DonQuixoteState.tryStartStrikeInterval(p)) return;
         DamageSource source = strikeSource(p);
         int invulnerable = target.invulnerableTime;
         var state = (com.thelongtravail.mixin.combat.DamageReplayStateAccessor) target;

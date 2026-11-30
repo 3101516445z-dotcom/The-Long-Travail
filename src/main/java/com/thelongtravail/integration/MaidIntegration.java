@@ -149,11 +149,11 @@ public final class MaidIntegration {
     }
 
     public interface Lifecycle {
-        default int quixoteCooldown(LivingEntity e) {
+        default int quixoteCooldown(LivingEntity e, String key) {
             return 0;
         }
 
-        default void quixoteCooldown(LivingEntity e, int ticks) {}
+        default void quixoteCooldown(LivingEntity e, String key, int ticks) {}
 
         default UUID casterId(LivingEntity e) {
             return e.getUUID();
@@ -202,12 +202,12 @@ public final class MaidIntegration {
         return provider.quixoteOwner(e);
     }
 
-    public static int quixoteCooldown(LivingEntity e) {
-        return provider.quixoteCooldown(e);
+    public static int quixoteCooldown(LivingEntity e, String key) {
+        return provider.quixoteCooldown(e, key);
     }
 
-    public static void quixoteCooldown(LivingEntity e, int ticks) {
-        provider.quixoteCooldown(e, ticks);
+    public static void quixoteCooldown(LivingEntity e, String key, int ticks) {
+        provider.quixoteCooldown(e, key, ticks);
     }
 
     public static int phosphophyllitePhase(LivingEntity entity) {

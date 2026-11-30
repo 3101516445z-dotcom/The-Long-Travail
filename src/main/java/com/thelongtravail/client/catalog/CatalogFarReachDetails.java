@@ -86,7 +86,8 @@ public final class CatalogFarReachDetails {
                         line(
                                 "quixote.2",
                                 n("don_quixote.healthRatio", 1),
-                                n("don_quixote.trueFraction", 100)));
+                                n("don_quixote.trueFraction", 100),
+                                n("don_quixote.strikeInterval", 1)));
                 section(out, "witness");
                 out.add(
                         line(

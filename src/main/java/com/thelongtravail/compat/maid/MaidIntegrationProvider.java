@@ -54,13 +54,13 @@ public final class MaidIntegrationProvider implements MaidIntegration.Provider {
     }
 
     @Override
-    public int quixoteCooldown(LivingEntity e) {
-        return MaidAccessories.quixoteCooldown(e);
+    public int quixoteCooldown(LivingEntity e, String key) {
+        return MaidAccessories.quixoteCooldown(e, key);
     }
 
     @Override
-    public void quixoteCooldown(LivingEntity e, int ticks) {
-        MaidAccessories.quixoteCooldown(e, ticks);
+    public void quixoteCooldown(LivingEntity e, String key, int ticks) {
+        MaidAccessories.quixoteCooldown(e, key, ticks);
     }
 
     @Override

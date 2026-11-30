@@ -79,8 +79,8 @@ public final class MaidAccessoryRuntime {
         return e instanceof EntityMaid m ? m.getOwnerUUID() : null;
     }
 
-    public static int quixoteCooldown(LivingEntity e, int ticks) {
-        return MaidRuntimeState.quixoteCooldown(e, ticks);
+    public static int quixoteCooldown(LivingEntity e, String key, int ticks) {
+        return MaidRuntimeState.quixoteCooldown(e, key, ticks);
     }
 
     public static int relicPhase(LivingEntity e) {
