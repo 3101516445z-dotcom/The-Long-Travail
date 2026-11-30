@@ -498,16 +498,6 @@ public final class CatalogEntries {
         var body = new ArrayList<>(entry.details.build(entry.stack()));
         while (!body.isEmpty() && body.get(0).getString().isBlank()) body.remove(0);
         out.addAll(body);
-        if (CarryingConditions.hasNonStackingHint(entry.id)) {
-            while (!out.isEmpty() && out.get(out.size() - 1).getString().isBlank())
-                out.remove(out.size() - 1);
-            out.add(Component.empty());
-            out.add(
-                    Component.translatable("tooltip.the_long_travail.summary.carrying_non_stacking")
-                            .append(
-                                    Component.translatable(
-                                            "gui.the_long_travail.catalog.abyss.period")));
-        }
         return CatalogTextStyle.apply(out);
     }
 

@@ -26,7 +26,7 @@
   "death.attack.the_long_travail.azrael_self.player": "%1$s 為 死告天使 所誅",
   "tooltip.the_long_travail.summary.azrael.0": "§d佩戴苦旅且幽谷尚有惡意時：§r\n- §a受他者傷害§r後，下次傷敵時或§6處決§r目標",
   "tooltip.the_long_travail.summary.azrael.1": "§d佩戴苦旅且幽谷已然見證時：§r\n- 傷敵時，或§6處決§r目標或自身",
-  "tooltip.the_long_travail.summary.sword_and_lantern.0": "§6本具之效：§r\n- 佩之、持之或落地時§6照亮周圍環境§r",
+  "tooltip.the_long_travail.summary.sword_and_lantern.0": "§6通用之效：§r\n- 佩之、持之或落地時§6照亮周圍環境§r",
   "tooltip.the_long_travail.summary.sword_and_lantern.1": "- 佩之時免疫§6黑暗、失明與反胃§r效果\n- 佩之時，於諸般特定情形各自得§6傷害加成§r\n- 其情形為孤軍、受圍、對陣亡靈、久戰、殘血",
   "tooltip.the_long_travail.summary.sword_and_lantern.2": "持之，§a潛行右鍵§r可開閉照明。",
   "tooltip.the_long_travail.summary.sword_and_lantern.state": "§6周遭照明§r：%s（手持§a潛行右擊§r切換）",
@@ -34,13 +34,13 @@
   "item.the_long_travail.underground_velvet": "地下絲絨",
   "message.the_long_travail.underground_velvet.failed": "不得全賞，此次未耗地下絲絨",
   "message.the_long_travail.underground_velvet.delivery_failed": "部分賞物未能確知送達。已耗絲絨不返，賞物不補。",
-  "tooltip.the_long_travail.summary.phosphophyllite.0": "攜之並佩苦旅後生效\n§d佩戴苦旅且幽谷尚有惡意時：§r\n- §6可接受屬性§r提高，然§6所受傷害§r亦增",
+  "tooltip.the_long_travail.summary.phosphophyllite.0": "§d佩戴苦旅且幽谷尚有惡意時：§r\n- §6可接受屬性§r提高，然§6所受傷害§r亦增",
   "tooltip.the_long_travail.summary.phosphophyllite.1": "§d佩戴苦旅且幽谷已然見證時：§r\n- §6可接受屬性§r提高，然§6所受傷害§r亦增\n- §a受擊§r時或§6恢復生命§r\n- 溢出治療量轉為§6傷害吸收§r",
-  "tooltip.the_long_travail.summary.underground_velvet.0": "§6持之用：§r\n- §a右擊§r，耗§a1個§r而隨機得§a一種§r§6礦石或錠§r",
+  "tooltip.the_long_travail.summary.underground_velvet.0": "§6持之右擊以用：§r\n- §a右擊§r，耗§a1個§r而隨機得§a一種§r§6礦石或錠§r",
   "tooltip.the_long_travail.summary.underground_velvet.1": "§d佩戴苦旅且幽谷尚有惡意時：§r\n- 用之時或額外得§a廢棄礦井§r之§6戰利品§r\n- 用之時或額外得§a遠古城市§r之§6戰利品§r",
   "tooltip.the_long_travail.summary.underground_velvet.2": "§d佩戴苦旅且幽谷已然見證時：§r\n- 用之時額外提升自身§6經驗等級§r",
   "item.the_long_travail.high_frequency_tremor": "高頻戰慄",
-  "tooltip.the_long_travail.summary.high_frequency_tremor.0": "§6本具之效：§r\n- 破塊所得之物與經驗珠§6皆至持者足下§r\n- 具下界合金鎬之採掘能力，§6挖掘更快§r且§6不損耗耐久§r",
+  "tooltip.the_long_travail.summary.high_frequency_tremor.0": "§6通用之效：§r\n- 破塊所得之物與經驗珠§6皆至持者足下§r\n- 具下界合金鎬之採掘能力，§6挖掘更快§r且§6不損耗耐久§r",
   "tooltip.the_long_travail.summary.high_frequency_tremor.1": "§d佩戴苦旅且幽谷尚有惡意時：§r\n- 主手持有並§a潛行右擊§r方塊，§6瞬間挖掘§r\n- 掉落結算中的§6時運與幸運§r翻倍",
   "tooltip.the_long_travail.summary.high_frequency_tremor.2": "§d佩戴苦旅且幽谷已然見證時：§r\n- 主手持有並§a潛行右擊§r，可破壞§6通常無法挖掘§r之方塊",
   "message.the_long_travail.high_frequency_tremor.failure": "特殊破壞有異，高頻戰慄此次操作已止",
@@ -58,5 +58,5 @@
   "message.the_long_travail.last_affairs.failed": "此行未成",
   "tooltip.the_long_travail.summary.phosphophyllite.1.health_loss": "§d佩戴苦旅且幽谷已然見證時：§r\n- §6可接受屬性§r提高，然§6所受傷害§r亦增\n- §a因傷損失生命值§r時或§6恢復生命§r\n- 溢出治療量轉為§6傷害吸收§r",
   "tooltip.the_long_travail.deep_valley.malice.effect.health_loss": "• 因傷損失生命值，有%1$s之率得奪視，持續%2$s秒。奪視使受效者視野昏暗，所見之域縮小。\n\n• 傷敵時，有%3$s之率得僵硬，持續%4$s秒。僵硬使受效者不得移動。",
-  "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6持之用：§r\n- §a長按右鍵§r，耗§a1份§r而§6傳送§r至所選之地\n- §a潛行右按§r，切換出生點與最近亡所\n%s"
+  "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6持之右擊以用：§r\n- §a長按右鍵§r，耗§a1份§r而§6傳送§r至所選之地\n- §a潛行右按§r，切換出生點與最近亡所\n%s"
 }

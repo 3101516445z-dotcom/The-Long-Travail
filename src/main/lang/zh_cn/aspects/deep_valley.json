@@ -26,7 +26,7 @@
   "death.attack.the_long_travail.azrael_self.player": "%1$s 被 死告天使 处决了",
   "tooltip.the_long_travail.summary.azrael.0": "§d佩戴苦旅且幽谷尚有恶意时：§r\n- §a受他者伤害§r后，下次造成伤害时有概率§6处决§r目标",
   "tooltip.the_long_travail.summary.azrael.1": "§d佩戴苦旅且幽谷已然见证时：§r\n- 造成伤害时，有概率§6处决§r目标或自身",
-  "tooltip.the_long_travail.summary.sword_and_lantern.0": "§6基础效果：§r\n- 佩戴、手持或作为掉落物时§6照亮周围环境§r",
+  "tooltip.the_long_travail.summary.sword_and_lantern.0": "§6通用效果：§r\n- 佩戴、手持或作为掉落物时§6照亮周围环境§r",
   "tooltip.the_long_travail.summary.sword_and_lantern.1": "- 佩戴时免疫§6黑暗、失明与反胃§r效果\n- 佩戴时，多种特定情况下独立获得§6伤害加成§r\n- 特定情况包括孤军、受围、对阵亡灵、久战、残血",
   "tooltip.the_long_travail.summary.sword_and_lantern.2": "手持时§a潜行右键§r，可启用或禁用照明。",
   "tooltip.the_long_travail.summary.sword_and_lantern.state": "§6环境照明§r：%s（手持§a潜行右击§r切换）",
@@ -34,13 +34,13 @@
   "item.the_long_travail.underground_velvet": "地下丝绒",
   "message.the_long_travail.underground_velvet.failed": "无法生成完整奖励，本次未消耗地下丝绒",
   "message.the_long_travail.underground_velvet.delivery_failed": "部分奖励未能确认送达。已消耗的地下丝绒不会返还，奖励不会补发。",
-  "tooltip.the_long_travail.summary.phosphophyllite.0": "携带并佩戴苦旅后生效\n§d佩戴苦旅且幽谷尚有恶意时：§r\n- §6可接受属性§r提高，但§6受到的伤害§r会被放大",
+  "tooltip.the_long_travail.summary.phosphophyllite.0": "§d佩戴苦旅且幽谷尚有恶意时：§r\n- §6可接受属性§r提高，但§6受到的伤害§r会被放大",
   "tooltip.the_long_travail.summary.phosphophyllite.1": "§d佩戴苦旅且幽谷已然见证时：§r\n- §6可接受属性§r提高，但§6受到的伤害§r会被放大\n- §a受击§r时有概率§6恢复生命§r\n- 溢出治疗量转为§6伤害吸收§r",
-  "tooltip.the_long_travail.summary.underground_velvet.0": "§6手持使用：§r\n- §a右击§r，消耗§a1个§r并随机获得§a一种§r§6矿石或锭§r",
+  "tooltip.the_long_travail.summary.underground_velvet.0": "§6手持右击使用：§r\n- §a右击§r，消耗§a1个§r并随机获得§a一种§r§6矿石或锭§r",
   "tooltip.the_long_travail.summary.underground_velvet.1": "§d佩戴苦旅且幽谷尚有恶意时：§r\n- 使用时有概率额外获得§a废弃矿井§r的§6战利品§r\n- 使用时有概率额外获得§a远古城市§r的§6战利品§r",
   "tooltip.the_long_travail.summary.underground_velvet.2": "§d佩戴苦旅且幽谷已然见证时：§r\n- 使用时额外提升自身§6经验等级§r",
   "item.the_long_travail.high_frequency_tremor": "高频战栗",
-  "tooltip.the_long_travail.summary.high_frequency_tremor.0": "§6基础效果：§r\n- 破坏方块产生的掉落物和经验球§6出现在脚边§r\n- 具备下界合金镐的采掘能力，§6挖掘更快§r且§6不损耗耐久§r",
+  "tooltip.the_long_travail.summary.high_frequency_tremor.0": "§6通用效果：§r\n- 破坏方块产生的掉落物和经验球§6出现在脚边§r\n- 具备下界合金镐的采掘能力，§6挖掘更快§r且§6不损耗耐久§r",
   "tooltip.the_long_travail.summary.high_frequency_tremor.1": "§d佩戴苦旅且幽谷尚有恶意时：§r\n- 主手持有并§a潜行右击§r方块，§6瞬间挖掘§r\n- 掉落结算中的§6时运与幸运§r翻倍",
   "tooltip.the_long_travail.summary.high_frequency_tremor.2": "§d佩戴苦旅且幽谷已然见证时：§r\n- 主手持有并§a潜行右击§r，可破坏§6通常无法挖掘§r的方块",
   "message.the_long_travail.high_frequency_tremor.failure": "特殊破坏发生异常，高频战栗本次操作已停止",
@@ -58,5 +58,5 @@
   "message.the_long_travail.last_affairs.failed": "本次传送未完成",
   "tooltip.the_long_travail.summary.phosphophyllite.1.health_loss": "§d佩戴苦旅且幽谷已然见证时：§r\n- §6可接受属性§r提高，但§6受到的伤害§r会被放大\n- §a因伤害损失生命值§r时有概率§6恢复生命§r\n- 溢出治疗量转为§6伤害吸收§r",
   "tooltip.the_long_travail.deep_valley.malice.effect.health_loss": "• 因伤害损失生命值时，有%1$s的概率获得视觉剥夺，持续%2$s秒。视觉剥夺会使效果持有者的视野变暗、可视范围缩小。\n\n• 造成伤害时，有%3$s的概率获得僵硬，持续%4$s秒。僵硬会使效果持有者无法移动。",
-  "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6手持使用：§r\n- §a长按右击§r，消耗§a1份§r并§6传送§r至选定目的地\n- §a潜行右击§r，在出生点与最近一次的死亡位置之间切换\n%s"
+  "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6手持右击使用：§r\n- §a长按右击§r，消耗§a1份§r并§6传送§r至选定目的地\n- §a潜行右击§r，在出生点与最近一次的死亡位置之间切换\n%s"
 }

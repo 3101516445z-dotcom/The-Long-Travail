@@ -23,13 +23,13 @@
   "key.the_long_travail.rain": "東海道：喚雨",
   "death.attack.the_long_travail.fluid_erosion": "%1$s命盡於流體之蝕",
   "death.attack.the_long_travail.fluid_erosion.player": "%1$s與%2$s戰後，命盡於流體之蝕",
-  "tooltip.the_long_travail.summary.eki.0": "攜之並佩苦旅後生效\n唯於§a主世界§r之§a雨雪或雷暴§r天氣生效\n§d佩戴苦旅且歸墟尚有惡意時：§r\n- 得§6傷害加成§r，§6移動速度§r提高",
+  "tooltip.the_long_travail.summary.eki.0": "唯於§a主世界§r之§a雨雪或雷暴§r天氣生效\n§d佩戴苦旅且歸墟尚有惡意時：§r\n- 得§6傷害加成§r，§6移動速度§r提高",
   "tooltip.the_long_travail.summary.eki.1": "§d佩戴苦旅且歸墟已然見證時：§r\n- §a受擊§r時，或§6免此次傷害§r",
   "tooltip.the_long_travail.summary.tokaido.0": "§6佩之效：§r\n- 主世界遇§a雨雪雷暴§r時，定期恢復§6生命§r與§6飽食度§r",
-  "tooltip.the_long_travail.summary.tokaido.1": "§6主動之技·喚雨§r：\n- 於主世界按[§a%s§r]，喚來持續§6暴雨§r",
+  "tooltip.the_long_travail.summary.tokaido.1": "§6主動之技·喚雨：§r\n- 於主世界按[§a%s§r]，喚來持續§6暴雨§r",
   "item.the_long_travail.perfect_fluid": "完美流體",
   "item.the_long_travail.midnight_lafite": "午夜拉菲",
-  "tooltip.the_long_travail.summary.perfect_fluid.0": "與§a任意物品§r合成：\n- 耗己，得目標之§a一件§r§6複本§r",
+  "tooltip.the_long_travail.summary.perfect_fluid.0": "§6與任意物品合成：§r\n- 耗己，得目標之§a一件§r§6複本§r",
   "tooltip.the_long_travail.summary.perfect_fluid.1": "- 惟至臻至魂之物不可複製",
   "tooltip.the_long_travail.abyss_items.separator": "、",
   "tooltip.the_long_travail.abyss_items.period": "。",
@@ -53,7 +53,7 @@
   "item.the_long_travail.abundance.lingering": "滯留%s之藥",
   "message.the_long_travail.abundance.empty": "無可取之效，未耗液化豐饒",
   "message.the_long_travail.abundance.charging": "蓄滿後轉化為隨機%s",
-  "tooltip.the_long_travail.abundance.summary": "§6持之用：§r\n- §a長按右鍵§r，耗§a1份§r而得§a一瓶§r§6隨機藥水§r",
+  "tooltip.the_long_travail.abundance.summary": "§6持之右擊以用：§r\n- §a長按右鍵§r，耗§a1份§r而得§a一瓶§r§6隨機藥水§r",
   "tooltip.the_long_travail.abundance.current": "當前所化藥水之類：%s。",
   "tooltip.the_long_travail.abundance.mode.0": "普通藥水",
   "tooltip.the_long_travail.abundance.mode.1": "噴濺型藥水",
@@ -66,5 +66,5 @@
   "tooltip.the_long_travail.summary.liquefied_abundance.state": "§6當前轉化類型：§r§a%s§r",
   "item.the_long_travail.sea_in_a_bottle": "瓶中海",
   "tooltip.the_long_travail.flavor.sea_in_a_bottle": "醉後不知天在水，滿船清夢壓星河。",
-  "tooltip.the_long_travail.summary.theme_items.sea_in_a_bottle": "佩戴之效：\n- +%s 通用飾品欄位\n§d佩苦旅且歸墟惡意尚存時：§r\n- 所受治療量增\n- 回施所得減益效果\n§d佩苦旅且歸墟已然見證時：§r\n- 魔法類傷害增"
+  "tooltip.the_long_travail.summary.theme_items.sea_in_a_bottle": "§6佩戴之效：§r\n- +%s 通用飾品欄位\n§d佩苦旅且歸墟惡意尚存時：§r\n- 所受治療量增\n- 回施所得減益效果\n§d佩苦旅且歸墟已然見證時：§r\n- 魔法類傷害增"
 }

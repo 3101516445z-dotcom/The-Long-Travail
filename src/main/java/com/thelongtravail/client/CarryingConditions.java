@@ -3,6 +3,10 @@ package com.thelongtravail.client;
 import net.minecraft.network.chat.Component;
 
 public final class CarryingConditions {
+    public static boolean hasCarryingHint(String id) {
+        return id.equals("book_of_the_dead") || hasNonStackingHint(id);
+    }
+
     public static boolean hasNonStackingHint(String id) {
         return switch (id) {
             case "eki",

@@ -22,7 +22,7 @@
   "message.the_long_travail.dream.countdown": "夢境即將消散：%s",
   "key.the_long_travail.dream": "入夢",
   "key.the_long_travail.whisper": "呢喃",
-  "tooltip.the_long_travail.summary.free_and_easy_wandering.0": "§6主動技能·入夢§r：\n- 按[§a%1$s§r]§6入夢§r，進入旁觀者模式，§a%2$s秒§r後夢醒\n- 入夢狀態中再次按[§a%1$s§r]可提前§6夢醒§r",
+  "tooltip.the_long_travail.summary.free_and_easy_wandering.0": "§6主動技能·入夢：§r\n- 按[§a%1$s§r]§6入夢§r，進入旁觀者模式，§a%2$s秒§r後夢醒\n- 入夢狀態中再次按[§a%1$s§r]可提前§6夢醒§r",
   "tooltip.the_long_travail.summary.free_and_easy_wandering.1": "- 夢醒處§a不安全§r時，自動§6尋找安全落點§r",
   "tooltip.the_long_travail.summary.star_voice.0": "§d佩戴苦旅且無垠尚有惡意時：§r\n- 受到§a他者傷害§r時，有概率使周圍§6時間停止§r",
   "tooltip.the_long_travail.summary.star_voice.1": "§d佩戴苦旅且無垠已然見證時：§r\n- 造成傷害時，有概率使周圍§6時間停止§r",
@@ -42,8 +42,8 @@
   "tooltip.the_long_travail.summary.lorentz_fantasy.state": "§6箭矢無下墜§r：§a%s§r（手持§a潛行右擊§r切換）",
   "tooltip.the_long_travail.little_prince.height": "%s格",
   "item.the_long_travail.ancient_strange_tales": "古今語怪",
-  "tooltip.the_long_travail.summary.ancient_strange_tales.0": "與目標物品§6無序合成§r以轉移附魔：\n- 加入§a下界石英§r，將物品附魔§6提取§r至本書\n- 加入§a青金石§r，將本書附魔§6注入§r物品",
-  "tooltip.the_long_travail.summary.ancient_strange_tales.1": "轉移同種附魔可§6提升等級§r，部分情況需額外材料\n透過新增參與合成的材料還可§6篩選附魔§r：\n- 額外加入§a蜂蜜瓶§r，合成僅轉移§6非詛咒附魔§r\n- 額外加入§a發酵蜘蛛眼§r，合成僅轉移§6詛咒附魔§r",
+  "tooltip.the_long_travail.summary.ancient_strange_tales.0": "§6與目標物品無序合成以轉移附魔：§r\n- 加入§a下界石英§r，將物品附魔§6提取§r至本書\n- 加入§a青金石§r，將本書附魔§6注入§r物品",
+  "tooltip.the_long_travail.summary.ancient_strange_tales.1": "§6透過新增參與合成的材料還可篩選附魔：§r\n- 額外加入§a蜂蜜瓶§r，合成僅轉移§6非詛咒附魔§r\n- 額外加入§a發酵蜘蛛眼§r，合成僅轉移§6詛咒附魔§r\n§8轉移同種附魔可提升等級，部分情況需額外材料§r",
   "tooltip.the_long_travail.flavor.ancient_strange_tales": "實博物之權輿，異苑之嚆矢。",
   "message.the_long_travail.transfer.enchantment_failed": "附魔「%s」在轉移檢查時發生異常，已取消本次操作，材料未消耗",
   "message.the_long_travail.transfer.failed": "本次附魔轉移發生異常，已取消本次操作，材料未消耗",
@@ -51,5 +51,5 @@
   "tooltip.the_long_travail.flavor.holy_fool": "忠誠篤實的人死了，這虔信的囚徒！",
   "message.the_long_travail.holy_fool.cooldown": "盲目痴愈的囈語尚未消散……%s",
   "message.the_long_travail.holy_fool.success": "我於萬物之中……",
-  "tooltip.the_long_travail.summary.theme_items.holy_fool": "§6主動技能·呢喃§r：\n- 按[§a%1$s§r]§6呢喃§r，獲得§a%2$s秒§r「§6我於萬物之中§r」"
+  "tooltip.the_long_travail.summary.theme_items.holy_fool": "§6主動技能·呢喃：§r\n- 按[§a%1$s§r]§6呢喃§r，獲得§a%2$s秒§r「§6我於萬物之中§r」"
 }

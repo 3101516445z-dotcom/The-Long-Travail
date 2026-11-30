@@ -165,7 +165,10 @@ public final class ThemeTooltips {
                             com.thelongtravail.abyss.abundance.LiquefiedAbundance.modeName(
                                     AbundanceUseClient.selectedMode())));
         block.addAll(attributes);
-        if (CarryingConditions.hasNonStackingHint(entry.id())) block.add(carryingLimitHint());
+        if (CarryingConditions.hasCarryingHint(entry.id()))
+            block.add(carryingHint("carrying_active"));
+        if (CarryingConditions.hasNonStackingHint(entry.id()))
+            block.add(carryingHint("carrying_non_stacking"));
         block.add(catalogPrompt());
         if (!maid.isEmpty()) {
             block.add(Component.empty());
@@ -187,8 +190,8 @@ public final class ThemeTooltips {
                         .toList());
     }
 
-    private static Component carryingLimitHint() {
-        return com.thelongtravail.client.TooltipTranslations.text(PREFIX + "carrying_non_stacking")
+    private static Component carryingHint(String key) {
+        return com.thelongtravail.client.TooltipTranslations.text(PREFIX + key)
                 .withStyle(style -> style.withColor(0x555555).withBold(false).withItalic(false));
     }
 
