@@ -1,6 +1,8 @@
 package com.thelongtravail.farreach;
 
 import com.thelongtravail.TravailAspect;
+import com.thelongtravail.combat.HurtCooldown;
+import com.thelongtravail.common.EntityEnvironment;
 import com.thelongtravail.api.CarryingApi;
 import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.combat.DamageScope;
@@ -17,8 +19,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.living.LivingHealEvent;
-import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -57,14 +57,14 @@ public final class SunChaser {
     }
 
     public static boolean lavaExempt(ServerPlayer actor) {
-        return actor.isInLava() && carrying(actor);
+        return EntityEnvironment.isInLava(actor) && carrying(actor);
     }
 
     public static Hit snapshot(LivingEntity target, DamageSource source) {
         LivingEntity actor = SunBladeActors.attacker(source);
         if (actor == null || actor == target || !carrying(actor))
             return new Hit(false, false, 0, 0);
-        boolean burning = target.isOnFire();
+        boolean burning = EntityEnvironment.isBurning(target);
         var phase = SunBladeActors.phase(actor, TravailAspect.FAR_REACH);
         boolean malice = phase == TravailStateApi.AspectState.MALICE;
         boolean projectile = malice && source.is(DamageTypeTags.IS_PROJECTILE);
@@ -132,13 +132,7 @@ public final class SunChaser {
     }
 
     public static void clearCooldown(LivingEntity target) {
-        if (suppressed(target)) target.invulnerableTime = 0;
-    }
-
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public static void heal(LivingHealEvent event) {
-        if (!event.getEntity().level().isClientSide && suppressed(event.getEntity()))
-            event.setCanceled(true);
+        if (suppressed(target)) HurtCooldown.clear(target);
     }
 
     @SubscribeEvent
@@ -152,7 +146,7 @@ public final class SunChaser {
     public static void maintain(LivingEntity actor) {
         if (actor.level().isClientSide || !carrying(actor)) return;
         actor.clearFire();
-        if (actor.isInLava() && actor.tickCount % 20 == 0)
+        if (EntityEnvironment.isInLava(actor) && actor.tickCount % 20 == 0)
             actor.heal((float) SunBladeConfig.value("sun_chaser.healing"));
     }
 

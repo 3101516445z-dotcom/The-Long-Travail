@@ -14,7 +14,7 @@
   "tooltip.the_long_travail.boundless.malice.title": "-- Boundless Malice --",
   "tooltip.the_long_travail.boundless.malice.effect": "• Cannot deal damage while flying or gliding with an elytra.\n\n• While the Y coordinate is above %1$s, movement speed is reduced by %2$s.",
   "tooltip.the_long_travail.boundless.witness.title": "-- Boundless Witness --",
-  "tooltip.the_long_travail.boundless.witness.effect": "• Destroy projectiles within 3 blocks unless they belong to the wearer or an ally. Arrows and tridents embedded in blocks are exempt.\n\n• Every %2$s seconds, kill phantoms within %1$s blocks of the wearer and obtain extra loot.",
+  "tooltip.the_long_travail.boundless.witness.effect": "• Destroy projectiles within 3 blocks of the wearer unless they belong to the wearer or an ally. Arrows and tridents embedded in blocks are exempt.\n\n• Every %2$s seconds, kill phantoms within %1$s blocks of the wearer and obtain extra loot.",
   "message.the_long_travail.dream.cooldown": "You cannot dream just now...%s",
   "message.the_long_travail.dream.success": "Consciousness drifts away...",
   "message.the_long_travail.dream.unavailable": "You cannot dream just now...",

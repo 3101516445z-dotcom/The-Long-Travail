@@ -148,14 +148,17 @@ public class TravailEvents {
 
     @SubscribeEvent
     public void onDeath(LivingDeathEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player)
+        if (event.getEntity() instanceof ServerPlayer player) {
+            com.thelongtravail.underworld.UnderworldMalice.forget(player);
             JourneyRuntimeMaintenance.onDeath(player);
+        }
     }
 
     @SubscribeEvent
     public void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             AltitudePenalty.forget(player);
+            com.thelongtravail.underworld.UnderworldMalice.forget(player);
             // 持久化的截止时间属于诅咒状态，不能随连接缓存一起清除。
             JourneyRuntimeMaintenance.onLogout(player);
             WayguideReturns.get(player.server).suspend(player);
@@ -166,6 +169,7 @@ public class TravailEvents {
     public void onPlayerTick(LivingEvent.LivingTickEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
+        com.thelongtravail.underworld.UnderworldMalice.tick(player);
         VisualDeprivation.tick(player);
         StiffState.tick(player);
         ItemStack fastTravail = TravailCurios.stack(player);

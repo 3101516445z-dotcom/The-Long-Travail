@@ -14,6 +14,7 @@ import java.util.Map;
 // 冥府主题的要求池与奖励。
 record UnderworldDefinition(
         ForgeConfigSpec.DoubleValue underworldDamageReduction,
+        ForgeConfigSpec.DoubleValue underworldEnvironmentClearIntervalSeconds,
         ForgeConfigSpec.IntValue underworldExperienceLevelCap,
         ForgeConfigSpec.IntValue underworldAnvilLevelCap,
         ForgeConfigSpec.IntValue underworldFortuneBonus,
@@ -24,6 +25,15 @@ record UnderworldDefinition(
             Map<TravailAspect, ForgeConfigSpec.ConfigValue<List<? extends String>>> biomePools,
             Map<TravailAspect, ForgeConfigSpec.ConfigValue<List<? extends String>>>
                     structurePools) {
+        ForgeConfigSpec.DoubleValue underworldEnvironmentClearIntervalSeconds =
+                decimal(
+                        builder,
+                        "travail.malice.environmentClearIntervalSeconds",
+                        0.5D,
+                        0.0D,
+                        1_000_000.0D,
+                        "燃烧、接触火焰或岩浆块、身处岩浆时随机清除自身一个增益的间隔，单位：秒；进入后等待完整间隔，离开后重新计时；0表示每游戏刻。",
+                        "Interval in seconds for removing one beneficial effect while burning, touching fire or magma blocks, or in lava. Waits a full interval on entry and resets on exit; 0 means every tick.");
         ForgeConfigSpec.DoubleValue underworldDamageReduction =
                 decimal(
                         builder,
@@ -96,6 +106,7 @@ record UnderworldDefinition(
                         "minecraft:bastion_remnant|@structure.minecraft.bastion_remnant|1"));
         return new UnderworldDefinition(
                 underworldDamageReduction,
+                underworldEnvironmentClearIntervalSeconds,
                 underworldExperienceLevelCap,
                 underworldAnvilLevelCap,
                 underworldFortuneBonus,

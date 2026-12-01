@@ -27,7 +27,7 @@
   "tooltip.the_long_travail.summary.azrael.0": "§dWith The Long Travail equipped and Deep Valley still malicious:§r\n- After §ataking damage from another entity§r, your next damage dealt has a chance to §6execute§r the target",
   "tooltip.the_long_travail.summary.azrael.1": "§dWith The Long Travail equipped and Deep Valley witnessed:§r\n- Dealing damage has a chance to §6execute§r the target or yourself",
   "tooltip.the_long_travail.summary.sword_and_lantern.0": "§6General effects:§r\n- §6Illuminates the surroundings§r while equipped, held or dropped",
-  "tooltip.the_long_travail.summary.sword_and_lantern.1": "- While equipped, grants immunity to §6Darkness, Blindness and Nausea§r\n- While equipped, gain a §6damage bonus§r independently under several specific conditions\n- Conditions include fighting alone, being surrounded, facing undead, prolonged combat and low health",
+  "tooltip.the_long_travail.summary.sword_and_lantern.1": "- While equipped, grants immunity to §6Darkness, Blindness and Nausea§r\n- While equipped, gain a §6damage bonus§r independently under several §aspecific conditions§r\n- §aConditions§r include fighting alone, being surrounded, facing undead, prolonged combat and low health",
   "tooltip.the_long_travail.summary.sword_and_lantern.2": "While holding it, §asneak and right-click§r to enable or disable lighting.",
   "tooltip.the_long_travail.summary.sword_and_lantern.state": "§6Environmental lighting§r: %s (§asneak-right-click§r while held to toggle)",
   "item.the_long_travail.phosphophyllite": "Phosphophyllite",
@@ -58,5 +58,5 @@
   "message.the_long_travail.last_affairs.failed": "Teleportation was not completed",
   "tooltip.the_long_travail.summary.phosphophyllite.1.health_loss": "§dWith The Long Travail equipped and Deep Valley witnessed:§r\n- Increases §6eligible attributes§r, but amplifies §6damage taken§r\n- §aLosing health to damage§r has a chance to §6restore health§r\n- Excess healing becomes §6absorption§r",
   "tooltip.the_long_travail.deep_valley.malice.effect.health_loss": "• When losing health to damage, there is a %1$s chance to gain Visual Deprivation for %2$s seconds. Visual Deprivation darkens the affected entity’s vision and reduces their visible range.\n\n• When dealing damage, there is a %3$s chance to gain Stiff for %4$s seconds. Stiff prevents the affected entity from moving.",
-  "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6Right-click while held to use:§r\n- §aHold right-click§r to consume §a1 item§r and §6teleport§r to the selected destination\n- §aSneak-right-click§r to switch between the spawn point and the most recent death location\n%s"
+  "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6Right-click while held to use:§r\n- §aHold right-click§r to consume §a1 item§r and §6teleport§r to the selected destination\n- §aSneak-right-click§r to switch between the §aspawn point§r and the §amost recent death location§r\n%s"
 }

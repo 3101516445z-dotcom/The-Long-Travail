@@ -1,5 +1,7 @@
 package com.thelongtravail.farreach.icarus;
 
+import com.thelongtravail.runtime.environment.WeatherChecks;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -12,9 +14,7 @@ public final class IcarusEnvironment {
 
     public static boolean sunny(Level level) {
         return !level.dimension().equals(Level.NETHER)
-                && (level.dimension().equals(Level.END)
-                        || (!level.getLevelData().isRaining()
-                                && !level.getLevelData().isThundering()));
+                && (level.dimension().equals(Level.END) || WeatherChecks.isClear(level));
     }
 
     public static boolean openSky(Player p) {

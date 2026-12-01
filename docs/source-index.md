@@ -10,3 +10,11 @@
 | 网络与旧配置升级 | [TravailNetwork](../src/main/java/com/thelongtravail/network/TravailNetwork.java) · [ConfigUpgrade](../src/main/java/com/thelongtravail/migration/config/ConfigUpgrade.java) | 分别查找消息注册和旧配置键迁移。 |
 | 战利品配置 | [UnifiedLootConfig](../src/main/java/com/thelongtravail/loot/UnifiedLootConfig.java) | 按战利品表定位配置入口。 |
 | 条件提示、拾遗与翻译 | [CarryingConditions](../src/main/java/com/thelongtravail/client/CarryingConditions.java) · [CatalogEntries](../src/main/java/com/thelongtravail/client/catalog/CatalogEntries.java) · [语言源](../src/main/lang/README.md) | 物品悬浮通过 `ItemSummary.append` 生成简述；拾遗由 `CatalogEntries` 登记正文构建器。五种语言按分组生成。 |
+
+## 可复用运行工具
+
+| 接入任务 | 入口 | 调用约定 |
+|---|---|---|
+| 清除原版受伤冷却 | [HurtCooldown](../src/main/java/com/thelongtravail/combat/HurtCooldown.java) | 服务端调用clear立即清零；clearAfterDamage在当前TLT伤害链退出时清零，链外立即执行。独立无敌状态与lastHurt保持原值。 |
+| 获取及清理玩家增益 | [BeneficialEffects](../src/main/java/com/thelongtravail/runtime/effects/BeneficialEffects.java) | current返回当前BENEFICIAL效果类型快照；removeRandom/removeAll接受ServerPlayer和malice参数，分别随机移除一个或逐项移除全部。malice选择普通或强制移除策略。 |
+| 查询天气及当地降水类型 | [WeatherChecks](../src/main/java/com/thelongtravail/runtime/environment/WeatherChecks.java) | isClear/isRaining/isThundering读取世界天气标记；hasPrecipitationWeather判断降雨或雷暴。precipitationAt按已加载位置查询NONE/RAIN/SNOW，包含TLT唤雨覆盖；该类型与当前是否正在降水分别查询。 |

@@ -175,7 +175,7 @@ public final class AzraelExecution {
         var target = frame.target;
         float health = snapshotHealth(target), absorption = target.getAbsorptionAmount();
         frame.begin(source);
-        target.invulnerableTime = 0;
+        com.thelongtravail.combat.HurtCooldown.clear(target);
         credit(player, target);
         try {
             target.hurt(source, amount);

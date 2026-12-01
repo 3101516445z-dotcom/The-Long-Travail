@@ -288,6 +288,17 @@ public class LongTravailItem extends Item implements ICurioItem {
                                             d(
                                                     "farReach.attackCooldown",
                                                     TravailConfig.FAR_ATTACK_COOLDOWN_SECONDS
+                                                            .get())),
+                                    percent(
+                                            d(
+                                                    "farReach.hurtCooldownClearChanceOnHit",
+                                                    TravailConfig.FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE
+                                                            .get())),
+                                    percent(
+                                            d(
+                                                    "farReach.hurtCooldownClearChanceOnAttack",
+                                                    TravailConfig
+                                                            .FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE
                                                             .get())));
             case DEEP_VALLEY ->
                     completed
@@ -368,7 +379,13 @@ public class LongTravailItem extends Item implements ICurioItem {
                                                             .get())),
                                     i(
                                             "underworld.experienceCap",
-                                            TravailConfig.UNDERWORLD_EXPERIENCE_LEVEL_CAP.get()));
+                                            TravailConfig.UNDERWORLD_EXPERIENCE_LEVEL_CAP.get()),
+                                    number(
+                                            d(
+                                                    "underworld.environmentClearInterval",
+                                                    TravailConfig
+                                                            .UNDERWORLD_ENVIRONMENT_CLEAR_INTERVAL_SECONDS
+                                                            .get())));
             case BOUNDLESS ->
                     completed
                             ? Component.translatable(

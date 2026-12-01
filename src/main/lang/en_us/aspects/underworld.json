@@ -14,7 +14,7 @@
   "gui.the_long_travail.dead_reborn": "Rebirth of the Dead",
   "gui.the_long_travail.diary.book_witness": "The Underworld has witnessed this journey through the Book of the Dead.",
   "tooltip.the_long_travail.underworld.malice.title": "-- Underworld Malice --",
-  "tooltip.the_long_travail.underworld.malice.effect": "• Damage dealt is reduced by %1$s.\n\n• Experience level cannot exceed %2$s.",
+  "tooltip.the_long_travail.underworld.malice.effect": "• Damage dealt is reduced by %1$s.\n\n• Experience level cannot exceed %2$s.\n\n• While burning, touching fire or magma blocks, or in lava, health cannot be restored through normal healing, and 1 random beneficial effect is removed from yourself every %3$s seconds.",
   "tooltip.the_long_travail.underworld.witness.title": "-- Underworld Witness --",
   "tooltip.the_long_travail.underworld.witness.effect": "• Using an anvil costs no more than %1$s experience levels.\n\n• Fortune +%2$s.\n\n• Looting +%3$s.\n\n• General accessory slots +%4$s.",
   "tooltip.the_long_travail.book_of_dead.revival_name": "Rebirth of the Dead",

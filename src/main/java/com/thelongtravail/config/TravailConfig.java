@@ -78,7 +78,9 @@ public final class TravailConfig {
     public static final ForgeConfigSpec.DoubleValue ABYSS_CANCEL_CHANCE;
     public static final ForgeConfigSpec.BooleanValue FLUID_EROSION_UNAVOIDABLE;
     public static final ForgeConfigSpec.DoubleValue FAR_ALL_CLEAR_CHANCE;
+    public static final ForgeConfigSpec.DoubleValue FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE;
     public static final ForgeConfigSpec.DoubleValue FAR_ATTACK_CLEAR_CHANCE;
+    public static final ForgeConfigSpec.DoubleValue FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE;
     public static final ForgeConfigSpec.DoubleValue FAR_ATTACK_COOLDOWN_SECONDS;
     public static final ForgeConfigSpec.IntValue FAR_WITNESS_LEVEL_BONUS;
     public static final ForgeConfigSpec.ConfigValue<List<? extends String>>
@@ -98,6 +100,7 @@ public final class TravailConfig {
     public static final ForgeConfigSpec.DoubleValue VALLEY_RANDOM_EFFECT_DURATION_SECONDS;
     public static final ForgeConfigSpec.DoubleValue VALLEY_WITNESS_ATTACK_COOLDOWN_SECONDS;
     public static final ForgeConfigSpec.DoubleValue UNDERWORLD_DAMAGE_REDUCTION;
+    public static final ForgeConfigSpec.DoubleValue UNDERWORLD_ENVIRONMENT_CLEAR_INTERVAL_SECONDS;
     public static final ForgeConfigSpec.IntValue UNDERWORLD_EXPERIENCE_LEVEL_CAP;
     public static final ForgeConfigSpec.IntValue UNDERWORLD_ANVIL_LEVEL_CAP;
     public static final ForgeConfigSpec.IntValue UNDERWORLD_FORTUNE_BONUS;
@@ -185,7 +188,9 @@ public final class TravailConfig {
                         BIOME_POOLS,
                         STRUCTURE_POOLS);
         FAR_ALL_CLEAR_CHANCE = farReach.farAllClearChance();
+        FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE = farReach.farHitHurtCooldownClearChance();
         FAR_ATTACK_CLEAR_CHANCE = farReach.farAttackClearChance();
+        FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE = farReach.farAttackHurtCooldownClearChance();
         FAR_ATTACK_COOLDOWN_SECONDS = farReach.farAttackCooldownSeconds();
         FAR_WITNESS_LEVEL_BONUS = farReach.farWitnessLevelBonus();
         FAR_WITNESS_LEVEL_BLACKLIST = farReach.farWitnessLevelBlacklist();
@@ -219,6 +224,8 @@ public final class TravailConfig {
                         BIOME_POOLS,
                         STRUCTURE_POOLS);
         UNDERWORLD_DAMAGE_REDUCTION = underworld.underworldDamageReduction();
+        UNDERWORLD_ENVIRONMENT_CLEAR_INTERVAL_SECONDS =
+                underworld.underworldEnvironmentClearIntervalSeconds();
         UNDERWORLD_EXPERIENCE_LEVEL_CAP = underworld.underworldExperienceLevelCap();
         UNDERWORLD_EXTRA_CURIO_SLOTS = underworld.underworldExtraCurioSlots();
         UNDERWORLD_ANVIL_LEVEL_CAP = underworld.underworldAnvilLevelCap();

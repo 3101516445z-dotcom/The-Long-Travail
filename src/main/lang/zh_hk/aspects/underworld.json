@@ -14,7 +14,7 @@
   "gui.the_long_travail.dead_reborn": "☥ 死者蘇生 ☥",
   "gui.the_long_travail.diary.book_witness": "冥府已透過死者之書見證了這段苦旅。",
   "tooltip.the_long_travail.underworld.malice.title": "-- 冥府之惡意 --",
-  "tooltip.the_long_travail.underworld.malice.effect": "• 造成的傷害降低%1$s。\n\n• 經驗等級無法超過%2$s級。",
+  "tooltip.the_long_travail.underworld.malice.effect": "• 造成的傷害降低%1$s。\n\n• 經驗等級無法超過%2$s級。\n\n• 燃燒/接觸火焰或岩漿塊/身處岩漿中時，無法通過正常治療恢復生命值，且每%3$s秒隨機清除自身的1個增益效果。",
   "tooltip.the_long_travail.underworld.witness.title": "-- 冥府之見證 --",
   "tooltip.the_long_travail.underworld.witness.effect": "• 使用鐵砧消耗的經驗等級不超過%1$s級。\n\n• 幸運+%2$s。\n\n• 掠奪+%3$s。\n\n• 通用飾品欄+%4$s。",
   "tooltip.the_long_travail.book_of_dead.revival_name": "死者蘇生",

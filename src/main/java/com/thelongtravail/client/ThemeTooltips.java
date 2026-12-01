@@ -340,6 +340,17 @@ public final class ThemeTooltips {
             return out;
         }
         switch (id) {
+            case "eki" -> {
+                if (viewer == null
+                        || !viewer.level()
+                                .dimension()
+                                .equals(net.minecraft.world.level.Level.OVERWORLD)
+                        || !com.thelongtravail.runtime.environment.WeatherChecks
+                                .hasPrecipitationWeather(viewer.level()))
+                    out.add(CarryingConditions.warning(text("eki.weather"), false));
+                out.add(text("eki.0"));
+                out.add(text("eki.1"));
+            }
             case "sun_chaser", "kagotsurube" -> out.add(text(id + ".0"));
             case "demon_king_of_the_sixth_heaven", "myriad_souls_banner" -> {
                 out.add(text(id + ".0"));

@@ -7,6 +7,7 @@ import com.thelongtravail.journey.LongTravailData;
 import com.thelongtravail.registry.ModRegistry;
 import com.thelongtravail.registry.RegisteredItems;
 import com.thelongtravail.runtime.player.PlayerCooldowns;
+import com.thelongtravail.runtime.environment.WeatherChecks;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -106,13 +107,11 @@ public final class RainState {
             net.minecraft.world.entity.LivingEntity p, boolean local, boolean sky) {
         var level = (net.minecraft.server.level.ServerLevel) p.level();
         if (!level.dimension().equals(Level.OVERWORLD)) return false;
-        if (!level.getLevelData().isRaining() && !level.getLevelData().isThundering()) return false;
+        if (!WeatherChecks.hasPrecipitationWeather(level)) return false;
         if (sky && !level.canSeeSky(p.blockPosition())) return false;
-        if (local)
-            try (var scope = new PrecipitationScope(level)) {
-                if (level.getBiome(p.blockPosition()).value().getPrecipitationAt(p.blockPosition())
+        if (local
+                && WeatherChecks.precipitationAt(level, p.blockPosition())
                         == Biome.Precipitation.NONE) return false;
-            }
         return true;
     }
 

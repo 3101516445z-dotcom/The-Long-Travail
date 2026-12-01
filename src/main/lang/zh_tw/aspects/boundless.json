@@ -14,7 +14,7 @@
   "tooltip.the_long_travail.boundless.malice.title": "-- 無垠之惡意 --",
   "tooltip.the_long_travail.boundless.malice.effect": "• 飛行與鞘翅飛行時無法造成傷害。\n\n• Y 座標高於%1$s時，移動速度降低%2$s。",
   "tooltip.the_long_travail.boundless.witness.title": "-- 無垠之見證 --",
-  "tooltip.the_long_travail.boundless.witness.effect": "• 摧毀3格內不屬於自身或友方的彈射物，已插入方塊的箭矢和三叉戟除外。\n\n• 每%2$s秒，擊殺佩戴者%1$s格內的夜魅並獲得額外戰利品。",
+  "tooltip.the_long_travail.boundless.witness.effect": "• 摧毀佩戴者3格內不屬於自身或友方的彈射物，已插入方塊的箭矢和三叉戟除外。\n\n• 每%2$s秒，擊殺佩戴者%1$s格內的夜魅並獲得額外戰利品。",
   "message.the_long_travail.dream.cooldown": "此刻無法入夢……%s",
   "message.the_long_travail.dream.success": "意識漸漸遠去……",
   "message.the_long_travail.dream.unavailable": "此刻無法入夢……",

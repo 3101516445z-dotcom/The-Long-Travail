@@ -154,7 +154,7 @@ public final class DamageReplay {
         float lastHurt = state.travail$lastHurt();
         CURRENT.set(frame);
         try {
-            target.invulnerableTime = 0;
+            com.thelongtravail.combat.HurtCooldown.clear(target);
             target.hurt(source, t.amount);
         } finally {
             target.invulnerableTime =

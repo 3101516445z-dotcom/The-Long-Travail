@@ -27,7 +27,7 @@
   "tooltip.the_long_travail.summary.azrael.0": "§d佩戴苦旅且幽谷尚有恶意时：§r\n- §a受他者伤害§r后，下次造成伤害时有概率§6处决§r目标",
   "tooltip.the_long_travail.summary.azrael.1": "§d佩戴苦旅且幽谷已然见证时：§r\n- 造成伤害时，有概率§6处决§r目标或自身",
   "tooltip.the_long_travail.summary.sword_and_lantern.0": "§6通用效果：§r\n- 佩戴、手持或作为掉落物时§6照亮周围环境§r",
-  "tooltip.the_long_travail.summary.sword_and_lantern.1": "- 佩戴时免疫§6黑暗、失明与反胃§r效果\n- 佩戴时，多种特定情况下独立获得§6伤害加成§r\n- 特定情况包括孤军、受围、对阵亡灵、久战、残血",
+  "tooltip.the_long_travail.summary.sword_and_lantern.1": "- 佩戴时免疫§6黑暗、失明与反胃§r效果\n- 佩戴时，多种§a特定情况§r下独立获得§6伤害加成§r\n- §a特定情况§r包括孤军、受围、对阵亡灵、久战、残血",
   "tooltip.the_long_travail.summary.sword_and_lantern.2": "手持时§a潜行右键§r，可启用或禁用照明。",
   "tooltip.the_long_travail.summary.sword_and_lantern.state": "§6环境照明§r：%s（手持§a潜行右击§r切换）",
   "item.the_long_travail.phosphophyllite": "磷叶石",
@@ -58,5 +58,5 @@
   "message.the_long_travail.last_affairs.failed": "本次传送未完成",
   "tooltip.the_long_travail.summary.phosphophyllite.1.health_loss": "§d佩戴苦旅且幽谷已然见证时：§r\n- §6可接受属性§r提高，但§6受到的伤害§r会被放大\n- §a因伤害损失生命值§r时有概率§6恢复生命§r\n- 溢出治疗量转为§6伤害吸收§r",
   "tooltip.the_long_travail.deep_valley.malice.effect.health_loss": "• 因伤害损失生命值时，有%1$s的概率获得视觉剥夺，持续%2$s秒。视觉剥夺会使效果持有者的视野变暗、可视范围缩小。\n\n• 造成伤害时，有%3$s的概率获得僵硬，持续%4$s秒。僵硬会使效果持有者无法移动。",
-  "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6手持右击使用：§r\n- §a长按右击§r，消耗§a1份§r并§6传送§r至选定目的地\n- §a潜行右击§r，在出生点与最近一次的死亡位置之间切换\n%s"
+  "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6手持右击使用：§r\n- §a长按右击§r，消耗§a1份§r并§6传送§r至选定目的地\n- §a潜行右击§r，在§a出生点§r与§a最近一次的死亡位置§r之间切换\n%s"
 }

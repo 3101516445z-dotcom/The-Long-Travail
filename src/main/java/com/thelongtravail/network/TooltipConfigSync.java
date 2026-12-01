@@ -187,6 +187,18 @@ public final class TooltipConfigSync {
                 TravailConfig.ABYSS_ENVIRONMENT_MULTIPLIER.get());
         put(values, "abyss.cancelChance", TravailConfig.ABYSS_CANCEL_CHANCE.get());
         put(values, "farReach.clearAllChance", TravailConfig.FAR_ALL_CLEAR_CHANCE.get());
+        put(
+                values,
+                "farReach.hurtCooldownClearChanceOnHit",
+                TravailConfig.FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE.get());
+        put(
+                values,
+                "farReach.hurtCooldownClearChanceOnAttack",
+                TravailConfig.FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE.get());
+        put(
+                values,
+                "underworld.environmentClearInterval",
+                TravailConfig.UNDERWORLD_ENVIRONMENT_CLEAR_INTERVAL_SECONDS.get());
         put(values, "farReach.attackClearChance", TravailConfig.FAR_ATTACK_CLEAR_CHANCE.get());
         put(values, "farReach.attackCooldown", TravailConfig.FAR_ATTACK_COOLDOWN_SECONDS.get());
         put(values, "farReach.levelBonus", TravailConfig.FAR_WITNESS_LEVEL_BONUS.get());

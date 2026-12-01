@@ -38,7 +38,11 @@ public final class CarryingConditions {
     }
 
     public static Component diaryWarning(String key, boolean catalog) {
-        var line = Component.literal(ThemeTooltips.text(key).getString());
+        return warning(ThemeTooltips.text(key), catalog);
+    }
+
+    public static Component warning(Component text, boolean catalog) {
+        var line = Component.literal(text.getString());
         if (catalog)
             line.append(Component.translatable("gui.the_long_travail.catalog.abyss.period"));
         return line.withStyle(style -> style.withColor(0xFF5555));

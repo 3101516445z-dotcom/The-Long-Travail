@@ -7,6 +7,7 @@ import com.thelongtravail.network.RainMessagePacket;
 import com.thelongtravail.network.RainPacket;
 import com.thelongtravail.network.TravailNetwork;
 import com.thelongtravail.runtime.player.PlayerCooldowns;
+import com.thelongtravail.runtime.environment.WeatherChecks;
 
 import net.minecraft.network.protocol.game.ClientboundGameEventPacket;
 import net.minecraft.server.level.*;
@@ -147,7 +148,7 @@ public final class RainEvents {
         for (ServerPlayer p : level.players()) {
             p.connection.send(
                     new ClientboundGameEventPacket(
-                            level.getLevelData().isRaining()
+                            WeatherChecks.isRaining(level)
                                     ? ClientboundGameEventPacket.START_RAINING
                                     : ClientboundGameEventPacket.STOP_RAINING,
                             0));

@@ -18,7 +18,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffect;
-import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -30,8 +29,6 @@ import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.*;
 import net.minecraftforge.eventbus.api.Event;
 import net.minecraftforge.registries.ForgeRegistries;
-
-import java.util.List;
 
 public final class TravailEffectActions {
     private static final String FLYING_PROJECTILE = "LongTravailFlyingProjectile";
@@ -46,8 +43,10 @@ public final class TravailEffectActions {
         RandomSource random = player.getRandom();
         if (!LongTravailData.hasWitness(travail, TravailAspect.FAR_REACH)) {
             if (random.nextDouble() < TravailConfig.FAR_ALL_CLEAR_CHANCE.get())
-                removeAllBeneficial(player);
-            else removeOneBeneficial(player);
+                BeneficialEffects.removeAll(player, true);
+            else BeneficialEffects.removeRandom(player, true);
+            if (random.nextDouble() < TravailConfig.FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE.get())
+                com.thelongtravail.combat.HurtCooldown.clearAfterDamage(player);
         }
         if (!LongTravailData.hasWitness(travail, TravailAspect.DEEP_VALLEY)
                 && random.nextDouble() < TravailConfig.VALLEY_VISUAL_DEPRIVATION_CHANCE.get()) {
@@ -62,6 +61,10 @@ public final class TravailEffectActions {
         if (travail.isEmpty()) return;
         RandomSource random = player.getRandom();
         processAttackCleanse(player, travail, random);
+        if (ModeEffectRules.diaryApplies(player)
+                && !LongTravailData.hasWitness(travail, TravailAspect.FAR_REACH)
+                && random.nextDouble() < TravailConfig.FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE.get())
+            com.thelongtravail.combat.HurtCooldown.clearAfterDamage(player);
         if (!LongTravailData.hasWitness(travail, TravailAspect.DEEP_VALLEY)) {
             if (ModeEffectRules.diaryApplies(player)
                     && random.nextDouble() < TravailConfig.VALLEY_STIFF_CHANCE.get()) {
@@ -112,7 +115,7 @@ public final class TravailEffectActions {
         active.add(id);
         try {
             LongTravailData.startCooldown(travail, ATTACK_CLEANSE_COOLDOWN, now, cooldown);
-            removeOneBeneficial(player);
+            BeneficialEffects.removeRandom(player, true);
         } finally {
             active.remove(id);
             if (active.isEmpty()) ATTACK_CLEANSE_ACTIVE.remove();
@@ -133,27 +136,6 @@ public final class TravailEffectActions {
 
     static boolean isFlying(ServerPlayer player) {
         return player.getAbilities().flying || player.isFallFlying();
-    }
-
-    static void removeOneBeneficial(ServerPlayer player) {
-        List<MobEffect> effects = beneficialEffects(player);
-        if (!effects.isEmpty())
-            EffectChanges.remove(
-                    player, effects.get(player.getRandom().nextInt(effects.size())), true);
-    }
-
-    static void removeAllBeneficial(ServerPlayer player) {
-        beneficialEffects(player).forEach(effect -> EffectChanges.remove(player, effect, true));
-    }
-
-    static List<MobEffect> beneficialEffects(ServerPlayer player) {
-        return player.getActiveEffects().stream()
-                .filter(
-                        instance ->
-                                instance.getEffect().getCategory() == MobEffectCategory.BENEFICIAL)
-                .map(MobEffectInstance::getEffect)
-                .distinct()
-                .toList();
     }
 
     static void grantRandomBeneficial(

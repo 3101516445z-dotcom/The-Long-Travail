@@ -17,6 +17,8 @@ import java.util.Map;
 record FarReachDefinition(
         ForgeConfigSpec.DoubleValue farAllClearChance,
         ForgeConfigSpec.DoubleValue farAttackClearChance,
+        ForgeConfigSpec.DoubleValue farHitHurtCooldownClearChance,
+        ForgeConfigSpec.DoubleValue farAttackHurtCooldownClearChance,
         ForgeConfigSpec.DoubleValue farAttackCooldownSeconds,
         ForgeConfigSpec.IntValue farWitnessLevelBonus,
         ForgeConfigSpec.ConfigValue<List<? extends String>> farWitnessLevelBlacklist,
@@ -47,6 +49,24 @@ record FarReachDefinition(
                         1.0D,
                         "攻击后清除一个增益效果的概率。",
                         "Chance to remove one beneficial effect after attacking.");
+        ForgeConfigSpec.DoubleValue farHitHurtCooldownClearChance =
+                decimal(
+                        builder,
+                        "travail.malice.clearHurtCooldownChanceOnHit",
+                        0.75D,
+                        0.0D,
+                        1.0D,
+                        "受击时清除自身原版受伤无敌帧的概率。",
+                        "Chance to clear the wearer's vanilla hurt cooldown when hit.");
+        ForgeConfigSpec.DoubleValue farAttackHurtCooldownClearChance =
+                decimal(
+                        builder,
+                        "travail.malice.clearHurtCooldownChanceOnAttack",
+                        0.75D,
+                        0.0D,
+                        1.0D,
+                        "造成伤害时清除自身原版受伤无敌帧的概率。",
+                        "Chance to clear the wearer's vanilla hurt cooldown after dealing damage.");
         ForgeConfigSpec.DoubleValue farAttackCooldownSeconds =
                 decimal(
                         builder,
@@ -134,6 +154,8 @@ record FarReachDefinition(
         return new FarReachDefinition(
                 farAllClearChance,
                 farAttackClearChance,
+                farHitHurtCooldownClearChance,
+                farAttackHurtCooldownClearChance,
                 farAttackCooldownSeconds,
                 farWitnessLevelBonus,
                 farWitnessLevelBlacklist,

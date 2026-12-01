@@ -53,7 +53,10 @@ public final class DamageScope {
                 EffectCombatRules.convert(target, Kagotsurube.convert(target, source));
         if (SunChaser.immune(target, effective)) return false;
         boolean root = SUN_CHAIN.get() == null;
-        if (root) SUN_CHAIN.set(new HashSet<>());
+        if (root) {
+            SUN_CHAIN.set(new HashSet<>());
+            HurtCooldown.beginScope();
+        }
         try {
             SunChaser.clearCooldown(target);
             CombatContext context = CombatContext.open(target, source, effective);
@@ -65,7 +68,10 @@ public final class DamageScope {
             return result;
         } finally {
             SunChaser.clearCooldown(target);
-            if (root) SUN_CHAIN.remove();
+            if (root) {
+                SUN_CHAIN.remove();
+                HurtCooldown.finishScope();
+            }
         }
     }
 
