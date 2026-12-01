@@ -46,13 +46,20 @@ public final class ConfigScreenSession {
                 for (var pair : values.entrySet()) {
                     if (!(pair.getKey() instanceof ForgeConfigSpec.ConfigValue<?> value)) continue;
                     Object data = pair.getValue();
+                    var path = List.copyOf(value.getPath());
+                    Object definition = spec.getSpec().get(path);
+                    if (data == null || !(definition instanceof ForgeConfigSpec.ValueSpec rule)) {
+                        String reason = data == null ? "Missing editor data" : "Missing value spec";
+                        report(new IllegalArgumentException(reason + " at " + path));
+                        return;
+                    }
                     Method getter = data.getClass().getMethod("getCurrentValue");
                     entries.add(
                             new Entry(
-                                    List.copyOf(value.getPath()),
+                                    path,
                                     data,
                                     getter,
-                                    spec.getSpec().get(value.getPath()),
+                                    rule,
                                     copy(value.get())));
                 }
                 ready = true;
