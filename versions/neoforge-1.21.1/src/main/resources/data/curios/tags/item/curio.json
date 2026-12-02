@@ -1,0 +1,25 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "the_long_travail:free_and_easy_wandering",
+      "required": false
+    },
+    {
+      "id": "the_long_travail:everlasting_flower",
+      "required": false
+    },
+    {
+      "id": "the_long_travail:don_quixote",
+      "required": false
+    },
+    {
+      "id": "the_long_travail:star_voice",
+      "required": false
+    },
+    {
+      "id": "the_long_travail:sea_in_a_bottle",
+      "required": false
+    }
+  ]
+}

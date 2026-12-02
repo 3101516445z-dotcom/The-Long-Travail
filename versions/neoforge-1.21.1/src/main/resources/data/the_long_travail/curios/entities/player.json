@@ -1,0 +1,18 @@
+{
+  "entities": [
+    "player"
+  ],
+  "slots": [
+    "charm",
+    "back",
+    "travel_diary",
+    "feet",
+    "head",
+    "body",
+    "necklace",
+    "belt",
+    "ring",
+    "hands",
+    "bracelet"
+  ]
+}

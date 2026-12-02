@@ -1,0 +1,12 @@
+{
+  "gui.the_long_travail.catalog.theme_items.food.effect": "- %s%s，持续%s秒；",
+  "gui.the_long_travail.catalog.theme_items.food.effect.last": "- %s%s，持续%s秒。",
+  "gui.the_long_travail.catalog.theme_items.food.always_edible": "饱食度已满时仍可食用。",
+  "gui.the_long_travail.catalog.theme_items.sea_in_a_bottle.details": "佩戴「瓶中海」后，+%1$s 通用饰品栏位。\n\n§d佩戴苦旅且归墟尚有恶意时：§r\n- 受到的治疗量提高%2$s%%；\n- 新获得减益效果时，将该效果回施给施加者；\n- 已有减益效果的等级被提高时，将该效果回施给施加者。\n\n§d佩戴苦旅且归墟已然见证时：§r\n- 魔法类伤害获得%3$s%%的伤害加成。",
+  "gui.the_long_travail.catalog.theme_items.holy_fool.details": "佩戴「圣愚」后，按[%3$s]发动呢喃，获得「我于万物之中」效果，持续%1$s秒。\n技能冷却时间为%2$s秒，从获得效果时开始计算。",
+  "gui.the_long_travail.catalog.theme_items.last_affairs.details": "手持「身后事」时，潜行右键可切换传送目的地：出生点、最近一次的死亡位置。\n长按右键蓄力满%1$s秒，消耗一份身后事，将使用者传送到目的地。使用者获得「还魂」，持续%2$s秒。",
+  "gui.the_long_travail.catalog.theme_items.horizon_theory.details": "携带「地平论」并佩戴苦旅后生效。\n\n§d佩戴苦旅且穷遐尚有恶意时：§r\n- 单次受到伤害时，损失的生命值不超过最大生命值的%1$s%%；\n- 受击时，若与攻击者的高度差超过%3$s格，则免疫其造成的伤害。\n\n§d佩戴苦旅且穷遐已然见证时：§r\n- 受到伤害后，获得%2$s秒独立无敌帧；\n- 与目标的高度差超过%4$s格时，对该目标造成的伤害获得%5$s%%的伤害加成。",
+  "gui.the_long_travail.catalog.theme_items.moon_toad_pastry.details": "食用「月蟾酥」后，恢复%s点饱食度和%s点饱和度，并获得以下效果：",
+  "gui.the_long_travail.catalog.theme_items.moon_toad_pastry.harvest": "手持剪刀右击青蛙，可获得1份「月蟾酥」，消耗剪刀1点耐久，并对青蛙造成1点伤害。",
+  "gui.the_long_travail.catalog.theme_items.living_flesh.details": "食用「活血肉」后，恢复%s点饱食度和%s点饱和度，并获得以下效果："
+}

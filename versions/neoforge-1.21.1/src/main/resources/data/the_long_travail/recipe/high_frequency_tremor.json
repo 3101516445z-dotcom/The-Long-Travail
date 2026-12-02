@@ -1,0 +1,45 @@
+{
+  "type": "the_long_travail:nbt_inheriting_shaped",
+  "category": "equipment",
+  "repair": true,
+  "nbt_source": {
+    "item": "minecraft:netherite_pickaxe"
+  },
+  "pattern": [
+    "EAE",
+    " P ",
+    " B "
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "A": {
+      "item": "the_long_travail:azrael"
+    },
+    "P": {
+      "item": "minecraft:netherite_pickaxe"
+    },
+    "B": {
+      "item": "the_long_travail:immortal_bud"
+    }
+  },
+  "result": {
+    "id": "the_long_travail:high_frequency_tremor",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "the_long_travail:azrael"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "the_long_travail:immortal_bud"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "the_long_travail:high_frequency_tremor"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+package com.thelongtravail.item;
+
+import com.thelongtravail.AspectTheme;
+import com.thelongtravail.equipment.AccessoryEquipRules;
+import com.thelongtravail.underworld.UnderworldItems;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.*;
+
+import top.theillusivec4.curios.api.SlotContext;
+import top.theillusivec4.curios.api.type.capability.ICurioItem;
+
+import java.util.List;
+
+public final class UnderworldAccessoryItem extends Item implements ICurioItem {
+    public final boolean ring;
+
+    public UnderworldAccessoryItem(boolean ring) {
+        super(new Properties().stacksTo(1).rarity(Rarity.RARE));
+        this.ring = ring;
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return AspectTheme.UNDERWORLD.name(super.getName(stack));
+    }
+
+    @Override
+    public boolean canEquip(SlotContext c, ItemStack stack) {
+        return ring
+                && AccessoryEquipRules.matchesSlot(c, "ring")
+                && c.entity() instanceof Player player
+                && !UnderworldItems.consumed(player, stack)
+                && AccessoryEquipRules.canEquipWithDiary(c, this);
+    }
+
+    @Override
+    public boolean canEquipFromUse(SlotContext c, ItemStack s) {
+        return ring;
+    }
+
+
+    @Override
+    public void appendHoverText(ItemStack s, TooltipContext context, List<Component> lines, TooltipFlag f) {
+        ItemSummary.append(s, lines);
+    }
+}

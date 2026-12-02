@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "GBG",
+    "BCB",
+    "GBG"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    },
+    "B": {
+      "item": "minecraft:bone_meal"
+    },
+    "C": {
+      "item": "the_long_travail:spring_corner"
+    }
+  },
+  "result": {
+    "id": "the_long_travail:everlasting_flower",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "the_long_travail:spring_corner"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "the_long_travail:everlasting_flower"
+    }
+  ]
+}

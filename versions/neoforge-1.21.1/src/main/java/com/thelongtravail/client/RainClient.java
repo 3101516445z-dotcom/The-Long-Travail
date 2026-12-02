@@ -1,0 +1,65 @@
+package com.thelongtravail.client;
+
+import com.mojang.blaze3d.platform.InputConstants;
+import com.thelongtravail.TheLongTravail;
+import com.thelongtravail.abyss.*;
+import com.thelongtravail.abyss.rain.RainState;
+import com.thelongtravail.config.TravailClientConfig;
+import com.thelongtravail.network.*;
+
+import net.minecraft.client.*;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.client.settings.KeyConflictContext;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+
+import org.lwjgl.glfw.GLFW;
+
+public final class RainClient {
+    public static final KeyMapping CAST =
+            new KeyMapping(
+                    "key.the_long_travail.rain",
+                    KeyConflictContext.IN_GAME,
+                    InputConstants.Type.KEYSYM,
+                    GLFW.GLFW_KEY_R,
+                    "key.categories.the_long_travail");
+
+    public static void press(InputConstants.Key key, int action) {
+        if (action != GLFW.GLFW_PRESS) return;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.screen != null
+                || !mc.isWindowActive()
+                || mc.player == null
+                || !mc.player.isAlive()
+                || mc.player.isSpectator()) return;
+        if (CAST.isActiveAndMatches(key)) TravailNetwork.requestRain();
+    }
+
+    @EventBusSubscriber(
+            modid = TheLongTravail.MODID,
+            value = Dist.CLIENT,
+            bus = EventBusSubscriber.Bus.MOD)
+    public static final class Registration {
+        @SubscribeEvent
+        public static void register(RegisterKeyMappingsEvent e) {
+            e.register(CAST);
+            RainMessagePacket.receiver =
+                    packet -> {
+                        var p = Minecraft.getInstance().player;
+                        if (p != null && TravailClientConfig.RAIN_MESSAGES.get())
+                            SkillCooldownNotice.show(packet.key(), packet.cooldownTicks(), false);
+                    };
+        }
+    }
+
+    @EventBusSubscriber(modid = TheLongTravail.MODID, value = Dist.CLIENT)
+    public static final class Events {
+        @SubscribeEvent
+        public static void logout(ClientPlayerNetworkEvent.LoggingOut e) {
+            RainState.resetClient();
+        }
+    }
+
+    private RainClient() {}
+}

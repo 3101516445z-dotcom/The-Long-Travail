@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " F ",
+    "FCF",
+    " F "
+  ],
+  "key": {
+    "F": {
+      "tag": "minecraft:flowers"
+    },
+    "C": {
+      "item": "minecraft:experience_bottle"
+    }
+  },
+  "result": {
+    "id": "the_long_travail:mistletoe",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "the_long_travail:mistletoe"
+    }
+  ]
+}

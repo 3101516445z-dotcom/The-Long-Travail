@@ -1,0 +1,5 @@
+# 源码构建
+
+使用 JDK 21 和 Node.js 18 或更新版本。从 `versions/neoforge-1.21.1/` 目录运行 `./gradlew jar`（Windows 使用 `.\gradlew.bat jar`）。模组 JAR 位于 `build/libs/`。
+
+Gradle 从 Maven 获取 Curios。安装模组时，客户端与服务端均需安装对应 Minecraft 版本的 NeoForge 和 Curios。开发环境可用 `runClient` 和 `runServer` 启动，工作目录分别为 `run/client` 和 `run/server`。

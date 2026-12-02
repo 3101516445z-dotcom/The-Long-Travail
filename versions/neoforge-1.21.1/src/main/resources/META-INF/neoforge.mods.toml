@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="the_long_travail"
+version="0.1.0"
+displayName="The Long Travail / 苦旅"
+authors="Phoebe_Real"
+description='''
+Adds the bound Travel Diary curio, The Long Travail / 苦旅.
+'''
+[[mixins]]
+config="mixins.the_long_travail.json"
+
+[[dependencies.the_long_travail]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.268,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.the_long_travail]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.the_long_travail]]
+modId="curios"
+type="required"
+versionRange="[9.6.1,10)"
+ordering="AFTER"
+side="BOTH"

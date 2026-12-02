@@ -1,0 +1,35 @@
+package com.thelongtravail.item;
+
+import com.thelongtravail.AspectTheme;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.BookItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.enchantment.Enchantment;
+
+import java.util.List;
+
+public final class AncientStrangeTalesItem extends BookItem {
+    public AncientStrangeTalesItem() {
+        super(new Properties().stacksTo(1).rarity(Rarity.RARE));
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return AspectTheme.BOUNDLESS.name(super.getName(stack));
+    }
+
+    // 使用物品接口声明资格；附魔候选、等级及选取交由当前附魔系统决定。
+    @Override
+    public boolean isPrimaryItemFor(ItemStack stack, net.minecraft.core.Holder<Enchantment> enchantment) {
+        return true;
+    }
+
+    @Override
+    public void appendHoverText(
+            ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        ItemSummary.append(stack, lines);
+    }
+}

@@ -1,0 +1,38 @@
+package com.thelongtravail.item;
+
+import com.thelongtravail.AspectTheme;
+import com.thelongtravail.equipment.AccessoryEquipRules;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.*;
+
+import top.theillusivec4.curios.api.SlotContext;
+
+import java.util.List;
+
+public final class DonQuixoteItem extends Item implements UniversalAccessoryItem {
+    public DonQuixoteItem() {
+        super(new Properties().stacksTo(1).rarity(Rarity.RARE));
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return AspectTheme.FAR_REACH.name(super.getName(stack));
+    }
+
+    @Override
+    public boolean canEquip(SlotContext c, ItemStack s) {
+        return AccessoryEquipRules.canEquipUnique(c, this);
+    }
+
+    @Override
+    public boolean canEquipFromUse(SlotContext c, ItemStack s) {
+        return true;
+    }
+
+
+    @Override
+    public void appendHoverText(ItemStack s, TooltipContext context, List<Component> out, TooltipFlag f) {
+        ItemSummary.append(s, out);
+    }
+}

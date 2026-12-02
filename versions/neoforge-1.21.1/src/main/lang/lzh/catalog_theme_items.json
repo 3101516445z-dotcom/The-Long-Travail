@@ -1,0 +1,12 @@
+{
+  "gui.the_long_travail.catalog.theme_items.food.effect": "- %s%s，歷%s秒；",
+  "gui.the_long_travail.catalog.theme_items.food.effect.last": "- %s%s，歷%s秒。",
+  "gui.the_long_travail.catalog.theme_items.food.always_edible": "雖飽猶可食。",
+  "gui.the_long_travail.catalog.theme_items.sea_in_a_bottle.details": "佩「瓶中海」，+%1$s 通用飾品欄位。\n\n§d佩苦旅且歸墟惡意尚存時：§r\n- 所受治療量增%2$s%%；\n- 新得減益效果，則回施於施加者；\n- 已有減益效果等級升高，亦回施於施加者。\n\n§d佩苦旅且歸墟已然見證時：§r\n- 魔法類傷害得%3$s%%之傷害加成。",
+  "gui.the_long_travail.catalog.theme_items.holy_fool.details": "佩「聖愚」，按[%3$s]以呢喃，得「我於萬物之中」之效，歷%1$s秒。\n技能冷卻%2$s秒，自得效時起計。",
+  "gui.the_long_travail.catalog.theme_items.last_affairs.details": "執「身後事」，潛行右按可易傳送之所：出生點、最近一次亡所。\n長按右鍵蓄力滿%1$s秒，耗身後事一份，傳使用者至所選之處，並施以%2$s秒還魂。",
+  "gui.the_long_travail.catalog.theme_items.horizon_theory.details": "攜「地平論」並佩苦旅，乃生其效。\n\n§d佩苦旅且窮遐惡意尚存時：§r\n- 單次受傷，所失生命值不逾最大生命值之%1$s%%；\n- 受擊時，若與攻擊者之高度差逾%3$s格，則免疫其所致傷害。\n\n§d佩苦旅且窮遐已然見證時：§r\n- 受傷後，得%2$s秒獨立無敵幀；\n- 與目標之高度差逾%4$s格時，對其所致傷害得%5$s%%傷害加成。",
+  "gui.the_long_travail.catalog.theme_items.moon_toad_pastry.details": "食「月蟾酥」，復飽食%s點、飽和%s點，兼得諸效：",
+  "gui.the_long_travail.catalog.theme_items.moon_toad_pastry.harvest": "執剪右擊蛙，得「月蟾酥」一份，耗剪耐久一點，傷蛙一點。",
+  "gui.the_long_travail.catalog.theme_items.living_flesh.details": "食「活血肉」，復飽食%s點、飽和%s點，兼得諸效："
+}

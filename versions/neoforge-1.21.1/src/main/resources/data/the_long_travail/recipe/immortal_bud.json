@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:wild_armor_trim_smithing_template"
+  },
+  "base": {
+    "tag": "minecraft:leaves"
+  },
+  "addition": {
+    "item": "the_long_travail:flourishing_stone"
+  },
+  "result": {
+    "id": "the_long_travail:immortal_bud"
+  },
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "the_long_travail:immortal_bud"
+    }
+  ]
+}

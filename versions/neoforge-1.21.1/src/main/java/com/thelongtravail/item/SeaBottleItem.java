@@ -1,0 +1,39 @@
+package com.thelongtravail.item;
+
+import com.thelongtravail.AspectTheme;
+import com.thelongtravail.equipment.AccessoryEquipRules;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.*;
+
+import top.theillusivec4.curios.api.SlotContext;
+
+import java.util.List;
+
+public final class SeaBottleItem extends Item implements UniversalAccessoryItem {
+    public SeaBottleItem() {
+        super(new Properties().stacksTo(1).rarity(Rarity.RARE));
+    }
+
+    @Override
+    public Component getName(ItemStack stack) {
+        return AspectTheme.ABYSS.name(super.getName(stack));
+    }
+
+    @Override
+    public boolean canEquip(SlotContext context, ItemStack stack) {
+        return AccessoryEquipRules.canEquipUnique(context, this);
+    }
+
+    @Override
+    public boolean canEquipFromUse(SlotContext context, ItemStack stack) {
+        return true;
+    }
+
+
+    @Override
+    public void appendHoverText(
+            ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        ItemSummary.append(stack, lines);
+    }
+}

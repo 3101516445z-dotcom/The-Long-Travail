@@ -1,11 +1,18 @@
 # The Long Travail / 苦旅
 
-由 **Phoebe_Real** 制作的 Minecraft Forge 模组。佩戴核心饰品「苦旅」后，你将背负六种恶意，前往旅程指定的群系与结构，逐一将恶意反转为见证。
+佩戴「苦旅」，背负六种恶意，前往旅程指定的群系与结构，将恶意逐一反转为见证。旅行日记记录你的进度，解密之石能揭开各篇章的反转条件。
 
-用旅行日记查看旅程记录，用解密之石揭开各篇章的反转条件。长按 **Alt** 打开物品图鉴「拾遗」，查阅物品的效果、用法与当前配置数值。
+## 选择游戏版本
 
-## 环境要求
+| Minecraft | 加载器 | 必需模组 | 安装与玩法 |
+| --- | --- | --- | --- |
+| 1.20.1 | Forge | Curios | [Forge 版](versions/forge-1.20.1/README.md) |
+| 1.21.1 | NeoForge | Curios | [NeoForge 版](versions/neoforge-1.21.1/README.md) |
 
-Minecraft **1.20.1** · Forge **47.4.10 或更高的 47.x 版本** · Java **17** · Curios **5.14.1 或更高的兼容版本**
+## 从源码构建
 
-[源码构建](docs/build.md) · [源码索引](docs/source-index.md) · [MIT 许可证](LICENSE)
+两版各自提供 Gradle Wrapper。在 Windows 上准备好目标版本的开发环境后，可以从仓库根目录运行 `.\build.ps1 forge-1.20.1` 或 `.\build.ps1 neoforge-1.21.1`。运行 `.\build.ps1 all` 会构建两版，产物位于 `dist/` 下对应的版本目录。
+
+[Forge 构建指南](versions/forge-1.20.1/docs/build.md) · [NeoForge 构建指南](versions/neoforge-1.21.1/docs/build.md)
+
+由 **Phoebe_Real** 制作。[MIT 许可证](LICENSE)

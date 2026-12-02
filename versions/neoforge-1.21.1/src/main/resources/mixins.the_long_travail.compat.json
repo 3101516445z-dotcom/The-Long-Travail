@@ -1,0 +1,37 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.thelongtravail.compat.mixin",
+  "plugin": "com.thelongtravail.compat.OptionalCompatPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "mixins.the_long_travail.refmap.json",
+  "mixins": [
+    "quark.DiaryRuneRecipeMixin",
+    "dummmmmmy.DummyDamageMixin",
+    "caelus.IcarusCaelusApiMixin",
+    "gravestone.BookGravestoneMixin",
+    "gravestone.BookBlockEntityMixin",
+    "maid.MaidSwimMixin",
+    "maid.UnderworldMaidAttackMixin",
+    "maid.MaidPersonalityStorageMixin",
+    "maid.MaidRelicSlotMixin",
+    "ftbultimine.TremorDispatchMixin",
+    "ftbultimine.TremorPlatformMixin",
+    "fluid.BackpackStorageAccessor",
+    "fluid.UnifiedManagerAccessor",
+    "fluid.UnifiedEntryInvoker"
+  ],
+  "client": [
+    "configscreens.ConfigScreenMixin",
+    "configscreens.ConfigScreenSaveMixin",
+    "apotheosis.AffixNameMixin",
+    "maid.MaidTooltipMixin",
+    "jei.JeiReadingOverlayMixin",
+    "sounds.ConfiguredSoundInvoker",
+    "sounds.SoundsPotionCompatMixin",
+    "embeddium.LanternEmbeddiumLightMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

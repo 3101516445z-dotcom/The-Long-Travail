@@ -1,0 +1,39 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.149'
+}
+version = '0.1.0'
+group = 'com.thelongtravail'
+base.archivesName = 'The_Long_Travail-neoforge-1.21.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven { url = 'https://maven.theillusivec4.top/' }
+}
+dependencies {
+    implementation 'top.theillusivec4.curios:curios-neoforge:9.6.1+1.21.1'
+}
+neoForge {
+    version = '21.1.268'
+    runs {
+        client {
+            client()
+            gameDirectory = file('run/client')
+        }
+        server {
+            server()
+            programArgument '--nogui'
+            gameDirectory = file('run/server')
+        }
+    }
+    mods {
+        the_long_travail { sourceSet sourceSets.main }
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('jar') { from('LICENSE') { into 'META-INF' } }
+
+sourceSets.main.java.exclude 'com/thelongtravail/compat/**'
+sourceSets.main.resources.exclude 'mixins.the_long_travail.compat.json'
+sourceSets.main.java.exclude 'com/thelongtravail/config/defaults/*CompatDefaults.java', 'com/thelongtravail/config/defaults/ConfigDefaultEdits.java'
+apply from: 'gradle/language.gradle'

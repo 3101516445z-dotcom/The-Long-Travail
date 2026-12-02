@@ -1,0 +1,41 @@
+package com.thelongtravail.item;
+
+import com.thelongtravail.AspectTheme;
+import com.thelongtravail.equipment.AccessoryEquipRules;
+
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.*;
+
+import top.theillusivec4.curios.api.SlotContext;
+
+import java.util.List;
+
+public final class BoundlessAccessoryItem extends Item implements UniversalAccessoryItem {
+    public final boolean dream;
+
+    public BoundlessAccessoryItem(boolean dream) {
+        super(new Properties().stacksTo(1).rarity(Rarity.RARE));
+        this.dream = dream;
+    }
+
+    @Override
+    public Component getName(ItemStack s) {
+        return AspectTheme.BOUNDLESS.name(super.getName(s));
+    }
+
+    @Override
+    public boolean canEquip(SlotContext c, ItemStack s) {
+        return AccessoryEquipRules.canEquipWithDiary(c, this);
+    }
+
+    @Override
+    public boolean canEquipFromUse(SlotContext c, ItemStack s) {
+        return true;
+    }
+
+
+    @Override
+    public void appendHoverText(ItemStack s, TooltipContext context, List<Component> lines, TooltipFlag f) {
+        ItemSummary.append(s, lines);
+    }
+}

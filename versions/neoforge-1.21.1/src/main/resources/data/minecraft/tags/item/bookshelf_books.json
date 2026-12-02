@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "the_long_travail:ancient_strange_tales",
+      "required": false
+    }
+  ]
+}

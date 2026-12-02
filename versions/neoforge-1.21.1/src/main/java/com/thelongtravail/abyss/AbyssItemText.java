@@ -1,0 +1,94 @@
+package com.thelongtravail.abyss;
+
+import static com.thelongtravail.text.DisplayNumbers.number;
+import static com.thelongtravail.text.DisplayNumbers.percent;
+
+import com.thelongtravail.config.AbyssItemsConfig;
+import com.thelongtravail.network.TooltipConfigSync;
+import com.thelongtravail.text.TooltipStyle;
+
+import net.minecraft.network.chat.Component;
+
+import java.util.*;
+
+public final class AbyssItemText {
+    private static final String PREFIX = "tooltip.the_long_travail.abyss_items.";
+
+    public static double value(String key) {
+        double fallback =
+                switch (key) {
+                    case "regenerationLevelBonus" -> AbyssItemsConfig.REGENERATION.get();
+                    case "saturationLevelBonus" -> AbyssItemsConfig.SATURATION.get();
+                    default -> AbyssItemsConfig.get(key);
+                };
+        return TooltipConfigSync.decimal("abyssItem." + key, fallback);
+    }
+
+    private static Component raw(String key, Object... args) {
+        return Component.translatable(PREFIX + key, args)
+                .withStyle(s -> s.withColor(TooltipStyle.BODY_COLOR));
+    }
+
+    private static Component line(String key, Object... args) {
+        return TooltipStyle.coloredLine(raw(key, args));
+    }
+
+    private static Component sentence(List<Component> parts) {
+        var out = Component.empty().withStyle(s -> s.withColor(TooltipStyle.BODY_COLOR));
+        for (int i = 0; i < parts.size(); i++) {
+            if (i > 0) out.append(raw("separator"));
+            out.append(parts.get(i));
+        }
+        return TooltipStyle.coloredLine(out.append(raw("period")));
+    }
+
+    private static List<Component> basics() {
+        var out = new ArrayList<Component>();
+        var levels = new ArrayList<Component>();
+        double regen = value("regenerationLevelBonus"), saturation = value("saturationLevelBonus");
+        if (regen > 0) levels.add(raw("regeneration", number(regen)));
+        if (saturation > 0)
+            levels.add(
+                    raw(levels.isEmpty() ? "saturation_first" : "saturation", number(saturation)));
+        if (!levels.isEmpty()) out.add(sentence(levels));
+        var durations = new ArrayList<Component>();
+        double poison = value("poisonDurationMultiplier"),
+                nausea = value("nauseaDurationMultiplier");
+        if (poison != 1)
+            durations.add(raw("poison_" + (poison < 1 ? "shorter" : "longer"), percent(poison)));
+        if (nausea != 1)
+            durations.add(
+                    raw(
+                            (durations.isEmpty() ? "nausea_first_" : "nausea_")
+                                    + (nausea < 1 ? "shorter" : "longer"),
+                            percent(nausea)));
+        if (!durations.isEmpty()) {
+            out.add(sentence(durations));
+            out.add(line("infinite"));
+        }
+        if (out.isEmpty()) out.add(line("base_disabled"));
+        return out;
+    }
+
+    public static List<Component> summary() {
+        var out = new ArrayList<Component>();
+        out.add(line("summary.heading"));
+        boolean defaults =
+                value("regenerationLevelBonus") > 0
+                        && value("saturationLevelBonus") > 0
+                        && value("poisonDurationMultiplier") < 1
+                        && value("nauseaDurationMultiplier") > 1;
+        if (defaults) out.add(line("summary.base"));
+        else
+            for (Component basic : basics())
+                out.add(
+                        Component.literal("- ")
+                                .withStyle(style -> style.withColor(TooltipStyle.BODY_COLOR))
+                                .append(basic));
+        out.add(line("summary.malice"));
+        out.add(line("summary.witness"));
+        return out;
+    }
+
+    private AbyssItemText() {}
+}

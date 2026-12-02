@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BSB",
+    "BRB",
+    "BSB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bamboo"
+    },
+    "S": {
+      "item": "minecraft:string"
+    },
+    "R": {
+      "item": "the_long_travail:renewal"
+    }
+  },
+  "result": {
+    "id": "the_long_travail:ancient_strange_tales"
+  },
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "the_long_travail:ancient_strange_tales"
+    }
+  ]
+}
