@@ -31,7 +31,7 @@
 - `node tools/verify-locale.cjs zh_tw [group ...]`：检查指定语言的分组，省略分组时检查全部；语言名可替换为其余已支持的语言。
 - `node tools/test-language-generation.cjs`：运行错误输入与确定性生成测试。
 - `./gradlew.bat generateLanguageFiles --offline`：生成标准语言文件。
-- 常规 `processResources`、`classes`、`jarJar` 和 `check` 自动执行生成步骤；IDE 应使用 Gradle 构建资源。
+- 常规 `processResources`、`classes`、`jar` 和 `check` 自动执行生成步骤；IDE 应使用 Gradle 构建资源。
 
 生成位置为 build/generated/resources/language/assets/the_long_travail/lang/，打包后为标准的 `zh_cn.json`、`zh_tw.json`、`zh_hk.json`、`lzh.json` 与 `en_us.json`。构建不会携带分组清单和维护说明。
 
@@ -43,6 +43,6 @@
 
 物品悬浮窗统一调用 `ItemSummary.append()`，由客户端安装的 `ThemeTooltips` 生成简述；简述继续使用 `tooltip.the_long_travail.summary.*` 等实际在用的键。拾遗统一由 `CatalogEntries` 显式注册到 `CatalogUtilityDetails` 或对应主题的 `Catalog…Details`。六件补充主题物品通过 `CatalogThemeItemDetails` 共用配置数值与食物效果格式，其正文维护在 `catalog_theme_items.json`。
 
-物品类中不再提供 `appendDetails()`，也不存在 `CatalogEntries::ordinary` 回退路径。修改拾遗时请直接定位 `gui.the_long_travail.catalog.*`；JEI 独立信息页使用 `compatibility.json` 中的 `jei.the_long_travail.*`。不要重新添加已经删除的旧 `tooltip.…details` 长描述键。
+拾遗正文使用 `gui.the_long_travail.catalog.*`；JEI 信息页使用 `compatibility.json` 中的 `jei.the_long_travail.*`。
 
 简述的标题或操作引导整行使用金色（`§6`），包含末尾冒号；恶意与见证条件标题保留原有颜色。携带类物品的“携带生效”与“不叠加”尾注由 `ThemeTooltips` 统一使用深灰色（`#555555`）追加，适用名单在 `CarryingConditions` 中维护；死者之书只显示“携带生效”。拾遗正文不追加这些尾注。

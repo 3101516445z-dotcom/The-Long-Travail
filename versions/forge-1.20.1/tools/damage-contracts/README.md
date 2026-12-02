@@ -1,6 +1,6 @@
 # 伤害链维护工具
 
-在工程根目录运行：
+从 `versions/forge-1.20.1/` 运行以下命令。
 
 ```powershell
 node tools/damage-contracts/check.mjs

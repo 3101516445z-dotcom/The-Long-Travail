@@ -6,7 +6,7 @@
 | [check-boundaries.mjs](check-boundaries.mjs) | 可选兼容依赖与 Mixin 路径检查 |
 | [check-boundaries.test.mjs](check-boundaries.test.mjs) | 边界规则反例验证 |
 
-从仓库根目录运行：
+从 `versions/forge-1.20.1/` 运行以下命令。
 
 ```text
 node tools/architecture/check-boundaries.mjs
