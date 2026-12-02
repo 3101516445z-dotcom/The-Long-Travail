@@ -10,6 +10,13 @@ try {
     write(java+'mixin/Example.java','class Example {}');
     for(const name of ['mixins.the_long_travail.json','mixins.the_long_travail.compat.json'])write('src/main/resources/'+name,JSON.stringify({package:'com.thelongtravail.mixin',mixins:['Example']}));
     assert.deepEqual(check(root),[]);
+    const summonLookup = 'com.thelongtravail.compat.ironsspellbooks.SummonOwner.get(entity);';
+    write(java+'boundless/ProjectileWard.java', summonLookup);
+    assert(check(root).some(error => error.includes('missing compatibility bridge')));
+    write(java+'compat/ironsspellbooks/SummonOwner.java', 'class SummonOwner {}');
+    assert.deepEqual(check(root), []);
+    write(java+'core/Leak.java', summonLookup);
+    assert(check(root).some(error => error.includes('unlisted compatibility implementation')));
     write(java+'core/Leak.java','import com.thelongtravail.compat.maid.MaidAccessories;');assert(check(root).some(x=>x.includes('direct maid')));
     write(java+'core/Leak.java','import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;');assert(check(root).some(x=>x.includes('external API')));
     write(java+'core/Leak.java','class Leak {}');

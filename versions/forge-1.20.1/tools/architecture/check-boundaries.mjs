@@ -3,6 +3,12 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 export function check(root) {
     const bridges=new Set(['CompatBootstrap','CompatPresets','CompatTooltips','ftbteams.FtbTeamsCompat','ftbultimine.TremorUltimine','arsnouveau.ArsNouveauAttributeRules','attributeslib.PercentAttributes','caelus.IcarusCaelusCompat','dummmmmmy.DummySoulRules','gravestone.GravestoneStorage','quark.DiaryRunes','sounds.EffectSounds']);
+    const callerBridges = new Map([
+        ['boundless/ProjectileWard.java', 'ironsspellbooks.SummonOwner'],
+        ['client/FoodTooltips.java', 'farmersdelight.FarmersDelightTooltips'],
+        ['flourishing/Flower.java', 'maidspell.MaidSpellFlowers'],
+        ['flourishing/FloralCombat.java', 'maidspell.MaidSpellFlowers'],
+    ]);
     const platformImport=/^(?:java\.|javax\.|net\.minecraft\.|net\.minecraftforge\.|com\.thelongtravail\.|com\.mojang\.|com\.google\.|com\.electronwill\.|com\.llamalad7\.|cpw\.mods\.|org\.spongepowered\.|org\.objectweb\.|org\.lwjgl\.|org\.joml\.|org\.jetbrains\.|org\.slf4j\.|it\.unimi\.|top\.theillusivec4\.curios\.)/;
     const java=path.join(root,'src/main/java'), base=path.join(java,'com/thelongtravail');
     const walk=d=>fs.readdirSync(d,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(d,e.name)):[path.join(d,e.name)]);
@@ -12,7 +18,7 @@ export function check(root) {
         if(!rel.startsWith('compat/')) {
             for(const match of text.matchAll(/^import\s+(?:static\s+)?([^;]+);/gm))if(!platformImport.test(match[1]))errors.push(rel+': optional external API import '+match[1]);
             for(const match of text.matchAll(/com\.thelongtravail\.compat\.((?:[a-z]\w*\.)*[A-Z]\w*)/g)) {
-                if(!bridges.has(match[1]))errors.push(rel+': unlisted compatibility implementation '+match[1]);
+                if (!bridges.has(match[1]) && callerBridges.get(rel) !== match[1])errors.push(rel+': unlisted compatibility implementation '+match[1]);
                 if(!fs.existsSync(path.join(base,'compat',...match[1].split('.'))+'.java'))errors.push(rel+': missing compatibility bridge '+match[1]);
             }
             if(/com\.thelongtravail\.compat\.fluid(?:\.|;)/.test(text))errors.push(rel+': direct fluid implementation dependency');
