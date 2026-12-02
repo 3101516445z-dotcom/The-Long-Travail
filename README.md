@@ -9,6 +9,8 @@
 | 1.20.1 | Forge | Curios | [Forge 版](versions/forge-1.20.1/README.md) |
 | 1.21.1 | NeoForge | Curios | [NeoForge 版](versions/neoforge-1.21.1/README.md) |
 
+[查看各游戏版本的可选模组联动记录](docs/compatibility.md)
+
 ## 从源码构建
 
 两版各自提供 Gradle Wrapper。在 Windows 上准备好目标版本的开发环境后，可以从仓库根目录运行 `.\build.ps1 forge-1.20.1` 或 `.\build.ps1 neoforge-1.21.1`。运行 `.\build.ps1 all` 会构建两版，产物位于 `dist/` 下对应的版本目录。

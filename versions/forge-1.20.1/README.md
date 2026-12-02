@@ -10,6 +10,8 @@ Minecraft **1.20.1** · Forge **47.4.10 或更高的 47.x 版本** · Java **17*
 
 将对应版本的苦旅与 Curios JAR 放入游戏实例的 `mods/` 目录。多人游戏需要在客户端和服务端同时安装。
 
+[可选模组联动记录](../../docs/compatibility.md)
+
 ## 开发文档
 
 [源码构建](docs/build.md) · [源码索引](docs/source-index.md) · [MIT 许可证](LICENSE)

@@ -5,6 +5,9 @@
 !/.gitignore
 !/LICENSE
 !/README.md
+!/docs/
+/docs/*
+!/docs/compatibility.md
 !/build.ps1
 !/versions/
 /versions/*
