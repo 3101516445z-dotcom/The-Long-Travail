@@ -1,6 +1,6 @@
 package com.thelongtravail.compat.maid;
 
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import static com.thelongtravail.compat.maid.MaidAccess.equipped;
 import static com.thelongtravail.compat.maid.MaidAccess.owner;
 
@@ -26,10 +26,8 @@ import net.minecraft.world.item.ItemStack;
 // 查询资格与数值，效果执行和状态清理由对应运行组件负责。
 // Phase 沿用公开类型以保持兼容；仅查询阶段不代表已装备对应饰品或女仆仍存活。
 public final class MaidAccessoryRules {
-    static boolean has(
-            EntityMaid maid,
-            RegistryObject<Item> item) {
-        return item.isPresent() && has(maid, item.get());
+    static boolean has(EntityMaid maid, DeferredHolder<Item, Item> item) {
+        return item.isBound() && has(maid, item.get());
     }
 
     public static boolean hasEquipped(LivingEntity entity, Item item) {
@@ -60,7 +58,7 @@ public final class MaidAccessoryRules {
     }
 
     public static boolean quixote(LivingEntity e) {
-        return ModRegistry.DON_QUIXOTE.isPresent() && hasEquipped(e, ModRegistry.DON_QUIXOTE.get());
+        return ModRegistry.DON_QUIXOTE.isBound() && hasEquipped(e, ModRegistry.DON_QUIXOTE.get());
     }
 
     public static int quixotePhase(LivingEntity e) {

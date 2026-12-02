@@ -27,111 +27,28 @@ final class FluidBeyondStore {
                     "com.wintercogs.beyonddimensions.integration.module.mekanism.storage.SlurryStackKey");
 
     static void transform(CopyStorage.Context graph, CompoundTag data, int depth) throws Exception {
-        if (data.contains("tag") && !data.contains("tag", Tag.TAG_COMPOUND))
-            throw new IllegalStateException("Malformed matter ball tag");
-        CompoundTag tag = data.getCompound("tag");
-        if (tag.contains("stack_list")) {
-            if (!(tag.get("stack_list") instanceof ListTag entries)
-                    || (!entries.isEmpty() && entries.getElementType() != Tag.TAG_COMPOUND))
-                throw new IllegalStateException("Malformed matter ball inventory");
-            ListTag result = new ListTag();
-            for (Tag entry : entries) {
-                CompoundTag raw = (CompoundTag) entry;
-                // 解码前先计入遍历预算，避免异常或过深的数据绕过限制。
-                graph.account(raw, depth + 3);
-                CompoundTag normalized = normalize(raw);
-                KeyAmount decoded = KeyAmount.deserializeNBT(normalized.copy());
-                IStackKey<?> key = decoded.key();
-                long amount = decoded.amount();
-                if (amount <= 0
-                        || !IMPLEMENTATIONS.contains(key.getClass().getName())
-                        || key.isEmpty())
-                    throw new IllegalStateException("Invalid or unsupported matter ball resource");
-                CompoundTag canonical = encode(key, amount);
-                // 上游解码可能将缺失 ID 转为空资源或丢弃字段，须核对往返结果。
-                if (!canonical.equals(normalized))
-                    throw new IllegalStateException(
-                            "Matter ball resource cannot roundtrip losslessly");
-                if (key.getClass().getName().equals(ITEM)) {
-                    ItemStack sample = ((ItemStackKey) key).copyStackWithCount(1L);
-                    var reconstructed = new ItemStackKey(sample);
-                    if (!encode(reconstructed, amount).equals(canonical))
-                        throw new IllegalStateException(
-                                "Matter ball item sample lost resource data");
-                    CompoundTag serialized = sample.save(new CompoundTag());
-                    graph.transform(serialized, depth + 6);
-                    ItemStack output = ItemStack.of(serialized);
-                    if (output.isEmpty()) continue; // 转换结果为空时移除对应存储条目。
-                    key = new ItemStackKey(output);
+        var components = data.getCompound("components");
+        String inventory = "beyonddimensions:istack_slots";
+        if (components.contains(inventory)) {
+            var codec = KeyAmount.CODEC.listOf();
+            var ops = graph.registries().createSerializationContext(NbtOps.INSTANCE);
+            var entries = codec.parse(ops, components.get(inventory)).getOrThrow();
+            var result = new ArrayList<KeyAmount>();
+            for (var entry : entries) {
+                var key = entry.key();
+                if (entry.isEmpty() || !IMPLEMENTATIONS.contains(key.getClass().getName()))
+                    throw new IllegalStateException("Unsupported or empty matter ball resource");
+                if (key instanceof ItemStackKey item) {
+                    var copy = graph.item(item.copyStackWithCount(1), depth + 4);
+                    if (copy.isEmpty()) continue;
+                    key = new ItemStackKey(copy);
                 }
-                CompoundTag encoded = encode(key, amount);
-                KeyAmount verified = KeyAmount.deserializeNBT(encoded.copy());
-                if (verified.amount() != amount || !encode(verified.key(), amount).equals(encoded))
-                    throw new IllegalStateException("Matter ball output roundtrip failed");
-                // 保留条目顺序及各自的 long 数量，不跨资源求和限制总量。
-                result.add(encoded);
+                result.add(new KeyAmount(key, entry.amount()));
             }
-            tag.put("stack_list", result);
+            components.put(inventory, codec.encodeStart(ops, result).getOrThrow());
         }
-        for (String key : tag.getAllKeys().toArray(new String[0]))
-            if (!key.equals("stack_list")) graph.transform(tag.get(key), depth + 2);
-        for (String key : data.getAllKeys().toArray(new String[0]))
-            if (!key.equals("tag")) graph.transform(data.get(key), depth + 1);
-    }
-
-    private static CompoundTag encode(IStackKey<?> key, long amount) {
-        return KeyAmount.serializeNBT(new KeyAmount(key, amount));
-    }
-
-    private static CompoundTag normalize(CompoundTag raw) {
-        // 数量仅接受整数类型，避免 getLong 静默截断浮点数。
-        String count = raw.contains("amount") ? "amount" : "Amount";
-        Tag quantity = raw.get(count);
-        if (quantity == null || quantity.getId() < Tag.TAG_BYTE || quantity.getId() > Tag.TAG_LONG)
-            throw new IllegalStateException("Missing or nonintegral matter ball amount");
-        CompoundTag normalized = new CompoundTag();
-        normalized.putLong("amount", ((NumericTag) quantity).getAsLong());
-        if (raw.contains("key", Tag.TAG_COMPOUND)) {
-            requireKeys(raw, Set.of("key", count));
-            CompoundTag key = raw.getCompound("key");
-            requireKeys(key, Set.of("type", "stack"));
-            if (!key.contains("type", Tag.TAG_STRING) || !key.contains("stack", Tag.TAG_COMPOUND))
-                throw new IllegalStateException("Malformed matter ball key");
-            normalized.put("key", key.copy());
-        } else if (raw.contains("Type", Tag.TAG_STRING)
-                && raw.contains("Stack", Tag.TAG_COMPOUND)) {
-            requireKeys(raw, Set.of("Type", count, "Stack"));
-            CompoundTag old = raw.getCompound("Stack"), payload = new CompoundTag();
-            String kind = raw.getString("Type");
-            if (kind.equals("beyonddimensions:stack_type/item")) {
-                requireKeys(old, Set.of("id", "Count", "tag", "ForgeCaps"));
-                if (!old.contains("id", Tag.TAG_STRING))
-                    throw new IllegalStateException("Malformed legacy matter ball item");
-                payload.putString("item", old.getString("id"));
-                copyCompound(old, payload, "tag", "tag");
-                copyCompound(old, payload, "ForgeCaps", "caps");
-            } else {
-                // 未知旧格式直接拒绝，不能静默转换为空资源。
-                throw new IllegalStateException("Unsupported legacy matter ball resource layout");
-            }
-            CompoundTag key = new CompoundTag();
-            key.putString("type", kind);
-            key.put("stack", payload);
-            normalized.put("key", key);
-        } else throw new IllegalStateException("Unsupported matter ball entry layout");
-        return normalized;
-    }
-
-    private static void copyCompound(CompoundTag from, CompoundTag to, String old, String next) {
-        if (!from.contains(old)) return;
-        if (!from.contains(old, Tag.TAG_COMPOUND))
-            throw new IllegalStateException("Malformed legacy matter ball payload");
-        to.put(next, from.getCompound(old).copy());
-    }
-
-    private static void requireKeys(CompoundTag tag, Set<String> allowed) {
-        if (!allowed.containsAll(tag.getAllKeys()))
-            throw new IllegalStateException("Unknown matter ball fields");
+        for (String key : components.getAllKeys())
+            if (!key.equals(inventory)) graph.transform(components.get(key), depth + 2);
     }
 
     private FluidBeyondStore() {}

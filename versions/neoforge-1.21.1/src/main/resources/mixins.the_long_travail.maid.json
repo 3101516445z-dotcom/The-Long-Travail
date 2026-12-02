@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.thelongtravail.compat.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "maid.MaidSwimMixin",
+    "maid.MaidRelicSlotMixin"
+  ],
+  "client": [
+    "maid.MaidTooltipMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

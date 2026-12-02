@@ -27,8 +27,8 @@ public final class SoulBannerKills {
     public static Claim capture(LivingEntity victim, Entity source) {
         if (victim instanceof Player || victim instanceof ArmorStand || victim.level().isClientSide)
             return null;
-        var id =
-                BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType());
+        var id = BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType());
+        if (com.thelongtravail.compat.dummmmmmy.DummySoulRules.excludesSoulCapture(id)) return null;
         Set<Entity> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         while (source instanceof Projectile p && seen.add(source)) source = p.getOwner();
         if (!(source instanceof LivingEntity actor)
@@ -58,8 +58,9 @@ public final class SoulBannerKills {
 
     @SubscribeEvent
     public static void living(net.neoforged.neoforge.event.tick.EntityTickEvent.Pre e) {
-        if (e.getEntity() instanceof LivingEntity living && !living.level().isClientSide && living.isAlive())
-            COUNTED.remove(living);
+        if (e.getEntity() instanceof LivingEntity living
+                && !living.level().isClientSide
+                && living.isAlive()) COUNTED.remove(living);
     }
 
     @SubscribeEvent

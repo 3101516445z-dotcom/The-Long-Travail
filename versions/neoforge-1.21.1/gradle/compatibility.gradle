@@ -1,0 +1,67 @@
+repositories {
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+    maven { url = 'https://maven.ftb.dev/releases'; content { includeGroup 'dev.ftb.mods' } }
+    maven { url = 'https://www.cursemaven.com'; content { includeGroup 'curse.maven' } }
+}
+
+def optionalApi = { String coordinate, String filename ->
+    def localJar = layout.buildDirectory.file("compat-api/${filename}").get().asFile
+    if (localJar.isFile()) dependencies.add('compileOnly', files(localJar))
+    else dependencies.add('compileOnly', coordinate) { transitive = false }
+}
+
+optionalApi 'maven.modrinth:lhGA9TYQ:xGfBrBzj', 'architectury-13.0.12-neoforge.jar'
+optionalApi 'maven.modrinth:40FYwb4z:KsfI4QsR', 'caelus-neoforge-7.0.1+1.21.1.jar'
+optionalApi 'maven.modrinth:Adega8YN:DldwQTMc', 'dummmmmmy-1.21-2.1.2-neoforge.jar'
+optionalApi 'dev.ftb.mods:ftb-library-neoforge:2101.1.40', 'ftb-library-neoforge-2101.1.40.jar'
+optionalApi 'dev.ftb.mods:ftb-teams-neoforge:2101.1.12', 'ftb-teams-neoforge-2101.1.12.jar'
+optionalApi 'dev.ftb.mods:ftb-ultimine-neoforge:2101.1.16', 'ftb-ultimine-neoforge-2101.1.16.jar'
+optionalApi 'maven.modrinth:RYtXKJPr:rMGJpjaM', 'gravestone-neoforge-1.21.1-1.0.40.jar'
+optionalApi 'maven.modrinth:nvQzSEkH:eYz2YBGT', 'Jade-1.21.1-NeoForge-15.10.6.jar'
+optionalApi 'maven.modrinth:u6dRKJwZ:Eynzc0hl', 'jei-1.21.1-neoforge-19.76.1.484.jar'
+optionalApi 'maven.modrinth:rqFWfVlz:veL1ccTb', 'Apotheosis-1.21.1-8.9.0.jar'
+optionalApi 'maven.modrinth:DGaH8Rh0:64fZbLnj', 'ApothicAttributes-1.21.1-2.11.0.jar'
+optionalApi 'maven.modrinth:tCkE8p2N:B5zbSVlT', 'Placebo-1.21.1-9.9.4.jar'
+optionalApi 'maven.modrinth:ZouiUX7t:kti7i9SG', 'sounds-2.4.22+lts+1.21.1-neoforge.jar'
+optionalApi 'maven.modrinth:sk9rgfiA:J7b96IEd', 'embeddium-1.0.15+mc1.21.1.jar'
+optionalApi 'maven.modrinth:R0bDWFAW:OWz8ZVwo', 'touhoulittlemaid-1.5.4-neoforge+mc1.21.1.jar'
+optionalApi 'curse.maven:maidspell-1290017:9910811', 'touhou_little_maid_spell-1.21.1-1.9.3-alpha.1-neoforge.jar'
+optionalApi 'maven.modrinth:s4OWxYQQ:Gzh2DpBL', 'irons_spellbooks-1.21.1-3.16.4.jar'
+optionalApi 'maven.modrinth:qnQsVE2z:PVhkl2hW', 'Quark-4.1-489.jar'
+optionalApi 'maven.modrinth:MVARlG2f:K1ud4eOu', 'Zeta-1.1-41.jar'
+optionalApi 'maven.modrinth:TyCTlI4b:8YikAvYD', 'sophisticatedbackpacks-1.21.1-3.26.23.2263.jar'
+optionalApi 'maven.modrinth:KDvYkUg3:lHHiI26k', 'refinedstorage-neoforge-2.0.9.jar'
+optionalApi 'maven.modrinth:XxWD5pD3:7Ac6mXbf', 'appliedenergistics2-19.2.20.jar'
+optionalApi 'maven.modrinth:6zGxpbt7:FP6mjH0z', 'beyonddimensions-1.21.1-neoforge-0.7.30.jar'
+
+def enabledCompat = [
+    'alexscaves', 'alexsmobs', 'apotheosis', 'apprenticecodex', 'aquamirae',
+    'arsnouveau', 'attributeslib', 'caelus', 'cataclysm', 'celestialcore',
+    'celestialenchantments', 'curseofpandora', 'dummmmmmy', 'eeeabsmobs', 'embeddium',
+    'enigmaticaddons', 'enigmaticdelicacy', 'enigmaticlegacy', 'farmersdelight', 'ftbteams',
+    'ftbultimine', 'goety', 'goetyawaken', 'gravestone', 'incendium',
+    'ironsspellbooks', 'ironsspellsdelight', 'jade', 'jei', 'l2complements',
+    'legendarymonsters', 'maid', 'maidspell', 'morepotioneffects', 'mowziesmobs',
+    'quark', 'sounds', 'terralith', 'townsandtowers', 'traveloptics',
+    'youkaisfeasts', 'youkaishomecoming',
+]
+def standaloneSources = [
+    'CompatPresets.java',
+    'DirectCalls.java',
+    'OptionalCompatState.java',
+    'fluid/FluidAeStore.java',
+    'fluid/FluidBackpackStore.java',
+    'fluid/FluidBeyondStore.java',
+    'fluid/FluidRsStore.java',
+    'fluid/FluidStorageAdapters.java',
+]
+sourceSets.main.java.exclude { file ->
+    def prefix = 'com/thelongtravail/compat/'
+    if (file.directory || !file.path.startsWith(prefix)) return false
+    def path = file.path.substring(prefix.length())
+    !standaloneSources.contains(path) && !enabledCompat.any { name ->
+        path.startsWith(name + '/') || path.startsWith('mixin/' + name + '/')
+    }
+}
+sourceSets.main.java.exclude 'com/thelongtravail/config/defaults/PerfectFluidCompatDefaults.java', 'com/thelongtravail/config/defaults/ConfigDefaultEdits.java'
+sourceSets.main.java.exclude '**/MaidPersonalityStorage*.java', '**/UnderworldMaidAttackMixin.java'

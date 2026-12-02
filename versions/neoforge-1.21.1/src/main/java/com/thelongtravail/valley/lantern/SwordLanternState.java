@@ -29,7 +29,8 @@ public final class SwordLanternState {
 
     public static boolean teammates(ServerPlayer p, Player other) {
         return p == other
-                || p.getTeam() != null && p.getTeam().isAlliedTo(other.getTeam());
+                || p.getTeam() != null && p.getTeam().isAlliedTo(other.getTeam())
+                || com.thelongtravail.compat.ftbteams.FtbTeamsCompat.lanternTeammates(p, other);
     }
 
     private static boolean friendly(ServerPlayer p, LivingEntity e) {
@@ -124,9 +125,11 @@ public final class SwordLanternState {
             boolean hostile = enemy(p, s, e, pending);
             if (hostile) {
                 enemies++;
-                undead |= e == pending
-                        ? com.thelongtravail.underworld.UnderworldItems.seesTargetAsUndead(p, e)
-                        : e.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD);
+                undead |=
+                        e == pending
+                                ? com.thelongtravail.underworld.UnderworldItems.seesTargetAsUndead(
+                                        p, e)
+                                : e.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD);
             }
             if (e instanceof Player && !hostile
                     || !(e instanceof Player) && p.getUUID().equals(TimeStopExemptions.owner(e)))

@@ -28,6 +28,10 @@ public final class CopyStorage {
 
         ItemStack item(ItemStack source) throws Exception;
 
+        net.minecraft.core.HolderLookup.Provider registries();
+
+        ItemStack item(ItemStack source, int depth) throws Exception;
+
         ServerLevel level();
     }
 

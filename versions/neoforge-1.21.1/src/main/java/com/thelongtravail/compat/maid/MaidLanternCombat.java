@@ -111,11 +111,10 @@ public final class MaidLanternCombat {
             if (hostile) {
                 enemies++;
                 undead |=
-                        (e == pending
-                                        ? com.thelongtravail.underworld.UnderworldItems.attackType(
-                                                p, e)
-                                        : e.getMobType())
-                                == MobType.UNDEAD;
+                        e == pending
+                                ? com.thelongtravail.underworld.UnderworldItems.seesTargetAsUndead(
+                                        p, e)
+                                : e.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD);
             }
             if (e instanceof Player && !hostile
                     || !(e instanceof Player)

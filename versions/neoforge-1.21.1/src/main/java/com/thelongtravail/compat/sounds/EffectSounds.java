@@ -7,7 +7,7 @@ import com.thelongtravail.network.EffectNotice;
 import com.thelongtravail.network.TooltipConfigSync;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import java.util.*;
 
 // 由客户端初始化加载；通用网络包类不得引用此客户端适配器。
@@ -73,9 +73,7 @@ public final class EffectSounds {
     }
 
     public static void notification(ResourceLocation id, boolean gain, Runnable configuredSound) {
-        if (!Boolean.getBoolean("the_long_travail.soundsAdapterVerified")
-                || !syncOwner()
-                || id == null) {
+        if (!syncOwner() || id == null) {
             configuredSound.run();
             return;
         }
@@ -94,7 +92,7 @@ public final class EffectSounds {
                                     != 0;
                     if (WitnessSoundRule.muteGain(
                             Minecraft.getInstance().player,
-                            ForgeRegistries.MOB_EFFECTS.getValue(id),
+                            BuiltInRegistries.MOB_EFFECT.get(id),
                             gain,
                             enabled)) {
                         count("quiet-witness-beneficial-gain", id.toString());

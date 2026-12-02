@@ -2,7 +2,7 @@ package com.thelongtravail.compat.maid;
 
 import com.github.tartaricacid.touhoulittlemaid.api.event.MaidAndItemTransformEvent;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
-import com.github.tartaricacid.touhoulittlemaid.network.message.SyncBaubleMessage;
+import com.github.tartaricacid.touhoulittlemaid.network.message.SyncBaublePackage;
 import com.thelongtravail.TravailAspect;
 
 import net.minecraft.nbt.CompoundTag;
@@ -13,15 +13,15 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.EntityJoinLevelEvent;
-import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
-import net.minecraftforge.event.entity.living.*;
-import net.minecraftforge.eventbus.api.*;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.bus.api.*;
+import net.minecraft.core.registries.BuiltInRegistries;
 
-import top.theillusivec4.curios.api.event.CurioEquipEvent;
+import top.theillusivec4.curios.api.event.CurioCanEquipEvent;
 
 import java.util.List;
 import java.util.UUID;
@@ -35,8 +35,8 @@ public final class MaidAccessoryRuntime {
     }
 
     public static void init() {
-        MinecraftForge.EVENT_BUS.register(new MaidAccessoryRuntime());
-        MinecraftForge.EVENT_BUS.register(new MaidBaubleSync());
+        NeoForge.EVENT_BUS.register(new MaidAccessoryRuntime());
+        NeoForge.EVENT_BUS.register(new MaidBaubleSync());
     }
 
     public static List<Item> items() {
@@ -119,28 +119,30 @@ public final class MaidAccessoryRuntime {
         MaidPeriodicEffects.tick(m);
     }
 
-    private static List<SyncBaubleMessage> lanternChanges(
+    private static List<SyncBaublePackage> lanternChanges(
             EntityMaid m, CompoundTag previous, CompoundTag current) {
         return MaidBaubleSync.changes(m, previous, current);
     }
 
     // 在战斗记录写入前限伤，使万法皆通校验的记录与实际扣血一致。
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void horizonDamage(net.minecraftforge.event.entity.living.LivingDamageEvent event) {
+    public void horizonDamage(
+            net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Pre event) {
         if (event.getEntity() instanceof EntityMaid)
-            event.setAmount(
+            event.setNewDamage(
                     com.thelongtravail.farreach.HorizonTheory.capDamage(
-                            event.getEntity(), event.getSource(), event.getAmount()));
+                            event.getEntity(), event.getSource(), event.getNewDamage()));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void denyCurios(CurioEquipEvent e) {
+    public void denyCurios(CurioCanEquipEvent e) {
         if (e.getEntity() instanceof EntityMaid
                 && "the_long_travail"
                         .equals(
-                                ForgeRegistries.ITEMS
+                                net.minecraft.core.registries.BuiltInRegistries.ITEM
                                         .getKey(e.getStack().getItem())
-                                        .getNamespace())) e.setResult(Event.Result.DENY);
+                                        .getNamespace()))
+            e.setEquipResult(net.neoforged.neoforge.common.util.TriState.FALSE);
     }
 
     @SubscribeEvent
@@ -174,12 +176,12 @@ public final class MaidAccessoryRuntime {
     }
 
     @SubscribeEvent
-    public void serverTick(TickEvent.ServerTickEvent e) {
+    public void serverTick(ServerTickEvent.Post e) {
         MaidRuntimeMaintenance.serverTick(e);
     }
 
     @SubscribeEvent
-    public void stopped(net.minecraftforge.event.server.ServerStoppedEvent e) {
+    public void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e) {
         MaidRuntimeState.stopped(e);
     }
 }

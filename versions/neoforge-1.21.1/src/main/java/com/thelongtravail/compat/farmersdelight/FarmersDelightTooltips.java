@@ -4,7 +4,7 @@ import com.thelongtravail.common.RuntimeFailures;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -30,7 +30,8 @@ public final class FarmersDelightTooltips {
                             .getMethod(
                                     "addFoodEffectTooltip",
                                     ItemStack.class,
-                                    List.class,
+                                    java.util.function.Consumer.class,
+                                    float.class,
                                     float.class);
             if (!Modifier.isStatic(method.getModifiers()))
                 throw new NoSuchMethodException("Food tooltip method must be static");
@@ -52,7 +53,13 @@ public final class FarmersDelightTooltips {
         // 保留外部排版读取既有文字的行为；只有完整成功才提交修改。
         var pending = new ArrayList<>(lines);
         try {
-            method.invoke(null, stack, pending, 1f);
+            var level = net.minecraft.client.Minecraft.getInstance().level;
+            method.invoke(
+                    null,
+                    stack,
+                    (java.util.function.Consumer<Component>) pending::add,
+                    1f,
+                    level == null ? 20f : level.tickRateManager().tickrate());
         } catch (InvocationTargetException e) {
             var cause = e.getCause();
             if (cause instanceof Error error && !(error instanceof LinkageError)) throw error;

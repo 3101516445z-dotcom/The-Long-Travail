@@ -12,6 +12,9 @@ import org.spongepowered.asm.mixin.Mixin;
 public abstract class AffixNameMixin {
     @WrapMethod(method = "getHoverName")
     private Component travail$affixName(Operation<Component> original) {
-        return AffixNameStyle.decorate((ItemStack) (Object) this, original.call());
+        var name = original.call();
+        return net.neoforged.fml.ModList.get().isLoaded("apotheosis")
+                ? AffixNameStyle.decorate((ItemStack) (Object) this, name)
+                : name;
     }
 }

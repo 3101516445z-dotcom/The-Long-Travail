@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'net.neoforged.moddev' version '2.0.149'
 }
-version = '0.1.0'
+version = '0.1.1'
 group = 'com.thelongtravail'
 base.archivesName = 'The_Long_Travail-neoforge-1.21.1'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
@@ -33,7 +33,5 @@ neoForge {
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 tasks.named('jar') { from('LICENSE') { into 'META-INF' } }
 
-sourceSets.main.java.exclude 'com/thelongtravail/compat/**'
-sourceSets.main.resources.exclude 'mixins.the_long_travail.compat.json'
-sourceSets.main.java.exclude 'com/thelongtravail/config/defaults/*CompatDefaults.java', 'com/thelongtravail/config/defaults/ConfigDefaultEdits.java'
+apply from: 'gradle/compatibility.gradle'
 apply from: 'gradle/language.gradle'

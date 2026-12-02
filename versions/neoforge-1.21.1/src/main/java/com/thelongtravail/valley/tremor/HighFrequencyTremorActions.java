@@ -38,6 +38,8 @@ public final class HighFrequencyTremorActions {
                                 == TravailStateApi.AspectState.WITNESS
                         && PlayerBlockBreaker.blacklisted(state))
                     TremorFeedback.BLACKLISTED.send(server);
+                if (com.thelongtravail.compat.ftbultimine.TremorUltimine.tryBreak(
+                        server, event.getHand(), event.getPos(), event.getFace())) return;
                 PlayerBlockBreaker.breakBlock(
                         server,
                         event.getPos(),

@@ -20,6 +20,8 @@ public abstract class IcarusLocalFlightMixin {
                             remap = false))
     private boolean travail$icarusFlight(
             ItemStack stack, LivingEntity entity, Operation<Boolean> original) {
-        return IcarusFlight.equipped(entity) || original.call(stack, entity);
+        return IcarusFlight.equipped(entity)
+                ? !com.thelongtravail.compat.caelus.IcarusCaelusCompat.denied(entity)
+                : original.call(stack, entity);
     }
 }

@@ -20,7 +20,9 @@ public abstract class IcarusLivingFlightMixin {
                             remap = false))
     private boolean travail$icarusFlight(
             ItemStack stack, LivingEntity entity, Operation<Boolean> original) {
-        return IcarusFlight.equipped(entity) || original.call(stack, entity);
+        return IcarusFlight.equipped(entity)
+                ? !com.thelongtravail.compat.caelus.IcarusCaelusCompat.denied(entity)
+                : original.call(stack, entity);
     }
 
     @WrapOperation(
@@ -36,7 +38,7 @@ public abstract class IcarusLivingFlightMixin {
         if (IcarusFlight.equipped(entity)) {
             if (!entity.level().isClientSide && (ticks + 1) % 10 == 0)
                 entity.gameEvent(net.minecraft.world.level.gameevent.GameEvent.ELYTRA_GLIDE);
-            return true;
+            return !com.thelongtravail.compat.caelus.IcarusCaelusCompat.denied(entity);
         }
         return original.call(stack, entity, ticks);
     }

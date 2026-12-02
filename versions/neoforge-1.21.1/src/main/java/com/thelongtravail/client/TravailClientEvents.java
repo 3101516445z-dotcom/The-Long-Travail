@@ -40,8 +40,11 @@ public final class TravailClientEvents {
             bus = EventBusSubscriber.Bus.MOD)
     public static final class ModBus {
         @SubscribeEvent
-        public static void registerScreens(net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
-            event.register(com.thelongtravail.registry.ModRegistry.COLORING_MENU.get(), ColoringScreen::new);
+        public static void registerScreens(
+                net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) {
+            event.register(
+                    com.thelongtravail.registry.ModRegistry.COLORING_MENU.get(),
+                    ColoringScreen::new);
         }
 
         @SubscribeEvent
@@ -75,6 +78,7 @@ public final class TravailClientEvents {
         @SubscribeEvent
         public static void tick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
             if (true) {
+                com.thelongtravail.compat.sounds.EffectSounds.tick();
                 DiaryActionSounds.tick();
                 VisualDeprivationClient.tick();
             }
@@ -102,6 +106,7 @@ public final class TravailClientEvents {
             JourneySync.reset();
             DiaryDialogue.clear();
             DiaryActionSounds.clear();
+            com.thelongtravail.compat.sounds.EffectSounds.clear();
             com.thelongtravail.network.TooltipConfigSync.reset();
             VisualDeprivationClient.reset();
             DiaryInputRouter.clear();

@@ -30,7 +30,8 @@ public final class MaidSpellFlowers {
         double orchid = value(crown, Flower.JINGXU_YOULAN);
         if (orchid == 0) return 0;
         for (var effect : wearer.getActiveEffects())
-            if (effect.getEffect().getCategory() == MobEffectCategory.HARMFUL) return orchid;
+            if (effect.getEffect().value().getCategory() == MobEffectCategory.HARMFUL)
+                return orchid;
         return 0;
     }
 

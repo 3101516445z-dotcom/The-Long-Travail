@@ -23,8 +23,7 @@ record BoundlessDefinition(
     static BoundlessDefinition define(
             ModConfigSpec.Builder builder,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> biomePools,
-            Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>>
-                    structurePools) {
+            Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> structurePools) {
         ModConfigSpec.DoubleValue boundlessHeightThreshold =
                 decimal(
                         builder,
@@ -101,6 +100,8 @@ record BoundlessDefinition(
                                 "travail.witness.phantom.phantomDrops",
                                 defaultPhantomDrops(),
                                 TravailDefinitionSupport::validRewardEntry);
+        com.thelongtravail.config.defaults.RewardCompatDefaults.define(
+                builder, TravailAspect.BOUNDLESS);
         return new BoundlessDefinition(
                 boundlessHeightThreshold,
                 boundlessSpeedReduction,

@@ -11,11 +11,58 @@ import net.neoforged.fml.config.IConfigSpec;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-final class ManagedConfig implements IConfigSpec {
+public final class ManagedConfig implements IConfigSpec {
     private final ModConfigSpec definition;
     private final Path root;
     private final Path path;
     private CommentedConfig active;
+    private byte[] acceptedBytes;
+    private boolean writable;
+
+    public ModConfigSpec definition() {
+        return definition;
+    }
+
+    public synchronized boolean update(java.util.function.Predicate<CommentedConfig> edit) {
+        if (active == null || !writable) return false;
+        try {
+            byte[] disk = Files.readAllBytes(path);
+            var next = ConfigFileIO.parse(disk);
+            // Other presets can save through ModConfigSpec before this listener runs.
+            if (!java.util.Arrays.equals(disk, acceptedBytes) && !next.equals(active)) return false;
+            if (!edit.test(next)) return false;
+            acceptedBytes = ConfigFileIO.writeChecked(path, next, disk);
+            active.putAll(next);
+            definition.afterReload();
+            return true;
+        } catch (IOException failure) {
+            ConfigProblems.report(
+                    path, "Cannot update optional mod presets: " + failure.getMessage());
+            return false;
+        }
+    }
+
+    private byte[] lastEditorWrite;
+
+    public synchronized ConfigDraft openDraft() throws IOException {
+        byte[] opened = Files.readAllBytes(path);
+        if (active == null || !writable || !java.util.Arrays.equals(opened, acceptedBytes))
+            throw new IOException("Configuration is not ready for editing: " + path);
+        return new ConfigDraft(this, opened);
+    }
+
+    synchronized void saveDraft(byte[] opened, CommentedConfig candidate) throws IOException {
+        if (active == null || !writable) throw new IOException("Configuration is read-only");
+        ConfigRecovery.checkUnchanged(path, opened);
+        var result = ConfigValidation.validate(candidate, definition, active);
+        if (result.rejected() || !result.issues().isEmpty())
+            throw new IllegalArgumentException(String.join("\n", result.issues()));
+        acceptedBytes = ConfigFileIO.writeChecked(path, candidate, opened);
+        lastEditorWrite = acceptedBytes;
+        active.putAll(candidate);
+        definition.afterReload();
+        ConfigReloadCoordinator.onConfigReloading(definition);
+    }
 
     ManagedConfig(ModConfigSpec definition, String file, Path root) throws IOException {
         this.definition = definition;
@@ -56,6 +103,10 @@ final class ManagedConfig implements IConfigSpec {
             byte[] original = Files.readAllBytes(path);
             var candidate = loaded.config();
             var result = ConfigValidation.validate(candidate, definition, active);
+            boolean presetAdded =
+                    !result.rejected()
+                            && com.thelongtravail.compat.attributeslib.AttributesLibEffectDefaults
+                                    .apply(candidate);
             if (!result.issues().isEmpty()) {
                 if (!result.rejected()) {
                     ConfigRecovery.archive(root, path, original, result.issues());
@@ -63,10 +114,17 @@ final class ManagedConfig implements IConfigSpec {
                 }
                 for (String issue : result.issues()) ConfigProblems.report(path, issue);
             }
+            if (presetAdded && result.issues().isEmpty())
+                ConfigFileIO.writeChecked(path, candidate, original);
             boolean reloading = active != null;
             definition.acceptConfig(loaded);
             active = candidate;
-            if (reloading) ConfigReloadCoordinator.onConfigReloading(definition);
+            writable = !result.rejected();
+            acceptedBytes = Files.readAllBytes(path);
+            boolean alreadyPublished = java.util.Arrays.equals(lastEditorWrite, acceptedBytes);
+            lastEditorWrite = null;
+            if (reloading && !alreadyPublished)
+                ConfigReloadCoordinator.onConfigReloading(definition);
         } catch (IOException failure) {
             throw new UncheckedIOException("Cannot load " + path, failure);
         }

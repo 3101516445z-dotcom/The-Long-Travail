@@ -11,7 +11,6 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 
-
 import org.slf4j.Logger;
 
 @Mod(TheLongTravail.MODID)
@@ -21,9 +20,42 @@ public class TheLongTravail {
 
     public TheLongTravail(IEventBus modBus, net.neoforged.fml.ModContainer container) {
         com.thelongtravail.underworld.CursedBookIngredient.register(modBus);
+        var mods = net.neoforged.fml.ModList.get();
+        com.thelongtravail.compat.OptionalCompatState.GRAVESTONE.check(
+                mods.isLoaded("gravestone"), () -> true);
+        com.thelongtravail.compat.OptionalCompatState.CAELUS.check(
+                mods.isLoaded("caelus"), () -> true);
+        if (mods.isLoaded("touhou_little_maid")) {
+            com.thelongtravail.integration.MaidIntegration.install(
+                    new com.thelongtravail.compat.maid.MaidIntegrationProvider());
+            com.thelongtravail.compat.maid.MaidAccessories.init();
+            NeoForge.EVENT_BUS.addListener(
+                    com.thelongtravail.compat.maid.MaidFluidDefaults::starting);
+        }
+        if (mods.isLoaded("touhou_little_maid_spell"))
+            NeoForge.EVENT_BUS.addListener(
+                    com.thelongtravail.compat.maidspell.MaidSpellStructureDefaults::starting);
+        com.thelongtravail.compat.fluid.FluidStorageAdapters.initialize();
         ModRegistry.register(modBus);
         modBus.addListener(TravailNetwork::register);
+        modBus.addListener(com.thelongtravail.config.defaults.BiomeCompatDefaults::loaded);
+        NeoForge.EVENT_BUS.addListener(
+                com.thelongtravail.config.defaults.BiomeCompatDefaults::starting);
+        modBus.addListener(com.thelongtravail.config.defaults.StructureCompatDefaults::loaded);
+        NeoForge.EVENT_BUS.addListener(
+                com.thelongtravail.config.defaults.StructureCompatDefaults::starting);
+        modBus.addListener(com.thelongtravail.config.defaults.EffectCompatDefaults::loaded);
+        NeoForge.EVENT_BUS.addListener(
+                com.thelongtravail.config.defaults.EffectCompatDefaults::starting);
+        modBus.addListener(com.thelongtravail.config.defaults.RewardCompatDefaults::loaded);
+        NeoForge.EVENT_BUS.addListener(
+                com.thelongtravail.config.defaults.RewardCompatDefaults::starting);
+        modBus.addListener(com.thelongtravail.config.defaults.GoldenAgeCompatDefaults::loaded);
+        NeoForge.EVENT_BUS.addListener(
+                com.thelongtravail.config.defaults.GoldenAgeCompatDefaults::starting);
         ConfigFiles.register(container);
+        if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient())
+            com.thelongtravail.client.config.TravailConfigScreen.register(container);
         NeoForge.EVENT_BUS.register(new TravailEvents());
     }
 }

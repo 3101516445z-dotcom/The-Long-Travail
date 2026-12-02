@@ -46,6 +46,8 @@ final class ClientSetup {
                             ExecutionTerminationClient::receive;
                     com.thelongtravail.network.LanternPacket.receiver =
                             LanternLightingClient::receive;
+                    com.thelongtravail.network.EffectNotice.receiver =
+                            com.thelongtravail.compat.sounds.EffectSounds::receive;
                     com.thelongtravail.network.ItemSoundCue.receiver = DiaryActionSounds::receive;
                     com.thelongtravail.network.StiffPacket.receiver =
                             packet -> {

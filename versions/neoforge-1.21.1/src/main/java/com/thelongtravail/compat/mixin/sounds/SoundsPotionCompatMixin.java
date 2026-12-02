@@ -10,11 +10,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(targets = "dev.imb11.sounds.sound.events.PotionEventHelper", remap = false)
 public abstract class SoundsPotionCompatMixin {
-    @Unique private static ResourceLocation travail$effect;
-    @Unique private static boolean travail$gain;
+    @Unique private ResourceLocation travail$effect;
+    @Unique private boolean travail$gain;
 
     @Inject(method = "listenForEffectChanges", at = @At("HEAD"), remap = false, require = 0)
-    private static void travail$begin(CallbackInfo ci) {
+    private void travail$begin(CallbackInfo ci) {
         travail$effect = null;
     }
 
@@ -29,7 +29,7 @@ public abstract class SoundsPotionCompatMixin {
                             remap = true),
             remap = false,
             require = 0)
-    private static Object travail$removed(Registry<?> registry, ResourceLocation id) {
+    private Object travail$removed(Registry<?> registry, ResourceLocation id) {
         travail$effect = id;
         travail$gain = false;
         return registry.get(id);
@@ -46,7 +46,7 @@ public abstract class SoundsPotionCompatMixin {
                             remap = true),
             remap = false,
             require = 0)
-    private static Object travail$added(Registry<?> registry, ResourceLocation id) {
+    private Object travail$added(Registry<?> registry, ResourceLocation id) {
         travail$effect = id;
         travail$gain = true;
         return registry.get(id);
@@ -61,7 +61,7 @@ public abstract class SoundsPotionCompatMixin {
                             remap = false),
             remap = false,
             require = 0)
-    private static void travail$sound(@Coerce Object sound) {
+    private void travail$sound(@Coerce Object sound) {
         EffectSounds.notification(
                 travail$effect, travail$gain, ((ConfiguredSoundInvoker) sound)::travail$playSound);
     }

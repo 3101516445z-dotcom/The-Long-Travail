@@ -7,7 +7,7 @@ import com.thelongtravail.registry.RegisteredItems;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 
 public final class MaidAccessoryTooltips {
     private static final String PREFIX = "tooltip.the_long_travail.maid_compat.";

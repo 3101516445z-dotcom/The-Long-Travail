@@ -7,14 +7,14 @@ import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import top.theillusivec4.caelus.api.CaelusApi;
+import com.illusivesoulworks.caelus.api.CaelusApi;
 
 @Pseudo
-@Mixin(targets = "top.theillusivec4.caelus.common.CaelusApiImpl", remap = false)
+@Mixin(targets = "com.illusivesoulworks.caelus.common.CaelusApiImpl", remap = false)
 public abstract class IcarusCaelusApiMixin {
     @Inject(
             method =
-                    "canFallFly(Lnet/minecraft/world/entity/LivingEntity;)Ltop/theillusivec4/caelus/api/CaelusApi$TriState;",
+                    "canFallFly(Lnet/minecraft/world/entity/LivingEntity;)Lcom/illusivesoulworks/caelus/api/CaelusApi$TriState;",
             at = @At("RETURN"),
             cancellable = true,
             remap = false)

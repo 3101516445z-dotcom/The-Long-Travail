@@ -21,7 +21,8 @@ public final class Phosphophyllite {
     private static final ResourceLocation SOURCE =
             ResourceLocation.fromNamespaceAndPath("the_long_travail", "phosphophyllite");
     private static final Set<String> COMPAT_EXCLUSIONS =
-            Set.of();
+            com.thelongtravail.compat.arsnouveau.ArsNouveauAttributeRules
+                    .phosphophylliteExclusions();
 
     private record Applied(int phase, double amount, Set<String> excluded) {}
 

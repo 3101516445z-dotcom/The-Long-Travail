@@ -1,7 +1,7 @@
 package com.thelongtravail.compat.mixin.maid;
 
 import com.thelongtravail.compat.maid.client.MaidAccessoryTooltips;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 import org.spongepowered.asm.mixin.injection.At;

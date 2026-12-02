@@ -6,8 +6,8 @@ import com.thelongtravail.abyss.copy.CopyStorage;
 
 import net.minecraft.nbt.*;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.fml.ModList;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.*;
 
@@ -20,7 +20,7 @@ public final class FluidStorageAdapters {
                                 "beyond",
                                 3,
                                 FluidStorageAdapters::beyond,
-                                false,
+                                true,
                                 new Adapter() {
                                     public void transform(
                                             Context context, CompoundTag data, int depth)
@@ -56,11 +56,14 @@ public final class FluidStorageAdapters {
                                 false,
                                 new Adapter() {
                                     public Reference reference(CompoundTag data) {
-                                        CompoundTag tag = data.getCompound("tag");
+                                        CompoundTag tag = data.getCompound("components");
                                         return new Reference(
-                                                new Key("backpack", tag.getUUID("contentsUuid")),
+                                                new Key(
+                                                        "backpack",
+                                                        tag.getUUID(
+                                                                "sophisticatedcore:storage_uuid")),
                                                 tag,
-                                                "contentsUuid",
+                                                "sophisticatedcore:storage_uuid",
                                                 "");
                                     }
 
@@ -80,16 +83,15 @@ public final class FluidStorageAdapters {
                                 false,
                                 new Adapter() {
                                     public Reference reference(CompoundTag data) {
-                                        CompoundTag tag = data.getCompound("tag");
+                                        CompoundTag tag = data.getCompound("components");
                                         return new Reference(
-                                                new Key("rs", tag.getUUID("Id")),
+                                                new Key(
+                                                        "rs",
+                                                        tag.getUUID(
+                                                                "refinedstorage:storage_reference")),
                                                 tag,
-                                                "Id",
-                                                data.getString("id")
-                                                                .equals(
-                                                                        "rs_integration:unified_storage_disk")
-                                                        ? "unified"
-                                                        : "");
+                                                "refinedstorage:storage_reference",
+                                                "");
                                     }
 
                                     public Write prepare(Context context, Pending pending)
@@ -97,30 +99,24 @@ public final class FluidStorageAdapters {
                                         return guarded(
                                                 com.thelongtravail.compat.DirectCalls.storage(
                                                         () ->
-                                                                pending.source()
-                                                                                .variant()
-                                                                                .equals("unified")
-                                                                        ? FluidUnifiedStore.prepare(
-                                                                                context, pending)
-                                                                        : FluidRsStore.prepare(
-                                                                                context, pending)));
+                                                                FluidRsStore.prepare(
+                                                                        context, pending)));
                                     }
                                 })));
     }
 
     private static boolean backpack(CompoundTag data) {
-        return data.contains("Count", Tag.TAG_ANY_NUMERIC)
-                && ModList.get().isLoaded("sophisticatedbackpacks")
+        return ModList.get().isLoaded("sophisticatedbackpacks")
                 && data.getString("id").startsWith("sophisticatedbackpacks:")
-                && data.getCompound("tag").hasUUID("contentsUuid");
+                && data.getCompound("components").hasUUID("sophisticatedcore:storage_uuid");
     }
 
     private static boolean rs(CompoundTag data) {
-        if (!data.contains("Count", Tag.TAG_ANY_NUMERIC)
-                || !ModList.get().isLoaded("refinedstorage")
-                || !data.getCompound("tag").hasUUID("Id")) return false;
+        if (!ModList.get().isLoaded("refinedstorage")
+                || !data.getCompound("components").hasUUID("refinedstorage:storage_reference"))
+            return false;
         var id = ResourceLocation.tryParse(data.getString("id"));
-        Object item = id == null ? null : ForgeRegistries.ITEMS.getValue(id);
+        Object item = id == null ? null : BuiltInRegistries.ITEM.get(id);
         try {
             return com.thelongtravail.compat.DirectCalls.call(() -> FluidRsStore.identifies(item));
         } catch (ReflectiveOperationException failure) {
@@ -130,15 +126,13 @@ public final class FluidStorageAdapters {
 
     private static boolean beyond(CompoundTag data) {
         return ModList.get().isLoaded("beyonddimensions")
-                && data.contains("Count", Tag.TAG_ANY_NUMERIC)
                 && data.getString("id").equals("beyonddimensions:matter_compress_ball");
     }
 
     private static boolean ae(CompoundTag data) {
-        if (!data.contains("Count", Tag.TAG_ANY_NUMERIC) || !ModList.get().isLoaded("ae2"))
-            return false;
+        if (!ModList.get().isLoaded("ae2") || !data.contains("id", Tag.TAG_STRING)) return false;
         var id = ResourceLocation.tryParse(data.getString("id"));
-        var item = id == null ? null : ForgeRegistries.ITEMS.getValue(id);
+        var item = id == null ? null : BuiltInRegistries.ITEM.get(id);
         if (item == null) return false;
         try {
             return com.thelongtravail.compat.DirectCalls.call(() -> FluidAeStore.identifies(item));

@@ -12,7 +12,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
+import net.neoforged.fml.event.config.ModConfigEvent;
 
 import java.util.EnumMap;
 import java.util.HashSet;
@@ -46,9 +46,9 @@ public final class BiomeCompatDefaults {
     }
 
     public static void loaded(ModConfigEvent.Loading event) {
-        if (!(event.getConfig() instanceof ManagedConfig config)) return;
+        if (!(event.getConfig().getSpec() instanceof ManagedConfig config)) return;
         for (TravailAspect aspect : TravailAspect.values()) {
-            if (config.getSpec() == TravailConfig.SPECS.get("aspects/" + aspect.id() + ".toml"))
+            if (config.definition() == TravailConfig.SPECS.get("aspects/" + aspect.id() + ".toml"))
                 LOADED.put(aspect, config);
         }
     }

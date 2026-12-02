@@ -2,7 +2,7 @@ package com.thelongtravail.compat.caelus;
 
 import com.thelongtravail.compat.OptionalCompatState;
 import net.minecraft.world.entity.LivingEntity;
-import top.theillusivec4.caelus.api.CaelusApi;
+import com.illusivesoulworks.caelus.api.CaelusApi;
 
 public final class IcarusCaelusCompat {
     private IcarusCaelusCompat() {}

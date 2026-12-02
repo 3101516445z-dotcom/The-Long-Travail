@@ -14,7 +14,7 @@ import com.thelongtravail.registry.RegisteredItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.entity.EntityLeaveLevelEvent;
+import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 
 import java.util.ArrayDeque;
 import java.util.HashMap;
@@ -147,7 +147,7 @@ final class MaidRuntimeState {
         e.getData().put("ForgeData", forge);
     }
 
-    public static void stopped(net.minecraftforge.event.server.ServerStoppedEvent e) {
+    public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent e) {
         STATES.clear();
         EFFECT_TIMES.clear();
         PENDING.clear();

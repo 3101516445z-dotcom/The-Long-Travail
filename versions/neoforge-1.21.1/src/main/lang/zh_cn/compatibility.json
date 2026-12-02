@@ -35,5 +35,10 @@
   "jei.the_long_travail.immortal_bud.details.2": "合成仅为物品添加标记，物品原有的名称、附魔及其他数据将会被保留。",
   "jei.the_long_travail.immortal_bud.details.3": "带有「恒久长青」的物品受到耐久保护，不会降低耐久，同样也不会被过高的一次性消耗破坏。",
   "jei.the_long_travail.immortal_bud.details.4": "永生芽自身及受保护的物品，在掉落物状态下防火、防岩浆、防爆、防仙人掌、不会自然消失。",
-  "jei.the_long_travail.immortal_bud.details.5": "合成消耗、物品放置或使用消耗不受「恒久长青」保护。另外，受保护物品若坠入虚空，也无法找回。"
+  "jei.the_long_travail.immortal_bud.details.5": "合成消耗、物品放置或使用消耗不受「恒久长青」保护。另外，受保护物品若坠入虚空，也无法找回。",
+  "travail.config.title": "苦旅配置",
+  "travail.config.default": "恢复默认值",
+  "travail.config.invalid": "输入无效，请检查类型、范围和 TOML 格式。",
+  "travail.config.failed": "配置文件已变化或无法写入，请重新打开文件后再试。",
+  "travail.config.save": "保存文件"
 }

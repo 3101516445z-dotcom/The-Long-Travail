@@ -115,15 +115,7 @@ public final class FluidCopyGraph implements Context {
             throw new IllegalStateException("Container copy exceeds traversal limit");
         if (node instanceof CompoundTag c) {
             PerfectFluidCopies.removeProtectedContents(c);
-            if (c.contains("Count", Tag.TAG_ANY_NUMERIC)
-                    && com.thelongtravail.abyss.copy.PerfectFluidCopies.isProtected(
-                            c.getString("id"))) {
-                for (String key : new ArrayList<>(c.getAllKeys()))
-                    if (!key.equals("Slot")) c.remove(key);
-                c.putString("id", "minecraft:air");
-                c.putByte("Count", (byte) 0);
-                return;
-            }
+            if (PerfectFluidCopies.clearProtectedStack(c)) return;
             Entry entry = null;
             for (Entry candidate : adapters)
                 if (candidate.detector().test(c)) {
@@ -166,6 +158,14 @@ public final class FluidCopyGraph implements Context {
     }
 
     public ItemStack item(ItemStack source) throws Exception {
+        return item(source, 0);
+    }
+
+    public HolderLookup.Provider registries() {
+        return registries;
+    }
+
+    public ItemStack item(ItemStack source, int depth) throws Exception {
         if (source.isEmpty()) return ItemStack.EMPTY;
         var itemId =
                 BuiltInRegistries.ITEM
@@ -178,7 +178,7 @@ public final class FluidCopyGraph implements Context {
             return ItemStack.EMPTY;
         int count = source.getCount();
         CompoundTag data = (CompoundTag) source.copyWithCount(1).save(registries);
-        transform(data, 0);
+        transform(data, depth);
         ItemStack result = ItemStack.parseOptional(registries, data);
         if (result.isEmpty()) throw new IllegalStateException("Stored item could not be copied");
         result.setCount(count);

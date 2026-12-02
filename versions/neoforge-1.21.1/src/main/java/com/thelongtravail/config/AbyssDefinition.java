@@ -25,8 +25,7 @@ record AbyssDefinition(
     static AbyssDefinition define(
             ModConfigSpec.Builder builder,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> biomePools,
-            Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>>
-                    structurePools) {
+            Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> structurePools) {
         ModConfigSpec.DoubleValue abyssFluidDamage =
                 decimal(
                         builder,
@@ -146,6 +145,8 @@ record AbyssDefinition(
                                 "travail.witness.fishing.fishingSpecialItems",
                                 TravailPoolDefaults.defaultFishingItems(),
                                 TravailDefinitionSupport::validRewardEntry);
+        com.thelongtravail.config.defaults.RewardCompatDefaults.define(
+                builder, TravailAspect.ABYSS);
         return new AbyssDefinition(
                 fishSpecialChance,
                 fishSpecialItems,

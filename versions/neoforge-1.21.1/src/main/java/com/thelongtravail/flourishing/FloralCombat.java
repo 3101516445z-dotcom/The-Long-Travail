@@ -2,6 +2,7 @@ package com.thelongtravail.flourishing;
 
 import static com.thelongtravail.combat.DamageReduction.remaining;
 
+import com.thelongtravail.compat.maidspell.MaidSpellFlowers;
 import com.thelongtravail.config.FlourishingItemsConfig;
 import com.thelongtravail.integration.MaidIntegration;
 import com.thelongtravail.runtime.scheduling.TickDeadline;
@@ -126,13 +127,13 @@ public final class FloralCombat {
             bonus += value(crown, Flower.RED_TULIP);
         if (source.is(DamageTypeTags.IS_PROJECTILE)) bonus += value(crown, Flower.CORNFLOWER);
         if (sunny(wearer)) bonus += value(crown, Flower.SUNFLOWER);
-        return bonus;
+        return bonus + MaidSpellFlowers.damageBonus(crown, wearer, victim);
     }
 
     // 保持 double 精度，调用方叠加其他减伤后再转换为最终伤害。
     public static double crownMultiplier(
             LivingEntity wearer, ItemStack crown, DamageSource source, boolean poison) {
-        double multiplier = 1.0;
+        double multiplier = remaining(MaidSpellFlowers.reduction(crown, wearer));
         if (poison) multiplier *= remaining(value(crown, Flower.ALLIUM));
         if (source.is(DamageTypeTags.IS_FALL))
             multiplier *= remaining(value(crown, Flower.AZURE_BLUET));
@@ -151,7 +152,7 @@ public final class FloralCombat {
                         ? Affection.equipped(player, true)
                         : MaidIntegration.springCrown(wearer);
         if (crown.isEmpty()) return 0;
-        return value(crown, Flower.PINK_TULIP);
+        return value(crown, Flower.PINK_TULIP) + MaidSpellFlowers.healingBonus(crown, wearer);
     }
 
     public static void roseHit(ServerPlayer player, LivingEntity attacker) {

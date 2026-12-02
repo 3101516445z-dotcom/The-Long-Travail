@@ -16,6 +16,7 @@ public final class FarReachItemsConfig {
             EXTRA_IMMUNITIES;
 
     public static void define(ModConfigSpec.Builder b) {
+        com.thelongtravail.config.defaults.GoldenAgeCompatDefaults.define(b);
         FarReachRelicsConfig.define(b);
         SunBladeConfig.sun(b);
         n(

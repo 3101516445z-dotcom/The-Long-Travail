@@ -9,6 +9,10 @@ import org.spongepowered.asm.mixin.Mixin;
 
 @Mixin(LivingEntity.class)
 public abstract class DamageReplayMixin {
+    @org.spongepowered.asm.mixin.Shadow
+    protected java.util.Stack<net.neoforged.neoforge.common.damagesource.DamageContainer>
+            damageContainers;
+
     @WrapMethod(method = "getDamageAfterArmorAbsorb")
     private float travail$replayArmor(
             DamageSource source, float amount, Operation<Float> original) {
@@ -27,7 +31,13 @@ public abstract class DamageReplayMixin {
         var context =
                 com.thelongtravail.combat.CombatContext.current(
                         (LivingEntity) (Object) this, source);
-        return context == null ? result : context.beforeAbsorption(result);
+        if (context == null || damageContainers.empty()) return result;
+        var container = damageContainers.peek();
+        if (container.getSource() != source) return result;
+        // NeoForge consumes the container after magic mitigation, including maid damage.
+        float settled = context.beforeAbsorption(container.getNewDamage());
+        container.setNewDamage(settled);
+        return settled;
     }
 
     @WrapMethod(method = "isDamageSourceBlocked")

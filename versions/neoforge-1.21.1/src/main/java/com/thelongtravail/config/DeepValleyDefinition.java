@@ -1,6 +1,5 @@
 package com.thelongtravail.config;
 
-
 import static com.thelongtravail.config.TravailDefinitionSupport.decimal;
 import static com.thelongtravail.config.TravailDefinitionSupport.defineRequirements;
 import static com.thelongtravail.config.TravailDefinitionSupport.integer;
@@ -30,8 +29,7 @@ record DeepValleyDefinition(
     static DeepValleyDefinition define(
             ModConfigSpec.Builder builder,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> biomePools,
-            Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>>
-                    structurePools) {
+            Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> structurePools) {
         ModConfigSpec.DoubleValue valleyVisualDeprivationChance =
                 decimal(
                         builder,
@@ -153,12 +151,15 @@ record DeepValleyDefinition(
                 List.of(
                         "minecraft:mineshaft|@structure.minecraft.mineshaft|1",
                         "minecraft:ancient_city|@structure.minecraft.ancient_city|1"));
+        com.thelongtravail.compat.attributeslib.AttributesLibEffectDefaults.define(builder);
         ModConfigSpec.ConfigValue<List<? extends String>> deepValleyPositiveEffects =
                 builder.comment("格式：效果ID|最高等级|权重", "Format: effect_id|max_level|weight")
                         .defineListAllowEmpty(
                                 "travail.witness.positiveEffects",
                                 defaultDeepValleyEffects(),
                                 TravailDefinitionSupport::validEffectEntry);
+        com.thelongtravail.config.defaults.EffectCompatDefaults.define(
+                builder, TravailAspect.DEEP_VALLEY);
         return new DeepValleyDefinition(
                 valleyVisualDeprivationChance,
                 valleyVisualDeprivationDurationSeconds,

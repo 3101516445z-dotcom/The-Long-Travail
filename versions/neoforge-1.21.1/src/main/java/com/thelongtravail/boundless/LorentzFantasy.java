@@ -43,7 +43,9 @@ public final class LorentzFantasy {
         }
     }
 
-    private static final net.minecraft.resources.ResourceLocation CRITICAL = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("the_long_travail", "lorentz_critical");
+    private static final net.minecraft.resources.ResourceLocation CRITICAL =
+            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                    "the_long_travail", "lorentz_critical");
     private static final String MARK = "TravailLorentz",
             PHASE = "TravailLorentzPhase",
             HITS = "TravailLorentzHits",
@@ -90,10 +92,7 @@ public final class LorentzFantasy {
         if (old != null) a.removeModifier(CRITICAL);
         if (amount > 0)
             a.addTransientModifier(
-                    new AttributeModifier(
-                            CRITICAL,
-                            amount,
-                            AttributeModifier.Operation.ADD_VALUE));
+                    new AttributeModifier(CRITICAL, amount, AttributeModifier.Operation.ADD_VALUE));
     }
 
     public static boolean eligibleArrow(AbstractArrow a) {
@@ -110,14 +109,18 @@ public final class LorentzFantasy {
         var tag = a.getPersistentData();
         tag.putBoolean(MARK, true);
         tag.putInt(PHASE, phase(shooter));
-        if (!stack.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA) || !ItemCustomData.read(stack).getBoolean("LorentzGravityDisabled"))
+        if (!stack.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)
+                || !ItemCustomData.read(stack).getBoolean("LorentzGravityDisabled"))
             a.setNoGravity(true);
-        ((com.thelongtravail.mixin.boundless.LorentzArrowAccessor) a).travail$setPierceLevel(
-                (byte)
-                        Math.min(
-                                127,
-                                Math.max(0, a.getPierceLevel())
-                                        + (int) BoundlessItemsConfig.get("lorentz.pierce")));
+        ((com.thelongtravail.mixin.boundless.LorentzArrowAccessor) a)
+                .travail$setPierceLevel(
+                        (byte)
+                                Math.min(
+                                        127,
+                                        Math.max(0, a.getPierceLevel())
+                                                + (int)
+                                                        BoundlessItemsConfig.get(
+                                                                "lorentz.pierce")));
         if (shooter instanceof ServerPlayer p && (p.getAbilities().flying || p.isFallFlying()))
             tag.putBoolean("LongTravailFlyingProjectile", true);
         ARROWS.add(a);
@@ -211,7 +214,10 @@ public final class LorentzFantasy {
                                 : shooter.getServer().getPlayerList().getPlayer(ownerId);
         if (target instanceof Player p)
             return !p.isSpectator()
-                    && MaidIntegration.canHarm(shooter, p);
+                    && MaidIntegration.canHarm(shooter, p)
+                    && (owner == null
+                            || !com.thelongtravail.compat.ftbteams.FtbTeamsCompat.lanternTeammates(
+                                    owner, p));
         if (target instanceof net.minecraft.world.entity.TamableAnimal pet
                 && pet.getOwnerUUID() != null) {
             UUID petOwner =
@@ -226,8 +232,7 @@ public final class LorentzFantasy {
     public static boolean headshot(AbstractArrow arrow, LivingEntity target) {
         double height = Math.max(1e-6, target.getBbHeight());
         double eye = target.getEyeY();
-        var id =
-                BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
+        var id = BuiltInRegistries.ENTITY_TYPE.getKey(target.getType());
         if (id != null
                 && com.thelongtravail.config.LorentzGeometryConfig.FIX
                         .get()

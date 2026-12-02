@@ -24,3 +24,4 @@
 /gradle/*
 !/gradle/wrapper/
 !/gradle/language.gradle
+!/gradle/compatibility.gradle

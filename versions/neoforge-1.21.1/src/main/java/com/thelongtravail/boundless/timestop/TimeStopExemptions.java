@@ -12,8 +12,22 @@ public final class TimeStopExemptions {
         out.add(p.getUUID());
         for (ServerPlayer other : p.server.getPlayerList().getPlayers()) {
             boolean same = p.getTeam() != null && p.getTeam().isAlliedTo(other.getTeam());
+            if (!same) {
+                var relation =
+                        com.thelongtravail.compat.ftbteams.FtbTeamsCompat.relationship(p, other);
+                if (relation
+                        == com.thelongtravail.compat.ftbteams.FtbTeamsCompat.Relationship
+                                .UNAVAILABLE) return Optional.empty();
+                same =
+                        relation
+                                == com.thelongtravail.compat.ftbteams.FtbTeamsCompat.Relationship
+                                        .SAME;
+            }
             if (same) out.add(other.getUUID());
         }
+        var members = com.thelongtravail.compat.ftbteams.FtbTeamsCompat.timeStopMembers(p);
+        if (members.isEmpty()) return Optional.empty();
+        out.addAll(members.get());
         return Optional.of(Set.copyOf(out));
     }
 

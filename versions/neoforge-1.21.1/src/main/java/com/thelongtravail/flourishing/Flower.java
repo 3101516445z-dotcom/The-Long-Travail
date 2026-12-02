@@ -1,12 +1,12 @@
 package com.thelongtravail.flourishing;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import com.thelongtravail.compat.maidspell.MaidSpellFlowers;
 
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-
 
 public enum Flower {
     DANDELION("dandelion", .20),
@@ -33,7 +33,11 @@ public enum Flower {
     FLOWERING_AZALEA("flowering_azalea", .20),
     CHORUS_FLOWER("chorus_flower", 1),
     SPORE_BLOSSOM("spore_blossom", .20),
-    FLOWERING_AZALEA_LEAVES("flowering_azalea_leaves", 2);
+    FLOWERING_AZALEA_LEAVES("flowering_azalea_leaves", 2),
+    SCARLET_ZHUHUA(MaidSpellFlowers.SCARLET_ZHUHUA, .15),
+    YUE_LINGLAN(MaidSpellFlowers.YUE_LINGLAN, .30),
+    JINGXU_YOULAN(MaidSpellFlowers.JINGXU_YOULAN, .15),
+    STAR_GLOW_FLOWER_CLUSTER(MaidSpellFlowers.STAR_GLOW_FLOWER_CLUSTER, .15);
     public final String id;
     public final double initial;
     final ResourceLocation itemId;
@@ -61,8 +65,7 @@ public enum Flower {
     }
 
     public Item item() {
-        return java.util.Objects.requireNonNullElse(
-                BuiltInRegistries.ITEM.get(itemId), Items.AIR);
+        return java.util.Objects.requireNonNullElse(BuiltInRegistries.ITEM.get(itemId), Items.AIR);
     }
 
     public boolean craftable() {

@@ -3,7 +3,7 @@ package com.thelongtravail.compat.apotheosis;
 import com.thelongtravail.AspectTheme;
 import com.thelongtravail.item.NameColoring;
 
-import dev.shadowsoffire.apotheosis.adventure.affix.AffixHelper;
+import dev.shadowsoffire.apotheosis.affix.AffixHelper;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
@@ -16,12 +16,12 @@ public final class AffixNameStyle {
     public static final String ASPECT = "the_long_travail:apotheosis:aspect";
 
     public static Component decorate(ItemStack stack, Component name) {
-        if (stack.getTagElement(AffixHelper.AFFIX_DATA) == null) return name;
+        if (!AffixHelper.hasAffixes(stack)) return name;
         int selected = NameColoring.selection(stack);
         if (selected >= 0) {
             var quality = AffixHelper.getRarity(stack);
             if (selected == NameColoring.CLEAR && quality.isBound())
-                return NameColoring.clearAffix(name, quality.get().getColor().getValue());
+                return NameColoring.clearAffix(name, quality.get().color().getValue());
             return name;
         }
         String original = stack.getItem().getName(stack).getStyle().getInsertion();
@@ -29,7 +29,7 @@ public final class AffixNameStyle {
         if (!diary && AspectTheme.fromMarker(original) == null) return name;
         var rarity = AffixHelper.getRarity(stack);
         if (!rarity.isBound()) return name;
-        var color = rarity.get().getColor();
+        var color = rarity.get().color();
         String marker = diary ? DIARY : ASPECT;
         var result = Component.empty();
         // 展开文本时保留字体、粗体、斜体及原文；子组件须统一使用稀有度颜色，

@@ -4,11 +4,11 @@ import com.thelongtravail.TheLongTravail;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 
 import java.util.*;
 
-@net.minecraftforge.fml.common.Mod.EventBusSubscriber(modid = TheLongTravail.MODID)
+@net.neoforged.fml.common.EventBusSubscriber(modid = TheLongTravail.MODID)
 public final class FtbTeamsCompat {
     public enum Relationship {
         SAME,
@@ -32,11 +32,29 @@ public final class FtbTeamsCompat {
         Object members(Object team) throws ReflectiveOperationException;
     }
 
-    private static Access access = new DirectAccess();
+    private static Access access = null;
     private static long nextWarning;
     private static boolean warned;
 
     private static final class DirectAccess implements Access {
+        static boolean projectileAlly(ServerPlayer player, UUID owner)
+                throws ReflectiveOperationException {
+            var manager = (dev.ftb.mods.ftbteams.api.TeamManager) FtbTeamsCompat.manager();
+            var team = manager.getTeamForPlayer(player);
+            if (team.isEmpty()) return false;
+            var ally = dev.ftb.mods.ftbteams.api.TeamRank.ALLY;
+            if (team.get().getRankForPlayer(owner) == ally) return true;
+            return manager.getTeamForPlayerID(owner)
+                    .map(
+                            other ->
+                                    other.getId().equals(team.get().getId())
+                                            || team.get().getRankForPlayer(other.getId()) == ally
+                                            || (other.isPartyTeam()
+                                                    && team.get().getRankForPlayer(other.getOwner())
+                                                            == ally))
+                    .orElse(false);
+        }
+
         public boolean installed() {
             return ModList.get().isLoaded("ftbteams");
         }
@@ -90,6 +108,12 @@ public final class FtbTeamsCompat {
         return Objects.requireNonNull(access.manager(api), "FTB Teams manager is null");
     }
 
+    private static boolean installed() {
+        if (!ModList.get().isLoaded("ftbteams")) return false;
+        if (access == null) access = new DirectAccess();
+        return true;
+    }
+
     private static void failure(Throwable failure) {
         long now = System.nanoTime();
         if (!warned || now - nextWarning >= 0) {
@@ -104,7 +128,7 @@ public final class FtbTeamsCompat {
 
     public static Relationship relationship(ServerPlayer player, Player other) {
         try {
-            if (!access.installed()) return Relationship.DIFFERENT;
+            if (!installed()) return Relationship.DIFFERENT;
             return bool(access.same(manager(), player.getUUID(), other.getUUID()))
                     ? Relationship.SAME
                     : Relationship.DIFFERENT;
@@ -115,22 +139,9 @@ public final class FtbTeamsCompat {
     }
 
     public static boolean projectileAlly(ServerPlayer player, UUID owner) {
-        if (!access.installed()) return false;
+        if (!installed()) return false;
         try {
-            var manager = (dev.ftb.mods.ftbteams.api.TeamManager) manager();
-            var team = manager.getTeamForPlayer(player);
-            if (team.isEmpty()) return false;
-            var ally = dev.ftb.mods.ftbteams.api.TeamRank.ALLY;
-            if (team.get().getRankForPlayer(owner) == ally) return true;
-            return manager.getTeamForPlayerID(owner)
-                    .map(
-                            other ->
-                                    other.getId().equals(team.get().getId())
-                                            || team.get().getRankForPlayer(other.getId()) == ally
-                                            || (other.isPartyTeam()
-                                                    && team.get().getRankForPlayer(other.getOwner())
-                                                            == ally))
-                    .orElse(false);
+            return DirectAccess.projectileAlly(player, owner);
         } catch (ReflectiveOperationException | RuntimeException | LinkageError failure) {
             failure(failure);
             return true;
@@ -144,7 +155,7 @@ public final class FtbTeamsCompat {
     // 空 Optional 表示查询失败；查询成功但没有队伍时，返回包含空集合的 Optional。
     public static Optional<Set<UUID>> timeStopMembers(ServerPlayer player) {
         try {
-            if (!access.installed()) return Optional.of(Set.of());
+            if (!installed()) return Optional.of(Set.of());
             Object raw = access.team(manager(), player);
             if (!(raw instanceof Optional<?> team))
                 throw new IllegalStateException("Invalid FTB Teams optional result");
@@ -165,8 +176,8 @@ public final class FtbTeamsCompat {
         }
     }
 
-    @net.minecraftforge.eventbus.api.SubscribeEvent
-    public static void stopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event) {
         warned = false;
         nextWarning = 0;
     }

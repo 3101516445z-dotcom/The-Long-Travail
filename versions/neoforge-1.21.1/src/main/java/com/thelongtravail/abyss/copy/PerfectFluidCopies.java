@@ -26,25 +26,30 @@ public final class PerfectFluidCopies {
                 : configured;
     }
 
-    public static ItemStack copy(ItemStack source, net.minecraft.core.HolderLookup.Provider registries) {
+    public static ItemStack copy(
+            ItemStack source, net.minecraft.core.HolderLookup.Provider registries) {
         CompoundTag data = (CompoundTag) source.copyWithCount(1).save(registries);
         FluidCopyGraph.reserveIds(data, registries);
         return ItemStack.parseOptional(registries, data);
     }
 
-    public static boolean returnsOriginal(ItemStack source, net.minecraft.core.HolderLookup.Provider registries) {
+    public static boolean returnsOriginal(
+            ItemStack source, net.minecraft.core.HolderLookup.Provider registries) {
         if (!source.isStackable()) return true;
         CompoundTag data = (CompoundTag) source.copyWithCount(1).save(registries);
         return FluidCopyGraph.hasReferences(data) || clearFluid(data);
     }
 
     static boolean removeProtectedContents(CompoundTag stack) {
-        if (!stack.contains("id", Tag.TAG_STRING) || !stack.contains("components", Tag.TAG_COMPOUND))
-            return false;
+        if (!stack.contains("id", Tag.TAG_STRING)
+                || !stack.contains("components", Tag.TAG_COMPOUND)) return false;
         var components = stack.getCompound("components");
         boolean changed = false;
-        for (String key : java.util.List.of("minecraft:container", "minecraft:bundle_contents",
-                "minecraft:charged_projectiles")) {
+        for (String key :
+                java.util.List.of(
+                        "minecraft:container",
+                        "minecraft:bundle_contents",
+                        "minecraft:charged_projectiles")) {
             var entries = components.getList(key, Tag.TAG_COMPOUND);
             for (int index = entries.size() - 1; index >= 0; index--) {
                 var entry = entries.getCompound(index);
@@ -58,20 +63,23 @@ public final class PerfectFluidCopies {
         return changed;
     }
 
+    static boolean clearProtectedStack(CompoundTag stack) {
+        boolean legacy = stack.contains("Count", Tag.TAG_ANY_NUMERIC);
+        if ((!legacy && !stack.contains("count", Tag.TAG_ANY_NUMERIC))
+                || !isProtected(stack.getString("id"))) return false;
+        for (String key : new ArrayList<>(stack.getAllKeys()))
+            if (!key.equals("Slot") && !key.equals("slot")) stack.remove(key);
+        stack.putString("id", "minecraft:air");
+        if (legacy) stack.putByte("Count", (byte) 0);
+        else stack.putInt("count", 0);
+        return true;
+    }
+
     public static boolean clearFluid(Tag node) {
         boolean changed = false;
         if (node instanceof CompoundTag compound) {
             changed = removeProtectedContents(compound);
-            if (isProtected(compound.getString("id"))
-                    && compound.contains("Count", Tag.TAG_ANY_NUMERIC)) {
-                // 只清空内容，不删除列表元素，以免改变依赖固定索引的容器槽位。
-                for (String key : new ArrayList<>(compound.getAllKeys())) {
-                    if (!key.equals("Slot")) compound.remove(key);
-                }
-                compound.putString("id", "minecraft:air");
-                compound.putByte("Count", (byte) 0);
-                return true;
-            }
+            if (clearProtectedStack(compound)) return true;
             for (String key : compound.getAllKeys()) changed |= clearFluid(compound.get(key));
         } else if (node instanceof ListTag list) {
             for (Tag child : list) changed |= clearFluid(child);

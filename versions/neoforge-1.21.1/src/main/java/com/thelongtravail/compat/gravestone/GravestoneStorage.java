@@ -65,7 +65,9 @@ public final class GravestoneStorage {
                             + blockEntity.getBlockPos().asLong();
             boolean relevant = false;
             for (ItemStack stack : stacks) {
-                relevant |= stack.hasTag() && stack.getTag().hasUUID(UnderworldLedger.BOOK_ID);
+                relevant |=
+                        com.thelongtravail.common.ItemCustomData.read(stack)
+                                .hasUUID(UnderworldLedger.BOOK_ID);
                 ledger.reconcile(stack);
             }
             if (relevant && ledger.graves.add(key)) ledger.setDirty();
@@ -85,7 +87,7 @@ public final class GravestoneStorage {
                     server.getLevel(
                             ResourceKey.create(
                                     Registries.DIMENSION,
-                                    new ResourceLocation(key.substring(0, separator))));
+                                    ResourceLocation.parse(key.substring(0, separator))));
             BlockPos position = BlockPos.of(Long.parseLong(key.substring(separator + 1)));
             if (level == null || !level.hasChunkAt(position)) continue;
             var blockEntity = level.getBlockEntity(position);

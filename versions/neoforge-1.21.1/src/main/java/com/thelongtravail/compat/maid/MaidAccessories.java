@@ -46,7 +46,7 @@ public final class MaidAccessories {
                         item ->
                                 !com.thelongtravail.config.ItemRegistrationConfig.disabled(
                                         item.getId()))
-                .map(net.minecraftforge.registries.RegistryObject::get)
+                .map(net.neoforged.neoforge.registries.DeferredHolder::get)
                 .toList();
     }
 
@@ -127,7 +127,7 @@ public final class MaidAccessories {
     }
 
     private static boolean loaded() {
-        return net.minecraftforge.fml.ModList.get().isLoaded("touhou_little_maid");
+        return net.neoforged.fml.ModList.get().isLoaded("touhou_little_maid");
     }
 
     public static boolean isMaid(Entity e) {

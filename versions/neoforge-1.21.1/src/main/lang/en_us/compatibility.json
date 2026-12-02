@@ -35,5 +35,10 @@
   "jei.the_long_travail.immortal_bud.details.2": "Crafting only adds the mark; the item’s original name, enchantments, and other data are preserved.",
   "jei.the_long_travail.immortal_bud.details.3": "Items bearing “Evergreen” are protected against durability loss, including breakage caused by an excessive single durability cost.",
   "jei.the_long_travail.immortal_bud.details.4": "The Immortal Bud itself and protected items resist fire, lava, explosions, and cactus damage when dropped, and do not naturally despawn.",
-  "jei.the_long_travail.immortal_bud.details.5": "“Evergreen” does not protect against consumption through crafting, placement, or use. Protected items that fall into the void cannot be recovered."
+  "jei.the_long_travail.immortal_bud.details.5": "“Evergreen” does not protect against consumption through crafting, placement, or use. Protected items that fall into the void cannot be recovered.",
+  "travail.config.title": "The Long Travail configuration",
+  "travail.config.default": "Restore default",
+  "travail.config.invalid": "Invalid value. Check the type, range and TOML syntax.",
+  "travail.config.failed": "The file changed or could not be written. Reopen it and try again.",
+  "travail.config.save": "Save file"
 }

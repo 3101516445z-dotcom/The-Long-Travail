@@ -1,14 +1,14 @@
 package com.thelongtravail.compat.maid;
 
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
-import com.github.tartaricacid.touhoulittlemaid.network.NetworkHandler;
-import com.github.tartaricacid.touhoulittlemaid.network.message.SyncBaubleMessage;
+import net.neoforged.neoforge.network.PacketDistributor;
+import com.github.tartaricacid.touhoulittlemaid.network.message.SyncBaublePackage;
 
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.bus.api.SubscribeEvent;
 
 import java.util.*;
 
@@ -22,17 +22,17 @@ public final class MaidBaubleSync {
         for (int i = 0; i < slots.getSlots(); i++) {
             ItemStack s = slots.getStackInSlot(i);
             if (MaidAccessories.items().contains(s.getItem()))
-                out.put(Integer.toString(i), s.save(new CompoundTag()));
+                out.put(Integer.toString(i), s.save(maid.registryAccess()));
         }
         return out;
     }
 
-    public static List<SyncBaubleMessage> changes(
+    public static List<SyncBaublePackage> changes(
             EntityMaid maid, CompoundTag previous, CompoundTag current) {
         Set<String> keys = new TreeSet<>();
         if (previous != null) keys.addAll(previous.getAllKeys());
         if (current != null) keys.addAll(current.getAllKeys());
-        List<SyncBaubleMessage> out = new ArrayList<>();
+        List<SyncBaublePackage> out = new ArrayList<>();
         var slots = maid.getMaidBauble();
         for (String key : keys) {
             if (previous != null
@@ -41,7 +41,7 @@ public final class MaidBaubleSync {
             int slot = Integer.parseInt(key);
             if (slot >= 0 && slot < slots.getSlots())
                 out.add(
-                        SyncBaubleMessage.partialSync(
+                        SyncBaublePackage.partialSync(
                                 maid.getId(), slot, slots.getStackInSlot(slot).copy()));
         }
         return out;
@@ -52,8 +52,7 @@ public final class MaidBaubleSync {
     }
 
     @SubscribeEvent
-    public void end(TickEvent.ServerTickEvent e) {
-        if (e.phase != TickEvent.Phase.END) return;
+    public void end(ServerTickEvent.Post e) {
         for (var maid : new ArrayList<>(PREVIOUS.keySet())) {
             if (maid.isRemoved()) {
                 PREVIOUS.remove(maid);
@@ -62,7 +61,7 @@ public final class MaidBaubleSync {
             CompoundTag current = snapshot(maid);
             if (!Objects.equals(PREVIOUS.get(maid), current)) MaidSeaBottleSlots.changed(maid);
             for (var message : changes(maid, PREVIOUS.get(maid), current))
-                NetworkHandler.sendToTrackingEntity(message, maid);
+                PacketDistributor.sendToPlayersTrackingEntity(maid, message);
             PREVIOUS.put(maid, current);
         }
     }
@@ -72,15 +71,13 @@ public final class MaidBaubleSync {
         if (e.getTarget() instanceof EntityMaid maid
                 && e.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
             for (var message : changes(maid, null, snapshot(maid)))
-                NetworkHandler.CHANNEL.send(
-                        net.minecraftforge.network.PacketDistributor.PLAYER.with(() -> player),
-                        message);
+                PacketDistributor.sendToPlayer(player, message);
             watch(maid);
         }
     }
 
     @SubscribeEvent
-    public void stop(net.minecraftforge.event.server.ServerStoppedEvent e) {
+    public void stop(net.neoforged.neoforge.event.server.ServerStoppedEvent e) {
         PREVIOUS.clear();
     }
 }

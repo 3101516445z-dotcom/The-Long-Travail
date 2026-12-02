@@ -19,5 +19,28 @@ public final class MaidFluidDefaults {
                         "monsterBattleDeviceAdded"));
     }
 
+    public static void starting(net.neoforged.neoforge.event.server.ServerStartingEvent event) {
+        var marker = com.thelongtravail.config.AbyssItemsConfig.MAID_SOUL_ADDED;
+        if (marker.get()) return;
+        var items =
+                rules().stream()
+                        .filter(rule -> rule.mod().equals("touhou_little_maid"))
+                        .findFirst()
+                        .orElseThrow()
+                        .items();
+        if (!items.stream()
+                .allMatch(
+                        id ->
+                                net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(
+                                        net.minecraft.resources.ResourceLocation.parse(id))))
+            return;
+        var blacklist = com.thelongtravail.config.AbyssItemsConfig.BLACKLIST;
+        var entries = new java.util.ArrayList<String>(blacklist.get());
+        for (String id : items) if (!entries.contains(id)) entries.add(id);
+        blacklist.set(entries);
+        marker.set(true);
+        marker.save();
+    }
+
     private MaidFluidDefaults() {}
 }

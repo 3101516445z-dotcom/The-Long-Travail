@@ -11,12 +11,15 @@ import top.theillusivec4.curios.api.CuriosApi;
 
 public final class UnderworldStorage {
     public static void loaded(BlockEntity blockEntity) {
+        com.thelongtravail.compat.gravestone.GravestoneStorage.loaded(blockEntity);
     }
 
     public static void afterLoads(MinecraftServer server) {
+        com.thelongtravail.compat.gravestone.GravestoneStorage.afterLoads(server);
     }
 
     public static void clearPending() {
+        com.thelongtravail.compat.gravestone.GravestoneStorage.clearPending();
     }
 
     public static void player(ServerPlayer player) {
@@ -54,6 +57,7 @@ public final class UnderworldStorage {
     }
 
     public static void grave(BlockEntity blockEntity) {
+        com.thelongtravail.compat.gravestone.GravestoneStorage.grave(blockEntity);
     }
 
     public static void sweep(MinecraftServer server) {
@@ -76,6 +80,7 @@ public final class UnderworldStorage {
         } finally {
             HotPathMetrics.elapsed(Counter.STORAGE_ITEM_NANOS, started);
         }
+        com.thelongtravail.compat.gravestone.GravestoneStorage.sweep(server);
         ledger.recordSize();
     }
 

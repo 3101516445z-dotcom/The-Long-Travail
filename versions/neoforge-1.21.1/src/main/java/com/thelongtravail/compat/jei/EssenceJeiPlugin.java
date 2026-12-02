@@ -83,7 +83,7 @@ public final class EssenceJeiPlugin implements IModPlugin {
                         .filter(
                                 drop ->
                                         drop.chanceKey() == null
-                                                || ModRegistry.LITTLE_PRINCE.isPresent())
+                                                || ModRegistry.LITTLE_PRINCE.isBound())
                         .toList());
     }
 

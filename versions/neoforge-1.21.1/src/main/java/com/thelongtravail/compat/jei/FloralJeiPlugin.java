@@ -25,8 +25,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.client.event.ClientTickEvent;
 
 import java.util.*;
 
@@ -51,18 +51,18 @@ public final class FloralJeiPlugin implements IModPlugin {
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration r) {
-        if (!ModRegistry.SPRING_CORNER.isPresent()) return;
+        if (!ModRegistry.SPRING_CORNER.isBound()) return;
         r.addRecipeCategories(new Category(r.getJeiHelpers().getGuiHelper()));
     }
 
     @Override
     public void registerVanillaCategoryExtensions(IVanillaCategoryExtensionRegistration r) {
-        r.getCraftingCategory().addCategoryExtension(CrownDisplay.class, CrownExtension::new);
+        r.getCraftingCategory().addExtension(CrownDisplay.class, new CrownExtension());
     }
 
     @Override
     public void registerRecipes(IRecipeRegistration r) {
-        if (ModRegistry.IMMORTAL_BUD.isPresent())
+        if (ModRegistry.IMMORTAL_BUD.isBound())
             r.addItemStackInfo(
                     new ItemStack(ModRegistry.IMMORTAL_BUD.get()),
                     Component.translatable("jei.the_long_travail.immortal_bud.details.0"),
@@ -73,7 +73,7 @@ public final class FloralJeiPlugin implements IModPlugin {
                     Component.translatable("jei.the_long_travail.immortal_bud.details.5"));
         snapshots.clear();
         active = null;
-        if (ModRegistry.SPRING_CORNER.isPresent())
+        if (ModRegistry.SPRING_CORNER.isBound())
             r.addItemStackInfo(
                     new ItemStack(ModRegistry.SPRING_CORNER.get()),
                     Component.translatable("jei.the_long_travail.flowers"));
@@ -81,13 +81,13 @@ public final class FloralJeiPlugin implements IModPlugin {
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime runtime) {
-        if (!ModRegistry.SPRING_CORNER.isPresent()) return;
+        if (!ModRegistry.SPRING_CORNER.isBound()) return;
         this.runtime = runtime;
         revision = Long.MIN_VALUE;
         if (!listening) {
-            MinecraftForge.EVENT_BUS.addListener(this::tick);
-            MinecraftForge.EVENT_BUS.addListener(this::tagsUpdated);
-            MinecraftForge.EVENT_BUS.addListener(this::recipesUpdated);
+            NeoForge.EVENT_BUS.addListener(this::tick);
+            NeoForge.EVENT_BUS.addListener(this::tagsUpdated);
+            NeoForge.EVENT_BUS.addListener(this::recipesUpdated);
             listening = true;
         }
         refresh();
@@ -101,16 +101,16 @@ public final class FloralJeiPlugin implements IModPlugin {
         revision = Long.MIN_VALUE;
     }
 
-    private void tagsUpdated(net.minecraftforge.event.TagsUpdatedEvent e) {
+    private void tagsUpdated(net.neoforged.neoforge.event.TagsUpdatedEvent e) {
         revision = Long.MIN_VALUE;
     }
 
-    private void recipesUpdated(net.minecraftforge.client.event.RecipesUpdatedEvent e) {
+    private void recipesUpdated(net.neoforged.neoforge.client.event.RecipesUpdatedEvent e) {
         revision = Long.MIN_VALUE;
     }
 
-    private void tick(TickEvent.ClientTickEvent e) {
-        if (e.phase == TickEvent.Phase.END) refresh();
+    private void tick(ClientTickEvent.Post e) {
+        refresh();
     }
 
     private void refresh() {
@@ -123,7 +123,7 @@ public final class FloralJeiPlugin implements IModPlugin {
                 manager.createRecipeLookup(RecipeTypes.CRAFTING)
                         .includeHidden()
                         .get()
-                        .filter(r -> r instanceof SpringRecipes.Crown)
+                        .filter(r -> r.value() instanceof SpringRecipes.Crown)
                         .toList();
         manager.hideRecipes(RecipeTypes.CRAFTING, originals);
         int mask = 0;
@@ -148,9 +148,14 @@ public final class FloralJeiPlugin implements IModPlugin {
         active = next;
     }
 
-    private record CrownExtension(CrownDisplay recipe) implements ICraftingCategoryExtension {
+    private class CrownExtension implements ICraftingCategoryExtension<CrownDisplay> {
         @Override
-        public void setRecipe(IRecipeLayoutBuilder b, ICraftingGridHelper grid, IFocusGroup focus) {
+        public void setRecipe(
+                net.minecraft.world.item.crafting.RecipeHolder<CrownDisplay> holder,
+                IRecipeLayoutBuilder b,
+                ICraftingGridHelper grid,
+                IFocusGroup focus) {
+            CrownDisplay recipe = holder.value();
             var inputs =
                     new ArrayList<>(
                             recipe.getIngredients().stream()
@@ -165,8 +170,9 @@ public final class FloralJeiPlugin implements IModPlugin {
         }
 
         @Override
-        public ResourceLocation getRegistryName() {
-            return recipe.getId();
+        public java.util.Optional<ResourceLocation> getRegistryName(
+                net.minecraft.world.item.crafting.RecipeHolder<CrownDisplay> holder) {
+            return java.util.Optional.of(holder.id());
         }
 
         @Override

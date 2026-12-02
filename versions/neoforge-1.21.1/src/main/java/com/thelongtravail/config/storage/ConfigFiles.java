@@ -16,6 +16,19 @@ import java.nio.file.Path;
 public final class ConfigFiles {
     private static final String DIRECTORY = "the_long_travail";
 
+    private static final java.util.Map<String, ManagedConfig> FILES = new java.util.TreeMap<>();
+
+    public static java.util.Map<String, ManagedConfig> registered() {
+        return java.util.Collections.unmodifiableMap(FILES);
+    }
+
+    private static ManagedConfig manage(ModConfigSpec spec, String file, Path directory)
+            throws IOException {
+        var config = new ManagedConfig(spec, file, directory);
+        FILES.put(file, config);
+        return config;
+    }
+
     public static void register(net.neoforged.fml.ModContainer container) {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 (net.neoforged.neoforge.event.server.ServerStartingEvent event) ->
@@ -25,13 +38,21 @@ public final class ConfigFiles {
             ConfigUpgrade.witnessRewards(configDirectory.resolve(DIRECTORY).resolve("aspects"));
             writeGuides(configDirectory.resolve(DIRECTORY));
             for (var entry : TravailConfig.SPECS.entrySet()) {
-                container.registerConfig(net.neoforged.fml.config.ModConfig.Type.COMMON,
-                        new ManagedConfig(entry.getValue(), entry.getKey(), configDirectory.resolve(DIRECTORY)),
+                container.registerConfig(
+                        net.neoforged.fml.config.ModConfig.Type.COMMON,
+                        manage(
+                                entry.getValue(),
+                                entry.getKey(),
+                                configDirectory.resolve(DIRECTORY)),
                         DIRECTORY + "/" + entry.getKey());
             }
             if (net.neoforged.fml.loading.FMLEnvironment.dist.isClient()) {
-                container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT,
-                        new ManagedConfig(TravailClientConfig.SPEC, "client.toml", configDirectory.resolve(DIRECTORY)),
+                container.registerConfig(
+                        net.neoforged.fml.config.ModConfig.Type.CLIENT,
+                        manage(
+                                TravailClientConfig.SPEC,
+                                "client.toml",
+                                configDirectory.resolve(DIRECTORY)),
                         DIRECTORY + "/client.toml");
             }
         } catch (IOException | RuntimeException failure) {

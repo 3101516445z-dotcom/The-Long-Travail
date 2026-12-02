@@ -16,7 +16,9 @@ final class ExplorationPresetEntries {
             String kind,
             boolean present,
             Predicate<String> exists) {
-        if (!present || preset.isEmpty() || Boolean.TRUE.equals(config.get(marker))) return false;
+        if (!present
+                || Boolean.TRUE.equals(config.get(marker))
+                || preset.stream().noneMatch(exists)) return false;
         List<String> entries = new ArrayList<>(config.<List<String>>get(pool));
         var configured = new HashSet<String>();
         for (String entry : entries) configured.add(entry.split("\\|", -1)[0].trim());

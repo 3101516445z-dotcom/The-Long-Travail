@@ -7,7 +7,7 @@ import com.thelongtravail.equipment.TravailCurios;
 import com.thelongtravail.registry.ModRegistry;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.items.ItemHandlerHelper;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 import top.theillusivec4.curios.api.CuriosApi;
 
@@ -91,7 +91,7 @@ public final class MaidSeaBottleSlots {
                                                             var modifiers =
                                                                     CuriosApi.getAttributeModifiers(
                                                                             context,
-                                                                            CuriosApi.getSlotUuid(
+                                                                            CuriosApi.getSlotId(
                                                                                     context),
                                                                             moving);
                                                             var slotModifiers =
@@ -107,7 +107,7 @@ public final class MaidSeaBottleSlots {
                                                                                     create();
                                                             for (var modifier :
                                                                     modifiers.entries()) {
-                                                                if (modifier.getKey()
+                                                                if (modifier.getKey().value()
                                                                         instanceof
                                                                         top.theillusivec4.curios.api
                                                                                                 .SlotAttribute

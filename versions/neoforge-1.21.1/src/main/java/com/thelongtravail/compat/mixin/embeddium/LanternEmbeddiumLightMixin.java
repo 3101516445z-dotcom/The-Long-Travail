@@ -2,8 +2,8 @@ package com.thelongtravail.compat.mixin.embeddium;
 
 import com.thelongtravail.client.lighting.LanternLightingClient;
 
-import me.jellysquid.mods.sodium.client.model.light.data.QuadLightData;
-import me.jellysquid.mods.sodium.client.model.quad.ModelQuadView;
+import org.embeddedt.embeddium.impl.model.light.data.QuadLightData;
+import org.embeddedt.embeddium.impl.model.quad.ModelQuadView;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,8 +17,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Pseudo
 @Mixin(
         targets = {
-            "me.jellysquid.mods.sodium.client.model.light.smooth.SmoothLightPipeline",
-            "me.jellysquid.mods.sodium.client.model.light.flat.FlatLightPipeline"
+            "org.embeddedt.embeddium.impl.model.light.smooth.SmoothLightPipeline",
+            "org.embeddedt.embeddium.impl.model.light.flat.FlatLightPipeline"
         },
         remap = false)
 public abstract class LanternEmbeddiumLightMixin {

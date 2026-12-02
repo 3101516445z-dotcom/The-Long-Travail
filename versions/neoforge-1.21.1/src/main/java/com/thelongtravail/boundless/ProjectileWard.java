@@ -38,8 +38,7 @@ public final class ProjectileWard {
         var diary = TravailCurios.stack(wearer);
         if (!diary.isEmpty()
                 && LongTravailData.hasWitness(diary, TravailAspect.BOUNDLESS)
-                && intercept(wearer, event.getProjectile()))
-            event.setCanceled(true);
+                && intercept(wearer, event.getProjectile())) event.setCanceled(true);
     }
 
     private static boolean intercept(ServerPlayer wearer, Projectile shot) {
@@ -55,7 +54,8 @@ public final class ProjectileWard {
         if (id != null) {
             if (wearer.getUUID().equals(id)) return true;
             ServerPlayer other = wearer.server.getPlayerList().getPlayer(id);
-            return (other != null && wearer.isAlliedTo(other));
+            return (other != null && wearer.isAlliedTo(other))
+                    || com.thelongtravail.compat.ftbteams.FtbTeamsCompat.projectileAlly(wearer, id);
         }
         return false;
     }
@@ -64,7 +64,9 @@ public final class ProjectileWard {
         for (int depth = 0; entity != null && depth < 16; depth++) {
             if (entity instanceof Player player)
                 return player == wearer
-                        || wearer.isAlliedTo(player);
+                        || wearer.isAlliedTo(player)
+                        || com.thelongtravail.compat.ftbteams.FtbTeamsCompat.projectileAlly(
+                                wearer, player.getUUID());
             if (entity instanceof Projectile shot) {
                 entity = shot.getOwner();
                 if (entity == null)
@@ -73,6 +75,8 @@ public final class ProjectileWard {
             } else if (entity instanceof OwnableEntity pet) {
                 entity = pet.getOwner();
                 if (entity == null) return friendlyId(wearer, pet.getOwnerUUID());
+            } else if (net.neoforged.fml.ModList.get().isLoaded("irons_spellbooks")) {
+                entity = com.thelongtravail.compat.ironsspellbooks.SummonOwner.get(entity);
             } else {
                 return false;
             }

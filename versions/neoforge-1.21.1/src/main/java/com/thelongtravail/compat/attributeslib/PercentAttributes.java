@@ -4,11 +4,11 @@ import com.thelongtravail.TheLongTravail;
 
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 
 public final class PercentAttributes {
     public static Attribute create(String name, double maximum) {
-        if (ModList.get().isLoaded("attributeslib")) {
+        if (ModList.get().isLoaded("apothic_attributes")) {
             try {
                 return com.thelongtravail.compat.DirectCalls.call(
                         () -> Direct.create(name, maximum));
@@ -24,7 +24,7 @@ public final class PercentAttributes {
 
     private static final class Direct {
         static Attribute create(String name, double maximum) {
-            return new dev.shadowsoffire.attributeslib.impl.PercentBasedAttribute(
+            return new net.neoforged.neoforge.common.PercentageAttribute(
                             "attribute.name." + TheLongTravail.MODID + "." + name, 0D, 0D, maximum)
                     .setSyncable(true);
         }

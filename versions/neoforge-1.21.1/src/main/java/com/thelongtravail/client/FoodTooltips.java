@@ -25,9 +25,13 @@ public final class FoodTooltips {
         if (com.thelongtravail.registry.ModRegistry.MOON_TOAD_PASTRY.isBound()
                 && stack.is(com.thelongtravail.registry.ModRegistry.MOON_TOAD_PASTRY.get()))
             lines.add(ThemeTooltips.text("moon_toad_pastry.obtain"));
+        if (com.thelongtravail.compat.farmersdelight.FarmersDelightTooltips.append(stack, lines))
+            return lines;
         var mc = Minecraft.getInstance();
-        var effects = stack.getFoodProperties(mc.player).effects().stream()
-                .map(FoodProperties.PossibleEffect::effect).toList();
+        var effects =
+                stack.getFoodProperties(mc.player).effects().stream()
+                        .map(FoodProperties.PossibleEffect::effect)
+                        .toList();
         float tickRate = mc.level == null ? 20F : mc.level.tickRateManager().tickrate();
         PotionContents.addPotionTooltip(effects, lines::add, 1F, tickRate);
         return lines;
@@ -60,12 +64,18 @@ public final class FoodTooltips {
     private static final class FoodIcons
             implements net.minecraft.world.inventory.tooltip.TooltipComponent,
                     net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent {
-        private static final ResourceLocation EMPTY = ResourceLocation.withDefaultNamespace("hud/food_empty");
-        private static final ResourceLocation EMPTY_HUNGER = ResourceLocation.withDefaultNamespace("hud/food_empty_hunger");
-        private static final ResourceLocation HALF = ResourceLocation.withDefaultNamespace("hud/food_half");
-        private static final ResourceLocation HALF_HUNGER = ResourceLocation.withDefaultNamespace("hud/food_half_hunger");
-        private static final ResourceLocation FULL = ResourceLocation.withDefaultNamespace("hud/food_full");
-        private static final ResourceLocation FULL_HUNGER = ResourceLocation.withDefaultNamespace("hud/food_full_hunger");
+        private static final ResourceLocation EMPTY =
+                ResourceLocation.withDefaultNamespace("hud/food_empty");
+        private static final ResourceLocation EMPTY_HUNGER =
+                ResourceLocation.withDefaultNamespace("hud/food_empty_hunger");
+        private static final ResourceLocation HALF =
+                ResourceLocation.withDefaultNamespace("hud/food_half");
+        private static final ResourceLocation HALF_HUNGER =
+                ResourceLocation.withDefaultNamespace("hud/food_half_hunger");
+        private static final ResourceLocation FULL =
+                ResourceLocation.withDefaultNamespace("hud/food_full");
+        private static final ResourceLocation FULL_HUNGER =
+                ResourceLocation.withDefaultNamespace("hud/food_full_hunger");
         private static final ResourceLocation SATURATION =
                 ResourceLocation.fromNamespaceAndPath(
                         "the_long_travail", "textures/gui/food-saturation.png");

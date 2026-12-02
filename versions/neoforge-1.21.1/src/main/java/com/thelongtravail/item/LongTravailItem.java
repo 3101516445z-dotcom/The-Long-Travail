@@ -44,7 +44,6 @@ public class LongTravailItem extends Item implements ICurioItem {
         return false;
     }
 
-
     @Override
     public boolean canUnequip(SlotContext slotContext, ItemStack stack) {
         return DiaryEquipmentRules.canUnequip(slotContext.entity(), stack);
@@ -109,7 +108,7 @@ public class LongTravailItem extends Item implements ICurioItem {
 
     @Override
     public boolean isFoil(ItemStack stack) {
-        return false;
+        return com.thelongtravail.compat.quark.DiaryRunes.foil(stack);
     }
 
     @Override
@@ -126,7 +125,6 @@ public class LongTravailItem extends Item implements ICurioItem {
     public List<Component> getAttributesTooltip(List<Component> tooltip, ItemStack stack) {
         return List.of();
     }
-
 
     @Override
     public void appendHoverText(

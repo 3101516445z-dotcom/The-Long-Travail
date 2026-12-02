@@ -23,32 +23,32 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraftforge.common.ForgeMod;
+import net.neoforged.neoforge.common.NeoForgeMod;
 
-import java.util.UUID;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Holder;
 
 // 按固定顺序维护每个女仆的属性、治疗与冷却。
 final class MaidPeriodicEffects {
     private static final String ID = MaidAccess.IDENTITY_KEY;
-    private static final UUID HEALTH = UUID.fromString("193ab8d0-46cc-4179-bb32-f0317ed65401"),
-            ATTACK = UUID.fromString("193ab8d0-46cc-4179-bb32-f0317ed65402"),
-            SWIM = UUID.fromString("193ab8d0-46cc-4179-bb32-f0317ed65403"),
-            SPEED = UUID.fromString("193ab8d0-46cc-4179-bb32-f0317ed65404"),
-            EKI_SPEED = UUID.fromString("193ab8d0-46cc-4179-bb32-f0317ed65405");
+    private static final ResourceLocation
+            HEALTH = ResourceLocation.fromNamespaceAndPath("the_long_travail", "maid_health"),
+            ATTACK = ResourceLocation.fromNamespaceAndPath("the_long_travail", "maid_attack"),
+            SWIM = ResourceLocation.fromNamespaceAndPath("the_long_travail", "maid_swim"),
+            SPEED = ResourceLocation.fromNamespaceAndPath("the_long_travail", "maid_speed"),
+            EKI_SPEED = ResourceLocation.fromNamespaceAndPath("the_long_travail", "maid_eki_speed");
 
-    private static void attribute(EntityMaid m, Attribute attribute, UUID id, double value) {
+    private static void attribute(
+            EntityMaid m, Holder<Attribute> attribute, ResourceLocation id, double value) {
         var instance = m.getAttribute(attribute);
         if (instance == null) return;
         var old = instance.getModifier(id);
-        if (old != null && Double.compare(old.getAmount(), value) == 0) return;
+        if (old != null && Double.compare(old.amount(), value) == 0) return;
         if (old != null) instance.removeModifier(id);
         if (value > 0)
             instance.addTransientModifier(
                     new AttributeModifier(
-                            id,
-                            "Travail maid bauble",
-                            value,
-                            AttributeModifier.Operation.MULTIPLY_TOTAL));
+                            id, value, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         if (attribute == Attributes.MAX_HEALTH && old != null)
             com.thelongtravail.compat.maidspell.MaidSpellHealth.clampAfterModifierRemoval(m);
     }
@@ -66,17 +66,15 @@ final class MaidPeriodicEffects {
         attribute(m, Attributes.MAX_HEALTH, HEALTH, FloralCombat.value(crown, Flower.PEONY));
         attribute(
                 m, Attributes.ATTACK_SPEED, ATTACK, FloralCombat.value(crown, Flower.ORANGE_TULIP));
-        attribute(
-                m, ForgeMod.SWIM_SPEED.get(), SWIM, FloralCombat.value(crown, Flower.BLUE_ORCHID));
-        GroundSpeed.update(m, SPEED, FloralCombat.crownMovementBonus(m, crown), "Spring corner");
-        GroundSpeed.update(
-                m, EKI_SPEED, eki(m) == Phase.MALICE ? RainConfig.SPEED.get() : 0, "Eki");
+        attribute(m, NeoForgeMod.SWIM_SPEED, SWIM, FloralCombat.value(crown, Flower.BLUE_ORCHID));
+        GroundSpeed.update(m, SPEED, FloralCombat.crownMovementBonus(m, crown));
+        GroundSpeed.update(m, EKI_SPEED, eki(m) == Phase.MALICE ? RainConfig.SPEED.get() : 0);
         if (!has(m, ModRegistry.SWORD_AND_LANTERN)) MaidLanternCombat.forget(m);
         else
             for (var effect :
-                    new MobEffect[] {
-                        MobEffects.BLINDNESS, MobEffects.DARKNESS, MobEffects.CONFUSION
-                    }) if (m.hasEffect(effect)) m.removeEffect(effect);
+                    java.util.List.of(
+                            MobEffects.BLINDNESS, MobEffects.DARKNESS, MobEffects.CONFUSION))
+                if (m.hasEffect(effect)) m.removeEffect(effect);
         com.thelongtravail.underworld.Kagotsurube.refresh(m);
         if (TimeStopManager.frozen(m)) return;
         com.thelongtravail.farreach.SunChaser.maintain(m);

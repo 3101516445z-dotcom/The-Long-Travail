@@ -7,7 +7,6 @@ import com.thelongtravail.compat.apprenticecodex.ApprenticeCodexRewardDefaults;
 import com.thelongtravail.compat.aquamirae.AquamiraeStructureDefaults;
 import com.thelongtravail.compat.arsnouveau.ArsNouveauEffectDefaults;
 import com.thelongtravail.compat.arsnouveau.ArsNouveauStructureDefaults;
-import com.thelongtravail.compat.attributeslib.AttributesLibEffectDefaults;
 import com.thelongtravail.compat.cataclysm.CataclysmEffectDefaults;
 import com.thelongtravail.compat.cataclysm.CataclysmStructureDefaults;
 import com.thelongtravail.compat.celestialcore.CelestialCoreRewardDefaults;
@@ -33,7 +32,6 @@ import com.thelongtravail.compat.ironsspellsdelight.IronsSpellsDelightEffectDefa
 import com.thelongtravail.compat.l2complements.L2ComplementsGoldenAgeDefaults;
 import com.thelongtravail.compat.l2complements.L2ComplementsRewardDefaults;
 import com.thelongtravail.compat.legendarymonsters.LegendaryMonstersStructureDefaults;
-import com.thelongtravail.compat.maidspell.MaidSpellStructureDefaults;
 import com.thelongtravail.compat.morepotioneffects.MorePotionEffectsDefaults;
 import com.thelongtravail.compat.mowziesmobs.MowziesMobsStructureDefaults;
 import com.thelongtravail.compat.terralith.TerralithBiomeDefaults;
@@ -147,11 +145,6 @@ public final class CompatPresets {
                         "presets.exploration.ironsSpellbooksStructuresAdded",
                         IronsSpellbooksStructureDefaults::structures),
                 factory.create(
-                        "touhou_little_maid_spell",
-                        "Touhou Little Maid: Spell",
-                        "presets.exploration.maidSpellStructuresAdded",
-                        MaidSpellStructureDefaults::structures),
-                factory.create(
                         "ars_nouveau",
                         "Ars Nouveau",
                         "presets.exploration.arsNouveauStructuresAdded",
@@ -226,11 +219,6 @@ public final class CompatPresets {
                         AlexsMobsEffectDefaults.farReach(),
                         AlexsMobsEffectDefaults.deepValley()),
                 factory.create(
-                        "attributeslib",
-                        "AttributesLib",
-                        AttributesLibEffectDefaults.farReach(),
-                        AttributesLibEffectDefaults.deepValley()),
-                factory.create(
                         "ars_nouveau",
                         "Ars Nouveau",
                         ArsNouveauEffectDefaults.farReach(),
@@ -288,6 +276,11 @@ public final class CompatPresets {
                         "Enigmatic Legacy",
                         food,
                         EnigmaticLegacyGoldenAgeDefaults.foodBlacklist()),
+                factory.create(
+                        "enigmaticlegacyplus",
+                        "Enigmatic Legacy Plus",
+                        food,
+                        List.of("enigmaticlegacyplus:astral_fruit")),
                 factory.create(
                         "enigmaticdelicacy",
                         "Enigmatic Delicacy",

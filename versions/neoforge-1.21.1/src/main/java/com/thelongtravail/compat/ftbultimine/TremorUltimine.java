@@ -10,7 +10,7 @@ import net.minecraft.core.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 
 import java.util.*;
 
@@ -97,7 +97,8 @@ public final class TremorUltimine {
         }
 
         static void click(Player player, InteractionHand hand, BlockPos pos, Direction face) {
-            dev.ftb.mods.ftbultimine.FTBUltimine.instance.blockRightClick(player, hand, pos, face);
+            dev.ftb.mods.ftbultimine.FTBUltimine.getInstance()
+                    .blockRightClick(player, hand, pos, face);
         }
 
         static Object positions(Object data) {

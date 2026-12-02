@@ -17,7 +17,7 @@ public final class FloralRecipeDisplays {
             List<ItemStack> materials,
             List<ItemStack> outputs) {}
 
-    public record Snapshot(CrownDisplay crown, List<ChangeDisplay> changes) {}
+    public record Snapshot(RecipeHolder<CraftingRecipe> crown, List<ChangeDisplay> changes) {}
 
     private static ResourceLocation id(String path) {
         return ResourceLocation.fromNamespaceAndPath("the_long_travail", path);
@@ -82,20 +82,21 @@ public final class FloralRecipeDisplays {
         List<ChangeDisplay> changes = new ArrayList<>();
         for (var d : List.of(select, add, wash)) if (!d.inputs.isEmpty()) changes.add(d);
         return new Snapshot(
-                enabled.isEmpty() ? null : new CrownDisplay(enabled, mask), List.copyOf(changes));
+                enabled.isEmpty()
+                        ? null
+                        : new RecipeHolder<>(
+                                id("jei/spring_corner/" + mask), new CrownDisplay(enabled)),
+                List.copyOf(changes));
     }
 
     public static final class CrownDisplay extends ShapedRecipe {
         public final List<Flower> flowers;
 
-        CrownDisplay(List<Flower> flowers, int mask) {
+        CrownDisplay(List<Flower> flowers) {
             super(
-                    id("jei/spring_corner/" + mask),
                     "",
                     CraftingBookCategory.EQUIPMENT,
-                    3,
-                    3,
-                    ingredients(flowers),
+                    new ShapedRecipePattern(3, 3, ingredients(flowers), Optional.empty()),
                     stack(flowers.get(0)));
             this.flowers = List.copyOf(flowers);
         }

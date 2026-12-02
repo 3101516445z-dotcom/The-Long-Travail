@@ -11,8 +11,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.fml.ModList;
-import net.minecraftforge.fml.event.config.ModConfigEvent;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.fml.event.config.ModConfigEvent;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -61,8 +60,8 @@ public final class GoldenAgeCompatDefaults {
     }
 
     public static void loaded(ModConfigEvent.Loading event) {
-        if (event.getConfig() instanceof ManagedConfig config
-                && config.getSpec() == TravailConfig.SPECS.get("aspects/far_reach.toml"))
+        if (event.getConfig().getSpec() instanceof ManagedConfig config
+                && config.definition() == TravailConfig.SPECS.get("aspects/far_reach.toml"))
             loaded = config;
     }
 
@@ -73,10 +72,16 @@ public final class GoldenAgeCompatDefaults {
                         apply(
                                 config,
                                 ModList.get()::isLoaded,
-                                id -> BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(id)),
                                 id ->
-                                        ForgeRegistries.ENCHANTMENTS.containsKey(
-                                                ResourceLocation.parse(id))));
+                                        BuiltInRegistries.ITEM.containsKey(
+                                                ResourceLocation.parse(id)),
+                                id ->
+                                        event.getServer()
+                                                .registryAccess()
+                                                .registryOrThrow(
+                                                        net.minecraft.core.registries.Registries
+                                                                .ENCHANTMENT)
+                                                .containsKey(ResourceLocation.parse(id))));
     }
 
     public static boolean apply(
@@ -106,7 +111,9 @@ public final class GoldenAgeCompatDefaults {
             boolean present,
             Predicate<String> exists) {
         String marker = pool.marker(mod);
-        if (!present || preset.isEmpty() || Boolean.TRUE.equals(config.get(marker))) return false;
+        if (!present
+                || Boolean.TRUE.equals(config.get(marker))
+                || preset.stream().noneMatch(exists)) return false;
         List<String> entries = new ArrayList<>(config.<List<String>>get(pool.path()));
         var configured = new HashSet<>(entries);
         for (String id : preset) if (exists.test(id) && configured.add(id)) entries.add(id);

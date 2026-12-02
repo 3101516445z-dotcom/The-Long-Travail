@@ -10,7 +10,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.world.entity.LivingEntity;
 import com.thelongtravail.integration.MaidIntegration;
 import com.thelongtravail.runtime.effects.HealthLoss;
-import net.minecraftforge.fml.ModList;
+import net.neoforged.fml.ModList;
 
 public final class MaidSpellHealth {
     private MaidSpellHealth() {}

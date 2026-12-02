@@ -12,8 +12,8 @@ public final class MaidAccessoryLedger extends SavedData {
         return server.overworld()
                 .getDataStorage()
                 .computeIfAbsent(
-                        MaidAccessoryLedger::load,
-                        MaidAccessoryLedger::new,
+                        new SavedData.Factory<>(
+                                MaidAccessoryLedger::new, (tag, registries) -> load(tag)),
                         "travail_maid_accessories");
     }
 
@@ -49,7 +49,7 @@ public final class MaidAccessoryLedger extends SavedData {
     }
 
     @Override
-    public CompoundTag save(CompoundTag root) {
+    public CompoundTag save(CompoundTag root, net.minecraft.core.HolderLookup.Provider registries) {
         ListTag list = new ListTag();
         entries.forEach(
                 (id, state) -> {

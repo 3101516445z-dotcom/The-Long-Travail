@@ -39,9 +39,9 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
-import net.minecraftforge.event.entity.living.MobEffectEvent;
-import net.minecraftforge.eventbus.api.Event;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.bus.api.Event;
 
 import java.util.HashSet;
 
@@ -70,7 +70,7 @@ public final class MaidCombatFeedback {
                         && ModeEffectRules.ICARUS_FIRE.applies(victim)
                         && !victim.fireImmune()
                         && FarReachItemsConfig.IGNITE_SECONDS.get() > 0)
-                    victim.setSecondsOnFire(FarReachItemsConfig.IGNITE_SECONDS.get());
+                    victim.igniteForSeconds(FarReachItemsConfig.IGNITE_SECONDS.get());
                 azrael(cause, victim);
             }
         }
@@ -177,7 +177,11 @@ public final class MaidCombatFeedback {
         }
     }
 
-    private static void apply(EntityMaid m, LivingEntity victim, Flower flower, MobEffect effect) {
+    private static void apply(
+            EntityMaid m,
+            LivingEntity victim,
+            Flower flower,
+            net.minecraft.core.Holder<MobEffect> effect) {
         if (!ModeEffectRules.FLOWER_EFFECTS.applies(victim) || !FlowerData.active(crown(m), flower))
             return;
         long now = m.level().getGameTime();
@@ -222,7 +226,8 @@ public final class MaidCombatFeedback {
             var effect = e.getEffectInstance().getEffect();
             if (effect == MobEffects.DARKNESS
                     || effect == MobEffects.BLINDNESS
-                    || effect == MobEffects.CONFUSION) e.setResult(Event.Result.DENY);
+                    || effect == MobEffects.CONFUSION)
+                e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         }
     }
 

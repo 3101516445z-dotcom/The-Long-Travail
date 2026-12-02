@@ -11,8 +11,10 @@ import net.minecraft.world.item.ItemStack;
 public final class MaidAccess {
     public static ItemStack equipped(
             EntityMaid maid,
-            net.minecraftforge.registries.RegistryObject<net.minecraft.world.item.Item> item) {
-        return item.isPresent() ? equipped(maid, item.get()) : ItemStack.EMPTY;
+            net.neoforged.neoforge.registries.DeferredHolder<
+                            net.minecraft.world.item.Item, net.minecraft.world.item.Item>
+                    item) {
+        return item.isBound() ? equipped(maid, item.get()) : ItemStack.EMPTY;
     }
 
     static final String IDENTITY_KEY = "TravailMaidIdentity";

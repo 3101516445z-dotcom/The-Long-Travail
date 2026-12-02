@@ -12,7 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(targets = "mezz.jei.gui.events.GuiEventHandler", remap = false)
 public abstract class JeiReadingOverlayMixin {
     @Inject(
-            method = {"onDrawBackgroundPost", "onDrawForeground", "onDrawScreenPost"},
+            method = {"drawForScreenBackground", "drawForScreenForeground"},
             at = @At("HEAD"),
             cancellable = true,
             remap = false,

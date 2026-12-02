@@ -61,7 +61,7 @@ public final class FlowerDescriptions {
                             key,
                             percent(v),
                             percent(FlourishingItemsConfig.shown(root + "saturationBonus")));
-            case RED_TULIP, WHITE_TULIP ->
+            case YUE_LINGLAN, RED_TULIP, WHITE_TULIP ->
                     FloralText.text(
                             key,
                             percent(FlourishingItemsConfig.shown(root + "healthThreshold")),
