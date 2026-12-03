@@ -23,6 +23,8 @@ record FarReachDefinition(
         ModConfigSpec.ConfigValue<List<? extends String>> farWitnessLevelBlacklist,
         ModConfigSpec.IntValue farWitnessFallbackMaxLevel,
         ModConfigSpec.DoubleValue farWitnessIntervalSeconds,
+        ModConfigSpec.DoubleValue witnessAbsorptionRatio,
+        ModConfigSpec.DoubleValue witnessAbsorptionCap,
         ModConfigSpec.IntValue farWitnessActionCount,
         ModConfigSpec.ConfigValue<List<? extends String>> farReachPositiveEffects) {
     static FarReachDefinition define(
@@ -118,6 +120,24 @@ record FarReachDefinition(
                         "Interval between cleanses, in seconds; 0"
                                 + " triggers every game tick. Short intervals combined with many"
                                 + " attempts per cycle may increase processing load.");
+        ModConfigSpec.DoubleValue witnessAbsorptionRatio =
+                decimal(
+                        builder,
+                        "travail.witness.absorptionRatio",
+                        0.5D,
+                        0.0D,
+                        Float.MAX_VALUE,
+                        "因伤害损失生命值时转化为伤害吸收的比例；0.5表示50%。",
+                        "Fraction of health lost to damage granted as absorption; 0.5 means 50%.");
+        ModConfigSpec.DoubleValue witnessAbsorptionCap =
+                decimal(
+                        builder,
+                        "travail.witness.absorptionCap",
+                        40.0D,
+                        0.0D,
+                        Float.MAX_VALUE,
+                        "穷遐之见证提供的伤害吸收累计上限，单位：点。",
+                        "Maximum accumulated absorption granted by Far Reach Witness.");
         ModConfigSpec.IntValue farWitnessActionCount =
                 integer(
                         builder,
@@ -161,6 +181,8 @@ record FarReachDefinition(
                 farWitnessLevelBlacklist,
                 farWitnessFallbackMaxLevel,
                 farWitnessIntervalSeconds,
+                witnessAbsorptionRatio,
+                witnessAbsorptionCap,
                 farWitnessActionCount,
                 farReachPositiveEffects);
     }

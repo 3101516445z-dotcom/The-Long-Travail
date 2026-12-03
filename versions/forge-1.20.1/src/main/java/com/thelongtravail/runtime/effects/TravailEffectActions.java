@@ -35,7 +35,8 @@ public final class TravailEffectActions {
     private static final String ATTACK_CLEANSE_COOLDOWN = "AttackCleanseCooldown";
     private static final ThreadLocal<java.util.Set<java.util.UUID>> ATTACK_CLEANSE_ACTIVE =
             new ThreadLocal<>();
-    private static final String VALLEY_WITNESS_COOLDOWN = "ValleyWitnessCooldown";
+    private static final String VALLEY_SWIFTNESS_COOLDOWN = "ValleySwiftnessCooldown";
+    private static final String VALLEY_RANDOM_EFFECT_COOLDOWN = "ValleyRandomEffectCooldown";
 
     public static void processBeingAttacked(ServerPlayer player) {
         ItemStack travail = TravailCurios.stack(player);
@@ -73,27 +74,37 @@ public final class TravailEffectActions {
             }
         } else {
             long now = player.level().getGameTime();
-            if (LongTravailData.isCooldownActive(travail, VALLEY_WITNESS_COOLDOWN, now)) return;
-            LongTravailData.startCooldown(
-                    travail,
-                    VALLEY_WITNESS_COOLDOWN,
-                    now,
-                    secondsToTicks(TravailConfig.VALLEY_WITNESS_ATTACK_COOLDOWN_SECONDS.get()));
-            if (AutomaticEffectBudget.acquire(player))
+            if (startValleyCooldown(
+                            travail,
+                            VALLEY_SWIFTNESS_COOLDOWN,
+                            now,
+                            TravailConfig.VALLEY_SWIFTNESS_COOLDOWN_SECONDS.get())
+                    && AutomaticEffectBudget.acquire(player))
                 EffectChanges.add(
                         player,
                         new MobEffectInstance(
                                 MobEffects.MOVEMENT_SPEED,
-                                secondsToTicks(
-                                        TravailConfig.VALLEY_SWIFTNESS_DURATION_SECONDS.get()),
+                                secondsToTicks(TravailConfig.VALLEY_SWIFTNESS_DURATION_SECONDS.get()),
                                 TravailConfig.VALLEY_SWIFTNESS_LEVEL.get() - 1));
-            for (int i = 0; i < TravailConfig.VALLEY_RANDOM_EFFECT_COUNT.get(); i++) {
-                grantRandomBeneficial(
-                        player,
-                        RuntimePools.current().valley(),
-                        secondsToTicks(TravailConfig.VALLEY_RANDOM_EFFECT_DURATION_SECONDS.get()));
+            if (startValleyCooldown(
+                    travail,
+                    VALLEY_RANDOM_EFFECT_COOLDOWN,
+                    now,
+                    TravailConfig.VALLEY_RANDOM_EFFECT_COOLDOWN_SECONDS.get())) {
+                for (int i = 0; i < TravailConfig.VALLEY_RANDOM_EFFECT_COUNT.get(); i++) {
+                    grantRandomBeneficial(
+                            player,
+                            RuntimePools.current().valley(),
+                            secondsToTicks(TravailConfig.VALLEY_RANDOM_EFFECT_DURATION_SECONDS.get()));
+                }
             }
         }
+    }
+
+    private static boolean startValleyCooldown(ItemStack travail, String key, long now, double seconds) {
+        if (LongTravailData.isCooldownActive(travail, key, now)) return false;
+        if (seconds > 0) LongTravailData.startCooldown(travail, key, now, secondsToTicks(seconds));
+        return true;
     }
 
     static void processAttackCleanse(ServerPlayer player, ItemStack travail, RandomSource random) {

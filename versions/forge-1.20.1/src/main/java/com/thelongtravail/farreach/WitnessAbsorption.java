@@ -1,6 +1,7 @@
 package com.thelongtravail.farreach;
 
 import com.thelongtravail.TravailAspect;
+import com.thelongtravail.config.TravailConfig;
 import com.thelongtravail.equipment.TravailCurios;
 import com.thelongtravail.journey.LongTravailData;
 
@@ -14,7 +15,6 @@ public final class WitnessAbsorption {
     }
 
     private static final String KEY = "LongTravailFarReachAbsorption";
-    private static final float CAP = 40F;
 
     public static void grant(ServerPlayer player, double healthLost) {
         var diary = TravailCurios.stack(player);
@@ -23,9 +23,11 @@ public final class WitnessAbsorption {
                 || !LongTravailData.hasWitness(diary, TravailAspect.FAR_REACH)) return;
         float total = player.getAbsorptionAmount();
         float owned = Math.min(total, player.getPersistentData().getFloat(KEY));
-        float add = (float) Math.min(CAP - owned, Math.ceil(healthLost / 2));
+        double ratio = TravailConfig.FAR_WITNESS_ABSORPTION_RATIO.get();
+        double cap = TravailConfig.FAR_WITNESS_ABSORPTION_CAP.get();
+        float add = (float) Math.min(cap - owned, Math.ceil(healthLost * ratio));
         if (add <= 0) return;
-        player.setAbsorptionAmount(total + add);
+        player.setAbsorptionAmount((float) Math.min(Float.MAX_VALUE, (double) total + add));
         save(player, owned + Math.min(add, Math.max(0, player.getAbsorptionAmount() - total)));
     }
 

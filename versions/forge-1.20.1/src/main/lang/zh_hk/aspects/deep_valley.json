@@ -14,9 +14,9 @@
   "gui.the_long_travail.diary.prose.deep_valley.witness": "旅人沿谷徑向前，\n身在幽深之處向上望去，\n看見霧氣、苔痕、蛛絲，\n共映出不可及的高天。\n\n迴響的囈語不知何時沉默，\n無人知曉的故事，\n在水窪輕輕暈開。\n有無垢之物，\n沿著溪流緩慢流淌。",
   "gui.the_long_travail.diary.prose.deep_valley.malice": "日輪在上，月影在下，\n谷底搖搖晃晃，\n像是誰遺落的搖籃。\n\n來吧，來吧，再往下一些。\n聲音會變得很近，\n名字也會變得一樣。\n\n此岸也好，彼世也罷，\n你也是這裡的人嗎？",
   "tooltip.the_long_travail.deep_valley.malice.title": "幽谷尚有惡意時：",
-  "tooltip.the_long_travail.deep_valley.malice.effect": "• 受擊時，有%1$s的機率獲得視覺剝奪，持續%2$s秒。視覺剝奪會使效果持有者的視野變暗、可視範圍縮小。\n\n• 造成傷害時，有%3$s的機率獲得僵硬，持續%4$s秒。僵硬會使效果持有者無法移動。",
+  "tooltip.the_long_travail.deep_valley.malice.effect": "**非禮勿視**\n• 受擊時，有%1$s的概率獲得視覺剝奪，持續%2$s秒；\n• 視覺剝奪會使效果持有者的視野變暗、可視范圍縮小。\n\n**生殺予奪**\n• 造成傷害時，有%3$s的概率獲得僵硬，持續%4$s秒；\n• 僵硬會使效果持有者無法移動。",
   "tooltip.the_long_travail.deep_valley.witness.title": "幽谷已然見證時：",
-  "tooltip.the_long_travail.deep_valley.witness.effect": "• 免疫黑暗與失明效果。\n\n• 造成傷害時，獲得迅捷%1$s，持續%2$s秒；獲得%3$s個隨機增益效果，持續%4$s秒。此項每%5$s秒最多觸發1次。",
+  "tooltip.the_long_travail.deep_valley.witness.effect": "**識無垢**\n• 免疫黑暗與失明效果。\n\n**除惡務盡**\n造成傷害時：\n• 獲得迅捷%1$s，持續%2$s秒，每%5$s秒最多觸發1次；\n• 獲得%3$s個隨機增益效果，持續%4$s秒，每%6$s秒最多觸發1次。",
   "message.the_long_travail.sword_lantern.light_on": "%s：已開啟照明功能",
   "message.the_long_travail.sword_lantern.light_off": "%s：已關閉照明功能",
   "command.the_long_travail.visual_deprivation.cleared": "已清除視覺剝奪。",
@@ -57,6 +57,6 @@
   "message.the_long_travail.last_affairs.dimension": "目標維度不可用",
   "message.the_long_travail.last_affairs.failed": "本次傳送未完成",
   "tooltip.the_long_travail.summary.phosphophyllite.1.health_loss": "§d佩戴苦旅且幽谷已然見證時：§r\n- §6可接受屬性§r提高，但§6受到的傷害§r會被放大\n- §a因傷害損失生命值§r時有概率§6恢復生命§r\n- 溢出治療量轉為§6傷害吸收§r",
-  "tooltip.the_long_travail.deep_valley.malice.effect.health_loss": "• 因傷害損失生命值時，有%1$s的機率獲得視覺剝奪，持續%2$s秒。視覺剝奪會使效果持有者的視野變暗、可視範圍縮小。\n\n• 造成傷害時，有%3$s的機率獲得僵硬，持續%4$s秒。僵硬會使效果持有者無法移動。",
+  "tooltip.the_long_travail.deep_valley.malice.effect.health_loss": "**非禮勿視**\n• 因傷害損失生命值時，有%1$s的概率獲得視覺剝奪，持續%2$s秒；\n• 視覺剝奪會使效果持有者的視野變暗、可視范圍縮小。\n\n**生殺予奪**\n• 造成傷害時，有%3$s的概率獲得僵硬，持續%4$s秒；\n• 僵硬會使效果持有者無法移動。",
   "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6手持右擊使用：§r\n- §a長按右擊§r，消耗§a1份§r並§6傳送§r至選定目的地\n- §a潛行右擊§r，在§a出生點§r與§a最近一次的死亡位置§r之間切換\n%s"
 }

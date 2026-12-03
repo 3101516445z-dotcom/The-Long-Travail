@@ -17,7 +17,9 @@ record FlourishingDefinition(
         ForgeConfigSpec.DoubleValue flourishingHealingReduction,
         ForgeConfigSpec.DoubleValue flourishingHealthThreshold,
         ForgeConfigSpec.DoubleValue flourishingDamageMultiplier,
-        ForgeConfigSpec.DoubleValue flourishingBonusPerBiome) {
+        ForgeConfigSpec.DoubleValue flourishingBonusPerBiome,
+        ForgeConfigSpec.DoubleValue exhaustionIncrease,
+        ForgeConfigSpec.DoubleValue foodRecoveryReduction) {
     static FlourishingDefinition define(
             ForgeConfigSpec.Builder builder,
             Map<TravailAspect, ForgeConfigSpec.ConfigValue<List<? extends String>>> biomePools,
@@ -71,6 +73,24 @@ record FlourishingDefinition(
                         1_000_000.0D,
                         "每发现一个群系增加的治疗量加成；0.05表示额外增加5%。",
                         "Healing bonus added per biome discovered; 0.05 means an additional 5%.");
+        var exhaustionIncrease =
+                decimal(
+                        builder,
+                        "travail.malice.exhaustionIncrease",
+                        1.0,
+                        0,
+                        3,
+                        "消耗度增加比例。",
+                        "Fractional increase in food exhaustion.");
+        var foodRecoveryReduction =
+                decimal(
+                        builder,
+                        "travail.malice.foodRecoveryReduction",
+                        0.5,
+                        0,
+                        1,
+                        "食物补给降低比例。",
+                        "Fractional reduction in food recovery.");
         defineRequirements(
                 builder,
                 biomePools,
@@ -91,6 +111,8 @@ record FlourishingDefinition(
                 flourishingHealingReduction,
                 flourishingHealthThreshold,
                 flourishingDamageMultiplier,
-                flourishingBonusPerBiome);
+                flourishingBonusPerBiome,
+                exhaustionIncrease,
+                foodRecoveryReduction);
     }
 }

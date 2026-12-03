@@ -439,15 +439,18 @@ public final class TravelDiaryScreen extends Screen {
     private List<PageLine> buildContent() {
         List<PageLine> lines = new ArrayList<>();
         if (!journeyPage) {
+            String effects = LongTravailItem.aspectEffect(selected, completed()).getString();
             if (selected == TravailAspect.FLOURISHING && completed()) {
-                append(lines, LongTravailItem.flourishingProgress(), INK);
-                lines.add(new PageLine(FormattedCharSequence.EMPTY, INK, LINE_HEIGHT / 2));
+                var progress = LongTravailItem.flourishingProgress();
+                String marker = "{flourishing_progress}";
+                if (effects.contains(marker)) {
+                    effects = effects.replace(marker, progress.getString());
+                } else {
+                    append(lines, progress, INK);
+                    lines.add(new PageLine(FormattedCharSequence.EMPTY, INK, LINE_HEIGHT / 2));
+                }
             }
-            for (FormattedCharSequence line :
-                    font.split(LongTravailItem.aspectEffect(selected, completed()), RIGHT_WIDTH))
-                lines.add(
-                        new PageLine(
-                                line, INK, font.width(line) == 0 ? LINE_HEIGHT / 2 : LINE_HEIGHT));
+            appendEffects(lines, effects);
         } else if (!com.thelongtravail.network.JourneySync.isRevealed(selected)) {
             append(
                     lines,
@@ -495,6 +498,40 @@ public final class TravelDiaryScreen extends Screen {
         }
     }
 
+    private void appendEffects(List<PageLine> lines, String effects) {
+        for (String paragraph : effects.split("\n", -1)) {
+            if (paragraph.isEmpty()) {
+                lines.add(new PageLine(FormattedCharSequence.EMPTY, INK, LINE_HEIGHT / 2));
+            } else if (paragraph.startsWith("•")) {
+                appendBullet(lines, paragraph);
+            } else {
+                boolean heading = paragraph.length() > 4 && paragraph.startsWith("**") && paragraph.endsWith("**");
+                var line = Component.literal(heading ? paragraph.substring(2, paragraph.length() - 2) : paragraph);
+                if (heading) line.withStyle(net.minecraft.ChatFormatting.BOLD);
+                append(lines, line, INK);
+            }
+        }
+    }
+
+    private void appendBullet(List<PageLine> lines, String paragraph) {
+        int textStart = 1;
+        while (textStart < paragraph.length() && Character.isSpaceChar(paragraph.charAt(textStart))) {
+            textStart++;
+        }
+        var prefix = Component.literal(paragraph.substring(0, textStart)).getVisualOrderText();
+        int indent = font.width(prefix);
+        var body = Component.literal(paragraph.substring(textStart));
+        boolean first = true;
+        for (var line : font.split(body, RIGHT_WIDTH - indent)) {
+            if (first) {
+                lines.add(new PageLine(FormattedCharSequence.composite(prefix, line), INK));
+                first = false;
+            } else {
+                lines.add(new PageLine(line, INK, LINE_HEIGHT, 1F, indent));
+            }
+        }
+    }
+
     private void append(List<PageLine> lines, Component component, int color) {
         for (FormattedCharSequence line : font.split(component, RIGHT_WIDTH))
             lines.add(new PageLine(line, color));
@@ -522,7 +559,7 @@ public final class TravelDiaryScreen extends Screen {
         for (int index = scroll; index < lines.size() && y < BODY_BOTTOM; index++) {
             PageLine line = lines.get(index);
             graphics.pose().pushPose();
-            graphics.pose().translate(RIGHT_X, y, 0);
+            graphics.pose().translate(RIGHT_X + line.indent(), y, 0);
             graphics.pose().scale(line.scale(), line.scale(), 1);
             graphics.drawString(font, line.text(), 0, 0, alpha | (line.color() & 0xFFFFFF), false);
             graphics.pose().popPose();
@@ -654,7 +691,11 @@ public final class TravelDiaryScreen extends Screen {
         return x >= left && x < right && y >= top && y < bottom;
     }
 
-    private record PageLine(FormattedCharSequence text, int color, int height, float scale) {
+    private record PageLine(FormattedCharSequence text, int color, int height, float scale, int indent) {
+        private PageLine(FormattedCharSequence text, int color, int height, float scale) {
+            this(text, color, height, scale, 0);
+        }
+
         private PageLine(FormattedCharSequence text, int color, int height) {
             this(text, color, height, 1F);
         }

@@ -24,7 +24,8 @@ record DeepValleyDefinition(
         ModConfigSpec.IntValue valleySwiftnessLevel,
         ModConfigSpec.IntValue valleyRandomEffectCount,
         ModConfigSpec.DoubleValue valleyRandomEffectDurationSeconds,
-        ModConfigSpec.DoubleValue valleyWitnessAttackCooldownSeconds,
+        ModConfigSpec.DoubleValue valleySwiftnessCooldownSeconds,
+        ModConfigSpec.DoubleValue valleyRandomEffectCooldownSeconds,
         ModConfigSpec.ConfigValue<List<? extends String>> deepValleyPositiveEffects) {
     static DeepValleyDefinition define(
             ModConfigSpec.Builder builder,
@@ -126,15 +127,25 @@ record DeepValleyDefinition(
                         1_000_000.0D,
                         "随机增益效果的持续时间，单位：秒。",
                         "Duration of random beneficial effects, in seconds.");
-        ModConfigSpec.DoubleValue valleyWitnessAttackCooldownSeconds =
+        ModConfigSpec.DoubleValue valleySwiftnessCooldownSeconds =
                 decimal(
                         builder,
-                        "travail.witness.witnessAttackCooldownSeconds",
-                        3.0D,
+                        "travail.witness.swiftnessCooldownSeconds",
+                        1.0D,
                         0.0D,
                         1_000_000.0D,
-                        "幽谷之见证通过造成伤害触发增益的冷却时间，单位：秒；0表示无冷却。",
-                        "Cooldown for buffs triggered by dealing damage with Deep Valley Witness,"
+                        "幽谷之见证通过造成伤害触发迅捷的冷却时间，单位：秒；0表示无冷却。",
+                        "Cooldown for Speed triggered by dealing damage with Deep Valley Witness,"
+                                + " in seconds; 0 means no cooldown.");
+        ModConfigSpec.DoubleValue valleyRandomEffectCooldownSeconds =
+                decimal(
+                        builder,
+                        "travail.witness.randomEffectCooldownSeconds",
+                        1.0D,
+                        0.0D,
+                        1_000_000.0D,
+                        "幽谷之见证通过造成伤害触发随机增益的冷却时间，单位：秒；0表示无冷却。",
+                        "Cooldown for random beneficial effects triggered by dealing damage with Deep Valley Witness,"
                                 + " in seconds; 0 means no cooldown.");
         defineRequirements(
                 builder,
@@ -171,7 +182,8 @@ record DeepValleyDefinition(
                 valleySwiftnessLevel,
                 valleyRandomEffectCount,
                 valleyRandomEffectDurationSeconds,
-                valleyWitnessAttackCooldownSeconds,
+                valleySwiftnessCooldownSeconds,
+                valleyRandomEffectCooldownSeconds,
                 deepValleyPositiveEffects);
     }
 }

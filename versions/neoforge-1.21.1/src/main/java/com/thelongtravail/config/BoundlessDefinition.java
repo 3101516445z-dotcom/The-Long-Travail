@@ -58,7 +58,7 @@ record BoundlessDefinition(
                 decimal(
                         builder,
                         "travail.witness.phantom.phantomCheckIntervalSeconds",
-                        1.0D,
+                        2.0D,
                         1.0D,
                         1_000_000.0D,
                         "幻翼检测间隔，单位：秒，最短1秒。",

@@ -71,6 +71,8 @@ public final class TravailConfig {
     public static final ForgeConfigSpec.DoubleValue FLOURISHING_HEALTH_THRESHOLD;
     public static final ForgeConfigSpec.DoubleValue FLOURISHING_DAMAGE_MULTIPLIER;
     public static final ForgeConfigSpec.DoubleValue FLOURISHING_BONUS_PER_BIOME;
+    public static final ForgeConfigSpec.DoubleValue FLOURISHING_EXHAUSTION_INCREASE;
+    public static final ForgeConfigSpec.DoubleValue FLOURISHING_FOOD_RECOVERY_REDUCTION;
     public static final ForgeConfigSpec.DoubleValue ABYSS_FLUID_DAMAGE;
     public static final ForgeConfigSpec.DoubleValue ABYSS_FLUID_INTERVAL_SECONDS;
     public static final ForgeConfigSpec.DoubleValue ABYSS_MINING_REDUCTION;
@@ -87,6 +89,8 @@ public final class TravailConfig {
             FAR_WITNESS_LEVEL_BLACKLIST;
     public static final ForgeConfigSpec.IntValue FAR_WITNESS_FALLBACK_MAX_LEVEL;
     public static final ForgeConfigSpec.DoubleValue FAR_WITNESS_INTERVAL_SECONDS;
+    public static final ForgeConfigSpec.DoubleValue FAR_WITNESS_ABSORPTION_RATIO;
+    public static final ForgeConfigSpec.DoubleValue FAR_WITNESS_ABSORPTION_CAP;
     public static final ForgeConfigSpec.IntValue FAR_WITNESS_ACTION_COUNT;
     public static final ForgeConfigSpec.DoubleValue VALLEY_VISUAL_DEPRIVATION_CHANCE;
     public static final ForgeConfigSpec.DoubleValue VALLEY_VISUAL_DEPRIVATION_DURATION_SECONDS;
@@ -98,7 +102,8 @@ public final class TravailConfig {
     public static final ForgeConfigSpec.IntValue VALLEY_SWIFTNESS_LEVEL;
     public static final ForgeConfigSpec.IntValue VALLEY_RANDOM_EFFECT_COUNT;
     public static final ForgeConfigSpec.DoubleValue VALLEY_RANDOM_EFFECT_DURATION_SECONDS;
-    public static final ForgeConfigSpec.DoubleValue VALLEY_WITNESS_ATTACK_COOLDOWN_SECONDS;
+    public static final ForgeConfigSpec.DoubleValue VALLEY_SWIFTNESS_COOLDOWN_SECONDS;
+    public static final ForgeConfigSpec.DoubleValue VALLEY_RANDOM_EFFECT_COOLDOWN_SECONDS;
     public static final ForgeConfigSpec.DoubleValue UNDERWORLD_DAMAGE_REDUCTION;
     public static final ForgeConfigSpec.DoubleValue UNDERWORLD_ENVIRONMENT_CLEAR_INTERVAL_SECONDS;
     public static final ForgeConfigSpec.IntValue UNDERWORLD_EXPERIENCE_LEVEL_CAP;
@@ -166,6 +171,8 @@ public final class TravailConfig {
         FLOURISHING_HEALTH_THRESHOLD = flourishing.flourishingHealthThreshold();
         FLOURISHING_DAMAGE_MULTIPLIER = flourishing.flourishingDamageMultiplier();
         FLOURISHING_BONUS_PER_BIOME = flourishing.flourishingBonusPerBiome();
+        FLOURISHING_EXHAUSTION_INCREASE = flourishing.exhaustionIncrease();
+        FLOURISHING_FOOD_RECOVERY_REDUCTION = flourishing.foodRecoveryReduction();
         var abyss =
                 AbyssDefinition.define(
                         builders.computeIfAbsent(
@@ -196,6 +203,8 @@ public final class TravailConfig {
         FAR_WITNESS_LEVEL_BLACKLIST = farReach.farWitnessLevelBlacklist();
         FAR_WITNESS_FALLBACK_MAX_LEVEL = farReach.farWitnessFallbackMaxLevel();
         FAR_WITNESS_INTERVAL_SECONDS = farReach.farWitnessIntervalSeconds();
+        FAR_WITNESS_ABSORPTION_RATIO = farReach.witnessAbsorptionRatio();
+        FAR_WITNESS_ABSORPTION_CAP = farReach.witnessAbsorptionCap();
         FAR_WITNESS_ACTION_COUNT = farReach.farWitnessActionCount();
         FAR_REACH_POSITIVE_EFFECTS = farReach.farReachPositiveEffects();
         var deepValley =
@@ -215,7 +224,8 @@ public final class TravailConfig {
         VALLEY_SWIFTNESS_LEVEL = deepValley.valleySwiftnessLevel();
         VALLEY_RANDOM_EFFECT_COUNT = deepValley.valleyRandomEffectCount();
         VALLEY_RANDOM_EFFECT_DURATION_SECONDS = deepValley.valleyRandomEffectDurationSeconds();
-        VALLEY_WITNESS_ATTACK_COOLDOWN_SECONDS = deepValley.valleyWitnessAttackCooldownSeconds();
+        VALLEY_SWIFTNESS_COOLDOWN_SECONDS = deepValley.valleySwiftnessCooldownSeconds();
+        VALLEY_RANDOM_EFFECT_COOLDOWN_SECONDS = deepValley.valleyRandomEffectCooldownSeconds();
         DEEP_VALLEY_POSITIVE_EFFECTS = deepValley.deepValleyPositiveEffects();
         var underworld =
                 UnderworldDefinition.define(

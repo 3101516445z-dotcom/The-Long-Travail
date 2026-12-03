@@ -71,6 +71,9 @@
     "world.StructureRingsAccessor",
     "world.ChunkFutureInvoker",
     "flourishing.FloralFoodMixin",
+    "flourishing.FlourishingHungerMixin",
+    "flourishing.FlourishingFoodOwnerMixin",
+    "flourishing.FlourishingFoodRestoreMixin",
     "flourishing.FloralPoisonMixin",
     "timestop.TimeStopTicksAccessor",
     "timestop.TimeStopEntityMixin",
@@ -136,6 +139,7 @@
     "babel.PeacefulAngerMixin"
   ],
   "client": [
+    "flourishing.FlourishingSprintMixin",
     "flourishing.MistletoeClientEffectsMixin",
     "movement.AltitudeLocalFlightMixin",
     "execution.ExecutionRenderMixin",

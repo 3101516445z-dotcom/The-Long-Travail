@@ -14,9 +14,9 @@
   "gui.the_long_travail.diary.prose.deep_valley.witness": "旅人循谷徑而前，\n自幽深處仰觀，\n見霧氣、苔痕、蛛絲，\n共映不可及之高天。\n\n回響之囈語不知何時而默，\n無人知曉之事，\n於水窪輕輕而暈。\n有無垢之物，\n循溪緩流。",
   "gui.the_long_travail.diary.prose.deep_valley.malice": "日輪在上，月影在下，\n谷底搖搖，\n若誰遺落之搖籃。\n\n來，來，更下少許。\n聲將近矣，\n名亦同矣。\n\n此岸也，彼世也，\n汝亦此地之人乎？",
   "tooltip.the_long_travail.deep_valley.malice.title": "幽谷尚有惡意時：",
-  "tooltip.the_long_travail.deep_valley.malice.effect": "• 受擊，有%1$s之率得奪視，持續%2$s秒。奪視使受效者視野昏暗，所見之域縮小。\n\n• 傷敵時，有%3$s之率得僵硬，持續%4$s秒。僵硬使受效者不得移動。",
+  "tooltip.the_long_travail.deep_valley.malice.effect": "**非禮勿視**\n• 受擊時，有%1$s之幾得視覺剝奪，持續%2$s秒；\n• 視覺剝奪使所見昏暗，視域縮小。\n\n**生殺予奪**\n• 傷敵時，有%3$s之幾得僵硬，持續%4$s秒；\n• 僵硬者不能移動。",
   "tooltip.the_long_travail.deep_valley.witness.title": "幽谷已然見證時：",
-  "tooltip.the_long_travail.deep_valley.witness.effect": "• 免黑暗與失明之效。\n\n• 傷敵時，得迅捷%1$s，持續%2$s秒；得%3$s隨機增益，持續%4$s秒。此每%5$s秒至多一次。",
+  "tooltip.the_long_travail.deep_valley.witness.effect": "**識無垢**\n• 免黑暗與失明之效。\n\n**除惡務盡**\n傷敵時：\n• 得迅捷%1$s，持續%2$s秒，每%5$s秒至多一次；\n• 得%3$s隨機增益，持續%4$s秒，每%6$s秒至多一次。",
   "message.the_long_travail.sword_lantern.light_on": "%s：已開照明",
   "message.the_long_travail.sword_lantern.light_off": "%s：已閉照明",
   "command.the_long_travail.visual_deprivation.cleared": "已除奪視。",
@@ -57,6 +57,6 @@
   "message.the_long_travail.last_affairs.dimension": "所赴維度不可用",
   "message.the_long_travail.last_affairs.failed": "此行未成",
   "tooltip.the_long_travail.summary.phosphophyllite.1.health_loss": "§d佩戴苦旅且幽谷已然見證時：§r\n- §6可接受屬性§r提高，然§6所受傷害§r亦增\n- §a因傷損失生命值§r時或§6恢復生命§r\n- 溢出治療量轉為§6傷害吸收§r",
-  "tooltip.the_long_travail.deep_valley.malice.effect.health_loss": "• 因傷損失生命值，有%1$s之率得奪視，持續%2$s秒。奪視使受效者視野昏暗，所見之域縮小。\n\n• 傷敵時，有%3$s之率得僵硬，持續%4$s秒。僵硬使受效者不得移動。",
+  "tooltip.the_long_travail.deep_valley.malice.effect.health_loss": "**非禮勿視**\n• 因傷而失生命時，有%1$s之幾得視覺剝奪，持續%2$s秒；\n• 視覺剝奪使所見昏暗，視域縮小。\n\n**生殺予奪**\n• 傷敵時，有%3$s之幾得僵硬，持續%4$s秒；\n• 僵硬者不能移動。",
   "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6持之右擊以用：§r\n- §a長按右鍵§r，耗§a1份§r而§6傳送§r至所選之地\n- §a潛行右按§r，切換§a出生點§r與§a最近亡所§r\n%s"
 }
