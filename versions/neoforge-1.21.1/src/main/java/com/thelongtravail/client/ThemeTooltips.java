@@ -106,6 +106,27 @@ public final class ThemeTooltips {
                                     "tooltip.the_long_travail.immortal_bud.mark")));
         }
         rebuild(stack, viewer, lines);
+        if (stack.getItem() instanceof net.minecraft.world.item.TieredItem) {
+            int end = lines.size();
+            while (end > 0 && !summaryLine(lines.get(end - 1))) end--;
+            if (end > 0
+                    && end < lines.size()
+                    && key(
+                            lines.get(end),
+                            k ->
+                                    k.startsWith("item.modifiers.")
+                                            || k.startsWith("attribute.modifier.")
+                                            || k.startsWith("neoforge.modifier."))) {
+                separateAt(lines, end);
+            }
+        }
+    }
+
+    private static void separateAt(List<Component> lines, int index) {
+        if (index > 0
+                && !blank(lines.get(index - 1))
+                && (index == lines.size() || !blank(lines.get(index))))
+            lines.add(index, Component.empty());
     }
 
     private static void rebuild(ItemStack stack, Player viewer, List<Component> lines) {
@@ -169,8 +190,11 @@ public final class ThemeTooltips {
             block.add(carryingHint("carrying_active"));
         if (CarryingConditions.hasNonStackingHint(entry.id()))
             block.add(carryingHint("carrying_non_stacking"));
-        block.add(catalogPrompt());
         if (warningKey != null) block.removeIf(ThemeTooltips::blank);
+        if (stack.getItem() instanceof com.thelongtravail.item.ThemedFoodItem
+                && block.stream().anyMatch(line -> key(line, "potion.whenDrank"::equals)))
+            separateAt(block, block.size());
+        block.add(catalogPrompt());
         lines.addAll(
                 at,
                 block.stream()

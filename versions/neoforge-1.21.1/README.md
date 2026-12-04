@@ -14,6 +14,8 @@ Minecraft **1.21.1** · NeoForge **21.1.268 或更新的 21.1.x 版本** · Java
 
 在模组列表选择「苦旅 → 配置」编辑本机配置。点击「完成」暂存单项修改，点击「保存文件」统一生效。
 
+[本版更新日志](../../docs/changelogs/neoforge-1.21.1-0.1.3.md)
+
 ## 开发文档
 
 [源码构建](docs/build.md) · [源码索引](docs/source-index.md) · [MIT 许可证](LICENSE)

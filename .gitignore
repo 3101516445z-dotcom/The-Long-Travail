@@ -8,6 +8,9 @@
 !/docs/
 /docs/*
 !/docs/compatibility.md
+!/docs/changelogs/
+/docs/changelogs/*
+!/docs/changelogs/*.md
 !/build.ps1
 !/versions/
 /versions/*
