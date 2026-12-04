@@ -44,7 +44,7 @@ public final class DiaryFontEffects {
                 new ShaderInstance(
                         event.getResourceProvider(),
                         ResourceLocation.fromNamespaceAndPath(TheLongTravail.MODID, "diary_font"),
-                        DefaultVertexFormat.POSITION_TEX_COLOR),
+                        DefaultVertexFormat.POSITION_COLOR_TEX_LIGHTMAP),
                 loaded -> {
                     shader = loaded;
                     resourceGeneration++;
