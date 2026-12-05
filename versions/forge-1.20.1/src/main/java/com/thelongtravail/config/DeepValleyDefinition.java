@@ -16,6 +16,10 @@ import java.util.Map;
 
 // 幽谷主题的要求池与规则。
 record DeepValleyDefinition(
+        ForgeConfigSpec.DoubleValue undergroundSpeedBonus,
+        ForgeConfigSpec.DoubleValue undergroundHeightThreshold,
+        ForgeConfigSpec.DoubleValue invisibilitySeconds,
+        ForgeConfigSpec.DoubleValue damageAbsorptionRatio,
         ForgeConfigSpec.DoubleValue valleyVisualDeprivationChance,
         ForgeConfigSpec.DoubleValue valleyVisualDeprivationDurationSeconds,
         ForgeConfigSpec.IntValue valleyVisualDeprivationFadeInTicks,
@@ -34,11 +38,29 @@ record DeepValleyDefinition(
             Map<TravailAspect, ForgeConfigSpec.ConfigValue<List<? extends String>>> biomePools,
             Map<TravailAspect, ForgeConfigSpec.ConfigValue<List<? extends String>>>
                     structurePools) {
+        var invisibilitySeconds =
+                decimal(
+                        builder,
+                        "travail.malice.invisibilitySeconds",
+                        2D,
+                        0D,
+                        1000000D,
+                        "目标获得隐身的持续时间，单位：秒。",
+                        "Duration of target invisibility in seconds.");
+        var damageAbsorptionRatio =
+                decimal(
+                        builder,
+                        "travail.malice.damageAbsorptionRatio",
+                        0.25D,
+                        0D,
+                        1D,
+                        "目标本次损失的生命值转化为伤害吸收的比例；0.25表示25%。",
+                        "Fraction of health lost granted to the target as absorption.");
         ForgeConfigSpec.DoubleValue valleyVisualDeprivationChance =
                 decimal(
                         builder,
                         "travail.malice.visualDeprivationChanceOnHit",
-                        0.50D,
+                        0.40D,
                         0.0D,
                         1.0D,
                         "受击时获得视觉剥夺的概率。",
@@ -173,6 +195,24 @@ record DeepValleyDefinition(
                                 defaultDeepValleyEffects(),
                                 TravailDefinitionSupport::validEffectEntry);
         return new DeepValleyDefinition(
+                TravailDefinitionSupport.decimal(
+                        builder,
+                        "travail.witness.undergroundSpeedBonus",
+                        0.5,
+                        0,
+                        100,
+                        "低于高度阈值时的移动速度加成比例。0.5 表示移动速度提高 50%。",
+                        "Movement speed bonus below the height threshold."),
+                TravailDefinitionSupport.decimal(
+                        builder,
+                        "travail.witness.undergroundHeightThreshold",
+                        0,
+                        -1000000,
+                        1000000,
+                        "幽谷见证的移速加成与蜘蛛网豁免在玩家 Y 坐标低于此值时生效。",
+                        "Height below which the movement bonus and cobweb immunity apply."),
+                invisibilitySeconds,
+                damageAbsorptionRatio,
                 valleyVisualDeprivationChance,
                 valleyVisualDeprivationDurationSeconds,
                 valleyVisualDeprivationFadeInTicks,

@@ -5,6 +5,11 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "mixins.the_long_travail.refmap.json",
   "mixins": [
+    "attributes.FinalAttributeMixin",
+    "attributes.PlayerWitnessAttributesMixin",
+    "combat.AttackChargeMixin",
+    "combat.WitnessCooldownMixin",
+    "movement.UndergroundWebMixin",
     "effects.InsertedEffectSyncMixin",
     "effects.LivingEffectsAccessor",
     "effects.EffectAttributesAccessor",

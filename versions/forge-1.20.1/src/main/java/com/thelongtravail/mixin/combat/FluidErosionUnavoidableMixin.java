@@ -65,6 +65,6 @@ public abstract class FluidErosionUnavoidableMixin {
         CombatContext context = CombatContext.current(entity, source);
         if (context == null) return original.call(entity, source, amount);
         if (context.blocked()) return 0;
-        return context.finishDamage(original.call(entity, source, amount));
+        return context.limitHit(context.finishDamage(original.call(entity, source, amount)), true);
     }
 }

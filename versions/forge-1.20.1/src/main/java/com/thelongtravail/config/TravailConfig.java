@@ -70,7 +70,12 @@ public final class TravailConfig {
     public static final ForgeConfigSpec.DoubleValue FLOURISHING_HEALING_REDUCTION;
     public static final ForgeConfigSpec.DoubleValue FLOURISHING_HEALTH_THRESHOLD;
     public static final ForgeConfigSpec.DoubleValue FLOURISHING_DAMAGE_MULTIPLIER;
-    public static final ForgeConfigSpec.DoubleValue FLOURISHING_BONUS_PER_BIOME;
+    public static final ForgeConfigSpec.DoubleValue FAR_ARMOR_HEALTH_THRESHOLD;
+    public static final ForgeConfigSpec.DoubleValue FAR_ARMOR_FLOOR;
+    public static final ForgeConfigSpec.DoubleValue FAR_TOUGHNESS_FLOOR;
+    public static final ForgeConfigSpec.IntValue BIOMES_PER_HEALTH_STEP;
+    public static final ForgeConfigSpec.IntValue BIOMES_PER_HEALING_STEP;
+    public static final ForgeConfigSpec.DoubleValue HEALING_BONUS_PER_STEP;
     public static final ForgeConfigSpec.DoubleValue FLOURISHING_EXHAUSTION_INCREASE;
     public static final ForgeConfigSpec.DoubleValue FLOURISHING_FOOD_RECOVERY_REDUCTION;
     public static final ForgeConfigSpec.DoubleValue ABYSS_FLUID_DAMAGE;
@@ -96,6 +101,8 @@ public final class TravailConfig {
     public static final ForgeConfigSpec.DoubleValue VALLEY_VISUAL_DEPRIVATION_DURATION_SECONDS;
     public static final ForgeConfigSpec.IntValue VALLEY_VISUAL_DEPRIVATION_FADE_IN_TICKS;
     public static final ForgeConfigSpec.IntValue VALLEY_VISUAL_DEPRIVATION_FADE_OUT_TICKS;
+    public static final ForgeConfigSpec.DoubleValue VALLEY_INVISIBILITY_SECONDS;
+    public static final ForgeConfigSpec.DoubleValue VALLEY_DAMAGE_ABSORPTION_RATIO;
     public static final ForgeConfigSpec.DoubleValue VALLEY_STIFF_CHANCE;
     public static final ForgeConfigSpec.DoubleValue VALLEY_STIFF_DURATION_SECONDS;
     public static final ForgeConfigSpec.DoubleValue VALLEY_SWIFTNESS_DURATION_SECONDS;
@@ -110,6 +117,16 @@ public final class TravailConfig {
     public static final ForgeConfigSpec.IntValue UNDERWORLD_ANVIL_LEVEL_CAP;
     public static final ForgeConfigSpec.IntValue UNDERWORLD_FORTUNE_BONUS;
     public static final ForgeConfigSpec.IntValue UNDERWORLD_LOOTING_BONUS;
+    public static final ForgeConfigSpec.DoubleValue AQUATIC_KILL_CHANCE;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> AQUATIC_ENTITIES;
+    public static final ForgeConfigSpec.ConfigValue<List<? extends String>> AQUATIC_REWARDS;
+    public static final ForgeConfigSpec.DoubleValue ABYSS_CHARGE_REDUCTION;
+    public static final ForgeConfigSpec.DoubleValue VALLEY_HEIGHT;
+    public static final ForgeConfigSpec.DoubleValue VALLEY_SPEED;
+    public static final ForgeConfigSpec.DoubleValue BOUNDLESS_CAP;
+    public static final ForgeConfigSpec.DoubleValue BOUNDLESS_ARMOR;
+    public static final ForgeConfigSpec.DoubleValue BOUNDLESS_COOLDOWN;
+    public static final ForgeConfigSpec.DoubleValue BOUNDLESS_END;
     public static final ForgeConfigSpec.DoubleValue FISH_SPECIAL_CHANCE;
     public static final ForgeConfigSpec.DoubleValue BOUNDLESS_HEIGHT_THRESHOLD;
     public static final ForgeConfigSpec.DoubleValue BOUNDLESS_SPEED_REDUCTION;
@@ -170,7 +187,9 @@ public final class TravailConfig {
         FLOURISHING_HEALING_REDUCTION = flourishing.flourishingHealingReduction();
         FLOURISHING_HEALTH_THRESHOLD = flourishing.flourishingHealthThreshold();
         FLOURISHING_DAMAGE_MULTIPLIER = flourishing.flourishingDamageMultiplier();
-        FLOURISHING_BONUS_PER_BIOME = flourishing.flourishingBonusPerBiome();
+        BIOMES_PER_HEALTH_STEP = flourishing.biomesPerHealthStep();
+        BIOMES_PER_HEALING_STEP = flourishing.biomesPerHealingStep();
+        HEALING_BONUS_PER_STEP = flourishing.healingBonusPerStep();
         FLOURISHING_EXHAUSTION_INCREASE = flourishing.exhaustionIncrease();
         FLOURISHING_FOOD_RECOVERY_REDUCTION = flourishing.foodRecoveryReduction();
         var abyss =
@@ -179,6 +198,10 @@ public final class TravailConfig {
                                 "aspects/abyss.toml", key -> new ForgeConfigSpec.Builder()),
                         BIOME_POOLS,
                         STRUCTURE_POOLS);
+        AQUATIC_KILL_CHANCE = abyss.aquaticKillChance();
+        AQUATIC_ENTITIES = abyss.aquaticEntities();
+        AQUATIC_REWARDS = abyss.aquaticRewards();
+        ABYSS_CHARGE_REDUCTION = abyss.attackChargeReduction();
         FISH_SPECIAL_CHANCE = abyss.fishSpecialChance();
         FISH_SPECIAL_ITEMS = abyss.fishSpecialItems();
         ABYSS_FLUID_DAMAGE = abyss.abyssFluidDamage();
@@ -203,6 +226,9 @@ public final class TravailConfig {
         FAR_WITNESS_LEVEL_BLACKLIST = farReach.farWitnessLevelBlacklist();
         FAR_WITNESS_FALLBACK_MAX_LEVEL = farReach.farWitnessFallbackMaxLevel();
         FAR_WITNESS_INTERVAL_SECONDS = farReach.farWitnessIntervalSeconds();
+        FAR_ARMOR_HEALTH_THRESHOLD = farReach.armorHealthThreshold();
+        FAR_ARMOR_FLOOR = farReach.armorFloor();
+        FAR_TOUGHNESS_FLOOR = farReach.toughnessFloor();
         FAR_WITNESS_ABSORPTION_RATIO = farReach.witnessAbsorptionRatio();
         FAR_WITNESS_ABSORPTION_CAP = farReach.witnessAbsorptionCap();
         FAR_WITNESS_ACTION_COUNT = farReach.farWitnessActionCount();
@@ -218,6 +244,10 @@ public final class TravailConfig {
                 deepValley.valleyVisualDeprivationDurationSeconds();
         VALLEY_VISUAL_DEPRIVATION_FADE_IN_TICKS = deepValley.valleyVisualDeprivationFadeInTicks();
         VALLEY_VISUAL_DEPRIVATION_FADE_OUT_TICKS = deepValley.valleyVisualDeprivationFadeOutTicks();
+        VALLEY_HEIGHT = deepValley.undergroundHeightThreshold();
+        VALLEY_SPEED = deepValley.undergroundSpeedBonus();
+        VALLEY_INVISIBILITY_SECONDS = deepValley.invisibilitySeconds();
+        VALLEY_DAMAGE_ABSORPTION_RATIO = deepValley.damageAbsorptionRatio();
         VALLEY_STIFF_CHANCE = deepValley.valleyStiffChance();
         VALLEY_STIFF_DURATION_SECONDS = deepValley.valleyStiffDurationSeconds();
         VALLEY_SWIFTNESS_DURATION_SECONDS = deepValley.valleySwiftnessDurationSeconds();
@@ -248,6 +278,10 @@ public final class TravailConfig {
                         BIOME_POOLS,
                         STRUCTURE_POOLS);
         BOUNDLESS_HEIGHT_THRESHOLD = boundless.boundlessHeightThreshold();
+        BOUNDLESS_CAP = boundless.damageCapRatio();
+        BOUNDLESS_ARMOR = boundless.armorReduction();
+        BOUNDLESS_COOLDOWN = boundless.hurtCooldownBonus();
+        BOUNDLESS_END = boundless.endDamageBonus();
         BOUNDLESS_SPEED_REDUCTION = boundless.boundlessSpeedReduction();
         PHANTOM_RANGE = boundless.phantomRange();
         PHANTOM_CHECK_INTERVAL_SECONDS = boundless.phantomCheckIntervalSeconds();

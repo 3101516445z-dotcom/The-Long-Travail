@@ -60,10 +60,9 @@ public final class RainConfig {
                         .2,
                         0,
                         100,
-                        "移动速度的增加比例，与无垠的速度倍率相乘；僵硬期间移动速度仍为零。\n"
+                        "移动速度的增加比例，与无垠的速度倍率相乘。\n"
                                 + "Fractional movement speed increase, multiplied by the Boundless"
-                                + " speed multiplier. Movement speed remains zero while Stiff is"
-                                + " active.");
+                                + " speed multiplier.");
         IMMUNITY =
                 number(
                         b,
@@ -172,9 +171,8 @@ public final class RainConfig {
                         1,
                         0,
                         1000000,
-                        "每次恢复的生命值，2点为1颗心；仍受其他治疗加成和限制影响。\n"
-                                + "Health restored each time; 2 points equal 1 heart. Other healing"
-                                + " bonuses and restrictions still apply.");
+                        "每次恢复的生命值，2点为1颗心。\n"
+                                + "Health restored each time; 2 points equal 1 heart.");
         HEAL_SECONDS =
                 number(
                         b,

@@ -24,6 +24,9 @@ record FarReachDefinition(
         ForgeConfigSpec.ConfigValue<List<? extends String>> farWitnessLevelBlacklist,
         ForgeConfigSpec.IntValue farWitnessFallbackMaxLevel,
         ForgeConfigSpec.DoubleValue farWitnessIntervalSeconds,
+        ForgeConfigSpec.DoubleValue armorHealthThreshold,
+        ForgeConfigSpec.DoubleValue armorFloor,
+        ForgeConfigSpec.DoubleValue toughnessFloor,
         ForgeConfigSpec.DoubleValue witnessAbsorptionRatio,
         ForgeConfigSpec.DoubleValue witnessAbsorptionCap,
         ForgeConfigSpec.IntValue farWitnessActionCount,
@@ -58,7 +61,7 @@ record FarReachDefinition(
                         0.75D,
                         0.0D,
                         1.0D,
-                        "受击时清除自身原版受伤无敌帧的概率。",
+                        "受击时清除自身原版无敌帧的概率。",
                         "Chance to clear the wearer's vanilla hurt cooldown when hit.");
         ForgeConfigSpec.DoubleValue farAttackHurtCooldownClearChance =
                 decimal(
@@ -67,7 +70,7 @@ record FarReachDefinition(
                         0.75D,
                         0.0D,
                         1.0D,
-                        "造成伤害时清除自身原版受伤无敌帧的概率。",
+                        "造成伤害时清除自身原版无敌帧的概率。",
                         "Chance to clear the wearer's vanilla hurt cooldown after dealing damage.");
         ForgeConfigSpec.DoubleValue farAttackCooldownSeconds =
                 decimal(
@@ -122,6 +125,33 @@ record FarReachDefinition(
                         "Interval between cleanses, in seconds; 0"
                                 + " triggers every game tick. Short intervals combined with many"
                                 + " attempts per cycle may increase processing load.");
+        var armorHealthThreshold =
+                decimal(
+                        builder,
+                        "travail.witness.armorHealthThreshold",
+                        0.5,
+                        0,
+                        1,
+                        "生命值比例低于此值时，启用护甲与护甲韧性保底。",
+                        "Health fraction below which the armor and toughness floors apply.");
+        var armorFloor =
+                decimal(
+                        builder,
+                        "travail.witness.armorFloor",
+                        20,
+                        0,
+                        1024,
+                        "低血时的最低护甲值。",
+                        "Minimum armor while below the health threshold.");
+        var toughnessFloor =
+                decimal(
+                        builder,
+                        "travail.witness.toughnessFloor",
+                        12,
+                        0,
+                        1024,
+                        "低血时的最低护甲韧性。",
+                        "Minimum armor toughness while below the health threshold.");
         ForgeConfigSpec.DoubleValue witnessAbsorptionRatio =
                 decimal(
                         builder,
@@ -181,6 +211,9 @@ record FarReachDefinition(
                 farWitnessLevelBlacklist,
                 farWitnessFallbackMaxLevel,
                 farWitnessIntervalSeconds,
+                armorHealthThreshold,
+                armorFloor,
+                toughnessFloor,
                 witnessAbsorptionRatio,
                 witnessAbsorptionCap,
                 farWitnessActionCount,

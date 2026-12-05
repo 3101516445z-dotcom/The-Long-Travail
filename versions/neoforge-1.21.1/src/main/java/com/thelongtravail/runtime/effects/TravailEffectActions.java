@@ -60,6 +60,11 @@ public final class TravailEffectActions {
     }
 
     public static void processSuccessfulAttack(ServerPlayer player) {
+        processSuccessfulAttack(player, null, 0);
+    }
+
+    public static void processSuccessfulAttack(
+            ServerPlayer player, LivingEntity target, double healthLoss) {
         ItemStack travail = TravailCurios.stack(player);
         if (travail.isEmpty()) return;
         RandomSource random = player.getRandom();
@@ -69,8 +74,22 @@ public final class TravailEffectActions {
                 && random.nextDouble() < TravailConfig.FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE.get())
             com.thelongtravail.combat.HurtCooldown.clearAfterDamage(player);
         if (!LongTravailData.hasWitness(travail, TravailAspect.DEEP_VALLEY)) {
-            if (ModeEffectRules.diaryApplies(player)
-                    && random.nextDouble() < TravailConfig.VALLEY_STIFF_CHANCE.get()) {
+            if (!ModeEffectRules.diaryApplies(player)) return;
+            if (target != null && target.isAlive()) {
+                int duration =
+                        TickDurations.ceilNonNegative(
+                                TravailConfig.VALLEY_INVISIBILITY_SECONDS.get());
+                if (duration > 0)
+                    EffectInsertion.addOrGet(
+                            target,
+                            new MobEffectInstance(MobEffects.INVISIBILITY, duration),
+                            player);
+                double add =
+                        Math.ceil(healthLoss * TravailConfig.VALLEY_DAMAGE_ABSORPTION_RATIO.get());
+                if (add > 0)
+                    OverflowHealing.addAbsorption(target, (float) Math.min(Float.MAX_VALUE, add));
+            }
+            if (random.nextDouble() < TravailConfig.VALLEY_STIFF_CHANCE.get()) {
                 StiffState.start(
                         player, secondsToTicks(TravailConfig.VALLEY_STIFF_DURATION_SECONDS.get()));
             }
@@ -180,9 +199,10 @@ public final class TravailEffectActions {
             return ModeEffectRules.diaryApplies(player)
                     ? -TravailConfig.FLOURISHING_HEALING_REDUCTION.get()
                     : 0;
-        return FlourishingBonus.calculate(
+        return FlourishingBonus.healing(
                 PlayerJourneyData.discoveredBiomeCount(player),
-                TravailConfig.FLOURISHING_BONUS_PER_BIOME.get(),
+                TravailConfig.BIOMES_PER_HEALING_STEP.get(),
+                TravailConfig.HEALING_BONUS_PER_STEP.get(),
                 TravailConfig.MAX_HEALING_BONUS.get());
     }
 

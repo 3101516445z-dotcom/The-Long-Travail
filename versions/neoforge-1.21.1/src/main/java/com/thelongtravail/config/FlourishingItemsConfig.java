@@ -275,10 +275,7 @@ public final class FlourishingItemsConfig {
                     case SCARLET_ZHUHUA, STAR_GLOW_FLOWER_CLUSTER, POPPY, RED_TULIP, SUNFLOWER ->
                             "造成的伤害提高的比例。\nFractional increase in damage dealt.";
                     case BLUE_ORCHID -> "水中移动速度的增加比例。\nFractional increase in swimming speed.";
-                    case ALLIUM ->
-                            "中毒伤害的减免比例；不影响其他魔法伤害。\n"
-                                    + "Fractional reduction in Poison damage; does not affect other"
-                                    + " magic damage.";
+                    case ALLIUM -> "中毒伤害的减免比例。\n" + "Fractional reduction in Poison damage.";
                     case AZURE_BLUET -> "摔落伤害的减免比例。\nFractional reduction in fall damage.";
                     case ORANGE_TULIP -> "攻击速度的增加比例。\nFractional increase in attack speed.";
                     case JINGXU_YOULAN, WHITE_TULIP ->

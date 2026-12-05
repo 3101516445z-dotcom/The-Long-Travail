@@ -3,6 +3,10 @@ package com.thelongtravail.compat.jei;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.registry.ModRegistry;
 import java.util.List;
+import mezz.jei.api.runtime.IJeiRuntime;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import java.util.function.Supplier;
 import java.math.BigDecimal;
 import com.thelongtravail.config.BoundlessItemsConfig;
@@ -58,8 +62,7 @@ public final class EssenceJeiPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        registration.addRecipes(
-                TYPE,
+        var drops =
                 List.of(
                                 new BlockDrop(
                                         Items.BUDDING_AMETHYST,
@@ -84,7 +87,49 @@ public final class EssenceJeiPlugin implements IModPlugin {
                                 drop ->
                                         drop.chanceKey() == null
                                                 || ModRegistry.LITTLE_PRINCE.isPresent())
-                        .toList());
+                        .toList();
+        registration.addRecipes(TYPE, drops);
+        princeDrops = drops.stream().filter(drop -> drop.chanceKey() != null).toList();
+    }
+
+    private List<BlockDrop> princeDrops = List.of();
+    private IJeiRuntime runtime;
+    private long revision;
+    private Boolean visible;
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime runtime) {
+        this.runtime = runtime;
+        revision = Long.MIN_VALUE;
+        visible = null;
+        MinecraftForge.EVENT_BUS.register(this);
+        refresh();
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        MinecraftForge.EVENT_BUS.unregister(this);
+        runtime = null;
+    }
+
+    @SubscribeEvent
+    public void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase == TickEvent.Phase.END) refresh();
+    }
+
+    private void refresh() {
+        if (runtime == null || princeDrops.isEmpty() || revision == TooltipConfigSync.revision())
+            return;
+        revision = TooltipConfigSync.revision();
+        boolean enabled =
+                TooltipConfigSync.decimal(
+                                "boundlessItem.prince.breakAcquisitionEnabled",
+                                BoundlessItemsConfig.PRINCE_BREAK_ACQUISITION.get() ? 1 : 0)
+                        != 0;
+        if (visible != null && visible == enabled) return;
+        if (enabled) runtime.getRecipeManager().unhideRecipes(TYPE, princeDrops);
+        else runtime.getRecipeManager().hideRecipes(TYPE, princeDrops);
+        visible = enabled;
     }
 
     private static final class Category implements IRecipeCategory<BlockDrop> {

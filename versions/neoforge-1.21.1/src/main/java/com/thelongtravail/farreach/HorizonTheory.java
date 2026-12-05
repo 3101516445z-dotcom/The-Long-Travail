@@ -32,6 +32,36 @@ public final class HorizonTheory {
 
     private static final Map<LivingEntity, Long> UNTIL = new WeakHashMap<>();
 
+    private static final java.util.Set<LivingEntity> WAITING =
+            java.util.Collections.newSetFromMap(new WeakHashMap<>());
+
+    public static void tick() {
+        if (WAITING.isEmpty()) return;
+        var iterator = WAITING.iterator();
+        while (iterator.hasNext()) {
+            LivingEntity target = iterator.next();
+            if (!target.isAlive()
+                    || target.isRemoved()
+                    || !carrying(target)
+                    || !phase(target, true)) {
+                iterator.remove();
+                continue;
+            }
+            if (target.invulnerableTime
+                    > com.thelongtravail.combat.HurtCooldown.EFFECTIVE_THRESHOLD) continue;
+            iterator.remove();
+            UNTIL.put(
+                    target,
+                    target.getServer().overworld().getGameTime()
+                            + ThemeItemConfig.ticks("horizon_theory.invulnerabilitySeconds"));
+        }
+    }
+
+    public static void reset() {
+        WAITING.clear();
+        UNTIL.clear();
+    }
+
     private static boolean carrying(LivingEntity entity) {
         return entity instanceof ServerPlayer p
                 ? CarryingApi.isCarrying(p, ModRegistry.HORIZON_THEORY)
@@ -52,6 +82,7 @@ public final class HorizonTheory {
     }
 
     public static void clear(LivingEntity entity) {
+        WAITING.remove(entity);
         UNTIL.remove(entity);
     }
 
@@ -91,11 +122,7 @@ public final class HorizonTheory {
         if (!target.level().isClientSide
                 && ordinary(source)
                 && carrying(target)
-                && phase(target, true))
-            UNTIL.put(
-                    target,
-                    target.getServer().overworld().getGameTime()
-                            + ThemeItemConfig.ticks("horizon_theory.invulnerabilitySeconds"));
+                && phase(target, true)) WAITING.add(target);
     }
 
     public static float capHealth(LivingEntity target, DamageSource source, float requested) {

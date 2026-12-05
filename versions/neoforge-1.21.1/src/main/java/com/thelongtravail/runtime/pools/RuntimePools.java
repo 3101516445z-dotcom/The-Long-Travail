@@ -22,6 +22,8 @@ public final class RuntimePools {
     public record Snapshot(
             WeightedTable<EffectEntry> valley,
             WeightedTable<RewardEntry> fish,
+            Set<net.minecraft.world.entity.EntityType<?>> aquaticEntities,
+            WeightedTable<RewardEntry> aquaticRewards,
             WeightedTable<RewardEntry> phantom,
             Map<ResourceLocation, Integer> maxLevels,
             Set<ResourceLocation> levelBonusBlacklist) {}
@@ -29,6 +31,8 @@ public final class RuntimePools {
     private static volatile Snapshot snapshot =
             new Snapshot(
                     new WeightedTable<>(List.of(), EffectEntry::weight),
+                    new WeightedTable<>(List.of(), RewardEntry::weight),
+                    Set.of(),
                     new WeightedTable<>(List.of(), RewardEntry::weight),
                     new WeightedTable<>(List.of(), RewardEntry::weight),
                     Map.of(),
@@ -58,12 +62,27 @@ public final class RuntimePools {
                         new WeightedTable<>(
                                 rewards(TravailConfig.FISH_SPECIAL_ITEMS.get()),
                                 RewardEntry::weight),
+                        aquaticEntities(),
+                        new WeightedTable<>(
+                                rewards(TravailConfig.AQUATIC_REWARDS.get()), RewardEntry::weight),
                         new WeightedTable<>(
                                 rewards(TravailConfig.PHANTOM_DROPS.get()), RewardEntry::weight),
                         Map.copyOf(levels),
                         levelBonusBlacklist());
         JourneyQueries.clear();
         WayguideSearch.clear();
+    }
+
+    private static Set<net.minecraft.world.entity.EntityType<?>> aquaticEntities() {
+        Set<net.minecraft.world.entity.EntityType<?>> result = new java.util.LinkedHashSet<>();
+        for (String value : TravailConfig.AQUATIC_ENTITIES.get()) {
+            var id = ResourceLocation.tryParse(value);
+            if (id != null
+                    && net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(id))
+                result.add(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.get(id));
+            else TheLongTravail.LOGGER.warn("Ignoring unavailable aquatic entity type: {}", value);
+        }
+        return java.util.Collections.unmodifiableSet(result);
     }
 
     private static Set<ResourceLocation> levelBonusBlacklist() {

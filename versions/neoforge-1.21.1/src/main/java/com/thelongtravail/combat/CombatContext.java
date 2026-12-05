@@ -33,6 +33,8 @@ public final class CombatContext implements AutoCloseable {
     private boolean externallyCancelled;
     private boolean immunityEvaluated;
     private boolean attackerOutputBlocked;
+    private final double singleHitCap;
+    private final double endDamageBonus;
     private boolean victimInternallyImmune;
     private boolean ekiImmune, skipReceivedPenalty;
     private double ekiDamageBonus;
@@ -150,6 +152,25 @@ public final class CombatContext implements AutoCloseable {
                         : com.thelongtravail.underworld.DemonKingCombat.healingStack(
                                 target, source);
         this.attacker = source.getEntity() instanceof ServerPlayer player ? player : null;
+        var boundless =
+                com.thelongtravail.api.TravailStateApi.state(attacker, TravailAspect.BOUNDLESS);
+        singleHitCap =
+                !execution
+                                && boundless
+                                        == com.thelongtravail.api.TravailStateApi.AspectState.MALICE
+                                && ModeEffectRules.diaryApplies(attacker)
+                        ? target.getMaxHealth() * TravailConfig.BOUNDLESS_CAP.get()
+                        : Double.POSITIVE_INFINITY;
+        endDamageBonus =
+                attacker != null
+                                && attacker.level()
+                                        .dimension()
+                                        .equals(net.minecraft.world.level.Level.END)
+                                && boundless
+                                        == com.thelongtravail.api.TravailStateApi.AspectState
+                                                .WITNESS
+                        ? TravailConfig.BOUNDLESS_END.get()
+                        : 0;
         this.protection =
                 roseDamage
                         ? TravailConfig.FluidProtection.ENFORCED
@@ -316,7 +337,8 @@ public final class CombatContext implements AutoCloseable {
         if (phosphophylliteReceived) com.thelongtravail.valley.Phosphophyllite.received(target);
         // 造成伤害的统计包含生命值和伤害吸收量的损失；受击惩罚的 HEALTH_LOSS 仍只读取 damageRecord.committed()。
         if (damageConfirmed && !roseDamage && attacker != null && attacker != target)
-            TravailEvents.processSuccessfulAttack(attacker);
+            com.thelongtravail.runtime.effects.TravailEffectActions.processSuccessfulAttack(
+                    attacker, target, damageRecord.healthLoss());
         if (damageConfirmed) {
             com.thelongtravail.flourishing.FloralEvents.successful(target, source);
             com.thelongtravail.integration.MaidIntegration.successful(target, source);
@@ -453,7 +475,7 @@ public final class CombatContext implements AutoCloseable {
                                 target, effectiveSource)
                         + sun.bonus()
                         + EffectCombatRules.bonus(source);
-        return 1 + bonus;
+        return 1 + bonus + endDamageBonus;
     }
 
     public boolean penetrating() {
@@ -518,6 +540,12 @@ public final class CombatContext implements AutoCloseable {
                         ? 0
                         : penetrating && hurtEvaluated ? protect(external) : external;
         return amount > 0 && !outputApplied ? multiply(amount, outgoingMultiplier()) : amount;
+    }
+
+    public float limitHit(float amount, boolean afterAbsorption) {
+        if (!Double.isFinite(singleHitCap)) return amount;
+        double spent = afterAbsorption ? damageRecord.absorptionLoss() : 0;
+        return (float) Math.min(amount, Math.max(0, singleHitCap - spent));
     }
 
     public float beforeAbsorption(float amount) {

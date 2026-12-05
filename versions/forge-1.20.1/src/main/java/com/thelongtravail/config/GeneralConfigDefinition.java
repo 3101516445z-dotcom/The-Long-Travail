@@ -82,10 +82,9 @@ record GeneralConfigDefinition(
                         0,
                         0,
                         1_000_000,
-                        "各类受击恶意共用的冷却时间，单位：游戏刻；0表示无冷却。此设置不改变伤害本身，也不影响由攻击触发的效果。",
+                        "各类受击恶意共用的冷却时间，单位：游戏刻；0表示无冷却。",
                         "Shared cooldown for the different on-hit Malice effects, in game ticks; 0"
-                                + " means no cooldown. Does not change damage itself or effects"
-                                + " triggered by attacking.");
+                                + " means no cooldown.");
         ForgeConfigSpec.IntValue maxAutomaticEffectActions =
                 integer(
                         builder,

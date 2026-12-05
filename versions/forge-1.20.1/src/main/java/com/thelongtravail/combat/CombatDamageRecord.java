@@ -4,6 +4,7 @@ package com.thelongtravail.combat;
 final class CombatDamageRecord {
     private boolean committed;
     private double recordedDamage;
+    private double absorptionLoss;
     private double relicHealthLoss;
 
     boolean healthLost(float before, float after) {
@@ -18,8 +19,13 @@ final class CombatDamageRecord {
 
     boolean absorptionLost(float before, float after) {
         if (!Float.isFinite(before) || !Float.isFinite(after) || !(after < before)) return false;
+        absorptionLoss += before - after;
         recordedDamage += before - after;
         return true;
+    }
+
+    double absorptionLoss() {
+        return absorptionLoss;
     }
 
     // 调用方须先确认服务端、上下文身份，以及伤害值为有限正数。

@@ -44,7 +44,7 @@
   "gui.the_long_travail.catalog.far.sun.3": "携带者每有1级有效抢夺，弹射物伤害额外获得%s%%的伤害加成",
   "gui.the_long_travail.catalog.far.sun.4": "弹射物伤害获得%s%%的伤害加成",
   "gui.the_long_travail.catalog.far.sun.5": "对燃烧目标造成的伤害获得%s%%的伤害加成",
-  "gui.the_long_travail.catalog.far.sun.6": "造成伤害后，使目标在%s秒内无法通过正常治疗恢复生命值，也无法获得受伤无敌帧，再次造成伤害时刷新持续时间",
+  "gui.the_long_travail.catalog.far.sun.6": "造成伤害后，使目标在%s秒内无法通过正常治疗恢复生命值，也无法获得原版无敌帧，再次造成伤害时刷新持续时间",
   "gui.the_long_travail.catalog.far.sun.7": "对燃烧目标造成伤害时，额外造成相当于目标最大生命值%s%%的直击伤害。同一携带者对同一目标的触发冷却为%s秒。",
   "gui.the_long_travail.catalog.glossary.daytime.title": "白天",
   "gui.the_long_travail.catalog.glossary.daytime.aliases": "白天",

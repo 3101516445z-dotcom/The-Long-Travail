@@ -1,5 +1,6 @@
 package com.thelongtravail.flourishing;
 
+import com.thelongtravail.common.AttributeModifierSet;
 import net.minecraft.resources.ResourceLocation;
 import com.thelongtravail.common.ItemCustomData;
 import com.thelongtravail.TheLongTravail;
@@ -118,18 +119,13 @@ public final class FloralEvents {
     }
 
     private static void attribute(ServerPlayer p, net.minecraft.core.Holder<Attribute> a, ResourceLocation id, double value) {
-        AttributeInstance instance = p.getAttribute(a);
-        if (instance == null) return;
-        AttributeModifier old = instance.getModifier(id);
-        if (old != null && Double.compare(old.amount(), value) == 0) return;
-        if (old != null) instance.removeModifier(id);
-        if (value > 0)
-            instance.addTransientModifier(
-                    new AttributeModifier(
-                            id,
-                            value,
-                            AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-        if (a == Attributes.MAX_HEALTH && old != null && p.getHealth() > p.getMaxHealth())
+        boolean replaced =
+                AttributeModifierSet.update(
+                        p.getAttribute(a),
+                        id,
+                        value,
+                        value > 0 ? AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL : null);
+        if (a == Attributes.MAX_HEALTH && replaced && p.getHealth() > p.getMaxHealth())
             p.setHealth(p.getMaxHealth());
     }
 

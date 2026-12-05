@@ -49,6 +49,7 @@ public class TravailEvents {
             RewardDelivery.get(event.getServer()).tick(event.getServer());
             WayguideSearch.tick();
             JourneyVisits.tick();
+            com.thelongtravail.farreach.HorizonTheory.tick();
             WayguideReturns.get(event.getServer()).tick(event.getServer());
         }
     }
@@ -66,6 +67,7 @@ public class TravailEvents {
 
     @SubscribeEvent
     public void onServerStopped(net.minecraftforge.event.server.ServerStoppedEvent event) {
+        com.thelongtravail.farreach.HorizonTheory.reset();
         RequirementPools.invalidate();
         JourneyQueries.clear();
         JourneyVisits.clear();
@@ -150,6 +152,7 @@ public class TravailEvents {
     public void onDeath(LivingDeathEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             com.thelongtravail.underworld.UnderworldMalice.forget(player);
+            com.thelongtravail.farreach.HorizonTheory.clear(player);
             JourneyRuntimeMaintenance.onDeath(player);
         }
     }
@@ -160,6 +163,7 @@ public class TravailEvents {
             AltitudePenalty.forget(player);
             com.thelongtravail.underworld.UnderworldMalice.forget(player);
             // 持久化的截止时间属于诅咒状态，不能随连接缓存一起清除。
+            com.thelongtravail.farreach.HorizonTheory.clear(player);
             JourneyRuntimeMaintenance.onLogout(player);
             WayguideReturns.get(player.server).suspend(player);
         }
@@ -172,8 +176,10 @@ public class TravailEvents {
         com.thelongtravail.underworld.UnderworldMalice.tick(player);
         VisualDeprivation.tick(player);
         StiffState.tick(player);
+        com.thelongtravail.valley.UndergroundWitness.update(player);
         ItemStack fastTravail = TravailCurios.stack(player);
         if (player.tickCount % 20 == 0) JourneyQueries.update(player, fastTravail);
+        com.thelongtravail.runtime.attributes.WitnessAttributes.update(player, fastTravail);
         if (com.thelongtravail.farreach.WitnessAbsorption.balance(player) > 0
                 && (fastTravail.isEmpty()
                         || !LongTravailData.hasWitness(fastTravail, TravailAspect.FAR_REACH)))
@@ -271,6 +277,11 @@ public class TravailEvents {
     @SubscribeEvent
     public void onExperienceLevelChange(PlayerXpEvent.LevelChange event) {
         TravailPlayerMaintenance.onExperienceLevelChange(event);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onAquaticKill(LivingDropsEvent event) {
+        TravailRewards.aquaticKill(event);
     }
 
     @SubscribeEvent

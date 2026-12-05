@@ -29,5 +29,14 @@ public final class HurtCooldown {
         target.invulnerableTime = 0;
     }
 
+    public static final int EFFECTIVE_THRESHOLD = 10;
+
+    public static int extend(int value, double bonus) {
+        return (int)
+                Math.min(
+                        Integer.MAX_VALUE,
+                        value + Math.round(Math.max(0, value - EFFECTIVE_THRESHOLD) * bonus));
+    }
+
     private HurtCooldown() {}
 }

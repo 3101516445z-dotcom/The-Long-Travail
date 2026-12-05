@@ -12,9 +12,18 @@ public abstract class DamageReplayMixin {
     @WrapMethod(method = "getDamageAfterArmorAbsorb")
     private float travail$replayArmor(
             DamageSource source, float amount, Operation<Float> original) {
-        return DamageReplay.active((LivingEntity) (Object) this, source)
-                ? amount
-                : original.call(source, amount);
+        LivingEntity target = (LivingEntity) (Object) this;
+        if (DamageReplay.active(target, source)) return amount;
+        float remaining = original.call(source, amount);
+        if (target instanceof net.minecraft.world.entity.player.Player player
+                && (player.isSprinting() || player.getAbilities().flying || player.isFallFlying())
+                && com.thelongtravail.config.ModeEffectRules.diaryApplies(player)
+                && com.thelongtravail.api.TravailStateApi.hasBoundlessMalice(player))
+            return com.thelongtravail.combat.DamageReduction.weakenMitigation(
+                    amount,
+                    remaining,
+                    com.thelongtravail.config.TravailConfig.BOUNDLESS_ARMOR.get());
+        return remaining;
     }
 
     @WrapMethod(method = "getDamageAfterMagicAbsorb")
@@ -27,7 +36,7 @@ public abstract class DamageReplayMixin {
         var context =
                 com.thelongtravail.combat.CombatContext.current(
                         (LivingEntity) (Object) this, source);
-        return context == null ? result : context.beforeAbsorption(result);
+        return context == null ? result : context.limitHit(context.beforeAbsorption(result), false);
     }
 
     @WrapMethod(method = "isDamageSourceBlocked")

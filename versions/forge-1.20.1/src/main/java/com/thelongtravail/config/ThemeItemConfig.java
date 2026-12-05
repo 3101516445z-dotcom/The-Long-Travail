@@ -58,8 +58,8 @@ public final class ThemeItemConfig {
                 1.5,
                 0,
                 3600,
-                "穷遐见证状态下，受伤后获得的独立无敌时间，单位：秒；0 表示不提供这段保护。\n"
-                        + "Independent invulnerability after damage with Far Reach Witness, in seconds;"
+                "穷遐见证状态下，原版无敌帧结束后获得的独立无敌帧时长，单位：秒；0 表示不提供这段保护。\n"
+                        + "Independent invulnerability after the vanilla hurt window ends, in seconds;"
                         + " 0 disables this protection.");
         number(
                 b,

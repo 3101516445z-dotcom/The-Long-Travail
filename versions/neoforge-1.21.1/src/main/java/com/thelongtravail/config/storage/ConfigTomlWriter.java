@@ -237,7 +237,7 @@ See ../Configuration Guide.txt: preset basics [P00], retry/skip [P01], dotted ke
         if (key.endsWith("BiomesAdded")) return 0;
         if (key.endsWith("StructuresAdded")) return 1;
         return switch (key) {
-            case "fishingItemsAdded", "phantomDropsAdded" -> 2;
+            case "fishingItemsAdded", "aquaticRewardsAdded", "phantomDropsAdded" -> 2;
             case "positiveEffectsAdded" -> 3;
             case "foodBlacklistAdded" -> 4;
             case "enchantmentBlacklistAdded" -> 5;

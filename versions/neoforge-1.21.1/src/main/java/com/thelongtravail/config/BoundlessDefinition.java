@@ -14,6 +14,10 @@ import java.util.Map;
 
 // 无垠主题的要求池与幻影奖励。
 record BoundlessDefinition(
+        ModConfigSpec.DoubleValue endDamageBonus,
+        ModConfigSpec.DoubleValue hurtCooldownBonus,
+        ModConfigSpec.DoubleValue armorReduction,
+        ModConfigSpec.DoubleValue damageCapRatio,
         ModConfigSpec.DoubleValue boundlessHeightThreshold,
         ModConfigSpec.DoubleValue boundlessSpeedReduction,
         ModConfigSpec.IntValue phantomRange,
@@ -103,6 +107,38 @@ record BoundlessDefinition(
         com.thelongtravail.config.defaults.RewardCompatDefaults.define(
                 builder, TravailAspect.BOUNDLESS);
         return new BoundlessDefinition(
+                TravailDefinitionSupport.decimal(
+                        builder,
+                        "travail.witness.endDamageBonus",
+                        0.2,
+                        0,
+                        100,
+                        "处于末地时的伤害加成比例。",
+                        "Damage bonus fraction in the End."),
+                TravailDefinitionSupport.decimal(
+                        builder,
+                        "travail.witness.hurtCooldownBonus",
+                        2,
+                        0,
+                        100,
+                        "原版无敌帧有效时长的延长比例。2 表示延长 200%。",
+                        "Bonus fraction of the effective hurt cooldown."),
+                TravailDefinitionSupport.decimal(
+                        builder,
+                        "travail.malice.armorReduction",
+                        0.5,
+                        0,
+                        1,
+                        "疾跑、飞行或鞘翅飞行时护甲减伤效果的削减比例。",
+                        "Fraction of armor mitigation lost when sprinting, flying or gliding."),
+                TravailDefinitionSupport.decimal(
+                        builder,
+                        "travail.malice.damageCapRatio",
+                        0.25,
+                        0,
+                        1,
+                        "单次造成的伤害不超过目标最大生命值的指定比例。0.25 表示最多造成目标最大生命值 25% 的伤害，设为 0 时无法造成伤害。",
+                        "Fraction of target maximum health allowed per hit. Zero prevents damage."),
                 boundlessHeightThreshold,
                 boundlessSpeedReduction,
                 phantomRange,

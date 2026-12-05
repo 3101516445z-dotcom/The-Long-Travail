@@ -38,6 +38,22 @@ final class TravailPoolDefaults {
                 "minecraft:echo_shard|3|1|3");
     }
 
+    static List<String> defaultAquaticKillItems() {
+        return List.of(
+                "minecraft:apple|6|1|5",
+                "minecraft:emerald|6|1|5",
+                "minecraft:iron_ingot|6|1|3",
+                "minecraft:gold_ingot|6|1|3",
+                "minecraft:diamond|6|1|3",
+                "minecraft:nautilus_shell|6|1|3",
+                "minecraft:enchanted_golden_apple|3|1|1",
+                "minecraft:netherite_ingot|2|1|1",
+                "minecraft:nether_star|1|1|1",
+                "minecraft:dragon_egg|1|1|1",
+                "minecraft:netherite_scrap|3|1|3",
+                "minecraft:echo_shard|3|1|3");
+    }
+
     static List<String> defaultPhantomDrops() {
         return List.of(
                 "minecraft:apple|6|1|5",

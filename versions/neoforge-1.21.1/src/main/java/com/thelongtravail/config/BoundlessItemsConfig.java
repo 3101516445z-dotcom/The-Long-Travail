@@ -9,8 +9,15 @@ public final class BoundlessItemsConfig {
     public static final Map<String, ModConfigSpec.DoubleValue> NUMBERS = new LinkedHashMap<>();
     public static ModConfigSpec.IntValue PER_CHUNK;
 
+    public static ModConfigSpec.BooleanValue PRINCE_BREAK_ACQUISITION;
+
     public static void define(ModConfigSpec.Builder b) {
         LorentzGeometryConfig.define(b);
+        PRINCE_BREAK_ACQUISITION =
+                b.comment(
+                                "是否允许玩家通过破坏虞美人或玫瑰丛获得小王子。",
+                                "Allow players to obtain the Little Prince by breaking poppies or rose bushes.")
+                        .define("items.boundless.prince.breakAcquisitionEnabled", true);
         n(
                 b,
                 "prince.stepHeight",

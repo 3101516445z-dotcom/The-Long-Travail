@@ -158,6 +158,11 @@ public final class TooltipConfigSync {
                 (double) com.thelongtravail.config.FarReachItemsConfig.IGNITE_SECONDS.get());
         com.thelongtravail.config.FarReachItemsConfig.NUMBERS.forEach(
                 (k, v) -> values.put("farItem." + k, v.get()));
+        values.put(
+                "boundlessItem.prince.breakAcquisitionEnabled",
+                com.thelongtravail.config.BoundlessItemsConfig.PRINCE_BREAK_ACQUISITION.get()
+                        ? 1.0
+                        : 0.0);
         com.thelongtravail.config.BoundlessItemsConfig.NUMBERS.forEach(
                 (k, v) -> values.put("boundlessItem." + k, v.get()));
         put(
@@ -176,7 +181,18 @@ public final class TooltipConfigSync {
                 values,
                 "flourishing.damageMultiplier",
                 TravailConfig.FLOURISHING_DAMAGE_MULTIPLIER.get());
-        put(values, "flourishing.bonusPerBiome", TravailConfig.FLOURISHING_BONUS_PER_BIOME.get());
+        put(
+                values,
+                "farReach.armorHealthThreshold",
+                TravailConfig.FAR_ARMOR_HEALTH_THRESHOLD.get());
+        put(values, "farReach.armorFloor", TravailConfig.FAR_ARMOR_FLOOR.get());
+        put(values, "farReach.toughnessFloor", TravailConfig.FAR_TOUGHNESS_FLOOR.get());
+        put(values, "flourishing.biomesPerHealthStep", TravailConfig.BIOMES_PER_HEALTH_STEP.get());
+        put(
+                values,
+                "flourishing.biomesPerHealingStep",
+                TravailConfig.BIOMES_PER_HEALING_STEP.get());
+        put(values, "flourishing.healingBonusPerStep", TravailConfig.HEALING_BONUS_PER_STEP.get());
         put(values, "flourishing.exhaustionIncrease", TravailConfig.FLOURISHING_EXHAUSTION_INCREASE.get());
         put(values, "flourishing.foodRecoveryReduction", TravailConfig.FLOURISHING_FOOD_RECOVERY_REDUCTION.get());
         put(values, "flourishing.maxHealingBonus", TravailConfig.MAX_HEALING_BONUS.get());
@@ -239,6 +255,14 @@ public final class TooltipConfigSync {
         put(values, "visual.pulseAffectsRadius", TravailConfig.VISUAL_PULSE_RADIUS.get() ? 1 : 0);
         put(values, "visual.refreshBlendTicks", TravailConfig.VISUAL_REFRESH_TICKS.get());
         put(values, "visual.clearFadeOutTicks", TravailConfig.VISUAL_CLEAR_TICKS.get());
+        put(
+                values,
+                "deepValley.invisibilitySeconds",
+                TravailConfig.VALLEY_INVISIBILITY_SECONDS.get());
+        put(
+                values,
+                "deepValley.damageAbsorptionRatio",
+                TravailConfig.VALLEY_DAMAGE_ABSORPTION_RATIO.get());
         put(values, "deepValley.stiffChance", TravailConfig.VALLEY_STIFF_CHANCE.get());
         put(values, "deepValley.stiffDuration", TravailConfig.VALLEY_STIFF_DURATION_SECONDS.get());
         put(
@@ -261,6 +285,14 @@ public final class TooltipConfigSync {
         put(values, "underworld.anvilCap", TravailConfig.UNDERWORLD_ANVIL_LEVEL_CAP.get());
         put(values, "underworld.fortuneBonus", TravailConfig.UNDERWORLD_FORTUNE_BONUS.get());
         put(values, "underworld.lootingBonus", TravailConfig.UNDERWORLD_LOOTING_BONUS.get());
+        put(values, "abyss.aquaticKillChance", TravailConfig.AQUATIC_KILL_CHANCE.get());
+        put(values, "abyss.attackChargeReduction", TravailConfig.ABYSS_CHARGE_REDUCTION.get());
+        put(values, "deepValley.undergroundHeightThreshold", TravailConfig.VALLEY_HEIGHT.get());
+        put(values, "deepValley.undergroundSpeedBonus", TravailConfig.VALLEY_SPEED.get());
+        put(values, "boundless.damageCapRatio", TravailConfig.BOUNDLESS_CAP.get());
+        put(values, "boundless.armorReduction", TravailConfig.BOUNDLESS_ARMOR.get());
+        put(values, "boundless.hurtCooldownBonus", TravailConfig.BOUNDLESS_COOLDOWN.get());
+        put(values, "boundless.endDamageBonus", TravailConfig.BOUNDLESS_END.get());
         put(values, "abyss.fishingItemChance", TravailConfig.FISH_SPECIAL_CHANCE.get());
         put(values, "boundless.heightThreshold", TravailConfig.BOUNDLESS_HEIGHT_THRESHOLD.get());
         put(values, "boundless.speedReduction", TravailConfig.BOUNDLESS_SPEED_REDUCTION.get());
@@ -367,6 +399,13 @@ public final class TooltipConfigSync {
 
     static Map<String, List<String>> serverPools() {
         Map<String, List<String>> pools = new LinkedHashMap<>();
+        var aquatic = com.thelongtravail.runtime.pools.RuntimePools.current().aquaticEntities();
+        pools.put(
+                "abyss.aquaticEntities",
+                aquatic.stream()
+                        .map(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE::getKey)
+                        .map(ResourceLocation::toString)
+                        .toList());
         for (TravailAspect aspect : TravailAspect.values()) {
             pools.put(
                     aspect.id() + ".biomes",

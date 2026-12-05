@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.thelongtravail.TheLongTravail;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.client.ProseAlignment;
+import com.thelongtravail.client.catalog.CatalogGlossary;
 import com.thelongtravail.item.LongTravailItem;
 import com.thelongtravail.journey.LongTravailData;
 import com.thelongtravail.network.TooltipConfigSync;
@@ -181,15 +182,19 @@ public final class TravelDiaryScreen extends Screen {
         graphics.blit(PAGE_OVERLAY, 0, 0, 0, 0, 220, 1086, 220, 1086);
         graphics.pose().popPose();
         RenderSystem.disableBlend();
+        String hoveredTerm = null;
         if (preface) {
             prefacePage.render(graphics, font, localX, localY);
         } else {
             renderIdentity(graphics);
             renderTabs(graphics, localX, localY);
-            renderContent(graphics);
+            hoveredTerm = renderContent(graphics, localX, localY);
         }
         renderClose(graphics, localX, localY);
         graphics.pose().popPose();
+
+        if (hoveredTerm != null)
+            CatalogGlossary.render(graphics, font, hoveredTerm, mouseX, mouseY, width, height, 1F);
 
         if (overBookmark(localX, localY, 0))
             renderBookmarkHud(
@@ -499,11 +504,21 @@ public final class TravelDiaryScreen extends Screen {
     }
 
     private void appendEffects(List<PageLine> lines, String effects) {
+        List<String> terms =
+                switch (selected) {
+                    case FAR_REACH -> completed() ? List.of("death_stance") : List.of();
+                    case ABYSS -> List.of(completed() ? "aquatic" : "true_damage");
+                    case DEEP_VALLEY ->
+                            completed() ? List.of() : List.of("visual_deprivation", "stiff");
+                    case BOUNDLESS -> List.of(completed() ? "damage_bonus" : "execution");
+                    default -> List.of();
+                };
+        var seen = new java.util.HashSet<String>();
         for (String paragraph : effects.split("\n", -1)) {
             if (paragraph.isEmpty()) {
                 lines.add(new PageLine(FormattedCharSequence.EMPTY, INK, LINE_HEIGHT / 2));
             } else if (paragraph.startsWith("•")) {
-                appendBullet(lines, paragraph);
+                appendBullet(lines, paragraph, terms, seen);
             } else {
                 boolean heading = paragraph.length() > 4 && paragraph.startsWith("**") && paragraph.endsWith("**");
                 var line = Component.literal(heading ? paragraph.substring(2, paragraph.length() - 2) : paragraph);
@@ -513,14 +528,23 @@ public final class TravelDiaryScreen extends Screen {
         }
     }
 
-    private void appendBullet(List<PageLine> lines, String paragraph) {
+    private void appendBullet(
+            List<PageLine> lines,
+            String paragraph,
+            List<String> terms,
+            java.util.Set<String> seen) {
         int textStart = 1;
         while (textStart < paragraph.length() && Character.isSpaceChar(paragraph.charAt(textStart))) {
             textStart++;
         }
         var prefix = Component.literal(paragraph.substring(0, textStart)).getVisualOrderText();
         int indent = font.width(prefix);
-        var body = Component.literal(paragraph.substring(textStart));
+        var body =
+                CatalogGlossary.annotate(
+                                List.of(Component.literal(paragraph.substring(textStart))),
+                                terms,
+                                seen)
+                        .get(0);
         boolean first = true;
         for (var line : font.split(body, RIGHT_WIDTH - indent)) {
             if (first) {
@@ -537,7 +561,8 @@ public final class TravelDiaryScreen extends Screen {
             lines.add(new PageLine(line, color));
     }
 
-    private void renderContent(GuiGraphics graphics) {
+    private String renderContent(GuiGraphics graphics, float mouseX, float mouseY) {
+        String hoveredTerm = null;
         List<PageLine> lines = content();
         int viewportHeight = BODY_BOTTOM - BODY_TOP;
         int contentHeight = lines.stream().mapToInt(PageLine::height).sum();
@@ -562,6 +587,18 @@ public final class TravelDiaryScreen extends Screen {
             graphics.pose().translate(RIGHT_X + line.indent(), y, 0);
             graphics.pose().scale(line.scale(), line.scale(), 1);
             graphics.drawString(font, line.text(), 0, 0, alpha | (line.color() & 0xFFFFFF), false);
+            if (!journeyPage && line.hasTerm()) {
+                CatalogGlossary.drawUnderlines(graphics, font, line.text(), alpha >>> 24);
+                float textX = (mouseX - RIGHT_X - line.indent()) / line.scale();
+                if (mouseY >= y
+                        && mouseY < Math.min(BODY_BOTTOM, y + font.lineHeight * line.scale())
+                        && textX >= 0
+                        && textX < font.width(line.text()))
+                    hoveredTerm =
+                            CatalogGlossary.term(
+                                    font.getSplitter()
+                                            .componentStyleAtWidth(line.text(), (int) textX));
+            }
             graphics.pose().popPose();
             y += line.height();
         }
@@ -579,6 +616,7 @@ public final class TravelDiaryScreen extends Screen {
                             "gui.the_long_travail.diary.scroll", scroll + 1, maxScroll + 1);
             graphics.drawString(font, position, RIGHT_X, 311, MUTED_INK, false);
         }
+        return hoveredTerm;
     }
 
     private void renderClose(GuiGraphics graphics, float x, float y) {
@@ -691,7 +729,24 @@ public final class TravelDiaryScreen extends Screen {
         return x >= left && x < right && y >= top && y < bottom;
     }
 
-    private record PageLine(FormattedCharSequence text, int color, int height, float scale, int indent) {
+    private record PageLine(
+            FormattedCharSequence text,
+            int color,
+            int height,
+            float scale,
+            int indent,
+            boolean hasTerm) {
+        private PageLine(
+                FormattedCharSequence text, int color, int height, float scale, int indent) {
+            this(
+                    text,
+                    color,
+                    height,
+                    scale,
+                    indent,
+                    !text.accept((i, style, cp) -> CatalogGlossary.term(style) == null));
+        }
+
         private PageLine(FormattedCharSequence text, int color, int height, float scale) {
             this(text, color, height, scale, 0);
         }

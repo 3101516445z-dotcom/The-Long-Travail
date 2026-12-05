@@ -53,6 +53,9 @@ public final class CatalogGlossary {
                     "revival",
                     "among_all_things");
 
+    private static final List<String> DIARY_IDS =
+            List.of("visual_deprivation", "stiff", "true_damage", "aquatic", "death_stance");
+
     private record Match(int start, int end, String id) {}
 
     public static List<Component> annotate(List<Component> paragraphs) {
@@ -60,7 +63,13 @@ public final class CatalogGlossary {
     }
 
     public static List<Component> annotate(List<Component> paragraphs, String item) {
-        Set<String> seen = new HashSet<>();
+        return annotate(
+                paragraphs, IDS.stream().filter(id -> enabled(id, item)).toList(), new HashSet<>());
+    }
+
+    public static List<Component> annotate(
+            List<Component> paragraphs, List<String> ids, Set<String> seen) {
+        if (ids.isEmpty()) return paragraphs;
         List<Component> out = new ArrayList<>();
         for (Component paragraph : paragraphs) {
             StringBuilder text = new StringBuilder();
@@ -80,8 +89,7 @@ public final class CatalogGlossary {
                     },
                     Style.EMPTY);
             List<Match> matches = new ArrayList<>();
-            for (String id : IDS) {
-                if (!enabled(id, item)) continue;
+            for (String id : ids) {
                 for (String alias :
                         com.thelongtravail.client.TooltipTranslations.text(PREFIX + id + ".aliases")
                                 .getString()
@@ -174,6 +182,32 @@ public final class CatalogGlossary {
     }
 
     public static Component body(String id) {
+        if (id.equals("death_stance"))
+            return Component.translatable(
+                    PREFIX + "death_stance.body",
+                    com.thelongtravail.item.LongTravailItem.witnessAbsorptionCap());
+        if (id.equals("aquatic")) {
+            var ids =
+                    com.thelongtravail.network.TooltipConfigSync.pool(
+                            "abyss.aquaticEntities", List.of());
+            var names = new ArrayList<String>();
+            for (String value : ids) {
+                var type =
+                        net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getValue(
+                                net.minecraft.resources.ResourceLocation.tryParse(value));
+                names.add(
+                        type != null
+                                        && net.minecraft.locale.Language.getInstance()
+                                                .has(type.getDescriptionId())
+                                ? type.getDescription().getString()
+                                : value);
+            }
+            if (!names.isEmpty())
+                return Component.literal(
+                        String.join(
+                                Component.translatable(PREFIX + "aquatic.separator").getString(),
+                                names));
+        }
         if (id.equals("lantern_enemies") || id.equals("lantern_combat"))
             return CatalogValleyDetails.card(id);
         if (id.equals("gold_panning") || id.equals("delicacy"))
@@ -188,7 +222,7 @@ public final class CatalogGlossary {
                 || style.getInsertion() == null
                 || !style.getInsertion().startsWith(MARKER)) return null;
         String id = style.getInsertion().substring(MARKER.length());
-        return IDS.contains(id) ? id : null;
+        return IDS.contains(id) || DIARY_IDS.contains(id) ? id : null;
     }
 
     // 连续术语仅绘制一次下划线，线宽保持一个帧缓冲像素。
@@ -244,53 +278,24 @@ public final class CatalogGlossary {
         var title = com.thelongtravail.client.TooltipTranslations.text(PREFIX + id + ".title");
         var lines = new ArrayList<net.minecraft.util.FormattedCharSequence>();
         var indents = new ArrayList<Integer>();
+        var bulletRows = new java.util.BitSet();
         var content = body(id);
         String text = content.getString();
         // 仅根据正文是否含分段或列表选择文字处理，与术语登记位置无关。
         boolean structured = text.contains("\n") || text.startsWith("- ");
         if (structured) {
-            var paragraphs =
-                    Arrays.stream(text.split("\n", -1))
-                            .map(Component::literal)
-                            .map(c -> (Component) c)
-                            .toList();
-            // 卡片沿用原有统一文字颜色，仅保留分区与列表缩进。
-            for (Component paragraph : paragraphs) {
-                boolean bullet = paragraph.getString().startsWith("- ");
-                // 先折行正文再添加符号，避免长列表把符号单独折到一行。
-                if (bullet) {
-                    var rebuilt = Component.empty();
-                    int[] offset = {0};
-                    paragraph.visit(
-                            (style, fragment) -> {
-                                int prefix =
-                                        Math.min(fragment.length(), Math.max(0, 2 - offset[0]));
-                                if (prefix < fragment.length())
-                                    rebuilt.append(
-                                            Component.literal(fragment.substring(prefix))
-                                                    .withStyle(style));
-                                offset[0] += fragment.length();
-                                return Optional.empty();
-                            },
-                            Style.EMPTY);
-                    paragraph = rebuilt;
-                }
-                if (paragraph.getString().isEmpty()) {
+            for (String paragraph : text.split("\n", -1)) {
+                boolean bullet = paragraph.startsWith("- ");
+                int indent = bullet ? 7 : 0;
+                String line = bullet ? paragraph.substring(2) : paragraph;
+                if (bullet) bulletRows.set(lines.size());
+                if (line.isEmpty()) {
                     lines.add(net.minecraft.util.FormattedCharSequence.EMPTY);
-                    indents.add(0);
+                    indents.add(indent);
                 } else {
-                    int indent = bullet ? font.width("- ") : 0;
-                    var wrapped = font.split(paragraph, textWidth - indent);
-                    for (int i = 0; i < wrapped.size(); i++) {
-                        var row = wrapped.get(i);
-                        if (bullet && i == 0)
-                            row =
-                                    net.minecraft.util.FormattedCharSequence.composite(
-                                            net.minecraft.util.FormattedCharSequence.forward(
-                                                    "- ", Style.EMPTY),
-                                            row);
+                    for (var row : font.split(Component.literal(line), textWidth - indent)) {
                         lines.add(row);
-                        indents.add(i == 0 ? 0 : indent);
+                        indents.add(indent);
                     }
                 }
             }
@@ -317,6 +322,7 @@ public final class CatalogGlossary {
         CatalogFrame.rect(g, padding, padding + font.lineHeight + 4, textWidth, 1, 0xFF625747);
         int lineY = padding + font.lineHeight + 10;
         for (int i = 0; i < lines.size(); i++) {
+            if (bulletRows.get(i)) CatalogFrame.rect(g, padding + 1, lineY + 3, 2, 2, 0xFFB6AA94);
             g.drawString(
                     font,
                     lines.get(i),

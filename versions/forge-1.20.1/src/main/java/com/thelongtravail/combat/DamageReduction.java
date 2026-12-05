@@ -13,6 +13,10 @@ import net.minecraft.world.entity.LivingEntity;
 
 // 各模块提供剩余倍率；仅在这里将百分比减伤应用到伤害金额。
 public final class DamageReduction {
+    public static float weakenMitigation(float incoming, float remaining, double reduction) {
+        return (float) (remaining + Math.max(0, incoming - remaining) * reduction);
+    }
+
     static float apply(
             LivingEntity target,
             DamageSource originalSource,

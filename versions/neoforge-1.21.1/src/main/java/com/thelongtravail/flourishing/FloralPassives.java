@@ -1,5 +1,6 @@
 package com.thelongtravail.flourishing;
 
+import com.thelongtravail.common.AttributeModifierSet;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectCategory;
@@ -58,14 +59,8 @@ public final class FloralPassives {
             ResourceLocation id,
             double amount,
             AttributeModifier.Operation operation) {
-        var instance = entity.getAttribute(attribute);
-        if (instance == null) return;
-        var old = instance.getModifier(id);
-        if (old != null && old.amount() == amount && old.operation() == operation) return;
-        if (old != null) instance.removeModifier(id);
-        if (amount != 0)
-            instance.addTransientModifier(
-                    new AttributeModifier(id, amount, operation));
+        AttributeModifierSet.update(
+                entity.getAttribute(attribute), id, amount, amount != 0 ? operation : null);
     }
 
     public static MobEffectInstance shorten(LivingEntity target, MobEffectInstance incoming) {

@@ -60,19 +60,31 @@ public final class AttributeModifierSet {
             net.minecraft.core.Holder<Attribute> attribute,
             ResourceLocation source,
             Modifier wanted) {
-        var old = instance.getModifier(source);
-        if (wanted == null && old == null) return false;
-        if (wanted != null
-                && old != null
-                && old.amount() == wanted.amount()
-                && old.operation() == wanted.operation()) return false;
-        double before = instance.getValue();
-        if (old != null) instance.removeModifier(source);
-        if (wanted != null)
-            instance.addTransientModifier(
-                    new AttributeModifier(
-                            source, wanted.amount(), wanted.operation()));
-        return attribute == Attributes.MAX_HEALTH && instance.getValue() < before;
+        boolean health = attribute == Attributes.MAX_HEALTH;
+        double before = health ? instance.getValue() : 0;
+        update(
+                instance,
+                source,
+                wanted == null ? 0 : wanted.amount(),
+                wanted == null ? null : wanted.operation());
+        return health && instance.getValue() < before;
+    }
+
+    // 运算类型为空时移除此来源；返回值表示旧修饰符是否被移除或替换。
+    public static boolean update(
+            AttributeInstance instance,
+            ResourceLocation id,
+            double amount,
+            AttributeModifier.Operation operation) {
+        if (instance == null) return false;
+        var old = instance.getModifier(id);
+        if (old != null) {
+            if (old.amount() == amount && old.operation() == operation) return false;
+            instance.removeModifier(id);
+        }
+        if (operation != null)
+            instance.addTransientModifier(new AttributeModifier(id, amount, operation));
+        return old != null;
     }
 
     public static void clear(LivingEntity entity, ResourceLocation source) {

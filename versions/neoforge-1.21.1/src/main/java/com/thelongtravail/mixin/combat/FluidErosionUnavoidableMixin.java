@@ -28,6 +28,8 @@ public abstract class FluidErosionUnavoidableMixin {
     private static float travail$damage(LivingEntity entity, DamageContainer damage, Operation<Float> original) {
         CombatContext context = CombatContext.current(entity, damage.getSource());
         if (context == null) return original.call(entity, damage);
-        return context.blocked() ? 0 : context.finishDamage(original.call(entity, damage));
+        return context.blocked()
+                ? 0
+                : context.limitHit(context.finishDamage(original.call(entity, damage)), true);
     }
 }

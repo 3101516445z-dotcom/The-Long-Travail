@@ -5,7 +5,7 @@
   "gui.the_long_travail.catalog.theme_items.sea_in_a_bottle.details": "佩戴「瓶中海」後，+%1$s 通用飾品欄位。\n\n§d佩戴苦旅且歸墟尚有惡意時：§r\n- 受到的治療量提高%2$s%%；\n- 新獲得減益效果時，將該效果回施給施加者；\n- 已有減益效果的等級被提高時，將該效果回施給施加者。\n\n§d佩戴苦旅且歸墟已然見證時：§r\n- 魔法類傷害獲得%3$s%%的傷害加成。",
   "gui.the_long_travail.catalog.theme_items.holy_fool.details": "佩戴「聖愚」後，按[%3$s]發動呢喃，獲得「我於萬物之中」效果，持續%1$s秒。\n技能冷卻時間為%2$s秒，從獲得效果時開始計算。",
   "gui.the_long_travail.catalog.theme_items.last_affairs.details": "手持「身後事」時，潛行右鍵可切換傳送目的地：出生點、最近一次的死亡位置。\n長按右鍵蓄力滿%1$s秒，消耗一份身後事，將使用者傳送到目的地，並為使用者施加%2$s秒還魂。",
-  "gui.the_long_travail.catalog.theme_items.horizon_theory.details": "攜帶「地平論」並佩戴苦旅後生效。\n\n§d佩戴苦旅且窮遐尚有惡意時：§r\n- 單次受到傷害時，損失的生命值不超過最大生命值的%1$s%%；\n- 受擊時，若與攻擊者的高度差超過%3$s格，則免疫其造成的傷害。\n\n§d佩戴苦旅且窮遐已然見證時：§r\n- 受到傷害後，獲得%2$s秒獨立無敵幀；\n- 與目標的高度差超過%4$s格時，對該目標造成的傷害獲得%5$s%%的傷害加成。",
+  "gui.the_long_travail.catalog.theme_items.horizon_theory.details": "攜帶「地平論」並佩戴苦旅後生效。\n\n§d佩戴苦旅且窮遐尚有惡意時：§r\n- 單次受到傷害時，損失的生命值不超過最大生命值的%1$s%%；\n- 受擊時，若與攻擊者的高度差超過%3$s格，則免疫其造成的傷害。\n\n§d佩戴苦旅且窮遐已然見證時：§r\n- 受到傷害後，待原版無敵幀結束，獲得%2$s秒獨立無敵幀；\n- 與目標的高度差超過%4$s格時，對該目標造成的傷害獲得%5$s%%的傷害加成。",
   "gui.the_long_travail.catalog.theme_items.moon_toad_pastry.details": "食用「月蟾酥」後，恢復%s點飽食度和%s點飽和度，並獲得以下效果：",
   "gui.the_long_travail.catalog.theme_items.moon_toad_pastry.harvest": "手持剪刀右擊青蛙，可獲得1份「月蟾酥」，消耗剪刀1點耐久，並對青蛙造成1點傷害。",
   "gui.the_long_travail.catalog.theme_items.living_flesh.details": "食用「活血肉」後，恢復%s點飽食度和%s點飽和度，並獲得以下效果："

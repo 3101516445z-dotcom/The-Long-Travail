@@ -270,15 +270,12 @@ public final class FlourishingItemsConfig {
                 switch (f) {
                     case DANDELION ->
                             "食物恢复的饱食度提高的比例；不足1点的部分会保留，并在之后进食时累计计算。\n"
-                                + "Fractional increase in hunger restored by food. Fractions below"
-                                + " 1 point are retained and accumulated across later meals.";
+                                    + "Fractional increase in hunger restored by food. Fractions below"
+                                    + " 1 point are retained and accumulated across later meals.";
                     case SCARLET_ZHUHUA, STAR_GLOW_FLOWER_CLUSTER, POPPY, RED_TULIP, SUNFLOWER ->
                             "造成的伤害提高的比例。\nFractional increase in damage dealt.";
                     case BLUE_ORCHID -> "水中移动速度的增加比例。\nFractional increase in swimming speed.";
-                    case ALLIUM ->
-                            "中毒伤害的减免比例；不影响其他魔法伤害。\n"
-                                    + "Fractional reduction in Poison damage; does not affect other"
-                                    + " magic damage.";
+                    case ALLIUM -> "中毒伤害的减免比例。\n" + "Fractional reduction in Poison damage.";
                     case AZURE_BLUET -> "摔落伤害的减免比例。\nFractional reduction in fall damage.";
                     case ORANGE_TULIP -> "攻击速度的增加比例。\nFractional increase in attack speed.";
                     case JINGXU_YOULAN, WHITE_TULIP ->
@@ -293,13 +290,13 @@ public final class FlourishingItemsConfig {
                                     + "Fractional reduction in fire, burning, and lava damage.";
                     case LILAC ->
                             "施加的中毒、凋零、缓慢和虚弱效果持续时间延长的比例。\n"
-                                + "Fractional increase in the duration of Poison, Wither, Slowness,"
-                                + " and Weakness effects applied.";
+                                    + "Fractional increase in the duration of Poison, Wither, Slowness,"
+                                    + " and Weakness effects applied.";
                     case ROSE_BUSH ->
                             "反伤占玩家当前最大生命值的比例；直击伤害，不受增伤影响。\n"
-                                + "Retaliation damage as a fraction of the player's current maximum"
-                                + " health. Deals direct strike damage and is unaffected by damage"
-                                + " bonuses.";
+                                    + "Retaliation damage as a fraction of the player's current maximum"
+                                    + " health. Deals direct strike damage and is unaffected by damage"
+                                    + " bonuses.";
                     case PEONY -> "最大生命值的增加比例。\nFractional increase in maximum health.";
                     case PITCHER_PLANT ->
                             "每次击杀敌对生物时，恢复量占佩戴者最大生命值的比例。\n"
@@ -311,8 +308,8 @@ public final class FlourishingItemsConfig {
                                     + " damage.";
                     case SPORE_BLOSSOM ->
                             "新施加的有限时长负面效果持续时间缩短的比例；不影响瞬间或无限持续效果。\n"
-                                + "Fractional duration reduction for newly applied finite harmful"
-                                + " effects; excludes instant and infinite effects.";
+                                    + "Fractional duration reduction for newly applied finite harmful"
+                                    + " effects; excludes instant and infinite effects.";
                     case PINK_PETALS -> "移动速度的增加比例。\nFractional increase in movement speed.";
                     default -> "效果比例。\nEffect fraction.";
                 };

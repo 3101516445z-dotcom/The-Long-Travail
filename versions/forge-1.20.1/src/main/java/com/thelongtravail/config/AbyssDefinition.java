@@ -13,6 +13,10 @@ import java.util.Map;
 
 // 归墟主题的要求池与规则。
 record AbyssDefinition(
+        ForgeConfigSpec.DoubleValue attackChargeReduction,
+        ForgeConfigSpec.DoubleValue aquaticKillChance,
+        ForgeConfigSpec.ConfigValue<List<? extends String>> aquaticEntities,
+        ForgeConfigSpec.ConfigValue<List<? extends String>> aquaticRewards,
         ForgeConfigSpec.DoubleValue fishSpecialChance,
         ForgeConfigSpec.ConfigValue<List<? extends String>> fishSpecialItems,
         ForgeConfigSpec.DoubleValue abyssFluidDamage,
@@ -63,9 +67,9 @@ record AbyssDefinition(
                         10.0D,
                         0.0D,
                         1_000_000.0D,
-                        "窒息、挤压、溺水与冻结伤害倍率；见证免疫同一组伤害。",
+                        "窒息、挤压、溺水与冻结伤害倍率。",
                         "Damage multiplier for suffocation, entity cramming, drowning, and"
-                                + " freezing. Witness grants immunity to the same damage types.");
+                                + " freezing.");
         ForgeConfigSpec.DoubleValue abyssCancelChance =
                 decimal(
                         builder,
@@ -149,6 +153,53 @@ record AbyssDefinition(
                                 TravailPoolDefaults.defaultFishingItems(),
                                 TravailDefinitionSupport::validRewardEntry);
         return new AbyssDefinition(
+                TravailDefinitionSupport.decimal(
+                        builder,
+                        "travail.malice.attackChargeReduction",
+                        0.5,
+                        0,
+                        0.99,
+                        "攻击蓄力速度削减比例，最大值为0.99。",
+                        "Attack charge speed reduction, up to 0.99."),
+                decimal(
+                        builder,
+                        "travail.witness.aquatic.killChance",
+                        0.05,
+                        0,
+                        1,
+                        "击杀水生生物获得额外战利品的概率。",
+                        "Chance of an extra reward per aquatic kill."),
+                builder.comment(
+                                "可触发击杀奖励的水生实体类型 ID。",
+                                "Entity type IDs eligible for aquatic kill rewards.")
+                        .defineListAllowEmpty(
+                                "travail.witness.aquatic.entityTypes",
+                                List.of(
+                                        "minecraft:cod",
+                                        "minecraft:salmon",
+                                        "minecraft:pufferfish",
+                                        "minecraft:tropical_fish",
+                                        "minecraft:squid",
+                                        "minecraft:glow_squid",
+                                        "minecraft:dolphin",
+                                        "minecraft:tadpole",
+                                        "minecraft:axolotl",
+                                        "minecraft:turtle",
+                                        "minecraft:guardian",
+                                        "minecraft:elder_guardian",
+                                        "minecraft:drowned"),
+                                value ->
+                                        value instanceof String id
+                                                && net.minecraft.resources.ResourceLocation
+                                                                .tryParse(id)
+                                                        != null),
+                builder.comment(
+                                "格式：物品ID|权重|最小数量|最大数量",
+                                "Format: item_id|weight|min_count|max_count")
+                        .defineListAllowEmpty(
+                                "travail.witness.aquatic.rewards",
+                                TravailPoolDefaults.defaultAquaticKillItems(),
+                                TravailDefinitionSupport::validRewardEntry),
                 fishSpecialChance,
                 fishSpecialItems,
                 abyssFluidDamage,

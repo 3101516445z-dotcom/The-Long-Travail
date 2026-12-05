@@ -1,5 +1,6 @@
 package com.thelongtravail.flourishing;
 
+import com.thelongtravail.common.AttributeModifierSet;
 import com.thelongtravail.TheLongTravail;
 import com.thelongtravail.config.FlourishingItemsConfig;
 import com.thelongtravail.mixin.effects.EffectDurationAccessor;
@@ -117,19 +118,14 @@ public final class FloralEvents {
     }
 
     private static void attribute(ServerPlayer p, Attribute a, UUID id, double value) {
-        AttributeInstance instance = p.getAttribute(a);
-        if (instance == null) return;
-        AttributeModifier old = instance.getModifier(id);
-        if (old != null && Double.compare(old.getAmount(), value) == 0) return;
-        if (old != null) instance.removeModifier(id);
-        if (value > 0)
-            instance.addTransientModifier(
-                    new AttributeModifier(
-                            id,
-                            "Flourishing accessory",
-                            value,
-                            AttributeModifier.Operation.MULTIPLY_TOTAL));
-        if (a == Attributes.MAX_HEALTH && old != null && p.getHealth() > p.getMaxHealth())
+        boolean replaced =
+                AttributeModifierSet.update(
+                        p.getAttribute(a),
+                        id,
+                        "Flourishing accessory",
+                        value,
+                        value > 0 ? AttributeModifier.Operation.MULTIPLY_TOTAL : null);
+        if (a == Attributes.MAX_HEALTH && replaced && p.getHealth() > p.getMaxHealth())
             p.setHealth(p.getMaxHealth());
     }
 

@@ -180,19 +180,29 @@ public class LongTravailItem extends Item implements ICurioItem {
         }
     }
 
+    private static int healthBiomeStep() {
+        return i("flourishing.biomesPerHealthStep", TravailConfig.BIOMES_PER_HEALTH_STEP.get());
+    }
+
     public static Component flourishingProgress() {
         int count = JourneySync.biomeCount();
         if (count < 0)
             return Component.translatable("tooltip.the_long_travail.flourishing.progress_pending");
         double bonus =
-                FlourishingBonus.calculate(
+                FlourishingBonus.healing(
                         count,
+                        i(
+                                "flourishing.biomesPerHealingStep",
+                                TravailConfig.BIOMES_PER_HEALING_STEP.get()),
                         d(
-                                "flourishing.bonusPerBiome",
-                                TravailConfig.FLOURISHING_BONUS_PER_BIOME.get()),
+                                "flourishing.healingBonusPerStep",
+                                TravailConfig.HEALING_BONUS_PER_STEP.get()),
                         i("flourishing.maxHealingBonus", TravailConfig.MAX_HEALING_BONUS.get()));
         return Component.translatable(
-                "tooltip.the_long_travail.flourishing.progress", count, percent(bonus));
+                "tooltip.the_long_travail.flourishing.progress",
+                count,
+                percent(bonus),
+                FlourishingBonus.extraHealth(count, healthBiomeStep()));
     }
 
     public static Component aspectEffect(TravailAspect aspect, boolean completed) {
@@ -203,64 +213,123 @@ public class LongTravailItem extends Item implements ICurioItem {
                                     "tooltip.the_long_travail.flourishing.witness.effect",
                                     percent(
                                             d(
-                                                    "flourishing.bonusPerBiome",
-                                                    TravailConfig.FLOURISHING_BONUS_PER_BIOME.get())))
+                                                    "flourishing.healingBonusPerStep",
+                                                    TravailConfig.HEALING_BONUS_PER_STEP.get())),
+                                    i(
+                                            "flourishing.biomesPerHealingStep",
+                                            TravailConfig.BIOMES_PER_HEALING_STEP.get()),
+                                    healthBiomeStep())
                             : Component.translatable(
                                     "tooltip.the_long_travail.flourishing.malice.effect",
                                     percent(
                                             d(
                                                     "flourishing.healingReduction",
-                                                    TravailConfig.FLOURISHING_HEALING_REDUCTION.get())),
+                                                    TravailConfig.FLOURISHING_HEALING_REDUCTION
+                                                            .get())),
                                     percent(
                                             d(
                                                     "flourishing.healthThreshold",
-                                                    TravailConfig.FLOURISHING_HEALTH_THRESHOLD.get())),
+                                                    TravailConfig.FLOURISHING_HEALTH_THRESHOLD
+                                                            .get())),
                                     number(
                                             d(
                                                     "flourishing.damageMultiplier",
-                                                    TravailConfig.FLOURISHING_DAMAGE_MULTIPLIER.get())),
+                                                    TravailConfig.FLOURISHING_DAMAGE_MULTIPLIER
+                                                            .get())),
                                     percent(
                                             d(
                                                     "flourishing.exhaustionIncrease",
-                                                    TravailConfig.FLOURISHING_EXHAUSTION_INCREASE.get())),
+                                                    TravailConfig.FLOURISHING_EXHAUSTION_INCREASE
+                                                            .get())),
                                     percent(
                                             d(
                                                     "flourishing.foodRecoveryReduction",
-                                                    TravailConfig.FLOURISHING_FOOD_RECOVERY_REDUCTION.get())));
+                                                    TravailConfig
+                                                            .FLOURISHING_FOOD_RECOVERY_REDUCTION
+                                                            .get())));
             case ABYSS ->
                     completed
                             ? Component.translatable(
                                     "tooltip.the_long_travail.abyss.witness.effect",
-                                    percent(d("abyss.cancelChance", TravailConfig.ABYSS_CANCEL_CHANCE.get())),
-                                    percent(d("abyss.fishingItemChance", TravailConfig.FISH_SPECIAL_CHANCE.get())))
+                                    percent(
+                                            d(
+                                                    "abyss.cancelChance",
+                                                    TravailConfig.ABYSS_CANCEL_CHANCE.get())),
+                                    percent(
+                                            d(
+                                                    "abyss.fishingItemChance",
+                                                    TravailConfig.FISH_SPECIAL_CHANCE.get())),
+                                    percent(
+                                            d(
+                                                    "abyss.aquaticKillChance",
+                                                    TravailConfig.AQUATIC_KILL_CHANCE.get())))
                             : Component.translatable(
                                     "tooltip.the_long_travail.abyss.malice.effect",
-                                    number(d("abyss.fluidDamage", TravailConfig.ABYSS_FLUID_DAMAGE.get())),
-                                    number(d("abyss.fluidInterval", TravailConfig.ABYSS_FLUID_INTERVAL_SECONDS.get())),
-                                    percent(d("abyss.miningReduction", TravailConfig.ABYSS_MINING_REDUCTION.get())),
+                                    number(
+                                            d(
+                                                    "abyss.fluidDamage",
+                                                    TravailConfig.ABYSS_FLUID_DAMAGE.get())),
+                                    number(
+                                            d(
+                                                    "abyss.fluidInterval",
+                                                    TravailConfig.ABYSS_FLUID_INTERVAL_SECONDS
+                                                            .get())),
+                                    percent(
+                                            d(
+                                                    "abyss.miningReduction",
+                                                    TravailConfig.ABYSS_MINING_REDUCTION.get())),
                                     number(
                                             d(
                                                     "abyss.environmentMultiplier",
-                                                    TravailConfig.ABYSS_ENVIRONMENT_MULTIPLIER.get())));
+                                                    TravailConfig.ABYSS_ENVIRONMENT_MULTIPLIER
+                                                            .get())),
+                                    percent(
+                                            d(
+                                                    "abyss.attackChargeReduction",
+                                                    TravailConfig.ABYSS_CHARGE_REDUCTION.get())));
             case FAR_REACH ->
                     completed
                             ? Component.translatable(
                                     "tooltip.the_long_travail.far_reach.witness.effect",
-                                    i("farReach.levelBonus", TravailConfig.FAR_WITNESS_LEVEL_BONUS.get()),
-                                    number(d("farReach.interval", TravailConfig.FAR_WITNESS_INTERVAL_SECONDS.get())),
-                                    i("farReach.actionCount", TravailConfig.FAR_WITNESS_ACTION_COUNT.get()),
+                                    i(
+                                            "farReach.levelBonus",
+                                            TravailConfig.FAR_WITNESS_LEVEL_BONUS.get()),
+                                    number(
+                                            d(
+                                                    "farReach.interval",
+                                                    TravailConfig.FAR_WITNESS_INTERVAL_SECONDS
+                                                            .get())),
+                                    i(
+                                            "farReach.actionCount",
+                                            TravailConfig.FAR_WITNESS_ACTION_COUNT.get()),
                                     percent(
                                             d(
                                                     "farReach.absorptionRatio",
-                                                    TravailConfig.FAR_WITNESS_ABSORPTION_RATIO.get())),
-                                    number(d("farReach.absorptionCap", TravailConfig.FAR_WITNESS_ABSORPTION_CAP.get())))
+                                                    TravailConfig.FAR_WITNESS_ABSORPTION_RATIO
+                                                            .get())),
+                                    percent(
+                                            d(
+                                                    "farReach.armorHealthThreshold",
+                                                    TravailConfig.FAR_ARMOR_HEALTH_THRESHOLD
+                                                            .get())),
+                                    number(
+                                            d(
+                                                    "farReach.armorFloor",
+                                                    TravailConfig.FAR_ARMOR_FLOOR.get())),
+                                    number(
+                                            d(
+                                                    "farReach.toughnessFloor",
+                                                    TravailConfig.FAR_TOUGHNESS_FLOOR.get())))
                             : Component.translatable(
                                     "tooltip.the_long_travail.far_reach.malice.effect"
                                             + (com.thelongtravail.network.TooltipConfigSync
                                                             .receivedMaliceRequiresHealthLoss()
                                                     ? ".health_loss"
                                                     : ""),
-                                    percent(d("farReach.clearAllChance", TravailConfig.FAR_ALL_CLEAR_CHANCE.get())),
+                                    percent(
+                                            d(
+                                                    "farReach.clearAllChance",
+                                                    TravailConfig.FAR_ALL_CLEAR_CHANCE.get())),
                                     percent(
                                             d(
                                                     "farReach.attackClearChance",
@@ -268,38 +337,60 @@ public class LongTravailItem extends Item implements ICurioItem {
                                     number(
                                             d(
                                                     "farReach.attackCooldown",
-                                                    TravailConfig.FAR_ATTACK_COOLDOWN_SECONDS.get())),
+                                                    TravailConfig.FAR_ATTACK_COOLDOWN_SECONDS
+                                                            .get())),
                                     percent(
                                             d(
                                                     "farReach.hurtCooldownClearChanceOnHit",
-                                                    TravailConfig.FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE.get())),
+                                                    TravailConfig.FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE
+                                                            .get())),
                                     percent(
                                             d(
                                                     "farReach.hurtCooldownClearChanceOnAttack",
-                                                    TravailConfig.FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE.get())));
+                                                    TravailConfig
+                                                            .FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE
+                                                            .get())));
             case DEEP_VALLEY ->
                     completed
                             ? Component.translatable(
                                     "tooltip.the_long_travail.deep_valley.witness.effect",
                                     effectLevel(
-                                            i("deepValley.swiftnessLevel", TravailConfig.VALLEY_SWIFTNESS_LEVEL.get())),
+                                            i(
+                                                    "deepValley.swiftnessLevel",
+                                                    TravailConfig.VALLEY_SWIFTNESS_LEVEL.get())),
                                     number(
                                             d(
                                                     "deepValley.swiftnessDuration",
-                                                    TravailConfig.VALLEY_SWIFTNESS_DURATION_SECONDS.get())),
-                                    i("deepValley.randomEffectCount", TravailConfig.VALLEY_RANDOM_EFFECT_COUNT.get()),
+                                                    TravailConfig.VALLEY_SWIFTNESS_DURATION_SECONDS
+                                                            .get())),
+                                    i(
+                                            "deepValley.randomEffectCount",
+                                            TravailConfig.VALLEY_RANDOM_EFFECT_COUNT.get()),
                                     number(
                                             d(
                                                     "deepValley.randomEffectDuration",
-                                                    TravailConfig.VALLEY_RANDOM_EFFECT_DURATION_SECONDS.get())),
+                                                    TravailConfig
+                                                            .VALLEY_RANDOM_EFFECT_DURATION_SECONDS
+                                                            .get())),
                                     number(
                                             d(
                                                     "deepValley.swiftnessCooldown",
-                                                    TravailConfig.VALLEY_SWIFTNESS_COOLDOWN_SECONDS.get())),
+                                                    TravailConfig.VALLEY_SWIFTNESS_COOLDOWN_SECONDS
+                                                            .get())),
                                     number(
                                             d(
                                                     "deepValley.randomEffectCooldown",
-                                                    TravailConfig.VALLEY_RANDOM_EFFECT_COOLDOWN_SECONDS.get())))
+                                                    TravailConfig
+                                                            .VALLEY_RANDOM_EFFECT_COOLDOWN_SECONDS
+                                                            .get())),
+                                    number(
+                                            d(
+                                                    "deepValley.undergroundHeightThreshold",
+                                                    TravailConfig.VALLEY_HEIGHT.get())),
+                                    percent(
+                                            d(
+                                                    "deepValley.undergroundSpeedBonus",
+                                                    TravailConfig.VALLEY_SPEED.get())))
                             : Component.translatable(
                                     "tooltip.the_long_travail.deep_valley.malice.effect"
                                             + (com.thelongtravail.network.TooltipConfigSync
@@ -309,35 +400,64 @@ public class LongTravailItem extends Item implements ICurioItem {
                                     percent(
                                             d(
                                                     "deepValley.visualDeprivationChance",
-                                                    TravailConfig.VALLEY_VISUAL_DEPRIVATION_CHANCE.get())),
+                                                    TravailConfig.VALLEY_VISUAL_DEPRIVATION_CHANCE
+                                                            .get())),
                                     number(
                                             d(
                                                     "deepValley.visualDeprivationDuration",
-                                                    TravailConfig.VALLEY_VISUAL_DEPRIVATION_DURATION_SECONDS.get())),
-                                    percent(d("deepValley.stiffChance", TravailConfig.VALLEY_STIFF_CHANCE.get())),
+                                                    TravailConfig
+                                                            .VALLEY_VISUAL_DEPRIVATION_DURATION_SECONDS
+                                                            .get())),
+                                    percent(
+                                            d(
+                                                    "deepValley.stiffChance",
+                                                    TravailConfig.VALLEY_STIFF_CHANCE.get())),
                                     number(
                                             d(
                                                     "deepValley.stiffDuration",
-                                                    TravailConfig.VALLEY_STIFF_DURATION_SECONDS.get())));
+                                                    TravailConfig.VALLEY_STIFF_DURATION_SECONDS
+                                                            .get())),
+                                    number(
+                                            d(
+                                                    "deepValley.invisibilitySeconds",
+                                                    TravailConfig.VALLEY_INVISIBILITY_SECONDS
+                                                            .get())),
+                                    percent(
+                                            d(
+                                                    "deepValley.damageAbsorptionRatio",
+                                                    TravailConfig.VALLEY_DAMAGE_ABSORPTION_RATIO
+                                                            .get())));
             case UNDERWORLD ->
                     completed
                             ? Component.translatable(
                                     "tooltip.the_long_travail.underworld.witness.effect",
-                                    i("underworld.anvilCap", TravailConfig.UNDERWORLD_ANVIL_LEVEL_CAP.get()),
-                                    i("underworld.fortuneBonus", TravailConfig.UNDERWORLD_FORTUNE_BONUS.get()),
-                                    i("underworld.lootingBonus", TravailConfig.UNDERWORLD_LOOTING_BONUS.get()),
-                                    i("underworld.extraSlots", TravailConfig.UNDERWORLD_EXTRA_CURIO_SLOTS.get()))
+                                    i(
+                                            "underworld.anvilCap",
+                                            TravailConfig.UNDERWORLD_ANVIL_LEVEL_CAP.get()),
+                                    i(
+                                            "underworld.fortuneBonus",
+                                            TravailConfig.UNDERWORLD_FORTUNE_BONUS.get()),
+                                    i(
+                                            "underworld.lootingBonus",
+                                            TravailConfig.UNDERWORLD_LOOTING_BONUS.get()),
+                                    i(
+                                            "underworld.extraSlots",
+                                            TravailConfig.UNDERWORLD_EXTRA_CURIO_SLOTS.get()))
                             : Component.translatable(
                                     "tooltip.the_long_travail.underworld.malice.effect",
                                     percent(
                                             d(
                                                     "underworld.damageReduction",
-                                                    TravailConfig.UNDERWORLD_DAMAGE_REDUCTION.get())),
-                                    i("underworld.experienceCap", TravailConfig.UNDERWORLD_EXPERIENCE_LEVEL_CAP.get()),
+                                                    TravailConfig.UNDERWORLD_DAMAGE_REDUCTION
+                                                            .get())),
+                                    i(
+                                            "underworld.experienceCap",
+                                            TravailConfig.UNDERWORLD_EXPERIENCE_LEVEL_CAP.get()),
                                     number(
                                             d(
                                                     "underworld.environmentClearInterval",
-                                                    TravailConfig.UNDERWORLD_ENVIRONMENT_CLEAR_INTERVAL_SECONDS
+                                                    TravailConfig
+                                                            .UNDERWORLD_ENVIRONMENT_CLEAR_INTERVAL_SECONDS
                                                             .get())));
             case BOUNDLESS ->
                     completed
@@ -347,17 +467,35 @@ public class LongTravailItem extends Item implements ICurioItem {
                                     number(
                                             d(
                                                     "boundless.phantomInterval",
-                                                    TravailConfig.PHANTOM_CHECK_INTERVAL_SECONDS.get())))
+                                                    TravailConfig.PHANTOM_CHECK_INTERVAL_SECONDS
+                                                            .get())),
+                                    percent(
+                                            d(
+                                                    "boundless.hurtCooldownBonus",
+                                                    TravailConfig.BOUNDLESS_COOLDOWN.get())),
+                                    percent(
+                                            d(
+                                                    "boundless.endDamageBonus",
+                                                    TravailConfig.BOUNDLESS_END.get())))
                             : Component.translatable(
                                     "tooltip.the_long_travail.boundless.malice.effect",
                                     number(
                                             d(
                                                     "boundless.heightThreshold",
-                                                    TravailConfig.BOUNDLESS_HEIGHT_THRESHOLD.get())),
+                                                    TravailConfig.BOUNDLESS_HEIGHT_THRESHOLD
+                                                            .get())),
                                     percent(
                                             d(
                                                     "boundless.speedReduction",
-                                                    TravailConfig.BOUNDLESS_SPEED_REDUCTION.get())));
+                                                    TravailConfig.BOUNDLESS_SPEED_REDUCTION.get())),
+                                    percent(
+                                            d(
+                                                    "boundless.damageCapRatio",
+                                                    TravailConfig.BOUNDLESS_CAP.get())),
+                                    percent(
+                                            d(
+                                                    "boundless.armorReduction",
+                                                    TravailConfig.BOUNDLESS_ARMOR.get())));
         };
     }
 
@@ -376,6 +514,10 @@ public class LongTravailItem extends Item implements ICurioItem {
 
     private static String percent(double fraction) {
         return number(fraction * 100.0D) + "%";
+    }
+
+    public static String witnessAbsorptionCap() {
+        return number(d("farReach.absorptionCap", TravailConfig.FAR_WITNESS_ABSORPTION_CAP.get()));
     }
 
     private static String number(double value) {

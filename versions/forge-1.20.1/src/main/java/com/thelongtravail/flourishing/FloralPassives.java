@@ -1,5 +1,6 @@
 package com.thelongtravail.flourishing;
 
+import com.thelongtravail.common.AttributeModifierSet;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -58,14 +59,12 @@ public final class FloralPassives {
             UUID id,
             double amount,
             AttributeModifier.Operation operation) {
-        var instance = entity.getAttribute(attribute);
-        if (instance == null) return;
-        var old = instance.getModifier(id);
-        if (old != null && old.getAmount() == amount && old.getOperation() == operation) return;
-        if (old != null) instance.removeModifier(id);
-        if (amount != 0)
-            instance.addTransientModifier(
-                    new AttributeModifier(id, "Spring flower", amount, operation));
+        AttributeModifierSet.update(
+                entity.getAttribute(attribute),
+                id,
+                "Spring flower",
+                amount,
+                amount != 0 ? operation : null);
     }
 
     public static MobEffectInstance shorten(LivingEntity target, MobEffectInstance incoming) {

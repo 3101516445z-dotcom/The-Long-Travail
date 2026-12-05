@@ -29,7 +29,7 @@ public final class BoundlessClient {
                     "key.the_long_travail.whisper",
                     KeyConflictContext.IN_GAME,
                     InputConstants.Type.KEYSYM,
-                    GLFW.GLFW_KEY_T,
+                    GLFW.GLFW_KEY_H,
                     "key.categories.the_long_travail");
     private static final Set<InputConstants.Key> handledSkillKeys = new HashSet<>();
     public static boolean dreaming, cooling;

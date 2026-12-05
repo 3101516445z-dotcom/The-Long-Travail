@@ -39,7 +39,9 @@ public final class RewardCompatDefaults {
     static final Pool PHANTOM =
             new Pool(TravailAspect.BOUNDLESS, PHANTOM_POOL, "phantomDropsAdded");
 
-    private static final List<Pool> POOLS = List.of(FISHING, PHANTOM);
+    static final Pool AQUATIC =
+            new Pool(TravailAspect.ABYSS, "travail.witness.aquatic.rewards", "aquaticRewardsAdded");
+    private static final List<Pool> POOLS = List.of(FISHING, AQUATIC, PHANTOM);
     private static final List<Preset> PRESETS =
             com.thelongtravail.compat.CompatPresets.rewards(Preset::new);
     private static final Map<TravailAspect, ManagedConfig> LOADED =
@@ -57,8 +59,14 @@ public final class RewardCompatDefaults {
                 builder.comment(
                                 ConfigFilesDescription.presetMarker(
                                         preset.name(),
-                                        pool == FISHING ? "钓鱼物品" : "幻翼掉落物",
-                                        pool == FISHING ? "fishing item" : "phantom drop"))
+                                        pool == AQUATIC
+                                                ? "水生击杀奖励"
+                                                : pool == FISHING ? "钓鱼物品" : "幻翼掉落物",
+                                        pool == AQUATIC
+                                                ? "aquatic kill reward"
+                                                : pool == FISHING
+                                                        ? "fishing item"
+                                                        : "phantom drop"))
                         .define(marker(pool, preset), false);
             }
         }

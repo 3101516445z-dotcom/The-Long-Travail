@@ -33,7 +33,8 @@ public final class BoundlessAcquisition {
     }
 
     public static void broken(ServerPlayer p, BlockPos pos, BlockState before, boolean success) {
-        if (!ModRegistry.LITTLE_PRINCE.isBound()) return;
+        if (!ModRegistry.LITTLE_PRINCE.isBound()
+                || !BoundlessItemsConfig.PRINCE_BREAK_ACQUISITION.get()) return;
         if (!success
                 || p.isCreative()
                 || p.isSpectator()

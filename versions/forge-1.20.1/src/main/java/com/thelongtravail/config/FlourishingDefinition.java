@@ -17,7 +17,9 @@ record FlourishingDefinition(
         ForgeConfigSpec.DoubleValue flourishingHealingReduction,
         ForgeConfigSpec.DoubleValue flourishingHealthThreshold,
         ForgeConfigSpec.DoubleValue flourishingDamageMultiplier,
-        ForgeConfigSpec.DoubleValue flourishingBonusPerBiome,
+        ForgeConfigSpec.IntValue biomesPerHealthStep,
+        ForgeConfigSpec.IntValue biomesPerHealingStep,
+        ForgeConfigSpec.DoubleValue healingBonusPerStep,
         ForgeConfigSpec.DoubleValue exhaustionIncrease,
         ForgeConfigSpec.DoubleValue foodRecoveryReduction) {
     static FlourishingDefinition define(
@@ -64,15 +66,33 @@ record FlourishingDefinition(
                         "生命值比例高于 doubleDamageHealthThreshold 时，受到的伤害倍率。",
                         "Incoming damage multiplier while the health fraction is above"
                                 + " doubleDamageHealthThreshold.");
-        ForgeConfigSpec.DoubleValue flourishingBonusPerBiome =
+        var biomesPerHealthStep =
+                integer(
+                        builder,
+                        "travail.witness.biomesPerHealthStep",
+                        3,
+                        1,
+                        Integer.MAX_VALUE,
+                        "最大生命值每增加1点所需探索的群系种数。",
+                        "Distinct biomes required per point of maximum health.");
+        var biomesPerHealingStep =
+                integer(
+                        builder,
+                        "travail.witness.biomesPerHealingStep",
+                        5,
+                        1,
+                        Integer.MAX_VALUE,
+                        "受治疗量每提升一次所需探索的群系种数。",
+                        "Distinct biomes required per healing bonus increment.");
+        ForgeConfigSpec.DoubleValue healingBonusPerStep =
                 decimal(
                         builder,
-                        "travail.witness.healingBonusPerBiome",
-                        0.05D,
+                        "travail.witness.healingBonusPerStep",
+                        0.10D,
                         0.0D,
                         1_000_000.0D,
-                        "每发现一个群系增加的治疗量加成；0.05表示额外增加5%。",
-                        "Healing bonus added per biome discovered; 0.05 means an additional 5%.");
+                        "每档受治疗量加成；0.1表示额外增加10%。",
+                        "Healing bonus per completed increment; 0.1 means an additional 10%.");
         var exhaustionIncrease =
                 decimal(
                         builder,
@@ -111,7 +131,9 @@ record FlourishingDefinition(
                 flourishingHealingReduction,
                 flourishingHealthThreshold,
                 flourishingDamageMultiplier,
-                flourishingBonusPerBiome,
+                biomesPerHealthStep,
+                biomesPerHealingStep,
+                healingBonusPerStep,
                 exhaustionIncrease,
                 foodRecoveryReduction);
     }

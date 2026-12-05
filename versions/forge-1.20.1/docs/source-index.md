@@ -2,6 +2,7 @@
 
 | 查找内容 | 源码入口 | 调用约定 |
 |---|---|---|
+| 最终属性加算与保底 | [FinalAttributes](../src/main/java/com/thelongtravail/runtime/attributes/FinalAttributes.java) | 用稳定的来源 ID 绑定属性值；加算先于保底，多个下限取最高值。 |
 | 模组初始化、物品注册 | [TheLongTravail](../src/main/java/com/thelongtravail/TheLongTravail.java) · [ModRegistry](../src/main/java/com/thelongtravail/registry/ModRegistry.java) | 主题物品按注册配置启用。 |
 | 苦旅状态、旅程进度 | [TravailStateApi](../src/main/java/com/thelongtravail/api/TravailStateApi.java) · [TravailJourneyApi](../src/main/java/com/thelongtravail/api/TravailJourneyApi.java) | 玩家快照读取已装备的苦旅。检查单个物品栈用 `inspectDiary`。旅程写入在服务端线程执行。 |
 | 携带判定、外部库存 | [CarryingApi](../src/main/java/com/thelongtravail/api/CarryingApi.java) | 服务端查询返回 `PRESENT`、`ABSENT` 或 `UNKNOWN`。外部来源检测失败且没有来源确认携带时返回 `UNKNOWN`，此时保留已有保护。 |
