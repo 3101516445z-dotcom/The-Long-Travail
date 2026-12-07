@@ -34,7 +34,8 @@ public final class BoundlessEvents {
                 }
                 if (e.getServer().getTickCount() % 20 == 0)
                     com.thelongtravail.network.BoundlessPacket.sendDream(p, DreamState.active(p));
-                if (p.containerMenu != p.inventoryMenu && FrozenContainers.frozen(p.containerMenu))
+                if (p.containerMenu != p.inventoryMenu
+                        && FrozenContainers.frozen(e.getServer(), p.containerMenu))
                     p.closeContainer();
             }
     }

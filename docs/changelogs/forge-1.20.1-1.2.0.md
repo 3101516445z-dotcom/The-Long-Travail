@@ -12,3 +12,4 @@
 - Ageless Spring adds its maximum health bonus after other attribute modifiers.
 - Each of the diary’s 49 Malice and Witness abilities can be toggled independently in `travail_abilities.toml`. All are enabled by default. The diary shows the descriptions that match the enabled abilities.
 - The Catalog now explains how multiple sources of damage reduction stack. Item summaries and Purification descriptions use the same term, and Catalog entries consistently highlight conditions and glossary links.
+- When waking in an unsafe location with missing or invalid dream coordinates, the landing search starts at the current dimension’s spawn point.
