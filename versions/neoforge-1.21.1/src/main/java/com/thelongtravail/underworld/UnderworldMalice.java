@@ -1,5 +1,6 @@
 package com.thelongtravail.underworld;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.common.EntityEnvironment;
 import com.thelongtravail.common.TickDurations;
@@ -25,7 +26,7 @@ public final class UnderworldMalice {
     }
 
     public static void tick(ServerPlayer player) {
-        if (!active(player)) {
+        if (!Ability.heatBuff.enabled() || !active(player)) {
             forget(player);
             return;
         }

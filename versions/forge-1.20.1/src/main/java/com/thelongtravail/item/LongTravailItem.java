@@ -1,5 +1,6 @@
 package com.thelongtravail.item;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.config.TravailConfig;
 import com.thelongtravail.equipment.DiaryEquipmentRules;
@@ -97,6 +98,7 @@ public class LongTravailItem extends Item implements ICurioItem {
             net.minecraft.world.level.storage.loot.LootContext lootContext,
             ItemStack stack) {
         return LongTravailData.hasWitness(stack, TravailAspect.UNDERWORLD)
+                        && Ability.fortune.enabled()
                 ? TravailConfig.UNDERWORLD_FORTUNE_BONUS.get()
                 : 0;
     }
@@ -109,6 +111,7 @@ public class LongTravailItem extends Item implements ICurioItem {
             int baseLooting,
             ItemStack stack) {
         return LongTravailData.hasWitness(stack, TravailAspect.UNDERWORLD)
+                        && Ability.looting.enabled()
                 ? TravailConfig.UNDERWORLD_LOOTING_BONUS.get()
                 : 0;
     }
@@ -199,7 +202,11 @@ public class LongTravailItem extends Item implements ICurioItem {
                                 TravailConfig.HEALING_BONUS_PER_STEP.get()),
                         i("flourishing.maxHealingBonus", TravailConfig.MAX_HEALING_BONUS.get()));
         return Component.translatable(
-                "tooltip.the_long_travail.flourishing.progress",
+                Ability.healthGrowth.enabled(true)
+                        ? (Ability.healGrowth.enabled(true)
+                                ? "tooltip.the_long_travail.flourishing.progress"
+                                : "tooltip.the_long_travail.flourishing.progress.health")
+                        : "tooltip.the_long_travail.flourishing.progress.healing",
                 count,
                 percent(bonus),
                 FlourishingBonus.extraHealth(count, healthBiomeStep()));
@@ -209,7 +216,9 @@ public class LongTravailItem extends Item implements ICurioItem {
         return switch (aspect) {
             case FLOURISHING ->
                     completed
-                            ? Component.translatable(
+                            ? AbilityText.render(
+                                    AbilityText.agelessSpring,
+                                    AbilityText.lingeringTaste,
                                     "tooltip.the_long_travail.flourishing.witness.effect",
                                     percent(
                                             d(
@@ -219,7 +228,9 @@ public class LongTravailItem extends Item implements ICurioItem {
                                             "flourishing.biomesPerHealingStep",
                                             TravailConfig.BIOMES_PER_HEALING_STEP.get()),
                                     healthBiomeStep())
-                            : Component.translatable(
+                            : AbilityText.render(
+                                    AbilityText.autumn,
+                                    AbilityText.hunger,
                                     "tooltip.the_long_travail.flourishing.malice.effect",
                                     percent(
                                             d(
@@ -249,7 +260,9 @@ public class LongTravailItem extends Item implements ICurioItem {
                                                             .get())));
             case ABYSS ->
                     completed
-                            ? Component.translatable(
+                            ? AbilityText.render(
+                                    AbilityText.raiseWaters,
+                                    AbilityText.dragonTemple,
                                     "tooltip.the_long_travail.abyss.witness.effect",
                                     percent(
                                             d(
@@ -263,7 +276,9 @@ public class LongTravailItem extends Item implements ICurioItem {
                                             d(
                                                     "abyss.aquaticKillChance",
                                                     TravailConfig.AQUATIC_KILL_CHANCE.get())))
-                            : Component.translatable(
+                            : AbilityText.render(
+                                    AbilityText.styx,
+                                    AbilityText.weakWater,
                                     "tooltip.the_long_travail.abyss.malice.effect",
                                     number(
                                             d(
@@ -289,7 +304,9 @@ public class LongTravailItem extends Item implements ICurioItem {
                                                     TravailConfig.ABYSS_CHARGE_REDUCTION.get())));
             case FAR_REACH ->
                     completed
-                            ? Component.translatable(
+                            ? AbilityText.render(
+                                    AbilityText.seamless,
+                                    AbilityText.defiance,
                                     "tooltip.the_long_travail.far_reach.witness.effect",
                                     i(
                                             "farReach.levelBonus",
@@ -320,7 +337,9 @@ public class LongTravailItem extends Item implements ICurioItem {
                                             d(
                                                     "farReach.toughnessFloor",
                                                     TravailConfig.FAR_TOUGHNESS_FLOOR.get())))
-                            : Component.translatable(
+                            : AbilityText.render(
+                                    AbilityText.trueForm,
+                                    AbilityText.retaliation,
                                     "tooltip.the_long_travail.far_reach.malice.effect"
                                             + (com.thelongtravail.network.TooltipConfigSync
                                                             .receivedMaliceRequiresHealthLoss()
@@ -352,7 +371,9 @@ public class LongTravailItem extends Item implements ICurioItem {
                                                             .get())));
             case DEEP_VALLEY ->
                     completed
-                            ? Component.translatable(
+                            ? AbilityText.render(
+                                    AbilityText.unclouded,
+                                    AbilityText.uprootEvil,
                                     "tooltip.the_long_travail.deep_valley.witness.effect",
                                     effectLevel(
                                             i(
@@ -391,7 +412,9 @@ public class LongTravailItem extends Item implements ICurioItem {
                                             d(
                                                     "deepValley.undergroundSpeedBonus",
                                                     TravailConfig.VALLEY_SPEED.get())))
-                            : Component.translatable(
+                            : AbilityText.render(
+                                    AbilityText.avertedEyes,
+                                    AbilityText.lifeAndDeath,
                                     "tooltip.the_long_travail.deep_valley.malice.effect"
                                             + (com.thelongtravail.network.TooltipConfigSync
                                                             .receivedMaliceRequiresHealthLoss()
@@ -429,7 +452,9 @@ public class LongTravailItem extends Item implements ICurioItem {
                                                             .get())));
             case UNDERWORLD ->
                     completed
-                            ? Component.translatable(
+                            ? AbilityText.render(
+                                    AbilityText.fortuneAndTreasure,
+                                    AbilityText.earthOfficial,
                                     "tooltip.the_long_travail.underworld.witness.effect",
                                     i(
                                             "underworld.anvilCap",
@@ -443,7 +468,9 @@ public class LongTravailItem extends Item implements ICurioItem {
                                     i(
                                             "underworld.extraSlots",
                                             TravailConfig.UNDERWORLD_EXTRA_CURIO_SLOTS.get()))
-                            : Component.translatable(
+                            : AbilityText.render(
+                                    AbilityText.deceit,
+                                    AbilityText.ragingFlame,
                                     "tooltip.the_long_travail.underworld.malice.effect",
                                     percent(
                                             d(
@@ -461,7 +488,9 @@ public class LongTravailItem extends Item implements ICurioItem {
                                                             .get())));
             case BOUNDLESS ->
                     completed
-                            ? Component.translatable(
+                            ? AbilityText.render(
+                                    AbilityText.noSelf,
+                                    AbilityText.slayAll,
                                     "tooltip.the_long_travail.boundless.witness.effect",
                                     i("boundless.phantomRange", TravailConfig.PHANTOM_RANGE.get()),
                                     number(
@@ -477,7 +506,9 @@ public class LongTravailItem extends Item implements ICurioItem {
                                             d(
                                                     "boundless.endDamageBonus",
                                                     TravailConfig.BOUNDLESS_END.get())))
-                            : Component.translatable(
+                            : AbilityText.render(
+                                    AbilityText.mercy,
+                                    AbilityText.slowPace,
                                     "tooltip.the_long_travail.boundless.malice.effect",
                                     number(
                                             d(

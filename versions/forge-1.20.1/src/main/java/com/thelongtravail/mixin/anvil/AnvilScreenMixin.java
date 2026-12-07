@@ -1,5 +1,6 @@
 package com.thelongtravail.mixin.anvil;
 
+import com.thelongtravail.config.Ability;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.equipment.TravailCurios;
@@ -20,7 +21,9 @@ public abstract class AnvilScreenMixin {
         var player = Minecraft.getInstance().player;
         if (player == null) return original;
         var stack = TravailCurios.stack(player);
-        return !stack.isEmpty() && LongTravailData.hasWitness(stack, TravailAspect.UNDERWORLD)
+        return Ability.anvil.enabled(true)
+                        && !stack.isEmpty()
+                        && LongTravailData.hasWitness(stack, TravailAspect.UNDERWORLD)
                 ? Integer.MAX_VALUE
                 : original;
     }

@@ -78,7 +78,7 @@ public final class CatalogAbyssDetails {
                                 percent(rain("immunity", RainConfig.IMMUNITY.get()))));
             }
             case "tokaido" -> {
-                out.add(line("tokaido.intro"));
+                out.add(CatalogTextStyle.heading(line("tokaido.intro")));
                 weather(out, false);
                 var rows = new ArrayList<Component>();
                 rows.add(
@@ -158,7 +158,7 @@ public final class CatalogAbyssDetails {
                 }
                 if (rows.isEmpty()) out.add(line("lafite.disabled"));
                 else {
-                    out.add(line("lafite.intro"));
+                    out.add(CatalogTextStyle.heading(line("lafite.intro")));
                     bullets(out, rows);
                 }
                 if (durations) out.add(line("lafite.infinite"));

@@ -303,6 +303,9 @@ public final class TravailConfig {
         VISUAL_PULSE_RADIUS = visual.visualPulseRadius();
         VISUAL_REFRESH_TICKS = visual.visualRefreshTicks();
         VISUAL_CLEAR_TICKS = visual.visualClearTicks();
+        Ability.define(
+                builders.computeIfAbsent(
+                        "travail_abilities.toml", key -> new ForgeConfigSpec.Builder()));
         CarryingConfig.define(builders.get("general.toml"));
         BoundlessItemsConfig.define(builders.get("aspects/boundless.toml"));
         RainConfig.define(builders.get("aspects/abyss.toml"));

@@ -28,7 +28,6 @@
   "tooltip.the_long_travail.summary.azrael.1": "§dWith The Long Travail equipped and Deep Valley witnessed:§r\n- Dealing damage has a chance to §6execute§r the target or yourself",
   "tooltip.the_long_travail.summary.sword_and_lantern.0": "§6General effects:§r\n- §6Illuminates the surroundings§r while equipped, held or dropped",
   "tooltip.the_long_travail.summary.sword_and_lantern.1": "- While equipped, grants immunity to §6Darkness, Blindness and Nausea§r\n- While equipped, gain a §6damage bonus§r independently under several §aspecific conditions§r\n- §aConditions§r include fighting alone, being surrounded, facing undead, prolonged combat and low health",
-  "tooltip.the_long_travail.summary.sword_and_lantern.2": "While holding it, §asneak and right-click§r to enable or disable lighting.",
   "tooltip.the_long_travail.summary.sword_and_lantern.state": "§6Environmental lighting§r: %s (§asneak-right-click§r while held to toggle)",
   "item.the_long_travail.phosphophyllite": "Phosphophyllite",
   "item.the_long_travail.underground_velvet": "Underground Velvet",
@@ -58,5 +57,18 @@
   "message.the_long_travail.last_affairs.failed": "Teleportation was not completed",
   "tooltip.the_long_travail.summary.phosphophyllite.1.health_loss": "§dWith The Long Travail equipped and Deep Valley witnessed:§r\n- Increases §6eligible attributes§r, but amplifies §6damage taken§r\n- §aLosing health to damage§r has a chance to §6restore health§r\n- Excess healing becomes §6absorption§r",
   "tooltip.the_long_travail.deep_valley.malice.effect.health_loss": "**Look Not Upon Impropriety**\n• When dealing damage, inflict Invisibility on the target for %5$s s.\n• When losing health to damage, there is a %1$s chance to gain Visual Deprivation for %2$s s.\n\n**To Spare or to Slay**\nWhen dealing damage:\n• There is a %3$s chance to gain Stiff for %4$s s.\n• The target gains absorption equal to %6$s of the health it lost, rounded up.",
-  "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6Right-click while held to use:§r\n- §aHold right-click§r to consume §a1 item§r and §6teleport§r to the selected destination\n- §aSneak-right-click§r to switch between the §aspawn point§r and the §amost recent death location§r\n%s"
+  "tooltip.the_long_travail.summary.theme_items.last_affairs": "§6Right-click while held to use:§r\n- §aHold right-click§r to consume §a1 item§r and §6teleport§r to the selected destination\n- §aSneak-right-click§r to switch between the §aspawn point§r and the §amost recent death location§r\n%s",
+  "tooltip.the_long_travail.deep_valley.malice.effect.avertedEyes.heading": "**Look Not Upon Impropriety**",
+  "tooltip.the_long_travail.deep_valley.malice.effect.avertedEyes.invisibility": "• When dealing damage, inflict Invisibility on the target for %5$s s.",
+  "tooltip.the_long_travail.deep_valley.malice.effect.avertedEyes.visual": "• When hit, there is a %1$s chance to gain Visual Deprivation for %2$s s.",
+  "tooltip.the_long_travail.deep_valley.malice.effect.lifeAndDeath.heading": "**To Spare or to Slay**\nWhen dealing damage:",
+  "tooltip.the_long_travail.deep_valley.malice.effect.lifeAndDeath.stiff": "• There is a %3$s chance to gain Stiff for %4$s s.",
+  "tooltip.the_long_travail.deep_valley.malice.effect.lifeAndDeath.enemyShield": "• The target gains absorption equal to %6$s of the health it lost, rounded up.",
+  "tooltip.the_long_travail.deep_valley.malice.effect.avertedEyes.visual.health_loss": "• When losing health to damage, there is a %1$s chance to gain Visual Deprivation for %2$s s.",
+  "tooltip.the_long_travail.deep_valley.witness.effect.unclouded.heading": "**Unclouded Mind**",
+  "tooltip.the_long_travail.deep_valley.witness.effect.unclouded.vision": "• Immune to Darkness and Blindness.",
+  "tooltip.the_long_travail.deep_valley.witness.effect.unclouded.underground": "• Below Y=%7$s, gain %8$s movement speed and move freely through cobwebs.",
+  "tooltip.the_long_travail.deep_valley.witness.effect.uprootEvil.heading": "**Uproot All Evil**\nWhen dealing damage:",
+  "tooltip.the_long_travail.deep_valley.witness.effect.uprootEvil.swiftness": "• Gain Speed %1$s for %2$s s, at most once every %5$s s.",
+  "tooltip.the_long_travail.deep_valley.witness.effect.uprootEvil.randomBuff": "• Gain random beneficial effects for %4$s s (%3$s per trigger), at most once every %6$s s."
 }

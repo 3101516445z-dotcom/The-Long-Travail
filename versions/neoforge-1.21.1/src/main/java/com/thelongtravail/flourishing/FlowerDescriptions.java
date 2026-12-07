@@ -35,12 +35,7 @@ public final class FlowerDescriptions {
     }
 
     public static Component describe(Flower f) {
-        return describe(
-                f,
-                (f.itemId.getNamespace().equals("minecraft")
-                                ? "tooltip.the_long_travail.flower."
-                                : "gui.the_long_travail.catalog.floral.flower.")
-                        + f.id);
+        return describe(f, "gui.the_long_travail.catalog.floral.flower." + f.id);
     }
 
     public static Component describe(Flower f, String key) {

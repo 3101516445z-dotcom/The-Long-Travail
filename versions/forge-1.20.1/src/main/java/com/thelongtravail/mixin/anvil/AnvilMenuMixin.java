@@ -1,5 +1,6 @@
 package com.thelongtravail.mixin.anvil;
 
+import com.thelongtravail.config.Ability;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.thelongtravail.TravailAspect;
@@ -49,6 +50,8 @@ public abstract class AnvilMenuMixin {
     private boolean hasUnderworldWitness() {
         var player = ((ItemCombinerMenuAccessor) (Object) this).theLongTravail$getPlayer();
         ItemStack stack = TravailCurios.stack(player);
-        return !stack.isEmpty() && LongTravailData.hasWitness(stack, TravailAspect.UNDERWORLD);
+        return Ability.anvil.enabled(player.level().isClientSide)
+                && !stack.isEmpty()
+                && LongTravailData.hasWitness(stack, TravailAspect.UNDERWORLD);
     }
 }

@@ -35,3 +35,24 @@ tasks.named('jar') { from('LICENSE') { into 'META-INF' } }
 
 apply from: 'gradle/compatibility.gradle'
 apply from: 'gradle/language.gradle'
+
+sourceSets.test.compileClasspath += sourceSets.main.compileClasspath
+sourceSets.test.runtimeClasspath += sourceSets.main.compileClasspath
+// The ASM contract reader is only needed to verify optional mod binaries on NeoForge.
+tasks.named('compileTestJava', JavaCompile) {
+    source 'src/main/java/com/thelongtravail/compat/OptionalCompatChecks.java'
+}
+apply from: 'gradle/config-checks.gradle'
+apply from: 'gradle/compat-checks.gradle'
+
+tasks.register('testAbilityConfig', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.thelongtravail.config.AbilityConfigTest'
+}
+
+// All regression suites use JavaExec entry points; test runs each suite before completing.
+tasks.named('test') {
+    failOnNoDiscoveredTests = false
+    dependsOn tasks.withType(JavaExec).matching { it.name.startsWith('test') }
+}

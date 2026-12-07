@@ -88,6 +88,7 @@ public final class TooltipConfigSync {
 
     static Map<String, Double> serverValues() {
         Map<String, Double> values = new LinkedHashMap<>();
+        com.thelongtravail.config.Ability.appendSettings(values);
         values.put(
                 "receivedMalice.requiresHealthLoss",
                 TravailConfig.RECEIVED_TRIGGER.get() == TravailConfig.ReceivedTrigger.HEALTH_LOSS
@@ -193,8 +194,14 @@ public final class TooltipConfigSync {
                 "flourishing.biomesPerHealingStep",
                 TravailConfig.BIOMES_PER_HEALING_STEP.get());
         put(values, "flourishing.healingBonusPerStep", TravailConfig.HEALING_BONUS_PER_STEP.get());
-        put(values, "flourishing.exhaustionIncrease", TravailConfig.FLOURISHING_EXHAUSTION_INCREASE.get());
-        put(values, "flourishing.foodRecoveryReduction", TravailConfig.FLOURISHING_FOOD_RECOVERY_REDUCTION.get());
+        put(
+                values,
+                "flourishing.exhaustionIncrease",
+                TravailConfig.FLOURISHING_EXHAUSTION_INCREASE.get());
+        put(
+                values,
+                "flourishing.foodRecoveryReduction",
+                TravailConfig.FLOURISHING_FOOD_RECOVERY_REDUCTION.get());
         put(values, "flourishing.maxHealingBonus", TravailConfig.MAX_HEALING_BONUS.get());
         put(values, "abyss.fluidDamage", TravailConfig.ABYSS_FLUID_DAMAGE.get());
         put(values, "abyss.fluidInterval", TravailConfig.ABYSS_FLUID_INTERVAL_SECONDS.get());
@@ -275,8 +282,14 @@ public final class TooltipConfigSync {
                 values,
                 "deepValley.randomEffectDuration",
                 TravailConfig.VALLEY_RANDOM_EFFECT_DURATION_SECONDS.get());
-        put(values, "deepValley.swiftnessCooldown", TravailConfig.VALLEY_SWIFTNESS_COOLDOWN_SECONDS.get());
-        put(values, "deepValley.randomEffectCooldown", TravailConfig.VALLEY_RANDOM_EFFECT_COOLDOWN_SECONDS.get());
+        put(
+                values,
+                "deepValley.swiftnessCooldown",
+                TravailConfig.VALLEY_SWIFTNESS_COOLDOWN_SECONDS.get());
+        put(
+                values,
+                "deepValley.randomEffectCooldown",
+                TravailConfig.VALLEY_RANDOM_EFFECT_COOLDOWN_SECONDS.get());
         put(values, "underworld.damageReduction", TravailConfig.UNDERWORLD_DAMAGE_REDUCTION.get());
         put(
                 values,

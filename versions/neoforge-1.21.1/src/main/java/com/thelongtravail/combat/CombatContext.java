@@ -1,5 +1,6 @@
 package com.thelongtravail.combat;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.abyss.FluidErosionDamage;
 import com.thelongtravail.config.ModeEffectRules;
@@ -155,14 +156,16 @@ public final class CombatContext implements AutoCloseable {
         var boundless =
                 com.thelongtravail.api.TravailStateApi.state(attacker, TravailAspect.BOUNDLESS);
         singleHitCap =
-                !execution
+                Ability.hitCap.enabled()
+                                && !execution
                                 && boundless
                                         == com.thelongtravail.api.TravailStateApi.AspectState.MALICE
                                 && ModeEffectRules.diaryApplies(attacker)
                         ? target.getMaxHealth() * TravailConfig.BOUNDLESS_CAP.get()
                         : Double.POSITIVE_INFINITY;
         endDamageBonus =
-                attacker != null
+                Ability.endBonus.enabled()
+                                && attacker != null
                                 && attacker.level()
                                         .dimension()
                                         .equals(net.minecraft.world.level.Level.END)
@@ -412,8 +415,10 @@ public final class CombatContext implements AutoCloseable {
                         && !diary.isEmpty()
                         && LongTravailData.hasWitness(diary, TravailAspect.ABYSS)) {
                     victimInternallyImmune =
-                            CombatRules.abyssEnvironmentDamage(effectiveSource)
-                                    || (amount > 0
+                            Ability.environmentImmunity.enabled()
+                                            && CombatRules.abyssEnvironmentDamage(effectiveSource)
+                                    || (Ability.fluidImmunity.enabled()
+                                            && amount > 0
                                             && !source.is(DamageTypes.GENERIC_KILL)
                                             && (player.isInFluidType()
                                                     || player.isInWaterOrBubble()
@@ -428,6 +433,7 @@ public final class CombatContext implements AutoCloseable {
                         ModeEffectRules.diaryApplies(attacker)
                                 && !diary.isEmpty()
                                 && !LongTravailData.hasWitness(diary, TravailAspect.BOUNDLESS)
+                                && Ability.flightDamage.enabled()
                                 && TravailEvents.isFlyingAttack(attacker, source);
             }
         }

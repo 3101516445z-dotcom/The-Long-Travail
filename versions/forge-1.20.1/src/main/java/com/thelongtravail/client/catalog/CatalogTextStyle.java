@@ -18,6 +18,7 @@ import java.util.regex.Pattern;
 
 public final class CatalogTextStyle {
     public static final int BODY = 0xB88750,
+            FLOWER_NAME = 0xD1B596,
             BULLET = 0xB8B8B8,
             CONDITION = 0xC9B8FF,
             GOLD = 0xFFD84D,
@@ -142,7 +143,7 @@ public final class CatalogTextStyle {
         return s.getColor() == null ? BODY : s.getColor().getValue();
     }
 
-    private static boolean purple(Style s) {
+    static boolean purple(Style s) {
         return color(s) == 0xC9B8FF || color(s) == CONDITION;
     }
 
@@ -160,6 +161,19 @@ public final class CatalogTextStyle {
                 && wrapper.getArgs()[0] instanceof Component row
                 && row.getContents() instanceof TranslatableContents translation
                 && CatalogHighlightRules.SUN_CONDITION_ROWS.contains(translation.getKey());
+    }
+
+    // 这些条目让机制入口承担强调；保留数值、条件和专名各自的颜色。
+    private static boolean usesGlossaryEmphasis(Component source) {
+        if ("the_long_travail:dandelion_name".equals(source.getStyle().getInsertion())) return true;
+        if (!(source.getContents() instanceof TranslatableContents translation)) return false;
+        String key = translation.getKey();
+        if (key.equals("gui.the_long_travail.catalog.far.quixote.3")
+                || key.equals("gui.the_long_travail.catalog.valley.lantern.2")
+                || key.equals("gui.the_long_travail.catalog.underworld.blade.extend")) return true;
+        for (Object arg : translation.getArgs())
+            if (arg instanceof Component child && usesGlossaryEmphasis(child)) return true;
+        return false;
     }
 
     public static List<Component> apply(List<Component> paragraphs) {
@@ -389,6 +403,12 @@ public final class CatalogTextStyle {
                             .matcher(text);
             while (rankedEffect.find())
                 paint(result, f.styles, rankedEffect.start(), rankedEffect.end(), GOLD);
+            if (usesGlossaryEmphasis(source)) {
+                for (int i = 0; i < result.length; i++) {
+                    if (!protectedName(f.styles.get(i)) && color(result[i]) == GOLD)
+                        result[i] = result[i].withColor(BODY);
+                }
+            }
             MutableComponent line = Component.empty();
             for (int start = 0; start < result.length; ) {
                 int end = start + 1;

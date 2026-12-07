@@ -13,9 +13,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingHealEvent;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICurio.DropRule;
@@ -27,7 +27,7 @@ import java.util.function.Consumer;
 // 在隔离 Forge 服务端调用真实受伤链路，结束后还原修改的配置。
 public final class PhosphophylliteConfigIntegrationTest {
     private final MinecraftServer server;
-    private final Map<ForgeConfigSpec.ConfigValue<?>, Object> previous = new LinkedHashMap<>();
+    private final Map<ModConfigSpec.ConfigValue<?>, Object> previous = new LinkedHashMap<>();
     private final List<String> checks = new ArrayList<>();
     private final List<ServerPlayer> players = new ArrayList<>();
     private ServerPlayer observed;
@@ -41,7 +41,7 @@ public final class PhosphophylliteConfigIntegrationTest {
         this.server = server;
     }
 
-    private <T> void set(ForgeConfigSpec.ConfigValue<T> key, T value) {
+    private <T> void set(ModConfigSpec.ConfigValue<T> key, T value) {
         previous.putIfAbsent(key, key.get());
         key.set(value);
     }
@@ -66,13 +66,13 @@ public final class PhosphophylliteConfigIntegrationTest {
 
     public static List<String> run(MinecraftServer server) throws Exception {
         var test = new PhosphophylliteConfigIntegrationTest(server);
-        MinecraftForge.EVENT_BUS.addListener(test.listener);
+        NeoForge.EVENT_BUS.addListener(test.listener);
         try {
             test.verify();
             return List.copyOf(test.checks);
         } finally {
-            MinecraftForge.EVENT_BUS.unregister(test.listener);
-            test.previous.forEach((key, value) -> ((ForgeConfigSpec.ConfigValue) key).set(value));
+            NeoForge.EVENT_BUS.unregister(test.listener);
+            test.previous.forEach((key, value) -> ((ModConfigSpec.ConfigValue) key).set(value));
             com.thelongtravail.network.TooltipConfigSync.reset();
             for (var player : test.players) {
                 Phosphophyllite.forget(player);
@@ -87,7 +87,8 @@ public final class PhosphophylliteConfigIntegrationTest {
                 new ServerPlayer(
                         server,
                         server.overworld(),
-                        new GameProfile(UUID.randomUUID(), "PhosphSplit"));
+                        new GameProfile(UUID.randomUUID(), "PhosphSplit"),
+                        net.minecraft.server.level.ClientInformation.createDefault());
         var wire =
                 new net.minecraft.network.Connection(
                         net.minecraft.network.protocol.PacketFlow.SERVERBOUND) {
@@ -95,7 +96,12 @@ public final class PhosphophylliteConfigIntegrationTest {
                     public void send(net.minecraft.network.protocol.Packet<?> packet) {}
                 };
         p.connection =
-                new net.minecraft.server.network.ServerGamePacketListenerImpl(server, wire, p) {
+                new net.minecraft.server.network.ServerGamePacketListenerImpl(
+                        server,
+                        wire,
+                        p,
+                        net.minecraft.server.network.CommonListenerCookie.createInitial(
+                                p.getGameProfile(), false)) {
                     @Override
                     public void send(net.minecraft.network.protocol.Packet<?> packet) {}
                 };
@@ -104,7 +110,7 @@ public final class PhosphophylliteConfigIntegrationTest {
         spawn.setInt(p, 0);
         p.setPos(8, 200, 8);
         p.getAttribute(Attributes.MAX_HEALTH).setBaseValue(200);
-        var inventory = CuriosApi.getCuriosInventory(p).resolve().orElseThrow();
+        var inventory = CuriosApi.getCuriosInventory(p).orElseThrow();
         var slots =
                 new HashMap<
                         String, top.theillusivec4.curios.api.type.inventory.ICurioStacksHandler>();
@@ -202,7 +208,6 @@ public final class PhosphophylliteConfigIntegrationTest {
         var c = player();
         var slot =
                 CuriosApi.getCuriosInventory(c)
-                        .resolve()
                         .orElseThrow()
                         .getStacksHandler("curio")
                         .orElseThrow()

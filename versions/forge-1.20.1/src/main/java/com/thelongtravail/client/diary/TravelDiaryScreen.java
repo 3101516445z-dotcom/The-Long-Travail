@@ -445,15 +445,11 @@ public final class TravelDiaryScreen extends Screen {
         List<PageLine> lines = new ArrayList<>();
         if (!journeyPage) {
             String effects = LongTravailItem.aspectEffect(selected, completed()).getString();
-            if (selected == TravailAspect.FLOURISHING && completed()) {
-                var progress = LongTravailItem.flourishingProgress();
-                String marker = "{flourishing_progress}";
-                if (effects.contains(marker)) {
-                    effects = effects.replace(marker, progress.getString());
-                } else {
-                    append(lines, progress, INK);
-                    lines.add(new PageLine(FormattedCharSequence.EMPTY, INK, LINE_HEIGHT / 2));
-                }
+            if (effects.contains("{flourishing_progress}")) {
+                effects =
+                        effects.replace(
+                                "{flourishing_progress}",
+                                LongTravailItem.flourishingProgress().getString());
             }
             appendEffects(lines, effects);
         } else if (!com.thelongtravail.network.JourneySync.isRevealed(selected)) {
@@ -520,8 +516,15 @@ public final class TravelDiaryScreen extends Screen {
             } else if (paragraph.startsWith("•")) {
                 appendBullet(lines, paragraph, terms, seen);
             } else {
-                boolean heading = paragraph.length() > 4 && paragraph.startsWith("**") && paragraph.endsWith("**");
-                var line = Component.literal(heading ? paragraph.substring(2, paragraph.length() - 2) : paragraph);
+                boolean heading =
+                        paragraph.length() > 4
+                                && paragraph.startsWith("**")
+                                && paragraph.endsWith("**");
+                var line =
+                        Component.literal(
+                                heading
+                                        ? paragraph.substring(2, paragraph.length() - 2)
+                                        : paragraph);
                 if (heading) line.withStyle(net.minecraft.ChatFormatting.BOLD);
                 append(lines, line, INK);
             }
@@ -534,7 +537,8 @@ public final class TravelDiaryScreen extends Screen {
             List<String> terms,
             java.util.Set<String> seen) {
         int textStart = 1;
-        while (textStart < paragraph.length() && Character.isSpaceChar(paragraph.charAt(textStart))) {
+        while (textStart < paragraph.length()
+                && Character.isSpaceChar(paragraph.charAt(textStart))) {
             textStart++;
         }
         var prefix = Component.literal(paragraph.substring(0, textStart)).getVisualOrderText();

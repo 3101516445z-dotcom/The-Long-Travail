@@ -1,5 +1,6 @@
 package com.thelongtravail.runtime.player;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.config.ModeEffectRules;
 import com.thelongtravail.config.TravailConfig;
@@ -81,7 +82,8 @@ public final class TravailPlayerMaintenance {
     public static void updateExtraSlots(ServerPlayer player, ItemStack travail) {
         TravailCurios.syncExtraSlots(
                 player,
-                LongTravailData.hasWitness(travail, TravailAspect.UNDERWORLD)
+                Ability.slots.enabled()
+                                && LongTravailData.hasWitness(travail, TravailAspect.UNDERWORLD)
                         ? TravailConfig.UNDERWORLD_EXTRA_CURIO_SLOTS.get()
                         : 0);
     }
@@ -91,6 +93,7 @@ public final class TravailPlayerMaintenance {
     }
 
     public static void clampExperience(ServerPlayer player) {
+        if (!Ability.experience.enabled()) return;
         int cap = TravailConfig.UNDERWORLD_EXPERIENCE_LEVEL_CAP.get();
         if (player.experienceLevel < cap) return;
         player.experienceLevel = cap;
@@ -115,6 +118,7 @@ public final class TravailPlayerMaintenance {
         ItemStack travail = TravailCurios.stack(player);
         if (ModeEffectRules.diaryApplies(player)
                 && !travail.isEmpty()
+                && Ability.mining.enabled(player.level().isClientSide)
                 && !LongTravailData.hasWitness(travail, TravailAspect.ABYSS)) {
             double reduction = TravailConfig.ABYSS_MINING_REDUCTION.get();
             if (player.level().isClientSide)
@@ -127,6 +131,7 @@ public final class TravailPlayerMaintenance {
     }
 
     public static void onExperienceChange(PlayerXpEvent.XpChange event) {
+        if (!Ability.experience.enabled()) return;
         int cap = TravailConfig.UNDERWORLD_EXPERIENCE_LEVEL_CAP.get();
         if (!(event.getEntity() instanceof ServerPlayer player)
                 || event.getAmount() <= 0
@@ -139,6 +144,7 @@ public final class TravailPlayerMaintenance {
     }
 
     public static void onExperienceLevelChange(PlayerXpEvent.LevelChange event) {
+        if (!Ability.experience.enabled()) return;
         int cap = TravailConfig.UNDERWORLD_EXPERIENCE_LEVEL_CAP.get();
         if (!(event.getEntity() instanceof ServerPlayer player)
                 || event.getLevels() <= 0

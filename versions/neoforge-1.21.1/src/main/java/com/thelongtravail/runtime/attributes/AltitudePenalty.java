@@ -1,5 +1,6 @@
 package com.thelongtravail.runtime.attributes;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.journey.LongTravailData;
 
 import com.thelongtravail.TravailAspect;
@@ -41,6 +42,7 @@ public final class AltitudePenalty {
         if (!ModeEffectRules.diaryApplies(player)
                 || diary.isEmpty()
                 || LongTravailData.hasWitness(diary, TravailAspect.BOUNDLESS)) return 1.0F;
+        if (!Ability.altitude.enabled(player.level().isClientSide)) return 1.0F;
         double threshold = TravailConfig.BOUNDLESS_HEIGHT_THRESHOLD.get();
         double reduction = TravailConfig.BOUNDLESS_SPEED_REDUCTION.get();
         if (player.level().isClientSide) {

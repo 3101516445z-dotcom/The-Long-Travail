@@ -24,7 +24,7 @@
   "tooltip.the_long_travail.summary.book_of_the_dead.1": "- Rebirth of the Dead also works in §aHardcore mode§r, but §6destroys§r this book",
   "item.the_long_travail.demon_king_of_the_sixth_heaven": "Demon King of the Sixth Heaven",
   "item.the_long_travail.myriad_souls_banner": "Myriad Souls Banner",
-  "tooltip.the_long_travail.summary.demon_king_of_the_sixth_heaven.0": "§dWhile wearing Travail and Underworld remains malicious:§r\n- Increases §6damage§r dealt to §aburning targets§r\n- Dealing damage can §6restore your health§r\n- Reduces §6damage§r taken from §aundead§r",
+  "tooltip.the_long_travail.summary.demon_king_of_the_sixth_heaven.0": "§dWhile wearing Travail and Underworld remains malicious:§r\n- Increases §6damage§r dealt to §aburning targets§r\n- Dealing damage can §6restore your health§r\n- Gain §6damage reduction§r against damage dealt by §aundead§r",
   "tooltip.the_long_travail.summary.demon_king_of_the_sixth_heaven.1": "§dWhile wearing Travail and Underworld has been witnessed:§r\n- Increases your §6Overlord§r attribute\n- Gain a §6damage bonus§r §aunder cover or in Nether biomes§r",
   "tooltip.the_long_travail.summary.myriad_souls_banner.0": "§6While equipped:§r\n- Killing creatures accumulates [§6souls§r]",
   "tooltip.the_long_travail.summary.myriad_souls_banner.1": "§dWhile wearing Travail and Underworld remains malicious:§r\n- Increases your §6Critical Chance§r attribute with [§asouls§r]",
@@ -34,5 +34,17 @@
   "tooltip.the_long_travail.summary.kagotsurube.0": "§6While equipped:§r\n- Dealing damage applies or extends §6Wither§r on the target\n§dWhile wearing Travail and Underworld remains malicious:§r\n- Converts damage attributed to the wearer into §6direct-strike damage§r\n§dWhile wearing Travail and Underworld has been witnessed:§r\n- Increases §6physical-type damage§r\n- Increases your §6Insight§r and §6Overlord§r attributes",
   "tooltip.the_long_travail.summary.book_of_the_dead.2": "§dWhile wearing Travail and Underworld remains malicious:§r\n- Dying under §aspecific conditions§r directly grants the §6Witness of the Underworld§r",
   "item.the_long_travail.living_flesh": "Living Flesh",
-  "tooltip.the_long_travail.flavor.living_flesh": "The tendrils of chaos creep through every limb and bone…"
+  "tooltip.the_long_travail.flavor.living_flesh": "The tendrils of chaos creep through every limb and bone…",
+  "tooltip.the_long_travail.underworld.malice.effect.deceit.heading": "**Deceit and Silence**",
+  "tooltip.the_long_travail.underworld.malice.effect.deceit.outgoingDamage": "• Damage dealt is reduced by %1$s.",
+  "tooltip.the_long_travail.underworld.malice.effect.deceit.experience": "• Experience level cannot exceed %2$s.",
+  "tooltip.the_long_travail.underworld.malice.effect.ragingFlame.heading": "**Ring of Raging Flame**\nWhile burning, touching fire or magma blocks, or in lava:",
+  "tooltip.the_long_travail.underworld.malice.effect.ragingFlame.heatHealing": "• Cannot restore health through normal healing.",
+  "tooltip.the_long_travail.underworld.malice.effect.ragingFlame.heatBuff": "• Lose 1 random beneficial effect every %3$s s.",
+  "tooltip.the_long_travail.underworld.witness.effect.fortuneAndTreasure.heading": "**Fortune and Treasure**",
+  "tooltip.the_long_travail.underworld.witness.effect.fortuneAndTreasure.fortune": "• Fortune +%2$s.",
+  "tooltip.the_long_travail.underworld.witness.effect.fortuneAndTreasure.looting": "• Looting +%3$s.",
+  "tooltip.the_long_travail.underworld.witness.effect.earthOfficial.heading": "**Blessing of the Earth Official**",
+  "tooltip.the_long_travail.underworld.witness.effect.earthOfficial.anvil": "• Using an anvil costs at most %1$s experience levels.",
+  "tooltip.the_long_travail.underworld.witness.effect.earthOfficial.slots": "• General accessory slots +%4$s."
 }

@@ -4,7 +4,7 @@ import com.electronwill.nightconfig.core.CommentedConfig;
 import com.electronwill.nightconfig.core.io.ParsingException;
 import com.thelongtravail.migration.config.ConfigUpgrade;
 
-import net.minecraftforge.common.ForgeConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -22,8 +22,8 @@ public final class ConfigRecoveryTest {
         return ConfigFileIO.parse(text.getBytes(StandardCharsets.UTF_8));
     }
 
-    private static ForgeConfigSpec spec() {
-        var builder = new ForgeConfigSpec.Builder();
+    private static ModConfigSpec spec() {
+        var builder = new ModConfigSpec.Builder();
         builder.defineInRange("chance", .07, 0, 1);
         builder.defineInRange("count", 4, 1, 20);
         builder.define("group.enabled", true);
@@ -38,7 +38,7 @@ public final class ConfigRecoveryTest {
             String newKey,
             double addedDefault)
             throws Exception {
-        var builder = new ForgeConfigSpec.Builder();
+        var builder = new ModConfigSpec.Builder();
         builder.defineInRange(key, newValue, 0, 100);
         builder.defineInRange(newKey, addedDefault, 0, 100);
         var definition = builder.build();
@@ -69,7 +69,7 @@ public final class ConfigRecoveryTest {
 
     private static void fixedAccessorySlots(Path root) throws Exception {
         for (String group : List.of("items.spring_corner", "items.affection", "items.tokaido")) {
-            var builder = new ForgeConfigSpec.Builder();
+            var builder = new ModConfigSpec.Builder();
             builder.defineInRange(group + ".amount", 1, 1, 10);
             var definition = builder.build();
             Path directory = root.resolve("fixed-slots").resolve(group);
@@ -98,7 +98,7 @@ public final class ConfigRecoveryTest {
                         "items.golden_age.compatInitialization",
                         "items.perfect_fluid.compatInitialization");
         var newGroups = List.of("exploration", "witness", "golden_age", "perfect_fluid");
-        var builder = new ForgeConfigSpec.Builder();
+        var builder = new ModConfigSpec.Builder();
         var original = parse("");
         for (int i = 0; i < oldGroups.size(); i++) {
             String ordinary = oldGroups.get(i).replace("compatInitialization", "pool");
@@ -268,7 +268,7 @@ public final class ConfigRecoveryTest {
                 root, "items.kagotsurube.insight", 15, 12, "items.kagotsurube.physicalBonus", .10);
         presetMigration(root);
         witnessUpgrade(root);
-        ForgeConfigSpec spec = spec();
+        ModConfigSpec spec = spec();
         for (String text :
                 List.of(
                         "chance = \n",

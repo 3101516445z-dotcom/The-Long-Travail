@@ -1,5 +1,6 @@
 package com.thelongtravail.boundless;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.compat.ftbteams.FtbTeamsCompat;
 import com.thelongtravail.equipment.TravailCurios;
@@ -25,6 +26,7 @@ public final class ProjectileWard {
     private static final double RADIUS = 3;
 
     public static void scan(ServerPlayer wearer) {
+        if (!Ability.ward.enabled()) return;
         for (Projectile shot :
                 wearer.level()
                         .getEntitiesOfClass(
@@ -39,7 +41,8 @@ public final class ProjectileWard {
         if (!(event.getRayTraceResult() instanceof EntityHitResult hit)
                 || !(hit.getEntity() instanceof ServerPlayer wearer)) return;
         var diary = TravailCurios.stack(wearer);
-        if (!diary.isEmpty()
+        if (Ability.ward.enabled()
+                && !diary.isEmpty()
                 && LongTravailData.hasWitness(diary, TravailAspect.BOUNDLESS)
                 && intercept(wearer, event.getProjectile()))
             event.setImpactResult(ProjectileImpactEvent.ImpactResult.STOP_AT_CURRENT_NO_DAMAGE);

@@ -2,18 +2,6 @@ package com.thelongtravail.config.defaults;
 
 import com.electronwill.nightconfig.core.CommentedConfig;
 import com.thelongtravail.TravailAspect;
-import com.thelongtravail.compat.alexsmobs.AlexsMobsEffectDefaults;
-import com.thelongtravail.compat.arsnouveau.ArsNouveauEffectDefaults;
-import com.thelongtravail.compat.attributeslib.AttributesLibEffectDefaults;
-import com.thelongtravail.compat.cataclysm.CataclysmEffectDefaults;
-import com.thelongtravail.compat.enigmaticaddons.EnigmaticAddonsEffectDefaults;
-import com.thelongtravail.compat.goety.GoetyEffectDefaults;
-import com.thelongtravail.compat.goetyawaken.GoetyAwakenEffectDefaults;
-import com.thelongtravail.compat.ironsspellbooks.IronsSpellbooksEffectDefaults;
-import com.thelongtravail.compat.ironsspellsdelight.IronsSpellsDelightEffectDefaults;
-import com.thelongtravail.compat.morepotioneffects.MorePotionEffectsDefaults;
-import com.thelongtravail.compat.youkaisfeasts.YoukaisFeastsEffectDefaults;
-import com.thelongtravail.compat.youkaishomecoming.YoukaisHomecomingEffectDefaults;
 
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -22,67 +10,7 @@ import java.util.List;
 public final class EffectCompatDefaultsTest {
     private static final String POOL = EffectCompatDefaults.POOL;
     private static final List<EffectCompatDefaults.Preset> PRESETS =
-            List.of(
-                    new EffectCompatDefaults.Preset(
-                            "goety",
-                            "Goety",
-                            GoetyEffectDefaults.farReach(),
-                            GoetyEffectDefaults.deepValley()),
-                    new EffectCompatDefaults.Preset(
-                            "more_potion_effects",
-                            "More Potion Effects",
-                            MorePotionEffectsDefaults.farReach(),
-                            MorePotionEffectsDefaults.deepValley()),
-                    new EffectCompatDefaults.Preset(
-                            "youkaisfeasts",
-                            "Youkai's Feasts",
-                            YoukaisFeastsEffectDefaults.farReach(),
-                            YoukaisFeastsEffectDefaults.deepValley()),
-                    new EffectCompatDefaults.Preset(
-                            "youkaishomecoming",
-                            "Youkai's Homecoming",
-                            YoukaisHomecomingEffectDefaults.farReach(),
-                            YoukaisHomecomingEffectDefaults.deepValley()),
-                    new EffectCompatDefaults.Preset(
-                            "irons_spells_delight",
-                            "Iron's Spells Delight",
-                            IronsSpellsDelightEffectDefaults.farReach(),
-                            IronsSpellsDelightEffectDefaults.deepValley()),
-                    new EffectCompatDefaults.Preset(
-                            "goetyawaken",
-                            "Goety Awaken",
-                            GoetyAwakenEffectDefaults.farReach(),
-                            GoetyAwakenEffectDefaults.deepValley()),
-                    new EffectCompatDefaults.Preset(
-                            "cataclysm",
-                            "Cataclysm",
-                            CataclysmEffectDefaults.farReach(),
-                            CataclysmEffectDefaults.deepValley()),
-                    new EffectCompatDefaults.Preset(
-                            "enigmaticaddons",
-                            "Enigmatic Addons",
-                            EnigmaticAddonsEffectDefaults.farReach(),
-                            EnigmaticAddonsEffectDefaults.deepValley()),
-                    new EffectCompatDefaults.Preset(
-                            "irons_spellbooks",
-                            "Iron's Spells and Spellbooks",
-                            IronsSpellbooksEffectDefaults.farReach(),
-                            IronsSpellbooksEffectDefaults.deepValley()),
-                    new EffectCompatDefaults.Preset(
-                            "alexsmobs",
-                            "Alex's Mobs",
-                            AlexsMobsEffectDefaults.farReach(),
-                            AlexsMobsEffectDefaults.deepValley()),
-                    new EffectCompatDefaults.Preset(
-                            "attributeslib",
-                            "AttributesLib",
-                            AttributesLibEffectDefaults.farReach(),
-                            AttributesLibEffectDefaults.deepValley()),
-                    new EffectCompatDefaults.Preset(
-                            "ars_nouveau",
-                            "Ars Nouveau",
-                            ArsNouveauEffectDefaults.farReach(),
-                            ArsNouveauEffectDefaults.deepValley()));
+            com.thelongtravail.compat.CompatPresets.effects(EffectCompatDefaults.Preset::new);
     private static final List<String> MANUAL =
             List.of(
                     "minecraft:strength|6|9",
@@ -175,12 +103,12 @@ public final class EffectCompatDefaultsTest {
                 config.remove(mark);
                 config.set(POOL, List.of());
                 expect(
-                        EffectCompatDefaults.apply(config, aspect, preset, true, id -> false),
-                        "Zero eligible still initializes");
-                expect(Boolean.TRUE.equals(config.get(mark)), "Zero eligible marked");
+                        !EffectCompatDefaults.apply(config, aspect, preset, true, id -> false),
+                        "Unavailable effects remain pending");
+                expect(!config.contains(mark), "Unavailable effects leave marker unset");
                 expect(
-                        !EffectCompatDefaults.apply(config, aspect, preset, true, id -> true),
-                        "Registry additions do not refill");
+                        EffectCompatDefaults.apply(config, aspect, preset, true, id -> true),
+                        "Newly available effects are added");
                 config.remove(mark);
                 config.set(POOL, entries);
                 expect(
@@ -189,7 +117,7 @@ public final class EffectCompatDefaultsTest {
                 expect(entries.equals(config.get(POOL)), "Fully manual pool unchanged");
             }
         }
-        expect(PRESETS.size() == 12 && all.size() == 36, "Approved 12 sources and 36 IDs");
+        expect(PRESETS.size() == 11 && all.size() == 35, "Approved 11 shared sources and 35 IDs");
         for (String ns :
                 List.of(
                         "astral_dimension",

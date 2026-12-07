@@ -1,5 +1,6 @@
 package com.thelongtravail.event;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.abyss.FluidErosionDamage;
 import com.thelongtravail.command.TravailCommands;
@@ -180,7 +181,8 @@ public class TravailEvents {
         if (player.tickCount % 20 == 0) JourneyQueries.update(player, fastTravail);
         com.thelongtravail.runtime.attributes.WitnessAttributes.update(player, fastTravail);
         if (com.thelongtravail.farreach.WitnessAbsorption.balance(player) > 0
-                && (fastTravail.isEmpty()
+                && (!Ability.stance.enabled()
+                        || fastTravail.isEmpty()
                         || !LongTravailData.hasWitness(fastTravail, TravailAspect.FAR_REACH)))
             com.thelongtravail.farreach.WitnessAbsorption.reclaim(player);
         if (fastTravail.isEmpty()) {
@@ -200,6 +202,7 @@ public class TravailEvents {
         }
 
         if (ModeEffectRules.diaryApplies(player)
+                && Ability.erosion.enabled()
                 && !LongTravailData.hasWitness(travail, TravailAspect.ABYSS)
                 && touchesFluid(player)
                 && !com.thelongtravail.farreach.SunChaser.lavaExempt(player)
@@ -214,22 +217,26 @@ public class TravailEvents {
             TravailPlayerMaintenance.clampExperience(player);
         if (LongTravailData.hasWitness(travail, TravailAspect.BOUNDLESS)) {
             com.thelongtravail.boundless.ProjectileWard.scan(player);
-            if (Math.floorMod(
-                            player.level().getGameTime() + player.getUUID().hashCode(),
-                            Math.max(
-                                    20,
-                                    TravailEffectActions.secondsToTicks(
-                                            TravailConfig.PHANTOM_CHECK_INTERVAL_SECONDS.get())))
-                    == 0) TravailRewards.killNearbyPhantoms(player);
+            if (Ability.phantoms.enabled()
+                    && Math.floorMod(
+                                    player.level().getGameTime() + player.getUUID().hashCode(),
+                                    Math.max(
+                                            20,
+                                            TravailEffectActions.secondsToTicks(
+                                                    TravailConfig.PHANTOM_CHECK_INTERVAL_SECONDS
+                                                            .get())))
+                            == 0) TravailRewards.killNearbyPhantoms(player);
         }
-        if (LongTravailData.hasWitness(travail, TravailAspect.DEEP_VALLEY)) {
+        if (Ability.vision.enabled()
+                && LongTravailData.hasWitness(travail, TravailAspect.DEEP_VALLEY)) {
             if (player.hasEffect(MobEffects.DARKNESS))
                 EffectChanges.remove(player, MobEffects.DARKNESS, false);
             if (player.hasEffect(MobEffects.BLINDNESS))
                 EffectChanges.remove(player, MobEffects.BLINDNESS, false);
         }
 
-        if (LongTravailData.hasWitness(travail, TravailAspect.FAR_REACH)
+        if (Ability.cleanse.enabled()
+                && LongTravailData.hasWitness(travail, TravailAspect.FAR_REACH)
                 && isDue(
                         player,
                         TravailConfig.FAR_WITNESS_INTERVAL_SECONDS.get(),

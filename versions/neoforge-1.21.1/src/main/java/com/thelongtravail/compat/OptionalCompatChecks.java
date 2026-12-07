@@ -48,12 +48,12 @@ public final class OptionalCompatChecks {
     }
 
     public static boolean caelus(Classes classes) throws ClassNotFoundException, IOException {
-        String api = "top.theillusivec4.caelus.api.CaelusApi";
-        String descriptor = "Ltop/theillusivec4/caelus/api/CaelusApi$TriState;";
+        String api = "com.illusivesoulworks.caelus.api.CaelusApi";
+        String descriptor = "Lcom/illusivesoulworks/caelus/api/CaelusApi$TriState;";
         ClassNode base = classes.read(api);
-        ClassNode implementation = classes.read("top.theillusivec4.caelus.common.CaelusApiImpl");
+        ClassNode implementation = classes.read("com.illusivesoulworks.caelus.common.CaelusApiImpl");
         ClassNode result = classes.read(api + "$TriState");
-        return method(base, "getInstance", "()Ltop/theillusivec4/caelus/api/CaelusApi;", true)
+        return method(base, "getInstance", "()Lcom/illusivesoulworks/caelus/api/CaelusApi;", true)
                 && method(
                         base,
                         "canFallFly",

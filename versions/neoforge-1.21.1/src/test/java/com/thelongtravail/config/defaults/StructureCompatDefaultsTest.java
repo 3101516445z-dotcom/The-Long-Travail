@@ -192,14 +192,15 @@ public final class StructureCompatDefaultsTest {
                 config.set(test.marker(), false);
                 config.set(StructureCompatDefaults.POOL, List.of());
                 expect(
-                        StructureCompatDefaults.apply(
+                        !StructureCompatDefaults.apply(
                                 config, preset, test.marker(), true, id -> false),
-                        "No available candidate marks attempted");
+                        "Unavailable structures remain pending");
                 expect(entries(config).isEmpty(), "Unavailable targets skipped");
                 expect(
-                        !StructureCompatDefaults.apply(
+                        StructureCompatDefaults.apply(
                                 config, preset, test.marker(), true, id -> true),
-                        "Newly available target does not retry");
+                        "Newly available structures are added");
+                config.set(StructureCompatDefaults.POOL, List.of());
                 config.remove(test.marker());
                 expect(
                         StructureCompatDefaults.apply(

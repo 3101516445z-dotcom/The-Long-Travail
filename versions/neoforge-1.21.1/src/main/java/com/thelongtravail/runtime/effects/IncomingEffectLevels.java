@@ -1,5 +1,6 @@
 package com.thelongtravail.runtime.effects;
 
+import com.thelongtravail.config.Ability;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.thelongtravail.runtime.pools.RuntimePools;
@@ -14,7 +15,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.LivingEntity;
 
-
 public final class IncomingEffectLevels {
     public static int adjusted(LivingEntity entity, Holder<MobEffect> effect, int original) {
         if (entity.level().isClientSide
@@ -26,6 +26,7 @@ public final class IncomingEffectLevels {
                 && effect.value().getCategory() == MobEffectCategory.BENEFICIAL) {
             var diary = TravailCurios.stack(player);
             if (!diary.isEmpty()
+                    && Ability.boostBuff.enabled()
                     && LongTravailData.hasWitness(diary, TravailAspect.FAR_REACH)
                     && (id == null || !RuntimePools.current().levelBonusBlacklist().contains(id)))
                 bonus += TravailConfig.FAR_WITNESS_LEVEL_BONUS.get();

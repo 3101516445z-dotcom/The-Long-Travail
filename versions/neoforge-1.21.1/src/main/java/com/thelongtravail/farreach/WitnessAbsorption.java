@@ -1,5 +1,6 @@
 package com.thelongtravail.farreach;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.config.TravailConfig;
 import com.thelongtravail.equipment.TravailCurios;
@@ -20,6 +21,7 @@ public final class WitnessAbsorption {
         var diary = TravailCurios.stack(player);
         if (!player.isAlive()
                 || diary.isEmpty()
+                || !Ability.stance.enabled()
                 || !LongTravailData.hasWitness(diary, TravailAspect.FAR_REACH)) return;
         float total = player.getAbsorptionAmount();
         float owned = Math.min(total, player.getPersistentData().getFloat(KEY));

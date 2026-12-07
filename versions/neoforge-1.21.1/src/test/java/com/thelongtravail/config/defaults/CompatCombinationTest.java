@@ -172,7 +172,9 @@ public final class CompatCombinationTest {
         for (Descriptor d : ds) {
             var want = model.get(d.theme());
             boolean change =
-                    selected.contains(d.namespace()) && !Boolean.TRUE.equals(want.get(d.marker()));
+                    selected.contains(d.namespace())
+                            && !Boolean.TRUE.equals(want.get(d.marker()))
+                            && d.entries().stream().anyMatch(entry -> exists.test(id(entry)));
             if (change) {
                 var list = new ArrayList<>(want.<List<String>>get(d.pool()));
                 for (String candidate : d.entries()) {

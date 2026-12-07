@@ -58,7 +58,7 @@ public final class CatalogFarReachDetails {
                 out.add(line("gold.4", n("golden_age.foodChance", 100)));
             }
             case "icarus" -> {
-                out.add(line("icarus.0"));
+                out.add(CatalogTextStyle.heading(line("icarus.0")));
                 bullets(
                         out,
                         line("icarus.1"),
@@ -77,7 +77,7 @@ public final class CatalogFarReachDetails {
                 bullets(out, line("icarus.7"), line("icarus.8", n("icarus.witnessBonus", 100)));
             }
             case "don_quixote" -> {
-                out.add(line("quixote.0"));
+                out.add(CatalogTextStyle.heading(line("quixote.0")));
                 bullets(
                         out,
                         line("quixote.1", n("don_quixote.sizeFactor", 100)),
@@ -116,7 +116,7 @@ public final class CatalogFarReachDetails {
                 out.add(line("babel.5"));
             }
             case "sun_chaser" -> {
-                out.add(line("sun.0"));
+                out.add(CatalogTextStyle.heading(line("sun.0")));
                 bullets(out, line("sun.1"), line("sun.2", n("sun_chaser.healing", 1)));
                 section(out, "malice");
                 bullets(

@@ -1,5 +1,6 @@
 package com.thelongtravail.mixin.flourishing;
 
+import com.thelongtravail.config.Ability;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.thelongtravail.flourishing.FlourishingHunger;
 import net.minecraft.client.player.LocalPlayer;
@@ -10,6 +11,8 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class FlourishingSprintMixin {
     @ModifyReturnValue(method = "hasEnoughFoodToStartSprinting", at = @At("RETURN"))
     private boolean travail$sprintWhileHungry(boolean original) {
-        return original || FlourishingHunger.applies((LocalPlayer) (Object) this, true);
+        return original
+                || Ability.sprint.enabled(true)
+                        && FlourishingHunger.applies((LocalPlayer) (Object) this, true);
     }
 }

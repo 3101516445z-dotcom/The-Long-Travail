@@ -136,8 +136,8 @@ public final class OptionalCompatTest {
         expect(!OptionalCompatChecks.gravestone(source(nodes)));
         setter.access = Opcodes.ACC_PUBLIC | Opcodes.ACC_ABSTRACT;
         expect(!OptionalCompatChecks.gravestone(source(nodes)));
-        String apiName = "top.theillusivec4.caelus.api.CaelusApi";
-        String implName = "top.theillusivec4.caelus.common.CaelusApiImpl";
+        String apiName = "com.illusivesoulworks.caelus.api.CaelusApi";
+        String implName = "com.illusivesoulworks.caelus.common.CaelusApiImpl";
         ClassNode api = node(apiName), impl = node(implName), tri = node(apiName + "$TriState");
         nodes.put(apiName, api);
         nodes.put(implName, impl);
@@ -146,9 +146,9 @@ public final class OptionalCompatTest {
                 method(
                         api,
                         "getInstance",
-                        "()Ltop/theillusivec4/caelus/api/CaelusApi;",
+                        "()Lcom/illusivesoulworks/caelus/api/CaelusApi;",
                         Opcodes.ACC_STATIC);
-        String result = "Ltop/theillusivec4/caelus/api/CaelusApi$TriState;";
+        String result = "Lcom/illusivesoulworks/caelus/api/CaelusApi$TriState;";
         method(
                 api,
                 "canFallFly",
@@ -185,7 +185,7 @@ public final class OptionalCompatTest {
                     };
             if (jar.getJarEntry(GravestoneAccess.TILE.replace('.', '/') + ".class") != null)
                 expect(OptionalCompatChecks.gravestone(classes));
-            else if (jar.getJarEntry("top/theillusivec4/caelus/api/CaelusApi.class") != null)
+            else if (jar.getJarEntry("com/illusivesoulworks/caelus/api/CaelusApi.class") != null)
                 expect(OptionalCompatChecks.caelus(classes));
             else throw new IllegalArgumentException("No compatibility check for " + path);
             System.out.println("PASS artifact: " + jar.getName());

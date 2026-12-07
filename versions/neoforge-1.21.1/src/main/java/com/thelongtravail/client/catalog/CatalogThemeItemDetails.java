@@ -56,8 +56,10 @@ final class CatalogThemeItemDetails {
                         Component.translatable(
                                 "gui.the_long_travail.catalog.theme_items." + id + ".details",
                                 args));
-        appendLines(text, lines);
-        if (id.equals("moon_toad_pastry") || id.equals("living_flesh")) {
+        boolean foodHeading = id.equals("moon_toad_pastry") || id.equals("living_flesh");
+        if (foodHeading) lines.add(CatalogTextStyle.heading(text));
+        else appendLines(text, lines);
+        if (foodHeading) {
             var food = ((ThemedFoodItem) stack.getItem()).food(true);
             var effects = food.effects();
             for (int i = 0; i < effects.size(); i++) {

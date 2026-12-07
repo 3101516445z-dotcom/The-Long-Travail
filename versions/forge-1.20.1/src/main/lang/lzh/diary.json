@@ -30,7 +30,6 @@
   "tooltip.the_long_travail.revelation.hidden": "須作此處之解石，用之則顯逆條。",
   "tooltip.the_long_travail.revelation.not_started": "佩之，則逆條自生。",
   "tooltip.the_long_travail.revelation.none": "無",
-  "tooltip.the_long_travail.revelation_stone": "右鍵用之，示汝以驅%1$s之惡所需之途。",
   "tooltip.the_long_travail.essence.malice_heading": "若此時%s尚有惡意，則：",
   "tooltip.the_long_travail.essence.malice": "用之，則於該主題未竟之記中，隨機成§a一條§r。",
   "tooltip.the_long_travail.essence.witness_heading": "若此時%s已見證，則：",
@@ -71,5 +70,7 @@
   "gui.the_long_travail.diary.preface.bookmark_hint": "苦旅之扉頁",
   "gui.the_long_travail.diary.preface.right_title": "題記",
   "gui.the_long_travail.diary.preface.left": "天地兮，天地；\n吾自肇始之由，行而向汝。\n汝垂其目，惡意浸吾魂；\n吾啖汝血肉，遍履八方。\n\n汝將長存，吾將躬至。\n汝欲見證吾心吾行；\n遂拂吾肩之沉疴。",
-  "gui.the_long_travail.diary.preface.right": "吾處汝中，與汝偕往。\n森，海，荒，地；\n身受惡火，至於終境。\n\n汝擲石頭，授吾以試；\n任百孔千瘡之苦流淌。\n而吾將喚汝醒；\n使汝遠不可抗之命。"
+  "gui.the_long_travail.diary.preface.right": "吾處汝中，與汝偕往。\n森，海，荒，地；\n身受惡火，至於終境。\n\n汝擲石頭，授吾以試；\n任百孔千瘡之苦流淌。\n而吾將喚汝醒；\n使汝遠不可抗之命。",
+  "tooltip.the_long_travail.malice.disabled": "此惡意諸效皆閉。",
+  "tooltip.the_long_travail.witness.disabled": "此見證諸效皆閉。"
 }

@@ -80,9 +80,11 @@ public final class CatalogFlourishingDetails {
                                     .copy()
                                     .withStyle(
                                             s ->
-                                                    s.withColor(CatalogTextStyle.GOLD)
+                                                    s.withColor(CatalogTextStyle.FLOWER_NAME)
                                                             .withInsertion(
-                                                                    "the_long_travail:flower_name"));
+                                                                    flower == Flower.DANDELION
+                                                                            ? "the_long_travail:dandelion_name"
+                                                                            : "the_long_travail:flower_name"));
                     var disabled =
                             FlourishingItemsConfig.shownEnabled(flower)
                                     ? Component.empty()
@@ -100,7 +102,7 @@ public final class CatalogFlourishingDetails {
             case "affection" -> {
                 out.add(line("affection.0"));
                 out.add(line("affection.1"));
-                out.add(line("affection.range", n("affection.range")));
+                out.add(CatalogTextStyle.heading(line("affection.range", n("affection.range"))));
                 out.add(Component.empty());
                 out.add(condition("affection.companion"));
                 out.add(line("affection.2", p("affection.servantDamageBonus")));

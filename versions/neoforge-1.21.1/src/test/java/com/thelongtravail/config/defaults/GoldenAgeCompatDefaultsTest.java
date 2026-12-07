@@ -15,7 +15,10 @@ public final class GoldenAgeCompatDefaultsTest {
     private static final GoldenAgeCompatDefaults.Pool ENCHANTMENT =
             GoldenAgeCompatDefaults.Pool.ENCHANTMENT;
     private static final List<String> FOODS =
-            List.of("enigmaticlegacy:astral_fruit", "enigmaticdelicacy:abyssal_stew");
+            List.of(
+                    "enigmaticlegacy:astral_fruit",
+                    "enigmaticdelicacy:abyssal_stew",
+                    "enigmaticlegacyplus:astral_fruit");
     private static final List<String> ENCHANTMENTS =
             List.of(
                     "l2complements:projectile_reject", "l2complements:fire_reject",
@@ -70,6 +73,7 @@ public final class GoldenAgeCompatDefaultsTest {
                 GoldenAgeCompatDefaults.apply(
                         config, mod -> true, FOODS::contains, ENCHANTMENTS::contains),
                 "Initialize with matching registries");
+        food.add(FOODS.get(2));
         food.add(FOODS.get(1));
         enchantments.addAll(ENCHANTMENTS.subList(1, 8));
         expect(food.equals(config.get(FOOD.path())), "Manual food values and order preserved");
@@ -96,7 +100,7 @@ public final class GoldenAgeCompatDefaultsTest {
         expect(
                 !GoldenAgeCompatDefaults.apply(config, mod -> true, id -> true, id -> true),
                 "Repeated load is idempotent");
-        for (String mod : List.of("enigmaticlegacy", "enigmaticdelicacy")) {
+        for (String mod : List.of("enigmaticlegacy", "enigmaticdelicacy", "enigmaticlegacyplus")) {
             expect(Boolean.TRUE.equals(config.get(FOOD.marker(mod))), "Food marker set");
             expect(!config.contains(ENCHANTMENT.marker(mod)), "No unused enchantment marker");
         }
@@ -132,22 +136,22 @@ public final class GoldenAgeCompatDefaultsTest {
                 "Later registry additions do not refill");
         config = fresh();
         expect(
-                GoldenAgeCompatDefaults.apply(config, mod -> true, id -> false, id -> false),
-                "Zero candidates still marks present sources");
+                !GoldenAgeCompatDefaults.apply(config, mod -> true, id -> false, id -> false),
+                "Unavailable blacklist entries remain pending");
         expect(
-                !GoldenAgeCompatDefaults.apply(config, mod -> true, id -> true, id -> true),
-                "Zero-addition initialization persists");
+                GoldenAgeCompatDefaults.apply(config, mod -> true, id -> true, id -> true),
+                "Newly available blacklist entries are added");
         config = fresh();
         expect(
-                GoldenAgeCompatDefaults.apply(
+                !GoldenAgeCompatDefaults.apply(
                         config, "l2complements"::equals, id -> true, id -> false),
-                "Mod loaded but enchantments absent");
+                "Missing enchantments remain pending");
         expect(
                 !config.contains(FOOD.marker("enigmaticlegacy")),
                 "Unrelated absent source not marked");
         expect(
-                Boolean.TRUE.equals(config.get(ENCHANTMENT.marker("l2complements"))),
-                "Missing candidates record attempt");
+                !config.contains(ENCHANTMENT.marker("l2complements")),
+                "Missing enchantments leave the marker unset");
         expect(
                 config.<List<String>>get(ENCHANTMENT.path()).size() == 2,
                 "Item presence cannot satisfy enchantment registry");

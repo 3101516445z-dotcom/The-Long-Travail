@@ -13,7 +13,7 @@
   "gui.the_long_travail.catalog.underworld.book.exclusions": "Execution, command kills and void deaths cannot trigger Book of the Dead.",
   "gui.the_long_travail.catalog.underworld.king.burning": "Gain a %s%% damage bonus against burning targets",
   "gui.the_long_travail.catalog.underworld.king.heal": "Dealing damage restores health equal to %s%% of the health the target actually lost from that hit",
-  "gui.the_long_travail.catalog.underworld.king.undead": "Damage received from undead is reduced by %s%%",
+  "gui.the_long_travail.catalog.underworld.king.undead": "Gain %s%% damage reduction against damage dealt by undead",
   "gui.the_long_travail.catalog.underworld.king.overlord": "Increase Overlord by %s",
   "gui.the_long_travail.catalog.underworld.king.environment": "Gain a %s%% damage bonus while sheltered from the sky or in a Nether biome",
   "gui.the_long_travail.catalog.underworld.king.overlap": "Meeting both environmental conditions does not apply the damage bonus twice.",

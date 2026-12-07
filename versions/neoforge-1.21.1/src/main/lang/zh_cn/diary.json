@@ -30,7 +30,6 @@
   "tooltip.the_long_travail.revelation.hidden": "需要制作此处对应的解密之石，使用后将显示反转条件。",
   "tooltip.the_long_travail.revelation.not_started": "反转条件将在佩戴后生成。",
   "tooltip.the_long_travail.revelation.none": "无",
-  "tooltip.the_long_travail.revelation_stone": "右键使用，为你揭示驱散%1$s的恶意需要走过的旅程。",
   "tooltip.the_long_travail.essence.malice_heading": "若此时%s尚有恶意，则：",
   "tooltip.the_long_travail.essence.malice": "使用后将随机完成该主题的§a一条§r未完成旅程记录。",
   "tooltip.the_long_travail.essence.witness_heading": "若此时%s已然见证，则：",
@@ -71,5 +70,7 @@
   "gui.the_long_travail.diary.preface.bookmark_hint": "苦旅之扉页",
   "gui.the_long_travail.diary.preface.right_title": "题记",
   "gui.the_long_travail.diary.preface.left": "世界啊，世界；\n我从伊始的来由向你走去。\n你目光垂落，恶意浸润我魂；\n我啖你血肉，遍走八方全地。\n\n你将永恒，我将踏足。\n你要见证我心我为；\n于是拂去我肩头的沉疴。",
-  "gui.the_long_travail.diary.preface.right": "我在你中，与你同行。\n森，海，荒，地；\n受身恶火，至于终境。\n\n你掷出石头，赐我试炼；\n让千疮百孔的苦难流淌。\n而我将你唤醒；\n使你远离不可抗颉的命运。"
+  "gui.the_long_travail.diary.preface.right": "我在你中，与你同行。\n森，海，荒，地；\n受身恶火，至于终境。\n\n你掷出石头，赐我试炼；\n让千疮百孔的苦难流淌。\n而我将你唤醒；\n使你远离不可抗颉的命运。",
+  "tooltip.the_long_travail.malice.disabled": "此项恶意的效果均已关闭。",
+  "tooltip.the_long_travail.witness.disabled": "此项见证的效果均已关闭。"
 }

@@ -1,5 +1,6 @@
 package com.thelongtravail.runtime.effects;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.farreach.SunChaser;
 
 import net.minecraft.world.entity.LivingEntity;
@@ -14,7 +15,8 @@ public final class HealingRules {
     public static boolean blocked(LivingEntity target) {
         return !target.level().isClientSide
                 && (SunChaser.suppressed(target)
-                        || com.thelongtravail.underworld.UnderworldMalice.active(target));
+                        || Ability.heatHealing.enabled()
+                                && com.thelongtravail.underworld.UnderworldMalice.active(target));
     }
 
     @SubscribeEvent(priority = EventPriority.LOWEST)

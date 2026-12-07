@@ -14,7 +14,6 @@ import com.thelongtravail.network.TooltipConfigSync;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-
 import java.util.*;
 
 // 拾遗正文通过 TooltipConfigSync 读取服务端配置。
@@ -79,7 +78,7 @@ public final class CatalogAbyssDetails {
                                 percent(rain("immunity", RainConfig.IMMUNITY.get()))));
             }
             case "tokaido" -> {
-                out.add(line("tokaido.intro"));
+                out.add(CatalogTextStyle.heading(line("tokaido.intro")));
                 weather(out, false);
                 var rows = new ArrayList<Component>();
                 rows.add(
@@ -159,7 +158,7 @@ public final class CatalogAbyssDetails {
                 }
                 if (rows.isEmpty()) out.add(line("lafite.disabled"));
                 else {
-                    out.add(line("lafite.intro"));
+                    out.add(CatalogTextStyle.heading(line("lafite.intro")));
                     bullets(out, rows);
                 }
                 if (durations) out.add(line("lafite.infinite"));

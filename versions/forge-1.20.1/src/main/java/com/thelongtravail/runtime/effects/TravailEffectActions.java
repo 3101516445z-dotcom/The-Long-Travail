@@ -1,5 +1,6 @@
 package com.thelongtravail.runtime.effects;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.abyss.SeaBottle;
 import com.thelongtravail.common.TickDurations;
@@ -43,13 +44,16 @@ public final class TravailEffectActions {
         if (travail.isEmpty() || !ModeEffectRules.diaryApplies(player)) return;
         RandomSource random = player.getRandom();
         if (!LongTravailData.hasWitness(travail, TravailAspect.FAR_REACH)) {
-            if (random.nextDouble() < TravailConfig.FAR_ALL_CLEAR_CHANCE.get())
+            if (Ability.hitAll.enabled()
+                    && random.nextDouble() < TravailConfig.FAR_ALL_CLEAR_CHANCE.get())
                 BeneficialEffects.removeAll(player, true);
-            else BeneficialEffects.removeRandom(player, true);
-            if (random.nextDouble() < TravailConfig.FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE.get())
+            else if (Ability.hitBuff.enabled()) BeneficialEffects.removeRandom(player, true);
+            if (Ability.hitFrames.enabled()
+                    && random.nextDouble() < TravailConfig.FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE.get())
                 com.thelongtravail.combat.HurtCooldown.clearAfterDamage(player);
         }
         if (!LongTravailData.hasWitness(travail, TravailAspect.DEEP_VALLEY)
+                && Ability.visual.enabled()
                 && random.nextDouble() < TravailConfig.VALLEY_VISUAL_DEPRIVATION_CHANCE.get()) {
             VisualDeprivation.start(
                     player,
@@ -69,6 +73,7 @@ public final class TravailEffectActions {
         processAttackCleanse(player, travail, random);
         if (ModeEffectRules.diaryApplies(player)
                 && !LongTravailData.hasWitness(travail, TravailAspect.FAR_REACH)
+                && Ability.attackFrames.enabled()
                 && random.nextDouble() < TravailConfig.FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE.get())
             com.thelongtravail.combat.HurtCooldown.clearAfterDamage(player);
         if (!LongTravailData.hasWitness(travail, TravailAspect.DEEP_VALLEY)) {
@@ -77,24 +82,26 @@ public final class TravailEffectActions {
                 int duration =
                         TickDurations.ceilNonNegative(
                                 TravailConfig.VALLEY_INVISIBILITY_SECONDS.get());
-                if (duration > 0)
+                if (Ability.invisibility.enabled() && duration > 0)
                     EffectInsertion.addOrGet(
                             target,
                             new MobEffectInstance(MobEffects.INVISIBILITY, duration),
                             player);
                 double add =
                         Math.ceil(healthLoss * TravailConfig.VALLEY_DAMAGE_ABSORPTION_RATIO.get());
-                if (add > 0)
+                if (Ability.enemyShield.enabled() && add > 0)
                     target.setAbsorptionAmount(
                             (float) Math.min(Float.MAX_VALUE, target.getAbsorptionAmount() + add));
             }
-            if (random.nextDouble() < TravailConfig.VALLEY_STIFF_CHANCE.get()) {
+            if (Ability.stiff.enabled()
+                    && random.nextDouble() < TravailConfig.VALLEY_STIFF_CHANCE.get()) {
                 StiffState.start(
                         player, secondsToTicks(TravailConfig.VALLEY_STIFF_DURATION_SECONDS.get()));
             }
         } else {
             long now = player.level().getGameTime();
-            if (startValleyCooldown(
+            if (Ability.swiftness.enabled()
+                    && startValleyCooldown(
                             travail,
                             VALLEY_SWIFTNESS_COOLDOWN,
                             now,
@@ -104,24 +111,28 @@ public final class TravailEffectActions {
                         player,
                         new MobEffectInstance(
                                 MobEffects.MOVEMENT_SPEED,
-                                secondsToTicks(TravailConfig.VALLEY_SWIFTNESS_DURATION_SECONDS.get()),
+                                secondsToTicks(
+                                        TravailConfig.VALLEY_SWIFTNESS_DURATION_SECONDS.get()),
                                 TravailConfig.VALLEY_SWIFTNESS_LEVEL.get() - 1));
-            if (startValleyCooldown(
-                    travail,
-                    VALLEY_RANDOM_EFFECT_COOLDOWN,
-                    now,
-                    TravailConfig.VALLEY_RANDOM_EFFECT_COOLDOWN_SECONDS.get())) {
+            if (Ability.randomBuff.enabled()
+                    && startValleyCooldown(
+                            travail,
+                            VALLEY_RANDOM_EFFECT_COOLDOWN,
+                            now,
+                            TravailConfig.VALLEY_RANDOM_EFFECT_COOLDOWN_SECONDS.get())) {
                 for (int i = 0; i < TravailConfig.VALLEY_RANDOM_EFFECT_COUNT.get(); i++) {
                     grantRandomBeneficial(
                             player,
                             RuntimePools.current().valley(),
-                            secondsToTicks(TravailConfig.VALLEY_RANDOM_EFFECT_DURATION_SECONDS.get()));
+                            secondsToTicks(
+                                    TravailConfig.VALLEY_RANDOM_EFFECT_DURATION_SECONDS.get()));
                 }
             }
         }
     }
 
-    private static boolean startValleyCooldown(ItemStack travail, String key, long now, double seconds) {
+    private static boolean startValleyCooldown(
+            ItemStack travail, String key, long now, double seconds) {
         if (LongTravailData.isCooldownActive(travail, key, now)) return false;
         if (seconds > 0) LongTravailData.startCooldown(travail, key, now, secondsToTicks(seconds));
         return true;
@@ -133,6 +144,7 @@ public final class TravailEffectActions {
         var active = ATTACK_CLEANSE_ACTIVE.get();
         var id = player.getUUID();
         if (active != null && active.contains(id)) return;
+        if (!Ability.attackBuff.enabled()) return;
         double seconds = TravailConfig.FAR_ATTACK_COOLDOWN_SECONDS.get();
         int cooldown = seconds <= 0 ? 0 : secondsToTicks(seconds);
         long now = player.level().getGameTime();
@@ -195,9 +207,10 @@ public final class TravailEffectActions {
         ItemStack travail = TravailCurios.stack(player);
         if (travail.isEmpty()) return 0;
         if (!LongTravailData.hasWitness(travail, TravailAspect.FLOURISHING))
-            return ModeEffectRules.diaryApplies(player)
+            return Ability.healPenalty.enabled() && ModeEffectRules.diaryApplies(player)
                     ? -TravailConfig.FLOURISHING_HEALING_REDUCTION.get()
                     : 0;
+        if (!Ability.healGrowth.enabled()) return 0;
         return FlourishingBonus.healing(
                 PlayerJourneyData.discoveredBiomeCount(player),
                 TravailConfig.BIOMES_PER_HEALING_STEP.get(),
@@ -210,7 +223,9 @@ public final class TravailEffectActions {
         MobEffect effect = event.getEffectInstance().getEffect();
         if (effect != MobEffects.DARKNESS && effect != MobEffects.BLINDNESS) return;
         ItemStack travail = TravailCurios.stack(player);
-        if (!travail.isEmpty() && LongTravailData.hasWitness(travail, TravailAspect.DEEP_VALLEY)) {
+        if (Ability.vision.enabled()
+                && !travail.isEmpty()
+                && LongTravailData.hasWitness(travail, TravailAspect.DEEP_VALLEY)) {
             event.setResult(Event.Result.DENY);
         }
     }

@@ -13,7 +13,7 @@
   "gui.the_long_travail.catalog.underworld.book.exclusions": "遭處決、指令殺死或死於虛空，皆不可觸發死者之書。",
   "gui.the_long_travail.catalog.underworld.king.burning": "對燃燒目標所致傷害獲%s%%傷害加成",
   "gui.the_long_travail.catalog.underworld.king.heal": "造成傷害時，回復目標此次實損生命值%s%%之生命值",
-  "gui.the_long_travail.catalog.underworld.king.undead": "受亡靈生物之傷減%s%%",
+  "gui.the_long_travail.catalog.underworld.king.undead": "受亡靈生物之傷時，得%s%%之受傷減免",
   "gui.the_long_travail.catalog.underworld.king.overlord": "霸主增%s",
   "gui.the_long_travail.catalog.underworld.king.environment": "處非露天之地或下界群系，獲%s%%傷害加成",
   "gui.the_long_travail.catalog.underworld.king.overlap": "兩項環境條件兼備，傷害加成亦不重計。",

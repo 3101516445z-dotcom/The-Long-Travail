@@ -75,6 +75,17 @@ public final class ConfigFilesDescription {
                 section(builder, "messages", "本地技能提示显示。\nLocal skill-message display settings.");
                 section(builder, "timeStop", "时停边界显示。\n" + "Time-stop boundary display.");
             }
+            case "travail_abilities.toml" -> {
+                section(
+                        builder,
+                        "far_reach",
+                        "苦旅本体能力开关。true 启用，false 关闭。数值与奖励池见 aspects/。\nSet an ability to true to enable it or false to disable it. Values and reward pools are configured under aspects/.\n穷遐 / Far Reach");
+                section(builder, "deep_valley", "幽谷 / Deep Valley");
+                section(builder, "boundless", "无垠 / Boundless");
+                section(builder, "abyss", "归墟 / Abyss");
+                section(builder, "flourishing", "繁茂 / Flourishing");
+                section(builder, "underworld", "冥府 / Underworld");
+            }
             case "general.toml" -> {
                 section(
                         builder,

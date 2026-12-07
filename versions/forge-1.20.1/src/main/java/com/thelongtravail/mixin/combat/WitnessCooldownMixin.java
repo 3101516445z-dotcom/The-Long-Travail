@@ -1,5 +1,6 @@
 package com.thelongtravail.mixin.combat;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.combat.HurtCooldown;
 import com.thelongtravail.config.TravailConfig;
@@ -23,7 +24,9 @@ public abstract class WitnessCooldownMixin {
             require = 1,
             allow = 1)
     private void travail$newCooldown(LivingEntity entity, int value, Operation<Void> original) {
-        if (entity instanceof Player player && TravailStateApi.hasBoundlessWitness(player))
+        if (entity instanceof Player player
+                && Ability.frames.enabled()
+                && TravailStateApi.hasBoundlessWitness(player))
             value = HurtCooldown.extend(value, TravailConfig.BOUNDLESS_COOLDOWN.get());
         original.call(entity, value);
     }

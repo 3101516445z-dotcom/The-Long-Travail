@@ -67,7 +67,13 @@ public final class CatalogUtilityDetails {
                                                     .get())
                                     : theme == null ? Component.empty() : theme,
                             item == null ? Component.empty() : item);
-            boolean condition = id.equals("essence") && (row.equals("3") || row.equals("8"));
+            boolean condition =
+                    (id.equals("essence") && (row.equals("3") || row.equals("8")))
+                            || ((id.equals("homecoming")
+                                            || id.equals("renewal")
+                                            || id.equals("stone"))
+                                    && row.equals("heading"))
+                            || (id.equals("wayguide") && (row.equals("1") || row.equals("4")));
             result.add(
                     line.withStyle(
                             style ->

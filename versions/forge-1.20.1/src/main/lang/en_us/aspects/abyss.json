@@ -55,7 +55,6 @@
   "message.the_long_travail.abundance.empty": "No eligible status effects, Liquefied Abundance was not consumed",
   "message.the_long_travail.abundance.charging": "Fully charge to create a random %s",
   "tooltip.the_long_travail.abundance.summary": "§6Right-click while held to use:§r\n- §aHold right-click§r to consume §a1 item§r and obtain §aone bottle§r of a §6random potion§r",
-  "tooltip.the_long_travail.abundance.current": "Current resulting potion type: %s.",
   "tooltip.the_long_travail.abundance.mode.0": "Potion",
   "tooltip.the_long_travail.abundance.mode.1": "Splash Potion",
   "tooltip.the_long_travail.abundance.mode.2": "Lingering Potion",
@@ -67,5 +66,17 @@
   "tooltip.the_long_travail.summary.liquefied_abundance.state": "§6Current conversion type:§r §a%s§r",
   "item.the_long_travail.sea_in_a_bottle": "Sea in a Bottle",
   "tooltip.the_long_travail.flavor.sea_in_a_bottle": "Drunk, I forget the sky lies in the water; a boatful of clear dreams weighs upon the river of stars.",
-  "tooltip.the_long_travail.summary.theme_items.sea_in_a_bottle": "§6While equipped:§r\n- +%s general-purpose Curios slots\n§dWith The Long Travail equipped and Abyss Malice active:§r\n- Increases §6healing received§r\n- §6Reapplies§r acquired harmful effects to their source\n§dWith The Long Travail equipped and Abyss witnessed:§r\n- Increases §6magic-class damage§r"
+  "tooltip.the_long_travail.summary.theme_items.sea_in_a_bottle": "§6While equipped:§r\n- +%s general-purpose Curios slots\n§dWith The Long Travail equipped and Abyss Malice active:§r\n- Increases §6healing received§r\n- §6Reapplies§r acquired harmful effects to their source\n§dWith The Long Travail equipped and Abyss witnessed:§r\n- Increases §6magic-class damage§r",
+  "tooltip.the_long_travail.abyss.malice.effect.styx.heading": "**River Styx**",
+  "tooltip.the_long_travail.abyss.malice.effect.styx.erosion": "• While in fluid, take %1$s true damage every %2$s s.",
+  "tooltip.the_long_travail.abyss.malice.effect.styx.environmentDamage": "• Suffocation, cramming, drowning, and freezing damage taken is multiplied by %4$s.",
+  "tooltip.the_long_travail.abyss.malice.effect.weakWater.heading": "**Three Thousand Li of Weak Water**",
+  "tooltip.the_long_travail.abyss.malice.effect.weakWater.mining": "• Mining speed is reduced by %3$s.",
+  "tooltip.the_long_travail.abyss.malice.effect.weakWater.charge": "• Attack charge speed is reduced by %5$s.",
+  "tooltip.the_long_travail.abyss.witness.effect.raiseWaters.heading": "**Raise the Waters**",
+  "tooltip.the_long_travail.abyss.witness.effect.raiseWaters.fluidImmunity": "• While in fluid, incoming damage has a %1$s chance to be negated.",
+  "tooltip.the_long_travail.abyss.witness.effect.raiseWaters.environmentImmunity": "• Immune to suffocation, cramming, drowning, and freezing damage.",
+  "tooltip.the_long_travail.abyss.witness.effect.dragonTemple.heading": "**Temple of the Dragon King**",
+  "tooltip.the_long_travail.abyss.witness.effect.dragonTemple.fishing": "• Fishing has a %2$s chance to grant extra loot.",
+  "tooltip.the_long_travail.abyss.witness.effect.dragonTemple.aquatic": "• Killing an aquatic creature has a %3$s chance to grant extra loot."
 }

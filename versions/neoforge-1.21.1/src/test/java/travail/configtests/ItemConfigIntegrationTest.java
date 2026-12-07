@@ -1,17 +1,16 @@
 package travail.configtests;
 
-import com.thelongtravail.config.*;
-
 import com.mojang.authlib.GameProfile;
 import com.thelongtravail.abyss.abundance.AbundanceEffectPool;
 import com.thelongtravail.abyss.abundance.LiquefiedAbundance;
+import com.thelongtravail.config.*;
+import com.thelongtravail.config.SwordLanternConfig;
 import com.thelongtravail.flourishing.ImmortalBud;
 import com.thelongtravail.flourishing.ImmortalBudRecipe;
 import com.thelongtravail.network.TooltipConfigSync;
 import com.thelongtravail.registry.ModRegistry;
-import com.thelongtravail.config.SwordLanternConfig;
 import com.thelongtravail.valley.lantern.SwordLanternState;
-import net.minecraft.resources.ResourceLocation;
+
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -21,10 +20,12 @@ import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CraftingBookCategory;
-import net.minecraftforge.common.util.FakePlayerFactory;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
+
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICurio.DropRule;
 import top.theillusivec4.curios.common.inventory.CurioStacksHandler;
+
 import java.util.*;
 
 // 在隔离 Forge 服务端启动后运行，结束时恢复配置和临时实体。
@@ -56,7 +57,7 @@ public final class ItemConfigIntegrationTest {
                                 UUID.fromString("038b9975-ae25-4510-a44c-38ca65e975b2"),
                                 "ItemConfigTest"));
         var enemies = new ArrayList<Zombie>();
-        var inventory = CuriosApi.getCuriosInventory(player).resolve().orElseThrow();
+        var inventory = CuriosApi.getCuriosInventory(player).orElseThrow();
         var oldSlots = new HashMap<>(inventory.getCurios());
         try {
             check(
@@ -64,41 +65,47 @@ public final class ItemConfigIntegrationTest {
                     "compatible defaults");
             var target = new ItemStack(Items.DIAMOND_SWORD);
             target.setDamageValue(100);
-            target.getOrCreateTag().putString("test_data", "preserved");
-            var recipe =
-                    new ImmortalBudRecipe(
-                            new ResourceLocation("the_long_travail:test_bud"),
-                            CraftingBookCategory.MISC);
+            com.thelongtravail.common.ItemCustomData.update(
+                    target, tag -> tag.putString("test_data", "preserved"));
+            var recipe = new ImmortalBudRecipe(CraftingBookCategory.MISC);
+
             var grid = new TransientCraftingContainer(player.inventoryMenu, 2, 2);
             grid.setItem(0, new ItemStack(ModRegistry.IMMORTAL_BUD.get()));
             grid.setItem(1, target);
-            check(recipe.matches(grid, world), "default recipe accepts damaged tool");
-            var repaired = recipe.assemble(grid, world.registryAccess());
+            check(
+                    recipe.matches(grid.asCraftInput(), world),
+                    "default recipe accepts damaged tool");
+            var repaired = recipe.assemble(grid.asCraftInput(), world.registryAccess());
             check(
                     repaired.getDamageValue() == 0 && ImmortalBud.marked(repaired),
                     "default full repair");
             check(
                     target.getDamageValue() == 100 && !ImmortalBud.marked(target),
                     "input not mutated");
-            var preserved = recipe.assemble(grid, world.registryAccess());
+            var preserved = recipe.assemble(grid.asCraftInput(), world.registryAccess());
             check(
                     preserved.getDamageValue() == 0 && ImmortalBud.marked(preserved),
                     "application always fully repairs");
             check(
-                    preserved.getTag().getString("test_data").equals("preserved"),
+                    com.thelongtravail.common.ItemCustomData.read(preserved)
+                            .getString("test_data")
+                            .equals("preserved"),
                     "custom data retained");
             preserved.setDamageValue(101);
             check(preserved.getDamageValue() == 0, "repaired item remains protected");
             FlourishingItemsConfig.BUD_BLACKLIST.set(List.of("minecraft:diamond_sword"));
             check(
-                    !recipe.matches(grid, world)
-                            && recipe.assemble(grid, world.registryAccess()).isEmpty(),
+                    !recipe.matches(grid.asCraftInput(), world)
+                            && recipe.assemble(grid.asCraftInput(), world.registryAccess())
+                                    .isEmpty(),
                     "blacklist blocks preview and output");
             check(
                     ImmortalBud.marked(preserved) && ImmortalBud.protectsDrop(preserved),
                     "blacklist preserves existing marks");
             FlourishingItemsConfig.BUD_BLACKLIST.set(List.of());
-            check(recipe.matches(grid, world), "removing blacklist permits new applications");
+            check(
+                    recipe.matches(grid.asCraftInput(), world),
+                    "removing blacklist permits new applications");
             check(
                     !ImmortalBud.accepts(preserved)
                             && !ImmortalBud.accepts(new ItemStack(Items.STONE)),

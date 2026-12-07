@@ -8,7 +8,6 @@ import com.thelongtravail.network.TooltipConfigSync;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.*;
@@ -156,14 +155,7 @@ public final class CatalogValleyDetails {
                         line("velvet.ore", percent(ore)),
                         line("velvet.ingot", percent(1 - ore)));
                 section(out, "with_malice");
-                out.add(
-                        line("velvet.roll")
-                                .copy()
-                                .withStyle(
-                                        s ->
-                                                s.withColor(CatalogTextStyle.GOLD)
-                                                        .withInsertion(
-                                                                "the_long_travail:emphasis")));
+                out.add(line("velvet.roll"));
                 bullets(
                         out,
                         line("velvet.mine", percent(mine / divisor)),
@@ -173,7 +165,7 @@ public final class CatalogValleyDetails {
                 out.add(line("velvet.exp"));
             }
             case "high_frequency_tremor" -> {
-                out.add(line("tremor.0"));
+                heading(out, "tremor.0");
                 bullets(
                         out,
                         line("tremor.durability"),

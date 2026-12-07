@@ -25,17 +25,16 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 import top.theillusivec4.curios.api.type.capability.ICurioItem;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
 
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
@@ -47,9 +46,8 @@ public final class AccessorySlotsTest {
     private static final String[] SLOTS = {
         "curio", "ring", "head", "hands", "back", "charm", "slot_probe"
     };
-    private static final UUID PHOSPH_ID =
-            UUID.nameUUIDFromBytes(
-                    "the_long_travail:phosphophyllite".getBytes(StandardCharsets.UTF_8));
+    private static final net.minecraft.resources.ResourceLocation PHOSPH_ID =
+            net.minecraft.resources.ResourceLocation.parse("the_long_travail:phosphophyllite");
     private static int checks;
     private static String context = "initialization";
     private static final Deque<String> history = new ArrayDeque<>();
@@ -73,7 +71,11 @@ public final class AccessorySlotsTest {
         }
 
         Wearer(ServerLevel level, UUID identity) {
-            super(level.getServer(), level, new GameProfile(identity, "SlotTest"));
+            super(
+                    level.getServer(),
+                    level,
+                    new GameProfile(identity, "SlotTest"),
+                    net.minecraft.server.level.ClientInformation.createDefault());
             var wire =
                     new net.minecraft.network.Connection(
                             net.minecraft.network.protocol.PacketFlow.SERVERBOUND) {
@@ -82,7 +84,11 @@ public final class AccessorySlotsTest {
                     };
             connection =
                     new net.minecraft.server.network.ServerGamePacketListenerImpl(
-                            level.getServer(), wire, this) {
+                            level.getServer(),
+                            wire,
+                            this,
+                            net.minecraft.server.network.CommonListenerCookie.createInitial(
+                                    getGameProfile(), false)) {
                         @Override
                         public void send(net.minecraft.network.protocol.Packet<?> packet) {}
                     };
@@ -94,7 +100,7 @@ public final class AccessorySlotsTest {
         }
 
         ICuriosItemHandler inv() {
-            return CuriosApi.getCuriosInventory(this).resolve().orElseThrow();
+            return CuriosApi.getCuriosInventory(this).orElseThrow();
         }
 
         void diary(boolean present) {
@@ -222,7 +228,7 @@ public final class AccessorySlotsTest {
                                     + (expectedPhase == 2
                                             ? "witnessAttributes"
                                             : "maliceAttributes"));
-            near(modifier.getAmount(), expected, "attribute amount does not accumulate");
+            near(modifier.amount(), expected, "attribute amount does not accumulate");
         }
     }
 
@@ -367,7 +373,8 @@ public final class AccessorySlotsTest {
         String marker = p.getUUID().toString();
         for (Item item : targets().subList(1, 3))
             for (var result : p.inv().findCurios(item))
-                result.stack().getOrCreateTag().putString("SlotReturnProbe", marker);
+                com.thelongtravail.common.ItemCustomData.update(
+                        result.stack(), tag -> tag.putString("SlotReturnProbe", marker));
         for (int i = 0; i < 36; i++)
             p.getInventory().setItem(i, new ItemStack(net.minecraft.world.item.Items.STONE, 64));
         p.diary(false);
@@ -378,8 +385,11 @@ public final class AccessorySlotsTest {
             for (var entity : level.getAllEntities()) {
                 if (entity instanceof net.minecraft.world.entity.item.ItemEntity dropped
                         && dropped.getItem().is(item)
-                        && dropped.getItem().hasTag()
-                        && marker.equals(dropped.getItem().getTag().getString("SlotReturnProbe"))) {
+                        && !com.thelongtravail.common.ItemCustomData.read(dropped.getItem())
+                                .isEmpty()
+                        && marker.equals(
+                                com.thelongtravail.common.ItemCustomData.read(dropped.getItem())
+                                        .getString("SlotReturnProbe"))) {
                     count += dropped.getItem().getCount();
                     dropped.discard();
                 }
@@ -513,13 +523,15 @@ public final class AccessorySlotsTest {
         p.getPersistentData().putInt(DonQuixoteState.COOLDOWN, 419);
         var data = p.saveWithoutId(new CompoundTag());
         data.putLong("SlotTestProcess", ProcessHandle.current().pid());
-        net.minecraft.nbt.NbtIo.writeCompressed(data, Path.of("slot-player.nbt").toFile());
+        net.minecraft.nbt.NbtIo.writeCompressed(data, Path.of("slot-player.nbt"));
         System.out.println("SLOT_RESTART_PREPARED uuid=" + p.getUUID());
     }
 
     private static void verifyRestart(ServerLevel level) throws Exception {
         context = "cross-process player NBT restore";
-        var data = net.minecraft.nbt.NbtIo.readCompressed(Path.of("slot-player.nbt").toFile());
+        var data =
+                net.minecraft.nbt.NbtIo.readCompressed(
+                        Path.of("slot-player.nbt"), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
         require(data.getLong("SlotTestProcess") != ProcessHandle.current().pid(), "different JVM");
         var p = new Wearer(level, data.getUUID("UUID"));
         p.load(data);
@@ -541,10 +553,11 @@ public final class AccessorySlotsTest {
 
     public AccessorySlotsTest() {
         CuriosApi.registerCurioPredicate(
-                new net.minecraft.resources.ResourceLocation("travail_smoke", "deny"),
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                        "travail_smoke", "deny"),
                 result -> false);
-        MinecraftForge.EVENT_BUS.addListener(this::started);
-        MinecraftForge.EVENT_BUS.addListener(this::tick);
+        NeoForge.EVENT_BUS.addListener(this::started);
+        NeoForge.EVENT_BUS.addListener(this::tick);
     }
 
     private void started(ServerStartedEvent event) {
@@ -638,8 +651,8 @@ public final class AccessorySlotsTest {
         }
     }
 
-    private void tick(TickEvent.ServerTickEvent event) {
-        if (!running || event.phase != TickEvent.Phase.END) return;
+    private void tick(ServerTickEvent.Post event) {
+        if (!running) return;
         try {
             context = "real-tick soak tick=" + ticks;
             require(System.nanoTime() < deadline, "soak deadline");

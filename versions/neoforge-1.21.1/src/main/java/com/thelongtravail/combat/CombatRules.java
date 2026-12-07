@@ -1,5 +1,6 @@
 package com.thelongtravail.combat;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.equipment.TravailCurios;
 
 import com.thelongtravail.TravailAspect;
@@ -33,13 +34,15 @@ final class CombatRules {
         if (target instanceof ServerPlayer player) {
             ItemStack diary = TravailCurios.stack(player);
             if (ModeEffectRules.diaryApplies(player) && !diary.isEmpty()) {
-                if (!LongTravailData.hasWitness(diary, TravailAspect.FLOURISHING)
+                if (Ability.incomingDamage.enabled()
+                        && !LongTravailData.hasWitness(diary, TravailAspect.FLOURISHING)
                         && player.getHealth()
                                 > player.getMaxHealth()
                                         * TravailConfig.FLOURISHING_HEALTH_THRESHOLD.get()) {
                     amount = multiply(amount, TravailConfig.FLOURISHING_DAMAGE_MULTIPLIER.get());
                 }
-                if (!LongTravailData.hasWitness(diary, TravailAspect.ABYSS)
+                if (Ability.environmentDamage.enabled()
+                        && !LongTravailData.hasWitness(diary, TravailAspect.ABYSS)
                         && abyssEnvironmentDamage(source)) {
                     amount = multiply(amount, TravailConfig.ABYSS_ENVIRONMENT_MULTIPLIER.get());
                 }
@@ -49,6 +52,7 @@ final class CombatRules {
             ItemStack diary = TravailCurios.stack(attacker);
             if (ModeEffectRules.diaryApplies(attacker)
                     && !diary.isEmpty()
+                    && Ability.outgoingDamage.enabled()
                     && !LongTravailData.hasWitness(diary, TravailAspect.UNDERWORLD)) {
                 amount = multiply(amount, 1.0 - TravailConfig.UNDERWORLD_DAMAGE_REDUCTION.get());
             }

@@ -74,11 +74,11 @@ public final class CatalogBoundlessDetails {
                 out.add(line("star.9"));
             }
             case "little_prince" -> {
-                out.add(line("prince.0"));
+                out.add(CatalogTextStyle.heading(line("prince.0")));
                 bullets(out, line("prince.flight"), line("prince.step", n("prince.stepHeight", 1)));
             }
             case "lorentz_fantasy" -> {
-                out.add(line("lorentz.0"));
+                out.add(CatalogTextStyle.heading(line("lorentz.0")));
                 bullets(
                         out,
                         line("lorentz.gravity"),
@@ -98,17 +98,10 @@ public final class CatalogBoundlessDetails {
                 out.add(line("tales.0"));
                 out.add(line("tales.1"));
                 out.add(Component.empty());
-                out.add(line("tales.levels"));
+                out.add(CatalogTextStyle.heading(line("tales.levels")));
                 bullets(out, line("tales.2"), line("tales.3"));
                 out.add(Component.empty());
-                out.add(
-                        line("tales.materials")
-                                .copy()
-                                .withStyle(
-                                        style ->
-                                                style.withColor(CatalogTextStyle.GOLD)
-                                                        .withInsertion(
-                                                                "the_long_travail:emphasis")));
+                out.add(CatalogTextStyle.heading(line("tales.materials")));
                 bullets(out, line("tales.4"), line("tales.5"), line("tales.6"));
                 out.add(Component.empty());
                 out.add(line("tales.7"));

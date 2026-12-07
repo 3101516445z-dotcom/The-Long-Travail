@@ -224,10 +224,10 @@ public final class ConfigLayoutTest {
     public static void main(String[] args) throws Exception {
         Path directory = Path.of(args[0]);
         Files.createDirectories(directory);
-        var specs = new LinkedHashMap<String, net.minecraftforge.common.ForgeConfigSpec>();
+        var specs = new LinkedHashMap<String, net.neoforged.neoforge.common.ModConfigSpec>();
         if (args.length > 1 && args[1].equals("--forge")) specs.putAll(TravailConfig.SPECS);
         else {
-            var builder = new net.minecraftforge.common.ForgeConfigSpec.Builder();
+            var builder = new net.neoforged.neoforge.common.ModConfigSpec.Builder();
             builder.define("travail.witness.enabled", true);
             builder.define("travail.malice.enabled", false);
             builder.defineListAllowEmpty(

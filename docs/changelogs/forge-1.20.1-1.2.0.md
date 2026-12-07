@@ -10,3 +10,6 @@
 - Hover over underlined terms in the travel diary for definitions, the configured aquatic creature list, and the rules for Last Stand absorption. Glossary lists now use square bullets.
 - Little Prince maintains its minimum step height while active. Its block-breaking acquisition can be disabled, and JEI follows that setting. Whisper now defaults to H.
 - Ageless Spring adds maximum health after normal attribute modifiers. To Live Toward Death then applies separate minimums to armor and armor toughness, and Little Prince applies a minimum to step height. Higher values are preserved. Little Prince can still step up when an ordinary modifier reduces the step-height multiplier to zero.
+
+- Each of the diary’s 49 Malice and Witness abilities can be toggled independently in `travail_abilities.toml`. All are enabled by default. The diary shows the descriptions that match the enabled abilities.
+- The Catalog now explains how multiple sources of damage reduction stack. Item summaries and Purification descriptions use the same term, and Catalog entries consistently highlight conditions and glossary links.

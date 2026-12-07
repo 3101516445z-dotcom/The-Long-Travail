@@ -30,7 +30,7 @@
   "gui.the_long_travail.catalog.far.quixote.1": "體型倍率超出1的部分，每增加1，獲得%s%%的傷害加成",
   "gui.the_long_travail.catalog.far.quixote.size_cap": "計算體型倍率獲得的傷害加成最高為%s%%",
   "gui.the_long_travail.catalog.far.quixote.2": "造成傷害時，若目標當前生命值不低於佩戴者當前生命值的%s倍，則額外造成相當於目標當前生命值%s%%的直擊傷害",
-  "gui.the_long_travail.catalog.far.quixote.3": "單次造成的傷害超過目標最大生命值的%s%%時，受到該目標造成的傷害降低%s%%，持續%s秒",
+  "gui.the_long_travail.catalog.far.quixote.3": "單次造成的傷害超過目標最大生命值的%s%%時，對來自该目標的傷害獲得%s%%的受傷減免，持續%s秒",
   "gui.the_long_travail.catalog.far.quixote.4": "每次觸發後，進入%s秒觸發冷卻",
   "gui.the_long_travail.catalog.far.babel.0": "攜帶「巴別塔」時，友善與中立生物不會主動對攜帶者產生仇恨。普通豬靈不會主動進攻，末影人也不會因攜帶者的直視而被激怒。",
   "gui.the_long_travail.catalog.far.babel.1": "攜帶者或其夥伴生物傷害某隻生物後，對這隻生物的仇恨保護永久失效。",

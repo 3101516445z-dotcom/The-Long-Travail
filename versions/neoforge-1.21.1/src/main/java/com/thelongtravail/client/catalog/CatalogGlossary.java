@@ -30,6 +30,7 @@ public final class CatalogGlossary {
                     "abyss_night",
                     "random_potion",
                     "damage_bonus",
+                    "damage_reduction",
                     "gold_panning",
                     "delicacy",
                     "daytime",
@@ -64,11 +65,22 @@ public final class CatalogGlossary {
 
     public static List<Component> annotate(List<Component> paragraphs, String item) {
         return annotate(
-                paragraphs, IDS.stream().filter(id -> enabled(id, item)).toList(), new HashSet<>());
+                paragraphs,
+                IDS.stream().filter(id -> enabled(id, item)).toList(),
+                new HashSet<>(),
+                true);
     }
 
     public static List<Component> annotate(
             List<Component> paragraphs, List<String> ids, Set<String> seen) {
+        return annotate(paragraphs, ids, seen, false);
+    }
+
+    private static List<Component> annotate(
+            List<Component> paragraphs,
+            List<String> ids,
+            Set<String> seen,
+            boolean colorCatalogTerms) {
         if (ids.isEmpty()) return paragraphs;
         List<Component> out = new ArrayList<>();
         for (Component paragraph : paragraphs) {
@@ -110,13 +122,22 @@ public final class CatalogGlossary {
                             .thenComparing(Comparator.comparingInt(Match::end).reversed()));
             int end = -1;
             for (Match match : matches) {
-                if (match.start < end || seen.contains(match.id)) continue;
-                seen.add(match.id);
+                if (match.start < end) continue;
+                boolean first = seen.add(match.id);
+                if (!first && !colorCatalogTerms) continue;
                 end = match.end;
-                for (int i = match.start; i < match.end; i++)
-                    styles.set(
-                            i,
-                            styles.get(i).withUnderlined(false).withInsertion(MARKER + match.id));
+                for (int i = match.start; i < match.end; i++) {
+                    Style style = styles.get(i);
+                    if (first) {
+                        if (colorCatalogTerms && !CatalogTextStyle.purple(style))
+                            style = style.withColor(CatalogTextStyle.GOLD);
+                        styles.set(i, style.withUnderlined(false).withInsertion(MARKER + match.id));
+                    } else if (style.getInsertion() == null
+                            && style.getColor() != null
+                            && style.getColor().getValue() == CatalogTextStyle.GOLD) {
+                        styles.set(i, style.withColor(CatalogTextStyle.BODY));
+                    }
+                }
             }
             var line = Component.empty();
             for (int start = 0; start < text.length(); ) {
@@ -143,6 +164,15 @@ public final class CatalogGlossary {
             case "physical_purification", "mara_transformation" -> item.equals("living_flesh");
             case "revival" -> item.equals("last_affairs");
             case "among_all_things" -> item.equals("holy_fool");
+            case "damage_reduction" ->
+                    Set.of(
+                                    "affection",
+                                    "mistletoe",
+                                    "everlasting_flower",
+                                    "spring_corner",
+                                    "don_quixote",
+                                    "demon_king_of_the_sixth_heaven")
+                            .contains(item);
             case "damage_bonus" ->
                     Set.of(
                                     "horizon_theory",

@@ -1,5 +1,6 @@
 package com.thelongtravail.mixin.anvil;
 
+import com.thelongtravail.config.Ability;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.equipment.TravailCurios;
@@ -19,7 +20,9 @@ public abstract class AnvilLevelLimitMixin {
     private int theLongTravail$allowExpensiveOperations(int original) {
         var player = ((ItemCombinerMenuAccessor) (Object) this).theLongTravail$getPlayer();
         var stack = TravailCurios.stack(player);
-        return !stack.isEmpty() && LongTravailData.hasWitness(stack, TravailAspect.UNDERWORLD)
+        return Ability.anvil.enabled(player.level().isClientSide)
+                        && !stack.isEmpty()
+                        && LongTravailData.hasWitness(stack, TravailAspect.UNDERWORLD)
                 ? Integer.MAX_VALUE
                 : original;
     }

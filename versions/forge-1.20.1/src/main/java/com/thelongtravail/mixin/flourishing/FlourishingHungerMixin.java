@@ -1,5 +1,6 @@
 package com.thelongtravail.mixin.flourishing;
 
+import com.thelongtravail.config.Ability;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.thelongtravail.config.TravailConfig;
@@ -29,33 +30,41 @@ public abstract class FlourishingHungerMixin implements FlourishingHunger.FoodOw
 
     @ModifyVariable(method = "addExhaustion", at = @At("HEAD"), argsOnly = true)
     private float travail$exhaustion(float amount) {
-        if (!(amount > 0) || !FlourishingHunger.applies(travail$owner, false)) return amount;
+        if (!(amount > 0)
+                || !Ability.exhaustion.enabled()
+                || !FlourishingHunger.applies(travail$owner, false)) return amount;
         return (float) (amount * (1 + TravailConfig.FLOURISHING_EXHAUSTION_INCREASE.get()));
     }
 
-    @WrapOperation(method = "eat(IF)V", at = @At(value = "INVOKE", target = "Ljava/lang/Math;min(II)I"))
+    @WrapOperation(
+            method = "eat(IF)V",
+            at = @At(value = "INVOKE", target = "Ljava/lang/Math;min(II)I"))
     private int travail$nutrition(int proposed, int limit, Operation<Integer> original) {
         double multiplier = travail$recoveryMultiplier();
         if (proposed <= foodLevel || multiplier == 1) return original.call(proposed, limit);
         if (multiplier == 0) return original.call(foodLevel, limit);
 
         var data = travail$owner.getPersistentData();
-        double scaled = (proposed - foodLevel) * multiplier + data.getDouble(TRAVAIL_FOOD_REMAINDER);
+        double scaled =
+                (proposed - foodLevel) * multiplier + data.getDouble(TRAVAIL_FOOD_REMAINDER);
         int whole = (int) scaled;
         data.putDouble(TRAVAIL_FOOD_REMAINDER, scaled - whole);
         return original.call(foodLevel + whole, limit);
     }
 
-    @WrapOperation(method = "eat(IF)V", at = @At(value = "INVOKE", target = "Ljava/lang/Math;min(FF)F"))
+    @WrapOperation(
+            method = "eat(IF)V",
+            at = @At(value = "INVOKE", target = "Ljava/lang/Math;min(FF)F"))
     private float travail$saturation(float proposed, float limit, Operation<Float> original) {
         double multiplier = travail$recoveryMultiplier();
         if (proposed <= saturationLevel || multiplier == 1) return original.call(proposed, limit);
-        return original.call((float) (saturationLevel + (proposed - saturationLevel) * multiplier), limit);
+        return original.call(
+                (float) (saturationLevel + (proposed - saturationLevel) * multiplier), limit);
     }
 
     @Unique
     private double travail$recoveryMultiplier() {
-        return FlourishingHunger.applies(travail$owner, false)
+        return Ability.food.enabled() && FlourishingHunger.applies(travail$owner, false)
                 ? 1 - TravailConfig.FLOURISHING_FOOD_RECOVERY_REDUCTION.get()
                 : 1;
     }
@@ -67,7 +76,9 @@ public abstract class FlourishingHungerMixin implements FlourishingHunger.FoodOw
                             value = "INVOKE",
                             target =
                                     "Lnet/minecraft/world/entity/player/Player;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z"))
-    private boolean travail$starvation(Player player, DamageSource source, float amount, Operation<Boolean> original) {
-        return !FlourishingHunger.applies(player, true) && original.call(player, source, amount);
+    private boolean travail$starvation(
+            Player player, DamageSource source, float amount, Operation<Boolean> original) {
+        return (!Ability.starvation.enabled() || !FlourishingHunger.applies(player, true))
+                && original.call(player, source, amount);
     }
 }

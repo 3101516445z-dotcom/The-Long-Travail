@@ -2,6 +2,7 @@
 
 | 查找内容 | 源码入口 | 调用约定 |
 |---|---|---|
+| 苦旅恶意与见证开关 | [Ability](../src/main/java/com/thelongtravail/config/Ability.java) · [AbilityText](../src/main/java/com/thelongtravail/item/AbilityText.java) | 服务端按单项开关判定能力，客户端按同一组开关选择札记文本。 |
 | 最终属性加算与保底 | [FinalAttributes](../src/main/java/com/thelongtravail/runtime/attributes/FinalAttributes.java) | 用稳定的来源 ID 绑定属性值；加算先于保底，多个下限取最高值。 |
 | 模组初始化、物品注册 | [TheLongTravail](../src/main/java/com/thelongtravail/TheLongTravail.java) · [ModRegistry](../src/main/java/com/thelongtravail/registry/ModRegistry.java) | 主题物品按注册配置启用。 |
 | 苦旅状态、旅程进度 | [TravailStateApi](../src/main/java/com/thelongtravail/api/TravailStateApi.java) · [TravailJourneyApi](../src/main/java/com/thelongtravail/api/TravailJourneyApi.java) | 玩家快照读取已装备的苦旅。检查单个物品栈用 `inspectDiary`。旅程写入在服务端线程执行。 |

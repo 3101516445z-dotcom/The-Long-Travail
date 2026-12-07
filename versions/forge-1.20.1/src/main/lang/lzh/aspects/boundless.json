@@ -38,7 +38,6 @@
   "tooltip.the_long_travail.summary.lorentz_fantasy.1": "§d佩戴苦旅且無垠尚有惡意時：§r\n- 增己之§6必殺§r屬性\n- 提高§6彈射物傷害§r\n- 箭矢命中目標§a頭部§r時，得§6傷害加成§r",
   "tooltip.the_long_travail.little_prince.one": "一格",
   "tooltip.the_long_travail.summary.lorentz_fantasy.2": "§d佩戴苦旅且無垠已然見證時：§r\n- 箭矢命中目標時，額外追加§6直擊傷害§r",
-  "tooltip.the_long_travail.summary.lorentz_fantasy.3": "持之時§a潛行右擊§r，可啟禁§6箭不墜§r之能。",
   "tooltip.the_long_travail.summary.lorentz_fantasy.state": "§6箭矢無下墜§r：§a%s§r（手持§a潛行右擊§r切換）",
   "tooltip.the_long_travail.little_prince.height": "%s格",
   "item.the_long_travail.ancient_strange_tales": "古今語怪",
@@ -51,5 +50,17 @@
   "tooltip.the_long_travail.flavor.holy_fool": "忠誠篤實者死矣，此虔信之囚也！",
   "message.the_long_travail.holy_fool.cooldown": "盲目痴愈之囈尚未散……%s",
   "message.the_long_travail.holy_fool.success": "我於萬物之中……",
-  "tooltip.the_long_travail.summary.theme_items.holy_fool": "§6主動技能·呢喃：§r\n- 按[§a%1$s§r]§6呢喃§r，得§a%2$s秒§r「§6我於萬物之中§r」"
+  "tooltip.the_long_travail.summary.theme_items.holy_fool": "§6主動技能·呢喃：§r\n- 按[§a%1$s§r]§6呢喃§r，得§a%2$s秒§r「§6我於萬物之中§r」",
+  "tooltip.the_long_travail.boundless.malice.effect.mercy.heading": "**慈悲為懷**",
+  "tooltip.the_long_travail.boundless.malice.effect.mercy.flightDamage": "• 飛行或以鞘翅滑翔時，不能傷敵。",
+  "tooltip.the_long_travail.boundless.malice.effect.mercy.hitCap": "• 單次造成的傷害不超過目標最大生命值的%3$s，處決不受此限制。",
+  "tooltip.the_long_travail.boundless.malice.effect.slowPace.heading": "**且慢行**",
+  "tooltip.the_long_travail.boundless.malice.effect.slowPace.altitude": "• Y座標逾%1$s時，行速減%2$s，飛行及鞘翅滑翔亦然。",
+  "tooltip.the_long_travail.boundless.malice.effect.slowPace.movingArmor": "• 疾跑、飛行或鞘翅飛行時，護甲的減傷效果降低%4$s。",
+  "tooltip.the_long_travail.boundless.witness.effect.noSelf.heading": "**無我**",
+  "tooltip.the_long_travail.boundless.witness.effect.noSelf.ward": "• 摧毀佩者3格內非己方之彈射物，插於方塊之箭與三叉戟除外。",
+  "tooltip.the_long_travail.boundless.witness.effect.noSelf.frames": "• 原版無敵幀的有效時長延長%3$s。",
+  "tooltip.the_long_travail.boundless.witness.effect.slayAll.heading": "**皆殺**",
+  "tooltip.the_long_travail.boundless.witness.effect.slayAll.phantoms": "• 每%2$s秒，殺佩者%1$s格內之幻翼，別得戰利品。",
+  "tooltip.the_long_travail.boundless.witness.effect.slayAll.endBonus": "• 處於終界時，獲得%4$s的傷害加成。"
 }

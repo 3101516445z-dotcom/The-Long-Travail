@@ -1,5 +1,6 @@
 package com.thelongtravail.runtime.effects;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.runtime.pools.RuntimePools;
 
 import com.thelongtravail.journey.LongTravailData;
@@ -24,6 +25,7 @@ public final class IncomingEffectLevels {
                 && effect.getCategory() == MobEffectCategory.BENEFICIAL) {
             var diary = TravailCurios.stack(player);
             if (!diary.isEmpty()
+                    && Ability.boostBuff.enabled()
                     && LongTravailData.hasWitness(diary, TravailAspect.FAR_REACH)
                     && (id == null || !RuntimePools.current().levelBonusBlacklist().contains(id)))
                 bonus += TravailConfig.FAR_WITNESS_LEVEL_BONUS.get();

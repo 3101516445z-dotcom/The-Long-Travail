@@ -1,5 +1,6 @@
 package com.thelongtravail.runtime.rewards;
 
+import com.thelongtravail.config.Ability;
 
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.combat.DirectDeath;
@@ -30,6 +31,7 @@ public final class TravailRewards {
         var diary = TravailCurios.stack(player);
         if (!diary.isEmpty()
                 && LongTravailData.hasWitness(diary, TravailAspect.ABYSS)
+                && Ability.aquatic.enabled()
                 && player.getRandom().nextDouble() < TravailConfig.AQUATIC_KILL_CHANCE.get())
             spawnRewardAt(
                     (ServerLevel) victim.level(),
@@ -42,7 +44,8 @@ public final class TravailRewards {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         ItemStack travail = TravailCurios.stack(player);
         if (travail.isEmpty() || !LongTravailData.hasWitness(travail, TravailAspect.ABYSS)) return;
-        if (player.getRandom().nextDouble() < TravailConfig.FISH_SPECIAL_CHANCE.get())
+        if (Ability.fishing.enabled()
+                && player.getRandom().nextDouble() < TravailConfig.FISH_SPECIAL_CHANCE.get())
             spawnFishingReward(player, event);
     }
 

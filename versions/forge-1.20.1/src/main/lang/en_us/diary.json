@@ -30,7 +30,6 @@
   "tooltip.the_long_travail.revelation.hidden": "Craft and use the corresponding revelation stone to display the reversal requirements.",
   "tooltip.the_long_travail.revelation.not_started": "Reversal conditions will be generated when equipped.",
   "tooltip.the_long_travail.revelation.none": "none",
-  "tooltip.the_long_travail.revelation_stone": "Right-click to learn what journey the user must undertake to dispel the Malice of %1$s.",
   "tooltip.the_long_travail.essence.malice_heading": "If %s still bears Malice:",
   "tooltip.the_long_travail.essence.malice": "Using this essence completes §aone§r random unfinished journey record for that aspect.",
   "tooltip.the_long_travail.essence.witness_heading": "If %s has become a Witness:",
@@ -71,5 +70,7 @@
   "gui.the_long_travail.diary.preface.bookmark_hint": "The Long Travail: Frontispiece",
   "gui.the_long_travail.diary.preface.right_title": "Inscription",
   "gui.the_long_travail.diary.preface.left": "O world, O world,\nfrom the first cause\nI come to you.\n\nYour gaze falls;\nmalice bathes my soul.\nI feast on your flesh,\ndrink your blood,\nand walk all your lands.\n\nYou endure; I tread on.\nWitness my heart and deed;\nbrush from my shoulders\nthe long-borne ache.",
-  "gui.the_long_travail.diary.preface.right": "In you, with you, I walk.\nWood, sea, waste, earth.\nIn flesh I bear fell fire,\nto the world's far end.\n\nYou cast a stone:\na trial bestowed.\nLet a thousand wounds\nrun with suffering.\n\nI shall wake you,\nand lead you far\nfrom fate's iron grasp."
+  "gui.the_long_travail.diary.preface.right": "In you, with you, I walk.\nWood, sea, waste, earth.\nIn flesh I bear fell fire,\nto the world's far end.\n\nYou cast a stone:\na trial bestowed.\nLet a thousand wounds\nrun with suffering.\n\nI shall wake you,\nand lead you far\nfrom fate's iron grasp.",
+  "tooltip.the_long_travail.malice.disabled": "All effects of this Malice are disabled.",
+  "tooltip.the_long_travail.witness.disabled": "All effects of this Witness are disabled."
 }

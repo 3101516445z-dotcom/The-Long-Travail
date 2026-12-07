@@ -55,7 +55,6 @@
   "message.the_long_travail.abundance.empty": "没有可用的状态效果，未消耗液化丰饶",
   "message.the_long_travail.abundance.charging": "蓄满后转化为随机%s",
   "tooltip.the_long_travail.abundance.summary": "§6手持右击使用：§r\n- §a长按右击§r，消耗§a1份§r并获得§a一瓶§r§6随机药水§r",
-  "tooltip.the_long_travail.abundance.current": "当前药水类型转化结果：%s。",
   "tooltip.the_long_travail.abundance.mode.0": "普通药水",
   "tooltip.the_long_travail.abundance.mode.1": "喷溅型药水",
   "tooltip.the_long_travail.abundance.mode.2": "滞留型药水",
@@ -67,5 +66,17 @@
   "tooltip.the_long_travail.summary.liquefied_abundance.state": "§6当前转化类型：§r§a%s§r",
   "item.the_long_travail.sea_in_a_bottle": "瓶中海",
   "tooltip.the_long_travail.flavor.sea_in_a_bottle": "醉后不知天在水，满船清梦压星河。",
-  "tooltip.the_long_travail.summary.theme_items.sea_in_a_bottle": "§6佩戴效果：§r\n- 通用饰品栏位+%s\n§d佩戴苦旅且归墟尚有恶意时：§r\n- 受到的§6治疗量§r提高\n- §6回施§r获得的减益效果\n§d佩戴苦旅且归墟已然见证时：§r\n- 提高§6魔法类伤害§r"
+  "tooltip.the_long_travail.summary.theme_items.sea_in_a_bottle": "§6佩戴效果：§r\n- 通用饰品栏位+%s\n§d佩戴苦旅且归墟尚有恶意时：§r\n- 受到的§6治疗量§r提高\n- §6回施§r获得的减益效果\n§d佩戴苦旅且归墟已然见证时：§r\n- 提高§6魔法类伤害§r",
+  "tooltip.the_long_travail.abyss.malice.effect.styx.heading": "**冥河招来**",
+  "tooltip.the_long_travail.abyss.malice.effect.styx.erosion": "• 身处流体内时，每%2$s秒受到%1$s点真实伤害；",
+  "tooltip.the_long_travail.abyss.malice.effect.styx.environmentDamage": "• 受到的窒息、挤压、溺水、冻结伤害变为原来的%4$s倍。",
+  "tooltip.the_long_travail.abyss.malice.effect.weakWater.heading": "**弱水三千**",
+  "tooltip.the_long_travail.abyss.malice.effect.weakWater.mining": "• 挖掘速度降低%3$s；",
+  "tooltip.the_long_travail.abyss.malice.effect.weakWater.charge": "• 攻击蓄力速度降低%5$s。",
+  "tooltip.the_long_travail.abyss.witness.effect.raiseWaters.heading": "**借水扬波**",
+  "tooltip.the_long_travail.abyss.witness.effect.raiseWaters.fluidImmunity": "• 身处流体内受击时，有%1$s的概率免除本次伤害；",
+  "tooltip.the_long_travail.abyss.witness.effect.raiseWaters.environmentImmunity": "• 免疫窒息、挤压、溺水、冻结伤害。",
+  "tooltip.the_long_travail.abyss.witness.effect.dragonTemple.heading": "**龙王庙**",
+  "tooltip.the_long_travail.abyss.witness.effect.dragonTemple.fishing": "• 钓鱼时有%2$s的概率获得额外战利品；",
+  "tooltip.the_long_travail.abyss.witness.effect.dragonTemple.aquatic": "• 击杀水生生物时有%3$s的概率获得额外战利品。"
 }

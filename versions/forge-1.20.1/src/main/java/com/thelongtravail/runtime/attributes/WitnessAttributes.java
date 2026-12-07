@@ -1,5 +1,6 @@
 package com.thelongtravail.runtime.attributes;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.config.TravailConfig;
 import com.thelongtravail.journey.LongTravailData;
@@ -12,9 +13,13 @@ public interface WitnessAttributes {
 
     static void update(ServerPlayer player, ItemStack diary) {
         boolean flourishing =
-                !diary.isEmpty() && LongTravailData.hasWitness(diary, TravailAspect.FLOURISHING);
+                !diary.isEmpty()
+                        && Ability.healthGrowth.enabled()
+                        && LongTravailData.hasWitness(diary, TravailAspect.FLOURISHING);
         boolean farReach =
-                !diary.isEmpty() && LongTravailData.hasWitness(diary, TravailAspect.FAR_REACH);
+                !diary.isEmpty()
+                        && Ability.armorFloor.enabled()
+                        && LongTravailData.hasWitness(diary, TravailAspect.FAR_REACH);
         ((WitnessAttributes) player)
                 .travail$setWitnessAttributes(
                         flourishing

@@ -1,5 +1,6 @@
 package com.thelongtravail.valley;
 
+import com.thelongtravail.config.Ability;
 import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.config.TravailConfig;
 import com.thelongtravail.network.TooltipConfigSync;
@@ -14,7 +15,9 @@ public final class UndergroundWitness {
         double height = TravailConfig.VALLEY_HEIGHT.get();
         if (player.level().isClientSide)
             height = TooltipConfigSync.decimal("deepValley.undergroundHeightThreshold", height);
-        return player.getY() < height && TravailStateApi.hasDeepValleyWitness(player);
+        return Ability.underground.enabled(player.level().isClientSide)
+                && player.getY() < height
+                && TravailStateApi.hasDeepValleyWitness(player);
     }
 
     public static void update(Player player) {

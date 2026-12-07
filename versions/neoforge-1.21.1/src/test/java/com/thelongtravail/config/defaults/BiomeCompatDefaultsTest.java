@@ -89,18 +89,19 @@ public final class BiomeCompatDefaultsTest {
 
             config = config(List.of());
             expect(
-                    BiomeCompatDefaults.apply(
+                    !BiomeCompatDefaults.apply(
                             config,
                             preset,
                             BiomeCompatDefaults.TERRALITH_MARKER,
                             true,
                             id -> false),
-                    "No available targets still mark attempt");
+                    "Unavailable biome targets remain pending");
             expect(entries(config).isEmpty(), "Unavailable IDs skipped");
             expect(
-                    !BiomeCompatDefaults.apply(
+                    BiomeCompatDefaults.apply(
                             config, preset, BiomeCompatDefaults.TERRALITH_MARKER, true, id -> true),
-                    "Later availability does not retry");
+                    "Newly available biomes are added");
+            config.set(BiomeCompatDefaults.POOL, List.of());
             config.set(BiomeCompatDefaults.TERRALITH_MARKER, false);
             expect(
                     BiomeCompatDefaults.apply(
@@ -181,8 +182,8 @@ public final class BiomeCompatDefaultsTest {
                 config.set(marker, false);
                 config.set(BiomeCompatDefaults.POOL, List.of());
                 expect(
-                        BiomeCompatDefaults.apply(config, preset, marker, true, id -> false),
-                        "Zero available targets mark processed");
+                        !BiomeCompatDefaults.apply(config, preset, marker, true, id -> false),
+                        "Missing biome targets remain pending");
                 expect(entries(config).isEmpty(), "Unavailable new targets skipped");
                 config.set(marker, false);
                 expect(

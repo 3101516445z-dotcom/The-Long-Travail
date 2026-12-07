@@ -8,6 +8,7 @@ Disabling registration may remove items from existing saves. Back up your world 
 Missing switches default to true. Syntax, boolean-type or read errors stop startup until repaired, rather than using ordinary numeric-config recovery.
 
 Find the setting you need
+- To toggle an individual diary ability, open travail_abilities.toml and find its theme and malice or witness section. All 49 abilities default to true. Set an ability to false to disable it; the diary updates its description accordingly.
 - Item effects: open the corresponding theme file and search for the item name with Ctrl+F.
 - Enable or disable an item: use item-registration.toml, then restart.
 - Visuals and skill messages: use client.toml.
