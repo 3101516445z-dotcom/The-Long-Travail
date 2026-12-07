@@ -49,10 +49,12 @@ public final class HorizonTheory {
             }
             if (target.invulnerableTime
                     > com.thelongtravail.combat.HurtCooldown.EFFECTIVE_THRESHOLD) continue;
+            var server = target.getServer();
+            if (server == null) continue;
             iterator.remove();
             UNTIL.put(
                     target,
-                    target.getServer().overworld().getGameTime()
+                    server.overworld().getGameTime()
                             + ThemeItemConfig.ticks("horizon_theory.invulnerabilitySeconds"));
         }
     }
@@ -99,8 +101,11 @@ public final class HorizonTheory {
                         > ThemeItemConfig.get("horizon_theory.maliceHeightDifference")
                 && carrying(target)
                 && phase(target, false)) return true;
-        return target.getServer().overworld().getGameTime()
-                        < UNTIL.getOrDefault(target, Long.MIN_VALUE)
+        Long until = UNTIL.get(target);
+        if (until == null) return false;
+        var server = target.getServer();
+        return server != null
+                && server.overworld().getGameTime() < until
                 && carrying(target)
                 && phase(target, true);
     }

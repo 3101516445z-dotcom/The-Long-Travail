@@ -48,6 +48,13 @@ public final class DreamLandingSearch {
         }
     }
 
+    static boolean validAnchor(Vec3 anchor) {
+        return Double.isFinite(anchor.lengthSqr())
+                && Math.abs(anchor.x) <= 30_000_000
+                && Math.abs(anchor.y) <= 30_000_000
+                && Math.abs(anchor.z) <= 30_000_000;
+    }
+
     static final class Search {
         final ServerPlayer player;
         final ServerLevel level;
@@ -66,11 +73,7 @@ public final class DreamLandingSearch {
             this.level = player.serverLevel();
             this.record = record;
             this.anchor = anchor;
-            if (!Double.isFinite(anchor.lengthSqr())
-                    || Math.abs(anchor.x) > 30_000_000
-                    || Math.abs(anchor.z) > 30_000_000
-                    || Math.abs(anchor.y) > 30_000_000)
-                throw new IllegalArgumentException("Invalid dream anchor");
+            if (!validAnchor(anchor)) throw new IllegalArgumentException("Invalid dream anchor");
             candidates =
                     new PriorityQueue<>(
                             Comparator.<Vec3>comparingDouble(anchor::distanceToSqr)

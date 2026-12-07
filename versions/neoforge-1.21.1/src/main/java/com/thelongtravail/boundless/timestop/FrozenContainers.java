@@ -1,5 +1,6 @@
 package com.thelongtravail.boundless.timestop;
 
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.Container;
 import net.minecraft.world.CompoundContainer;
 import net.minecraft.world.entity.Entity;
@@ -34,6 +35,13 @@ public final class FrozenContainers {
             var a = (com.thelongtravail.mixin.timestop.TimeStopCompoundAccessor) (Object) d;
             return frozen(a.travail$first()) || frozen(a.travail$second());
         }
+        return false;
+    }
+
+    // 远程菜单的容器可能位于其他维度。
+    public static boolean frozen(MinecraftServer server, AbstractContainerMenu menu) {
+        for (var level : server.getAllLevels())
+            if (TimeStopManager.active(level)) return frozen(menu);
         return false;
     }
 

@@ -174,6 +174,15 @@ public final class DreamState {
         com.thelongtravail.network.TravailNetwork.sendDreamMessage(p, key);
     }
 
+    private static Vec3 recordedAnchor(ServerPlayer player, CompoundTag record) {
+        if (!player.level().dimension().location().toString().equals(record.getString("dimension"))
+                || !record.contains("x", net.minecraft.nbt.Tag.TAG_ANY_NUMERIC)
+                || !record.contains("y", net.minecraft.nbt.Tag.TAG_ANY_NUMERIC)
+                || !record.contains("z", net.minecraft.nbt.Tag.TAG_ANY_NUMERIC)) return null;
+        Vec3 anchor = new Vec3(record.getDouble("x"), record.getDouble("y"), record.getDouble("z"));
+        return DreamLandingSearch.validAnchor(anchor) ? anchor : null;
+    }
+
     public static void finish(ServerPlayer p) {
         finish(p, false);
     }
@@ -197,13 +206,8 @@ public final class DreamState {
                 p.setCamera(p);
                 Vec3 landing = p.position();
                 if (!safe(p, landing)) {
-                    Vec3 anchor =
-                            n.getString("dimension")
-                                            .equals(p.level().dimension().location().toString())
-                                    ? new Vec3(n.getDouble("x"), n.getDouble("y"), n.getDouble("z"))
-                                    : Vec3.atBottomCenterOf(p.serverLevel().getSharedSpawnPos());
-                    if (n.getString("dimension")
-                            .equals(p.level().dimension().location().toString())) {
+                    Vec3 anchor = recordedAnchor(p, n);
+                    if (anchor != null) {
                         Vec3 found =
                                 safe(p, anchor) ? anchor : DreamLandingSearch.result(p, n, anchor);
                         if (found == null) {
@@ -213,6 +217,7 @@ public final class DreamState {
                         landing = found;
                     } else {
                         DreamLandingSearch.cancel(p);
+                        anchor = Vec3.atBottomCenterOf(p.serverLevel().getSharedSpawnPos());
                         Vec3 found = safe(p, anchor) ? anchor : near(p, anchor, 8);
                         if (found == null) found = surface(p, anchor);
                         if (found == null) {
