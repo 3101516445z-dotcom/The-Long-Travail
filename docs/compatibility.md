@@ -5,7 +5,7 @@
 | 联动模组 | 1.20.1（Forge） | 1.21.1（NeoForge） |
 | --- | :---: | --- |
 | Alex’s Caves | ✓ | 按保留的条目 ID 匹配。可用的社区移植包括 [NeoForge 移植版](https://www.curseforge.com/minecraft/mc-mods/alexs-caves-unofficial-port)。 |
-| Alex’s Mobs | ✓ | ✓ |
+| Alex’s Mobs | ✓ | 保留效果预设的条目 ID 匹配。水生生物预设仅随 Forge 版提供。 |
 | Apotheosis | ✓ | ✓ |
 | Apothic Attributes（AttributesLib） | ✓ | ✓ |
 | Applied Energistics 2（AE2） | ✓ | ✓ |
@@ -23,7 +23,7 @@
 | Enigmatic Delicacy | ✓ | 按保留的条目 ID 匹配。上游提供 [1.21.1 版](https://www.curseforge.com/minecraft/mc-mods/enigmatic-delicacy/files/all)。 |
 | Enigmatic Legacy | ✓ | Enigmatic Legacy Plus 1.1.2 的星界果实可加入黄金时代的食物黑名单。该版没有以太碎片供钓鱼或幻翼掉落。 |
 | Farmer’s Delight（农夫乐事） | ✓ | ✓ |
-| Forge Config Screens | ✓ | 可在 NeoForge 的模组配置界面编辑、保存并重载苦旅配置。 |
+| 游戏内配置 | 通过 Forge Config Screens 编辑。 | 由苦旅提供配置界面，可编辑、保存并重载配置。 |
 | FTB Teams | ✓ | ✓ |
 | FTB Ultimine | ✓ | ✓ |
 | Goety | ✓ | ✓ |
@@ -48,7 +48,7 @@
 | Sounds | ✓ | ✓ |
 | T.O Magic n’ Extras（Traveloptics） | ✓ | 安装的版本包含回响神殿（`traveloptics:echo_shrine`）时，该结构可进入冥府探索池。 |
 | Terralith | ✓ | ✓ |
-| Touhou Little Maid: Spell（万法皆通） | ✓ | ✓ |
+| Touhou Little Maid: Spell（万法皆通） | 当前主题至少有一个目标结构已注册时，写入可用结构。 | 同左。精灵秘境和失落圣所在万法皆通 1.9.2 中需同时安装 Iron’s Spells ’n Spellbooks 才会注册。 |
 | Touhou Little Maid（车万女仆） | ✓ | ✓ |
 | Towns and Towers | ✓ | ✓ |
 | Youkai’s Feasts（幻想乡乐事） | ✓ | ✓ |

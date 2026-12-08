@@ -104,10 +104,6 @@ public final class ManagedConfig implements IConfigSpec {
             byte[] original = Files.readAllBytes(path);
             var candidate = loaded.config();
             var result = ConfigValidation.validate(candidate, definition, active);
-            boolean presetAdded =
-                    !result.rejected()
-                            && com.thelongtravail.compat.attributeslib.AttributesLibEffectDefaults
-                                    .apply(candidate);
             if (!result.issues().isEmpty()) {
                 if (!result.rejected()) {
                     ConfigRecovery.archive(root, path, original, result.issues());
@@ -115,8 +111,6 @@ public final class ManagedConfig implements IConfigSpec {
                 }
                 for (String issue : result.issues()) ConfigProblems.report(path, issue);
             }
-            if (presetAdded && result.issues().isEmpty())
-                ConfigFileIO.writeChecked(path, candidate, original);
             boolean reloading = active != null;
             definition.acceptConfig(loaded);
             active = candidate;

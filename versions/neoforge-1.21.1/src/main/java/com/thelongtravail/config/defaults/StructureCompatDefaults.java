@@ -60,6 +60,14 @@ public final class StructureCompatDefaults {
                     PRESETS.stream()
                             .filter(preset -> namespaces.contains(preset.namespace()))
                             .filter(preset -> !preset.structures().apply(entry.getKey()).isEmpty())
+                            // 万法皆通在当前主题的目标结构全部缺席时，下次启动继续尝试。
+                            .filter(
+                                    preset ->
+                                            !preset.namespace().equals("touhou_little_maid_spell")
+                                                    || preset.structures()
+                                                            .apply(entry.getKey())
+                                                            .stream()
+                                                            .anyMatch(exists))
                             .toList();
             if (presets.isEmpty()) continue;
             entry.getValue()

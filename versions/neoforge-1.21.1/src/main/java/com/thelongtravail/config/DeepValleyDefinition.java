@@ -184,7 +184,6 @@ record DeepValleyDefinition(
                 List.of(
                         "minecraft:mineshaft|@structure.minecraft.mineshaft|1",
                         "minecraft:ancient_city|@structure.minecraft.ancient_city|1"));
-        com.thelongtravail.compat.attributeslib.AttributesLibEffectDefaults.define(builder);
         ModConfigSpec.ConfigValue<List<? extends String>> deepValleyPositiveEffects =
                 builder.comment("格式：效果ID|最高等级|权重", "Format: effect_id|max_level|weight")
                         .defineListAllowEmpty(

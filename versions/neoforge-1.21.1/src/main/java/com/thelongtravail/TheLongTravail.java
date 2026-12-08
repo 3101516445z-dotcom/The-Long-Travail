@@ -32,9 +32,6 @@ public class TheLongTravail {
             NeoForge.EVENT_BUS.addListener(
                     com.thelongtravail.compat.maid.MaidFluidDefaults::starting);
         }
-        if (mods.isLoaded("touhou_little_maid_spell"))
-            NeoForge.EVENT_BUS.addListener(
-                    com.thelongtravail.compat.maidspell.MaidSpellStructureDefaults::starting);
         com.thelongtravail.compat.fluid.FluidStorageAdapters.initialize();
         ModRegistry.register(modBus);
         modBus.addListener(TravailNetwork::register);

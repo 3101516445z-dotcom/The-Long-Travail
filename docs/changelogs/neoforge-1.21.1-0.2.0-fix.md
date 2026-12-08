@@ -22,7 +22,9 @@
 ## Coloring and compatibility presets
 
 - Coloring styles apply to the full item tooltip title, including prefixes and suffixes added by other mods.
-- Biome, structure, weighted reward, effect, and Golden Age blacklist presets record initialization once their source is detected, including when no entries can be added.
+- Biome, structure, weighted reward, effect, and Golden Age blacklist presets generally record initialization once their source is detected.
+- Touhou Little Maid: Spell structure presets stay pending until at least one target structure is registered for the theme.
+- Apothic Attributes adds registered Bursting Vitality to the Far Reach and Deep Valley effect pools when the server starts.
 
 ## Aquatic creatures and glossary cards
 

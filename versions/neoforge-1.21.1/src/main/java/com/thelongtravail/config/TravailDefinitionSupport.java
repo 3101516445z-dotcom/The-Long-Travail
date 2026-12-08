@@ -16,7 +16,6 @@ final class TravailDefinitionSupport {
             TravailAspect aspect,
             List<String> biomes,
             List<String> structures) {
-        com.thelongtravail.compat.maidspell.MaidSpellStructureDefaults.define(builder, aspect);
         com.thelongtravail.config.defaults.BiomeCompatDefaults.define(builder, aspect);
         com.thelongtravail.config.defaults.StructureCompatDefaults.define(builder, aspect);
         biomePools.put(

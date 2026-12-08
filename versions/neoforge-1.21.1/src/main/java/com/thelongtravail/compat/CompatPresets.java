@@ -5,6 +5,7 @@ import com.thelongtravail.compat.alexscaves.AlexsCavesBiomeDefaults;
 import com.thelongtravail.compat.alexsmobs.AlexsMobsEffectDefaults;
 import com.thelongtravail.compat.apprenticecodex.ApprenticeCodexRewardDefaults;
 import com.thelongtravail.compat.aquamirae.AquamiraeStructureDefaults;
+import com.thelongtravail.compat.attributeslib.AttributesLibEffectDefaults;
 import com.thelongtravail.compat.arsnouveau.ArsNouveauEffectDefaults;
 import com.thelongtravail.compat.arsnouveau.ArsNouveauStructureDefaults;
 import com.thelongtravail.compat.cataclysm.CataclysmEffectDefaults;
@@ -33,6 +34,7 @@ import com.thelongtravail.compat.l2complements.L2ComplementsGoldenAgeDefaults;
 import com.thelongtravail.compat.l2complements.L2ComplementsRewardDefaults;
 import com.thelongtravail.compat.legendarymonsters.LegendaryMonstersStructureDefaults;
 import com.thelongtravail.compat.morepotioneffects.MorePotionEffectsDefaults;
+import com.thelongtravail.compat.maidspell.MaidSpellStructureDefaults;
 import com.thelongtravail.compat.mowziesmobs.MowziesMobsStructureDefaults;
 import com.thelongtravail.compat.terralith.TerralithBiomeDefaults;
 import com.thelongtravail.compat.terralith.TerralithStructureDefaults;
@@ -150,6 +152,11 @@ public final class CompatPresets {
                         "presets.exploration.arsNouveauStructuresAdded",
                         ArsNouveauStructureDefaults::structures),
                 factory.create(
+                        "touhou_little_maid_spell",
+                        "Touhou Little Maid: Spell",
+                        "presets.exploration.maidSpellStructuresAdded",
+                        MaidSpellStructureDefaults::structures),
+                factory.create(
                         "aquamirae",
                         "Aquamirae",
                         "presets.exploration.aquamiraeStructuresAdded",
@@ -213,6 +220,11 @@ public final class CompatPresets {
                         "Iron's Spells and Spellbooks",
                         IronsSpellbooksEffectDefaults.farReach(),
                         IronsSpellbooksEffectDefaults.deepValley()),
+                factory.create(
+                        "apothic_attributes",
+                        "Apothic Attributes",
+                        AttributesLibEffectDefaults.farReach(),
+                        AttributesLibEffectDefaults.deepValley()),
                 factory.create(
                         "alexsmobs",
                         "Alex's Mobs",

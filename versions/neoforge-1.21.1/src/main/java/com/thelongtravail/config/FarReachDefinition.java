@@ -192,7 +192,6 @@ record FarReachDefinition(
                 List.of(
                         "minecraft:pillager_outpost|@structure.minecraft.pillager_outpost|1",
                         "minecraft:village_desert|@structure.minecraft.village_desert|1"));
-        com.thelongtravail.compat.attributeslib.AttributesLibEffectDefaults.define(builder);
         ModConfigSpec.ConfigValue<List<? extends String>> farReachPositiveEffects =
                 builder.comment("格式：效果ID|最高等级|权重", "Format: effect_id|max_level|weight")
                         .defineListAllowEmpty(

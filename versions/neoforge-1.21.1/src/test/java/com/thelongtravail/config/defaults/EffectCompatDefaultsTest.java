@@ -117,7 +117,7 @@ public final class EffectCompatDefaultsTest {
                 expect(entries.equals(config.get(POOL)), "Fully manual pool unchanged");
             }
         }
-        expect(PRESETS.size() == 11 && all.size() == 35, "Approved 11 shared sources and 35 IDs");
+        expect(PRESETS.size() == 12 && all.size() == 36, "Approved 12 sources and 36 IDs");
         for (String ns :
                 List.of(
                         "astral_dimension",
