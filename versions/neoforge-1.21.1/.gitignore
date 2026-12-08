@@ -20,7 +20,6 @@
 !/tools/verify-translation-references.cjs
 !/tools/verify-locale.cjs
 !/tools/test-language-generation.cjs
-!/docs/NeoForge-1.21.1.md
 /gradle/*
 !/gradle/wrapper/
 !/gradle/language.gradle

@@ -10,7 +10,8 @@
 !/docs/compatibility.md
 !/docs/changelogs/
 /docs/changelogs/*
-!/docs/changelogs/*.md
+!/docs/changelogs/forge-1.20.1-1.2.0-fix.md
+!/docs/changelogs/neoforge-1.21.1-0.2.0-fix.md
 !/build.ps1
 !/versions/
 /versions/*
