@@ -58,15 +58,7 @@ public final class Kagotsurube {
         if (old == null)
             EffectInsertion.addOrGet(
                     target, new MobEffectInstance(MobEffects.WITHER, added, 0), actor);
-        else if (!old.isInfiniteDuration()) {
-            // 原地更新 NBT 副本以保留等级、隐藏效果、显示标记；绕过 addEffect 的整段时长再放大。
-            var data = (net.minecraft.nbt.CompoundTag) old.save();
-            data.putInt(
-                    "duration",
-                    (int) Math.min(Integer.MAX_VALUE, (long) old.getDuration() + added));
-            MobEffectInstance updated = MobEffectInstance.load(data);
-            if (updated != null) target.forceAddEffect(updated, actor);
-        }
+        else EffectInsertion.extendDuration(target, old, added, actor);
     }
 
     public static DamageSource convert(LivingEntity target, DamageSource source) {

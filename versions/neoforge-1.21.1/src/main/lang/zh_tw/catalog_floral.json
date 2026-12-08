@@ -21,7 +21,7 @@
   "gui.the_long_travail.catalog.floral.mistletoe.3": "- 獲得%s%%的傷害加成；",
   "gui.the_long_travail.catalog.floral.mistletoe.4": "- 獲得%s%%的受傷減免。",
   "gui.the_long_travail.catalog.floral.mistletoe.expiry": "槲寄生效果自然結束時：",
-  "gui.the_long_travail.catalog.floral.mistletoe.5": "- 每級對目標造成相當于目標最大生命值%s%%的無來源魔法傷害；",
+  "gui.the_long_travail.catalog.floral.mistletoe.5": "- 每級對目標造成相當于目標最大生命值%s%%的無來源花信風傷害；",
   "gui.the_long_travail.catalog.floral.mistletoe.6": "- 進行一次「寄生剝離」判定，效果每級提供%s%%的成功概率。",
   "gui.the_long_travail.catalog.floral.mistletoe.7": "若效果被提前清除，或目標在效果自然結束前死亡，則不會觸發反噬傷害與額外掉落。",
   "gui.the_long_travail.catalog.floral.mistletoe.8": "每次成功使用消耗1個槲寄生。目標無法接受該效果時，不會消耗。",

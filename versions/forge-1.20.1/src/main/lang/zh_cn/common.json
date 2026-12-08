@@ -1,8 +1,8 @@
 {
   "effect.the_long_travail.physical_purification": "物理肃正",
   "effect.the_long_travail.magic_purification": "魔法肃正",
-  "effect.the_long_travail.physical_purification.description": "受到物理类伤害时，每级获得10%的受伤减免，此效果最多提供99%的受伤减免。",
-  "effect.the_long_travail.magic_purification.description": "受到魔法类伤害时，每级获得10%的受伤减免，此效果最多提供99%的受伤减免。",
+  "effect.the_long_travail.physical_purification.description": "每级使受到的物理类伤害降低 10%，此效果最多减免 99%。",
+  "effect.the_long_travail.magic_purification.description": "每级使受到的魔法类伤害降低 10%，此效果最多减免 99%。",
   "tooltip.the_long_travail.universal_slot.name": "任意饰品栏位",
   "damage_type.the_long_travail.floral_wind": "花信风",
   "death.attack.the_long_travail.floral_wind": "群花环绕%1$s，于此刻绽放",
@@ -20,6 +20,7 @@
   "command.the_long_travail.execute.result": "处决结果：死亡 %s，强制终结 %s，未完成 %s，跳过 %s，异常 %s。",
   "biome.the_long_travail.warm_deep_ocean": "深海",
   "effect.the_long_travail.stiff": "僵硬",
+  "effect.the_long_travail.stiff.description": "无法移动。",
   "state.the_long_travail.malice": "恶意",
   "state.the_long_travail.witness": "见证",
   "text.the_long_travail.traveler": "旅人",
@@ -49,8 +50,12 @@
   "tooltip.the_long_travail.summary.carrying_active": "携带生效",
   "tooltip.the_long_travail.summary.carrying_non_stacking": "携带多件时，效果不叠加",
   "effect.the_long_travail.mara_transformation": "波旬变生",
+  "effect.the_long_travail.mara_transformation.description": "• 造成的伤害提高 15%，并转化为直击伤害。\n• 造成伤害时，对目标施加凋零Ⅱ，持续 5 秒。\n• 每秒损失相当于最大生命值 5% 的生命值，最低降至 1 点。",
   "effect.the_long_travail.among_all_things": "我于万物之中",
+  "effect.the_long_travail.among_all_things.description": "• 无法造成或受到伤害。\n• 阻止生命值被直接扣除。\n• 其他生物无法将你选为攻击或复仇目标。",
   "effect.the_long_travail.hatred_fire": "恨火",
+  "effect.the_long_travail.hatred_fire.description": "造成伤害时，对目标施加以下效果，均持续 4 秒。\n\n• 点燃。\n• 凋零Ⅰ。\n• 虚弱Ⅰ。",
   "effect.the_long_travail.revival": "还魂",
+  "effect.the_long_travail.revival.description": "• 造成的伤害降低 99%。\n• 移动速度降低 50%，飞行和鞘翅飞行也受此减速影响。",
   "tooltip.the_long_travail.summary.requires_diary_use": "未佩戴「苦旅」，无法使用"
 }

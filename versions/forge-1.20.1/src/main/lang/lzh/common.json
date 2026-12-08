@@ -20,6 +20,7 @@
   "command.the_long_travail.execute.result": "處決之果：死 %s，強終 %s，未竟 %s，越 %s，異 %s。",
   "biome.the_long_travail.warm_deep_ocean": "深海",
   "effect.the_long_travail.stiff": "僵",
+  "effect.the_long_travail.stiff.description": "不得移步。",
   "state.the_long_travail.malice": "惡意",
   "state.the_long_travail.witness": "見證",
   "text.the_long_travail.traveler": "旅人",
@@ -49,8 +50,12 @@
   "tooltip.the_long_travail.summary.carrying_active": "攜之生效",
   "tooltip.the_long_travail.summary.carrying_non_stacking": "攜多件時，其效不疊",
   "effect.the_long_travail.mara_transformation": "波旬變生",
+  "effect.the_long_travail.mara_transformation.description": "• 所出之傷增一成五，悉化直擊。\n• 傷敵之時，施凋零Ⅱ五秒。\n• 每秒損生命上限百分之五，至少留一點。",
   "effect.the_long_travail.among_all_things": "我於萬物之中",
+  "effect.the_long_travail.among_all_things.description": "• 不傷物，亦不受傷。\n• 生命不得徑扣。\n• 他物不得以汝為攻伐或復仇之的。",
   "effect.the_long_travail.hatred_fire": "恨火",
+  "effect.the_long_travail.hatred_fire.description": "傷敵之時，使其受下列諸效，各四秒。\n\n• 燃身。\n• 凋零Ⅰ。\n• 虛弱Ⅰ。",
   "effect.the_long_travail.revival": "還魂",
+  "effect.the_long_travail.revival.description": "• 所出之傷減九成九。\n• 移速減其半，飛行與借鞘翅而飛亦然。",
   "tooltip.the_long_travail.summary.requires_diary_use": "未佩「苦旅」，不可用"
 }

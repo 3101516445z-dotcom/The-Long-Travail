@@ -26,6 +26,7 @@
   "tooltip.the_long_travail.summary.affection.1": "- While worn: you and your pact companion §6strengthen each other§r based on each other's missing health",
   "item.the_long_travail.mistletoe": "Mistletoe",
   "effect.the_long_travail.mistletoe": "Mistletoe",
+  "effect.the_long_travail.mistletoe.description": "Grants the following bonuses while active. Higher levels grant stronger bonuses.\n\n• Increases ground movement speed.\n• Increases damage dealt.\n• Reduces damage taken.\n\nWhen the effect expires naturally:\n\n• The host takes Floral Wind damage based on effect level and maximum health.\n• Non-player hosts have a chance to drop extra loot. Higher levels increase the chance.",
   "item.the_long_travail.everlasting_flower": "Everlasting Flower",
   "message.the_long_travail.mistletoe.rejected": "The target rejected Mistletoe.",
   "message.the_long_travail.mistletoe.player_target": "Mistletoe cannot be used on players.",

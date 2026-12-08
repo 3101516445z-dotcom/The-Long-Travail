@@ -20,6 +20,7 @@
   "command.the_long_travail.execute.result": "處決結果：死亡 %s，強制終結 %s，未完成 %s，跳過 %s，異常 %s。",
   "biome.the_long_travail.warm_deep_ocean": "深海",
   "effect.the_long_travail.stiff": "僵硬",
+  "effect.the_long_travail.stiff.description": "無法移動。",
   "state.the_long_travail.malice": "惡意",
   "state.the_long_travail.witness": "見證",
   "text.the_long_travail.traveler": "旅人",
@@ -49,8 +50,12 @@
   "tooltip.the_long_travail.summary.carrying_active": "攜帶生效",
   "tooltip.the_long_travail.summary.carrying_non_stacking": "攜帶多件時，效果不疊加",
   "effect.the_long_travail.mara_transformation": "波旬變生",
+  "effect.the_long_travail.mara_transformation.description": "• 造成的傷害提高 15%，並轉化為直擊傷害。\n• 造成傷害時，對目標施加凋零Ⅱ，持續 5 秒。\n• 每秒損失相當於最大生命值 5% 的生命值，最低降至 1 點。",
   "effect.the_long_travail.among_all_things": "我於萬物之中",
+  "effect.the_long_travail.among_all_things.description": "• 無法造成或受到傷害。\n• 阻止生命值被直接扣除。\n• 其他生物無法將你選為攻擊或復仇目標。",
   "effect.the_long_travail.hatred_fire": "恨火",
+  "effect.the_long_travail.hatred_fire.description": "造成傷害時，對目標施加以下效果，均持續 4 秒。\n\n• 點燃。\n• 凋零Ⅰ。\n• 虛弱Ⅰ。",
   "effect.the_long_travail.revival": "還魂",
+  "effect.the_long_travail.revival.description": "• 造成的傷害降低 99%。\n• 移動速度降低 50%，飛行和鞘翅飛行也受此減速影響。",
   "tooltip.the_long_travail.summary.requires_diary_use": "未佩戴「苦旅」，無法使用"
 }

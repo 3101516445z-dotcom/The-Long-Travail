@@ -46,7 +46,7 @@ public final class FlourishingGrowthConfig {
                 .05,
                 0,
                 1,
-                "槲寄生到期时，每级效果造成的魔法伤害占最大生命值的比例。\nMagic damage dealt when Mistletoe expires, "
+                "槲寄生到期时，每级效果造成的花信风伤害占最大生命值的比例。\nFloral Wind damage dealt when Mistletoe expires, "
                         + "per effect level, as a fraction of maximum health.");
         number(
                 b,

@@ -21,7 +21,7 @@
   "gui.the_long_travail.catalog.floral.mistletoe.3": "- Gain a %s%% damage bonus;",
   "gui.the_long_travail.catalog.floral.mistletoe.4": "- Gain %s%% damage reduction.",
   "gui.the_long_travail.catalog.floral.mistletoe.expiry": "When Mistletoe expires naturally:",
-  "gui.the_long_travail.catalog.floral.mistletoe.5": "- Deal source-less magic damage equal to %s%% of the target’s maximum health per level;",
+  "gui.the_long_travail.catalog.floral.mistletoe.5": "- Deal source-less Floral Wind damage equal to %s%% of the target’s maximum health per level;",
   "gui.the_long_travail.catalog.floral.mistletoe.6": "- Make one Parasitic Separation roll, with a %s%% success chance per effect level.",
   "gui.the_long_travail.catalog.floral.mistletoe.7": "Removing the effect early or the target dying before natural expiration prevents backlash damage and extra drops.",
   "gui.the_long_travail.catalog.floral.mistletoe.8": "Each successful use consumes 1 Mistletoe. Nothing is consumed if the target cannot accept the effect.",

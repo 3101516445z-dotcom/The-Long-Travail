@@ -20,6 +20,7 @@
   "command.the_long_travail.execute.result": "Execution: %s dead, %s forcibly terminated, %s incomplete, %s skipped, %s errors.",
   "biome.the_long_travail.warm_deep_ocean": "Deep Ocean",
   "effect.the_long_travail.stiff": "Stiff",
+  "effect.the_long_travail.stiff.description": "Prevents movement.",
   "state.the_long_travail.malice": "Malice",
   "state.the_long_travail.witness": "Witness",
   "text.the_long_travail.traveler": "Traveler",
@@ -49,8 +50,12 @@
   "tooltip.the_long_travail.summary.carrying_active": "Active while carried",
   "tooltip.the_long_travail.summary.carrying_non_stacking": "Carrying multiple copies does not stack their effects",
   "effect.the_long_travail.mara_transformation": "Mara Transformation",
+  "effect.the_long_travail.mara_transformation.description": "• Increases damage dealt by 15% and converts it to direct-hit damage.\n• Dealing damage inflicts Wither II for 5 seconds.\n• Lose 5% of maximum health each second, down to a minimum of 1 health.",
   "effect.the_long_travail.among_all_things": "Among All Things",
+  "effect.the_long_travail.among_all_things.description": "• You cannot deal or take damage.\n• Prevents direct health loss.\n• Other creatures cannot target you for attacks or retaliation.",
   "effect.the_long_travail.hatred_fire": "Hatred Fire",
+  "effect.the_long_travail.hatred_fire.description": "Dealing damage inflicts the following on the target for 4 seconds each:\n\n• Sets the target on fire.\n• Wither I.\n• Weakness I.",
   "effect.the_long_travail.revival": "Revival",
+  "effect.the_long_travail.revival.description": "• Reduces damage dealt by 99%.\n• Reduces movement speed by 50%, including flight and elytra gliding.",
   "tooltip.the_long_travail.summary.requires_diary_use": "Cannot be used without wearing The Long Travail"
 }

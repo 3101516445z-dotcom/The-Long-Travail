@@ -11,6 +11,8 @@
 - Additional and counter damage follow a shared trigger rule. Unless explicitly stated, neither can trigger further additional or counter damage.
 - The diary and Shiyi explain the new effect, environmental condition and damage terms through glossary cards. Glossary underlines now follow the rendered text width.
 - Updated the Mara Transformation effect icon.
+- All nine The Long Travail status effects have descriptions in Just Enough Effect Descriptions.
+- Mistletoe deals Floral Wind damage when it expires naturally.
 
 - Everlasting Flower repeats deal Floral Wind, a magic-type damage that bypasses armor and shields. Each confirmed repeat can still trigger another.
 - Don Quixote's follow-up and Rose Bush retaliation use Direct Strike. Updated the Azrael and Floral Wind death messages.

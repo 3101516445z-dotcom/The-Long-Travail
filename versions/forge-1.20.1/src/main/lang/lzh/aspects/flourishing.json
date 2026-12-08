@@ -26,6 +26,7 @@
   "tooltip.the_long_travail.summary.affection.1": "- 佩之時，與所契伴侶依彼此所失生命§6互相增益§r",
   "item.the_long_travail.mistletoe": "槲寄生",
   "effect.the_long_travail.mistletoe": "槲寄生",
+  "effect.the_long_travail.mistletoe.description": "效存之時，受下列諸益。等愈高，益愈甚。\n\n• 行地愈疾。\n• 所出之傷增。\n• 所受之傷減。\n\n效期自盡之時：\n\n• 受花信風之傷，隨效等與生命上限而增。\n• 宿主非玩家者，或另墜其戰利。效等愈高，其機愈大。",
   "item.the_long_travail.everlasting_flower": "無窮花",
   "message.the_long_travail.mistletoe.rejected": "目標拒槲寄生之效。",
   "message.the_long_travail.mistletoe.player_target": "槲寄生不可施於玩家。",

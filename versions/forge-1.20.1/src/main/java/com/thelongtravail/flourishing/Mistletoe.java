@@ -9,9 +9,11 @@ import com.thelongtravail.registry.RegisteredItems;
 import com.thelongtravail.runtime.attributes.GroundSpeed;
 import com.thelongtravail.runtime.effects.EffectInsertion;
 
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.*;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
@@ -220,7 +222,10 @@ public final class Mistletoe {
             LivingEntity previous = SETTLING.get();
             SETTLING.set(entity);
             try {
-                entity.hurt(entity.damageSources().magic(), damage);
+                var type = level.registryAccess()
+                        .registryOrThrow(Registries.DAMAGE_TYPE)
+                        .getHolderOrThrow(EverlastingFlower.FLORAL_WIND);
+                entity.hurt(new DamageSource(type), damage);
             } finally {
                 if (previous == null) SETTLING.remove();
                 else SETTLING.set(previous);

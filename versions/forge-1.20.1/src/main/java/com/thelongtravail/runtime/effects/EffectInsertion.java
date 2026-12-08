@@ -96,6 +96,19 @@ public final class EffectInsertion {
         return null;
     }
 
+    // 只增加当前实例的时长，保留等级、隐藏效果与显示标记。
+    public static void extendDuration(
+            LivingEntity target, MobEffectInstance current, int added, @Nullable Entity source) {
+        if (added <= 0 || current.isInfiniteDuration()) return;
+        // 替换实例时跳过 addEffect 的时长修正，避免已累计的时长再次被放大。
+        var data = current.save(new net.minecraft.nbt.CompoundTag());
+        data.putInt(
+                "Duration",
+                (int) Math.min(Integer.MAX_VALUE, (long) current.getDuration() + added));
+        MobEffectInstance updated = MobEffectInstance.load(data);
+        if (updated != null) target.forceAddEffect(updated, source);
+    }
+
     // 写入并验证原版存储；失败恢复原键。调用方负责属性回调与同步。
     public static boolean writeVerified(LivingEntity target, MobEffectInstance incoming) {
         var effects = ((LivingEffectsAccessor) target).travail$activeEffects();

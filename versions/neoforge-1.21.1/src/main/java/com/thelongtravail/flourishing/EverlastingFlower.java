@@ -39,7 +39,7 @@ public final class EverlastingFlower {
                     Registries.BIOME, ResourceLocation.fromNamespaceAndPath(TheLongTravail.MODID, "flower_biomes"));
     private static final ResourceLocation GROWTH_SOURCE =
             ResourceLocation.fromNamespaceAndPath(TheLongTravail.MODID, "everlasting_flower");
-    private static final ResourceKey<DamageType> FLORAL_WIND =
+    static final ResourceKey<DamageType> FLORAL_WIND =
             ResourceKey.create(
                     Registries.DAMAGE_TYPE,
                     ResourceLocation.fromNamespaceAndPath(TheLongTravail.MODID, "floral_wind"));
