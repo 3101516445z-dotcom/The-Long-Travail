@@ -9,23 +9,12 @@ import com.thelongtravail.equipment.CurioLookup;
 import com.thelongtravail.integration.MaidIntegration;
 import com.thelongtravail.registry.ModRegistry;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.damagesource.*;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.*;
 
 public final class DonQuixoteCombat {
-    public static DamageSource strikeSource(LivingEntity actor) {
-        return DerivedDamage.direct(DerivedDamage.Origin.QUIXOTE, actor);
-    }
-
-    // 保留旧类型键供已有数据包使用；本模组新伤害统一由直击伤害来源工厂创建。
-    public static final ResourceKey<DamageType> STRIKE =
-            ResourceKey.create(
-                    Registries.DAMAGE_TYPE,
-                    new ResourceLocation("the_long_travail", "don_quixote_strike"));
-
     public record Snapshot(
             double bonus,
             double maxHealth,
@@ -57,7 +46,7 @@ public final class DonQuixoteCombat {
 
     public static boolean secondary(DamageSource source) {
         source = com.thelongtravail.combat.DamageIdentity.original(source);
-        return DerivedDamage.matches(source, DerivedDamage.Origin.QUIXOTE) || source.is(STRIKE);
+        return DerivedDamage.matches(source, DerivedDamage.Origin.QUIXOTE);
     }
 
     public static double sizeBonus(double volume) {
@@ -139,7 +128,7 @@ public final class DonQuixoteCombat {
                         ? sp.canHarmPlayer(player)
                         : MaidIntegration.canHarm(p, player))) return;
         if (!DonQuixoteState.tryStartStrikeInterval(p)) return;
-        DamageSource source = strikeSource(p);
+        DamageSource source = DerivedDamage.direct(DerivedDamage.Origin.QUIXOTE, p);
         DerivedDamage.hurtPreservingCooldown(
                 target, target, source, (float) Math.min(Float.MAX_VALUE, amount), false);
     }

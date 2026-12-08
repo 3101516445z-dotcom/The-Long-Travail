@@ -52,7 +52,6 @@ public final class DerivedDamage extends DamageSource {
         source = DamageIdentity.original(source);
         return !replay
                 && !(source instanceof DerivedDamage)
-                && !source.is(com.thelongtravail.farreach.DonQuixoteCombat.STRIKE)
                 && !InsightRetaliation.isRetaliation(source);
     }
 }

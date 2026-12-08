@@ -108,7 +108,7 @@
       "stage": "确认后 finish",
       "amount": "原攻击结算前目标当前生命快照乘比例；不重复普通输出加成，仍受独立效果规则处理",
       "ownership": "来源责任实体",
-      "guard": "Strike 实例或兼容旧类型键识别；不重复必杀、见切或普通成功分派",
+      "guard": "通过 QUIXOTE 来源标记识别；不重复必杀、见切或普通成功分派",
       "sources": [
         "src/main/java/com/thelongtravail/farreach/DonQuixoteCombat.java",
         "src/main/java/com/thelongtravail/farreach/DonQuixoteState.java"
@@ -157,7 +157,7 @@
       "name": "无穷花重放",
       "stage": "确认后入队；服务器 END tick",
       "amount": "已确认总损失；重放不重复必杀、见切及原版护甲/魔法防御",
-      "ownership": "保存责任实体、直接实体、来源类型和位置",
+      "ownership": "保留责任实体、直接实体和来源位置，伤害类型固定为花信风",
       "guard": "Frame 单次认领；每 tick 一笔 FIFO；容量 4096；Policy 独立续接",
       "sources": [
         "src/main/java/com/thelongtravail/combat/DamageReplay.java",

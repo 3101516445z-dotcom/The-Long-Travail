@@ -14,7 +14,8 @@
     "minecraft:lava",
     "minecraft:hot_floor",
     "minecraft:freeze",
-    "minecraft:lightning_bolt"
+    "minecraft:lightning_bolt",
+    "the_long_travail:floral_wind"
   ],
   "replace": false
 }

@@ -6,15 +6,18 @@ import com.thelongtravail.combat.DamageReplay;
 import com.thelongtravail.config.*;
 import com.thelongtravail.equipment.CurioLookup;
 import com.thelongtravail.growth.GrowthScheduler;
+import com.thelongtravail.integration.MaidIntegration;
 import com.thelongtravail.registry.ModRegistry;
 import com.thelongtravail.runtime.attributes.GroundSpeed;
 import com.thelongtravail.runtime.effects.EffectInsertion;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
@@ -35,6 +38,10 @@ public final class EverlastingFlower {
                     Registries.BIOME, new ResourceLocation(TheLongTravail.MODID, "flower_biomes"));
     private static final ResourceLocation GROWTH_SOURCE =
             ResourceLocation.fromNamespaceAndPath(TheLongTravail.MODID, "everlasting_flower");
+    private static final ResourceKey<DamageType> FLORAL_WIND =
+            ResourceKey.create(
+                    Registries.DAMAGE_TYPE,
+                    ResourceLocation.fromNamespaceAndPath(TheLongTravail.MODID, "floral_wind"));
     private static final DamageReplay.Policy REPLAY =
             new DamageReplay.Policy() {
                 public boolean valid(LivingEntity attacker, LivingEntity target) {
@@ -51,8 +58,8 @@ public final class EverlastingFlower {
     public static ItemStack equipped(LivingEntity entity) {
         if (!ModRegistry.EVERLASTING_FLOWER.isPresent()) return ItemStack.EMPTY;
         if (!entity.isAlive() || entity.isSpectator()) return ItemStack.EMPTY;
-        if (com.thelongtravail.integration.MaidIntegration.isMaid(entity))
-            return com.thelongtravail.integration.MaidIntegration.flowerStack(entity);
+        if (MaidIntegration.isMaid(entity))
+            return MaidIntegration.flowerStack(entity);
         if (!(entity instanceof Player player)) return ItemStack.EMPTY;
         return CurioLookup.findFunctional(player, ModRegistry.EVERLASTING_FLOWER.get())
                 .map(SlotResult::stack)
@@ -66,7 +73,7 @@ public final class EverlastingFlower {
     private static int phase(LivingEntity entity, ItemStack equipped) {
         if (equipped.isEmpty()) return 0;
         if (!(entity instanceof ServerPlayer player))
-            return com.thelongtravail.integration.MaidIntegration.flowerPhase(entity);
+            return MaidIntegration.flowerPhase(entity);
         return TravailStateApi.state(player, TravailAspect.FLOURISHING).phase();
     }
 
@@ -124,7 +131,7 @@ public final class EverlastingFlower {
     public static void tick(LivingEvent.LivingTickEvent event) {
         LivingEntity entity = event.getEntity();
         if (entity instanceof ServerPlayer
-                || com.thelongtravail.integration.MaidIntegration.isMaid(entity)) update(entity);
+                || MaidIntegration.isMaid(entity)) update(entity);
     }
 
     public static void successful(
@@ -160,8 +167,18 @@ public final class EverlastingFlower {
                 && amount > 0
                 && Float.isFinite(amount)
                 && attacker.getRandom().nextDouble()
-                        < FlourishingGrowthConfig.flower("witness.repeatChance"))
-            DamageReplay.enqueue(attacker, target, source, amount, REPLAY);
+                        < FlourishingGrowthConfig.flower("witness.repeatChance")) {
+            DamageSource floralWind =
+                    new DamageSource(
+                            target.level()
+                                    .registryAccess()
+                                    .registryOrThrow(Registries.DAMAGE_TYPE)
+                                    .getHolderOrThrow(FLORAL_WIND),
+                            source.getDirectEntity(),
+                            attacker,
+                            source.sourcePositionRaw());
+            DamageReplay.enqueue(attacker, target, floralWind, amount, REPLAY);
+        }
     }
 
     private EverlastingFlower() {}

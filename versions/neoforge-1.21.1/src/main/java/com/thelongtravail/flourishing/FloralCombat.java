@@ -8,11 +8,9 @@ import com.thelongtravail.config.FlourishingItemsConfig;
 import com.thelongtravail.integration.MaidIntegration;
 import com.thelongtravail.runtime.scheduling.TickDeadline;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.*;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.damagesource.*;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.item.ItemStack;
 
@@ -44,19 +42,9 @@ public final class FloralCombat {
         return true;
     }
 
-    public static DamageSource roseSource(LivingEntity actor) {
-        return DerivedDamage.direct(DerivedDamage.Origin.ROSE, actor);
-    }
-
-    // 保留旧类型键供已有数据包使用；本模组新伤害统一由直击伤害来源工厂创建。
-    public static final ResourceKey<DamageType> ROSE =
-            ResourceKey.create(
-                    Registries.DAMAGE_TYPE,
-                    ResourceLocation.fromNamespaceAndPath("the_long_travail", "rose_retaliation"));
-
     public static boolean rose(DamageSource s) {
         s = com.thelongtravail.combat.DamageIdentity.original(s);
-        return DerivedDamage.matches(s, DerivedDamage.Origin.ROSE) || s.is(ROSE);
+        return DerivedDamage.matches(s, DerivedDamage.Origin.ROSE);
     }
 
     public static double bonus(LivingEntity victim, DamageSource source) {
@@ -149,7 +137,7 @@ public final class FloralCombat {
 
     public static void roseHit(LivingEntity player, LivingEntity attacker) {
         if (!com.thelongtravail.config.ModeEffectRules.FLOWER_THORNS.applies(attacker)) return;
-        DamageSource source = roseSource(player);
+        DamageSource source = DerivedDamage.direct(DerivedDamage.Origin.ROSE, player);
         attacker.hurt(
                 source,
                 safe(player.getMaxHealth() * FlourishingItemsConfig.value(Flower.ROSE_BUSH)));
