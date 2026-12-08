@@ -17,3 +17,7 @@
 - Everlasting Flower repeats deal Floral Wind, a magic-type damage that bypasses armor and shields. Each confirmed repeat can still trigger another.
 - Don Quixote's follow-up and Rose Bush retaliation use Direct Strike. Updated the Azrael and Floral Wind death messages.
 - Azrael's execution and self-damage, Direct Strike, and Fluid Erosion can hurt the Ender Dragon and avoid Guardian thorns. Fluid Erosion bypasses invulnerability when The Long Travail allows the penalty to trigger.
+
+## Coloring
+
+- Coloring styles apply to the full item tooltip title, including prefixes and suffixes added by other mods.

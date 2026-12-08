@@ -1,6 +1,7 @@
 package com.thelongtravail.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.datafixers.util.Either;
 import com.thelongtravail.TheLongTravail;
 import com.thelongtravail.client.diary.DiaryActionSounds;
 import com.thelongtravail.client.diary.DiaryDialogue;
@@ -9,6 +10,7 @@ import com.thelongtravail.client.diary.DiarySession;
 import com.thelongtravail.client.visual.VisualDeprivationClient;
 import com.thelongtravail.client.visual.VisualDeprivationFog;
 import com.thelongtravail.compat.sounds.EffectSounds;
+import com.thelongtravail.item.NameColoring;
 import com.thelongtravail.network.JourneySync;
 
 import net.minecraft.client.KeyMapping;
@@ -123,6 +125,15 @@ public final class TravailClientEvents {
 
         @SubscribeEvent(priority = EventPriority.LOWEST)
         public static void tooltip(RenderTooltipEvent.GatherComponents event) {
+            // 物品提示事件组装完名称后，对标题整行应用施色。
+            var elements = event.getTooltipElements();
+            int choice = NameColoring.selection(event.getItemStack());
+            if (choice >= 0
+                    && choice != NameColoring.CLEAR
+                    && !elements.isEmpty()
+                    && elements.get(0).left().orElse(null) instanceof Component title) {
+                elements.set(0, Either.left(NameColoring.decorate(event.getItemStack(), title)));
+            }
             DiarySession.tooltip(event);
         }
 
