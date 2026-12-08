@@ -144,13 +144,13 @@ public final class ManagedConfig extends ModConfig {
         if (active == null || !writable) return false;
         Path path = getFullPath();
         try {
-            ConfigRecovery.checkUnchanged(path, disk);
-            CommentedConfig candidate = ConfigFileIO.parse(disk);
+            byte[] current = Files.readAllBytes(path);
+            CommentedConfig candidate = ConfigFileIO.presetCandidate(path, disk, current, active);
             if (!edit.test(candidate)) return false;
-            disk = ConfigFileIO.writeChecked(path, candidate, disk);
+            disk = ConfigFileIO.writeChecked(path, candidate, current);
             publish(path, candidate);
             return true;
-        } catch (IOException failure) {
+        } catch (ParsingException | IOException failure) {
             ConfigProblems.report(
                     path, "预设保存未完成，原配置已保留 / Preset was not saved: " + failure.getMessage());
             return false;

@@ -90,5 +90,16 @@ public final class ConfigFileIO {
         return Files.readAllBytes(path);
     }
 
+    static CommentedConfig presetCandidate(
+            Path path, byte[] expected, byte[] current, CommentedConfig active)
+            throws IOException {
+        var candidate = parse(current);
+        // Forge 发布配置时可能重写注释。只有值仍与活动配置一致时，才合并到新的磁盘快照。
+        if (!java.util.Arrays.equals(expected, current)
+                && !candidate.valueMap().equals(active.valueMap()))
+            throw new IOException("Config changed while reading: " + path);
+        return candidate;
+    }
+
     private ConfigFileIO() {}
 }

@@ -369,6 +369,26 @@ public final class ConfigRecoveryTest {
         try (var dirs = Files.list(root.resolve("invalid"))) {
             expect(dirs.count() == before + 1, "multiple issues one archive");
         }
+        byte[] presetBytes = "count = 9\n".getBytes(StandardCharsets.UTF_8);
+        byte[] correctedComment = "# Forge comment\ncount = 9\n".getBytes(StandardCharsets.UTF_8);
+        var activePreset =
+                com.electronwill.nightconfig.core.file.CommentedFileConfig.builder(file)
+                        .sync()
+                        .build();
+        activePreset.set("count", 9);
+        var accepted =
+                ConfigFileIO.presetCandidate(file, presetBytes, correctedComment, activePreset);
+        expect(
+                "Forge comment".equals(accepted.getComment("count").trim()),
+                "equivalent values permit comment rewrite");
+        try {
+            ConfigFileIO.presetCandidate(
+                    file, presetBytes, "count = 10\n".getBytes(StandardCharsets.UTF_8),
+                    parse("count = 9\n"));
+            throw new AssertionError("External value change accepted");
+        } catch (java.io.IOException expected) {
+            checks++;
+        }
         var loot =
                 parse(
                         """
