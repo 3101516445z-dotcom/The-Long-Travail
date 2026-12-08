@@ -2,7 +2,67 @@ package com.thelongtravail.config;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
+import java.util.Arrays;
+import java.util.List;
+import java.util.Locale;
+
 public enum Ability {
+    healPenalty("flourishing.malice.healPenalty", "枝叶秋深时", "降低受到的治疗量", "Reduce healing received."),
+    incomingDamage(
+            "flourishing.malice.incomingDamage",
+            "枝叶秋深时",
+            "生命值高于门槛时提高受到的伤害",
+            "Increase damage taken above the health threshold."),
+    exhaustion(
+            "flourishing.malice.exhaustion",
+            "饥肠辘辘",
+            "加快饥饿值和饱和度消耗",
+            "Increase hunger and saturation consumption."),
+    food("flourishing.malice.food", "饥肠辘辘", "降低补充的饥饿值和饱和度", "Reduce food and saturation restored."),
+    healthGrowth(
+            "flourishing.witness.healthGrowth",
+            "不老春",
+            "随探索群系数量增加最大生命值",
+            "Gain maximum health as more biomes are discovered."),
+    healGrowth(
+            "flourishing.witness.healGrowth",
+            "不老春",
+            "随探索群系数量提高受到的治疗量",
+            "Increase healing received as more biomes are discovered."),
+    sprint("flourishing.witness.sprint", "回味无穷", "低饥饿值时仍可疾跑", "Allow sprinting at low hunger."),
+    starvation(
+            "flourishing.witness.starvation",
+            "回味无穷",
+            "免疫饥饿伤害",
+            "Grant immunity to starvation damage."),
+    erosion(
+            "abyss.malice.erosion",
+            "冥河招来",
+            "身处流体时周期性受到真实伤害",
+            "Periodically take true damage while in fluid."),
+    environmentDamage(
+            "abyss.malice.environmentDamage",
+            "冥河招来",
+            "提高受到的窒息、挤压、溺水和冻结伤害",
+            "Increase damage taken from suffocation, cramming, drowning and freezing."),
+    mining("abyss.malice.mining", "弱水三千", "降低挖掘速度", "Reduce mining speed."),
+    charge("abyss.malice.charge", "弱水三千", "降低攻击蓄力速度", "Slow attack charging."),
+    fluidImmunity(
+            "abyss.witness.fluidImmunity",
+            "借水扬波",
+            "身处流体内受击时有概率免除伤害",
+            "Taking a hit while in fluid has a chance to negate the damage."),
+    environmentImmunity(
+            "abyss.witness.environmentImmunity",
+            "借水扬波",
+            "免疫窒息、挤压、溺水和冻结伤害",
+            "Grant immunity to suffocation, cramming, drowning and freezing."),
+    fishing("abyss.witness.fishing", "龙王庙", "钓鱼时有概率获得额外战利品", "Fishing can grant extra loot."),
+    aquatic(
+            "abyss.witness.aquatic",
+            "龙王庙",
+            "击杀水生生物时有概率获得额外战利品",
+            "Killing aquatic creatures can grant extra loot."),
     hitFrames(
             "far_reach.malice.hitFrames",
             "原形毕露",
@@ -84,6 +144,22 @@ public enum Ability {
             "除恶务尽",
             "造成伤害时获得随机增益",
             "Gain a random beneficial effect when dealing damage."),
+    outgoingDamage("underworld.malice.outgoingDamage", "诳默", "降低造成的伤害", "Reduce damage dealt."),
+    experience("underworld.malice.experience", "诳默", "限制经验等级上限", "Cap experience levels."),
+    heatHealing(
+            "underworld.malice.heatHealing",
+            "狂烈之阵",
+            "燃烧、接触火焰或岩浆块、身处岩浆时阻止正常治疗",
+            "Prevent normal healing while burning or in contact with fire, magma blocks or lava."),
+    heatBuff(
+            "underworld.malice.heatBuff",
+            "狂烈之阵",
+            "燃烧、接触火焰或岩浆块、身处岩浆时定期清除一个自身增益",
+            "Periodically remove a beneficial effect while burning or in contact with fire, magma blocks or lava."),
+    fortune("underworld.witness.fortune", "招财进宝", "提高时运等级", "Raise Fortune levels."),
+    looting("underworld.witness.looting", "招财进宝", "提高抢夺等级", "Raise Looting levels."),
+    anvil("underworld.witness.anvil", "地官赐福", "限制铁砧消耗的经验等级", "Cap anvil level costs."),
+    slots("underworld.witness.slots", "地官赐福", "增加通用饰品槽位", "Add universal accessory slots."),
     flightDamage(
             "boundless.malice.flightDamage",
             "慈悲为怀",
@@ -119,79 +195,7 @@ public enum Ability {
             "皆杀",
             "定期击杀附近幻翼并获得额外战利品",
             "Periodically kill nearby phantoms and grant extra loot."),
-    endBonus("boundless.witness.endBonus", "皆杀", "身处末地时提高伤害", "Increase damage dealt in the End."),
-    erosion(
-            "abyss.malice.erosion",
-            "冥河招来",
-            "身处流体时周期性受到真实伤害",
-            "Periodically take true damage while in fluid."),
-    environmentDamage(
-            "abyss.malice.environmentDamage",
-            "冥河招来",
-            "提高受到的窒息、挤压、溺水和冻结伤害",
-            "Increase damage taken from suffocation, cramming, drowning and freezing."),
-    mining("abyss.malice.mining", "弱水三千", "降低挖掘速度", "Reduce mining speed."),
-    charge("abyss.malice.charge", "弱水三千", "降低攻击蓄力速度", "Slow attack charging."),
-    fluidImmunity(
-            "abyss.witness.fluidImmunity",
-            "借水扬波",
-            "身处流体内受击时有概率免除伤害",
-            "Taking a hit while in fluid has a chance to negate the damage."),
-    environmentImmunity(
-            "abyss.witness.environmentImmunity",
-            "借水扬波",
-            "免疫窒息、挤压、溺水和冻结伤害",
-            "Grant immunity to suffocation, cramming, drowning and freezing."),
-    fishing("abyss.witness.fishing", "龙王庙", "钓鱼时有概率获得额外战利品", "Fishing can grant extra loot."),
-    aquatic(
-            "abyss.witness.aquatic",
-            "龙王庙",
-            "击杀水生生物时有概率获得额外战利品",
-            "Killing aquatic creatures can grant extra loot."),
-    healPenalty("flourishing.malice.healPenalty", "枝叶秋深时", "降低受到的治疗量", "Reduce healing received."),
-    incomingDamage(
-            "flourishing.malice.incomingDamage",
-            "枝叶秋深时",
-            "生命值高于门槛时提高受到的伤害",
-            "Increase damage taken above the health threshold."),
-    exhaustion(
-            "flourishing.malice.exhaustion",
-            "饥肠辘辘",
-            "加快饥饿值和饱和度消耗",
-            "Increase hunger and saturation consumption."),
-    food("flourishing.malice.food", "饥肠辘辘", "降低补充的饥饿值和饱和度", "Reduce food and saturation restored."),
-    healthGrowth(
-            "flourishing.witness.healthGrowth",
-            "不老春",
-            "随探索群系数量增加最大生命值",
-            "Gain maximum health as more biomes are discovered."),
-    healGrowth(
-            "flourishing.witness.healGrowth",
-            "不老春",
-            "随探索群系数量提高受到的治疗量",
-            "Increase healing received as more biomes are discovered."),
-    sprint("flourishing.witness.sprint", "回味无穷", "低饥饿值时仍可疾跑", "Allow sprinting at low hunger."),
-    starvation(
-            "flourishing.witness.starvation",
-            "回味无穷",
-            "免疫饥饿伤害",
-            "Grant immunity to starvation damage."),
-    outgoingDamage("underworld.malice.outgoingDamage", "诳默", "降低造成的伤害", "Reduce damage dealt."),
-    experience("underworld.malice.experience", "诳默", "限制经验等级上限", "Cap experience levels."),
-    heatHealing(
-            "underworld.malice.heatHealing",
-            "狂烈之阵",
-            "燃烧、接触火焰或岩浆块、身处岩浆时阻止正常治疗",
-            "Prevent normal healing while burning or in contact with fire, magma blocks or lava."),
-    heatBuff(
-            "underworld.malice.heatBuff",
-            "狂烈之阵",
-            "燃烧、接触火焰或岩浆块、身处岩浆时定期清除一个自身增益",
-            "Periodically remove a beneficial effect while burning or in contact with fire, magma blocks or lava."),
-    fortune("underworld.witness.fortune", "招财进宝", "提高时运等级", "Raise Fortune levels."),
-    looting("underworld.witness.looting", "招财进宝", "提高抢夺等级", "Raise Looting levels."),
-    anvil("underworld.witness.anvil", "地官赐福", "限制铁砧消耗的经验等级", "Cap anvil level costs."),
-    slots("underworld.witness.slots", "地官赐福", "增加通用饰品槽位", "Add universal accessory slots.");
+    endBonus("boundless.witness.endBonus", "皆杀", "身处末地时提高伤害", "Increase damage dealt in the End.");
 
     private final String path;
     private final String group;
@@ -207,13 +211,27 @@ public enum Ability {
     }
 
     static void define(ForgeConfigSpec.Builder builder) {
-        for (Ability ability : values()) {
+        Ability[] abilities = values();
+        for (int index = 0; index < abilities.length; index++) {
+            Ability ability = abilities[index];
+            String number = String.format(Locale.ROOT, "%02d", index + 1);
             ability.toggle =
                     builder.comment(
-                                    ability.group + " · " + ability.description,
-                                    ability.englishDescription)
+                                    number + " · " + ability.group + " · " + ability.description,
+                                    number + " · " + ability.englishDescription)
                             .define(ability.path, true);
         }
+    }
+
+    public static List<String> configOrder(List<String> section) {
+        String prefix = section.isEmpty() ? "" : String.join(".", section) + ".";
+        return Arrays.stream(values())
+                .map(ability -> ability.path)
+                .filter(path -> path.startsWith(prefix))
+                .map(path -> path.substring(prefix.length()))
+                .map(path -> path.split("\\.", 2)[0])
+                .distinct()
+                .toList();
     }
 
     public static void appendSettings(java.util.Map<String, Double> settings) {

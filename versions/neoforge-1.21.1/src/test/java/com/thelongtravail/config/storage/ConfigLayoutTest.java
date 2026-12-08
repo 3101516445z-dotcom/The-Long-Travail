@@ -224,6 +224,28 @@ public final class ConfigLayoutTest {
     public static void main(String[] args) throws Exception {
         Path directory = Path.of(args[0]);
         Files.createDirectories(directory);
+        var abilities = parse("""
+                [boundless.witness]
+                frames = false
+                ward = true
+
+                [flourishing.witness]
+                sprint = false
+
+                [flourishing.malice]
+                incomingDamage = false
+                healPenalty = true
+                """);
+        var ordered = ConfigLayout.arrange(Path.of("travail_abilities.toml"), abilities);
+        expect(List.copyOf(ordered.valueMap().keySet()).equals(List.of("flourishing", "boundless")),
+                "Ability themes follow diary order");
+        CommentedConfig flourishing = ordered.get("flourishing");
+        expect(List.copyOf(flourishing.valueMap().keySet()).equals(List.of("malice", "witness")),
+                "Malice precedes Witness");
+        CommentedConfig malice = flourishing.get("malice");
+        expect(List.copyOf(malice.valueMap().keySet()).equals(List.of("healPenalty", "incomingDamage")),
+                "Ability fields follow diary text order");
+        expect(values(ordered).equals(values(abilities)), "Ability reordering preserves values");
         var specs = new LinkedHashMap<String, net.neoforged.neoforge.common.ModConfigSpec>();
         if (args.length > 1 && args[1].equals("--forge")) specs.putAll(TravailConfig.SPECS);
         else {

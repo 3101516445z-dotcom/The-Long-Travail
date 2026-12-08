@@ -1,33 +1,33 @@
 # The Long Travail 1.2.0-fix (Forge 1.20.1)
 
-## Diary abilities
+This update adjusts three Diary abilities and follow-up damage, and improves glossary cards, Temple of the Dragon King’s aquatic creature support and configuration saves.
 
-- **Every Slight Repaid (04):** Dealing damage grants the target Hatred Fire for 5 seconds. While affected, a creature that deals damage sets its target on fire and applies Wither I and Weakness I for 4 seconds. Higher effect levels give the same result.
-- **Look Not Upon Impropriety (10):** Equipped headgear consumes 10 times its normal durability while Deep Valley Malice is active.
-- **To Spare or to Slay (13):** Dealing damage has a 75% chance to clear the wearer's invulnerability frames.
+## Diary Ability Changes
 
-## Combat and Shiyi
+- **Every Slight Repaid** grants the target Hatred Fire for 5 seconds. When an affected creature deals damage, its target burns and receives Wither I and Weakness I for 4 seconds. Hatred Fire’s level does not change these effects.
+- **Look Not Upon Impropriety** makes equipped headgear consume 10 times its normal durability while Deep Valley Malice is active.
+- **To Spare or to Slay** has a 75% chance to clear the wearer’s invulnerability frames when they deal damage.
 
-- Additional and counter damage follow a shared trigger rule. Unless explicitly stated, neither can trigger further additional or counter damage.
-- The diary and Shiyi explain the new effect, environmental condition and damage terms through glossary cards. Glossary underlines now follow the rendered text width.
-- Updated the Mara Transformation effect icon.
-- All nine The Long Travail status effects have descriptions in Just Enough Effect Descriptions.
-- Mistletoe deals Floral Wind damage when it expires naturally.
+## Item and Combat Changes
 
-- Everlasting Flower repeats deal Floral Wind, a magic-type damage that bypasses armor and shields. Each confirmed repeat can still trigger another.
-- Don Quixote's follow-up and Rose Bush retaliation use Direct Strike. Updated the Azrael and Floral Wind death messages.
-- Azrael's execution and self-damage, Direct Strike, and Fluid Erosion can hurt the Ender Dragon and avoid Guardian thorns. Fluid Erosion bypasses invulnerability when The Long Travail allows the penalty to trigger.
+- Follow-up damage and retaliation normally cannot trigger another follow-up or retaliation. Everlasting Flower can still roll for another hit after each successful follow-up.
+- Everlasting Flower follow-ups now deal Floral Wind damage, which bypasses armor and shield blocks. Mistletoe also deals Floral Wind damage when it expires naturally.
+- Don Quixote’s follow-up and Rose Bush retaliation now use Direct Strike Damage. Updated the death messages for Azrael and Floral Wind.
+- Azrael’s execution and self-damage, Direct Strike Damage and fluid erosion can damage the Ender Dragon and avoid Guardian thorns. Fluid erosion can bypass invulnerability when its trigger conditions are met.
 
-## Coloring
+## Tooltips, Diary and Shiyi
 
-- Coloring styles apply to the full item tooltip title, including prefixes and suffixes added by other mods.
+- Coloring styles cover the entire item title, including prefixes and suffixes added by other mods.
+- The Travel Diary and Shiyi have hover definitions for Hatred Fire, Raging Environment, Additional damage and Counterattack damage. Glossary underlines follow the rendered text width.
+- The Aquatic Creatures card groups creatures by mod. Long glossary cards scroll their text while keeping the title in view.
+- Updated the Mara Transformation icon. Just Enough Effect Descriptions shows descriptions for all nine The Long Travail effects.
 
-## Aquatic creatures and glossary cards
+## Mod Compatibility
 
-- Dragon Temple recognizes selected creatures from Cataclysm, Alex’s Mobs, Alex’s Caves, and Aquamirae when their mods are installed. The server stores the resulting list in the Abyss configuration.
-- The Aquatic Creatures card groups names by mod. Long glossary cards in the diary and Shiyi scroll their text while the title stays in place.
+- Temple of the Dragon King recognizes selected aquatic creatures from Cataclysm, Alex’s Mobs, Alex’s Caves and Aquamirae. Edit the list in the Abyss configuration.
+- Touhou Little Maid: Spell structure presets are applied once at least one target structure is registered for the theme.
 
-## Compatibility presets
+## Configuration
 
-- Touhou Little Maid: Spell structure presets stay pending until at least one target structure is registered for the theme.
-- Preset saves accept Forge comment rewrites when configuration values match the active settings. External value changes still take precedence.
+- The 49 switches in `travail_abilities.toml` are numbered in Travel Diary order, with Malice before Witness in each theme.
+- Fixed preset saves failing when Forge rewrote only configuration comments. External changes to configuration values still take precedence.

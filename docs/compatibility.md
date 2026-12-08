@@ -21,7 +21,7 @@
 | Embeddium | ✓ | ✓ |
 | Enigmatic Addons | ✓ | 按保留的旧条目 ID 匹配。[原作者](https://www.curseforge.com/minecraft/mc-mods/enigmatic-addons)说明 1.21.1 内容已并入 Enigmatic Legacy Plus。 |
 | Enigmatic Delicacy | ✓ | 按保留的条目 ID 匹配。上游提供 [1.21.1 版](https://www.curseforge.com/minecraft/mc-mods/enigmatic-delicacy/files/all)。 |
-| Enigmatic Legacy | ✓ | Enigmatic Legacy Plus 1.1.2 的星界果实可加入黄金时代的食物黑名单。该版没有以太碎片供钓鱼或幻翼掉落。 |
+| Enigmatic Legacy | ✓ | Enigmatic Legacy Plus 1.1.2 的天体果可加入黄金时代的食物黑名单。该版没有以太合金碎片供钓鱼或幻翼掉落。 |
 | Farmer’s Delight（农夫乐事） | ✓ | ✓ |
 | 游戏内配置 | 通过 Forge Config Screens 编辑。 | 由苦旅提供配置界面，可编辑、保存并重载配置。 |
 | FTB Teams | ✓ | ✓ |
@@ -43,12 +43,12 @@
 | Mowzie’s Mobs | ✓ | ✓ |
 | Quark（夸克） | ✓ | ✓ |
 | Refined Storage | ✓ | ✓ |
-| RS Integration | ✓ | 不支持共振盘联动。 |
+| RS Integration | ✓ | 不支持共振存储盘联动。 |
 | Sophisticated Backpacks（精妙背包） | ✓ | ✓ |
 | Sounds | ✓ | ✓ |
-| T.O Magic n’ Extras（Traveloptics） | ✓ | 安装的版本包含回响神殿（`traveloptics:echo_shrine`）时，该结构可进入冥府探索池。 |
+| T.O Magic n’ Extras（Traveloptics） | ✓ | 安装的版本注册了 `traveloptics:echo_shrine` 时，该结构可进入冥府探索池。 |
 | Terralith | ✓ | ✓ |
-| Touhou Little Maid: Spell（万法皆通） | 当前主题至少有一个目标结构已注册时，写入可用结构。 | 同左。精灵秘境和失落圣所在万法皆通 1.9.2 中需同时安装 Iron’s Spells ’n Spellbooks 才会注册。 |
+| Touhou Little Maid: Spell（万法皆通） | 当前主题至少有一个目标结构已注册时，写入可用结构。 | 同左。精灵秘境和堕天圣堂在万法皆通 1.9.2 中需同时安装 Iron’s Spells ’n Spellbooks 才会注册。 |
 | Touhou Little Maid（车万女仆） | ✓ | ✓ |
 | Towns and Towers | ✓ | ✓ |
 | Youkai’s Feasts（幻想乡乐事） | ✓ | ✓ |

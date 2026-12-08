@@ -3,6 +3,7 @@ package com.thelongtravail.config.storage;
 import com.electronwill.nightconfig.core.CommentedConfig;
 import com.electronwill.nightconfig.core.UnmodifiableCommentedConfig;
 import com.electronwill.nightconfig.toml.TomlFormat;
+import com.thelongtravail.config.Ability;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -39,6 +40,7 @@ final class ConfigLayout {
     }
 
     private static List<String> preferred(String file, List<String> path) {
+        if (file.equals("travail_abilities.toml")) return Ability.configOrder(path);
         if (path.isEmpty()) {
             return switch (file) {
                 case "general.toml" ->
