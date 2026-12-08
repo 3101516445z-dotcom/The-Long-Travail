@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 // 仅持久化样式选择，不保存渲染后或翻译后的名称。
 public final class NameColoring {
     public static final String KEY = "the_long_travail:name_style";
+    public static final String MARKER_PREFIX = "the_long_travail:coloring:";
     public static final int CLEAR = 9;
     public static final int COUNT = 10;
     private static final java.util.regex.Pattern COLOR_CODES =
@@ -83,6 +84,8 @@ public final class NameColoring {
         Style style = source.getStyle();
         String marker = style.getInsertion();
         if (choice == CLEAR) {
+            if (marker != null && marker.startsWith(MARKER_PREFIX))
+                marker = marker.substring(MARKER_PREFIX.length());
             boolean ours =
                     marker != null
                             && (marker.equals("the_long_travail:name")
@@ -107,6 +110,7 @@ public final class NameColoring {
                                             ? "the_long_travail:prose:coloring:auto"
                                             : "the_long_travail:prose:flavor:coloring:auto");
         }
+        if (choice != CLEAR) style = style.withInsertion(MARKER_PREFIX + style.getInsertion());
         result.setStyle(style);
         for (Component sibling : source.getSiblings())
             result.append(transform(sibling, choice, fallback, forceClear));

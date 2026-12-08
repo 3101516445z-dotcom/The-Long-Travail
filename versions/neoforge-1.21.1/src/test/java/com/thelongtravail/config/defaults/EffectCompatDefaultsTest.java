@@ -103,12 +103,12 @@ public final class EffectCompatDefaultsTest {
                 config.remove(mark);
                 config.set(POOL, List.of());
                 expect(
-                        !EffectCompatDefaults.apply(config, aspect, preset, true, id -> false),
-                        "Unavailable effects remain pending");
-                expect(!config.contains(mark), "Unavailable effects leave marker unset");
+                        EffectCompatDefaults.apply(config, aspect, preset, true, id -> false),
+                        "Zero eligible still initializes");
+                expect(Boolean.TRUE.equals(config.get(mark)), "Zero eligible marked");
                 expect(
-                        EffectCompatDefaults.apply(config, aspect, preset, true, id -> true),
-                        "Newly available effects are added");
+                        !EffectCompatDefaults.apply(config, aspect, preset, true, id -> true),
+                        "Registry additions do not refill");
                 config.remove(mark);
                 config.set(POOL, entries);
                 expect(

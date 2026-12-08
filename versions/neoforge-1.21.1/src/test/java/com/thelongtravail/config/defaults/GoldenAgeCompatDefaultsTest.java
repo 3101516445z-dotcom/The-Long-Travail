@@ -136,22 +136,22 @@ public final class GoldenAgeCompatDefaultsTest {
                 "Later registry additions do not refill");
         config = fresh();
         expect(
-                !GoldenAgeCompatDefaults.apply(config, mod -> true, id -> false, id -> false),
-                "Unavailable blacklist entries remain pending");
+                GoldenAgeCompatDefaults.apply(config, mod -> true, id -> false, id -> false),
+                "Zero candidates still marks present sources");
         expect(
-                GoldenAgeCompatDefaults.apply(config, mod -> true, id -> true, id -> true),
-                "Newly available blacklist entries are added");
+                !GoldenAgeCompatDefaults.apply(config, mod -> true, id -> true, id -> true),
+                "Zero-addition initialization persists");
         config = fresh();
         expect(
-                !GoldenAgeCompatDefaults.apply(
+                GoldenAgeCompatDefaults.apply(
                         config, "l2complements"::equals, id -> true, id -> false),
-                "Missing enchantments remain pending");
+                "Mod loaded but enchantments absent");
         expect(
                 !config.contains(FOOD.marker("enigmaticlegacy")),
                 "Unrelated absent source not marked");
         expect(
-                !config.contains(ENCHANTMENT.marker("l2complements")),
-                "Missing enchantments leave the marker unset");
+                Boolean.TRUE.equals(config.get(ENCHANTMENT.marker("l2complements"))),
+                "Missing candidates record attempt");
         expect(
                 config.<List<String>>get(ENCHANTMENT.path()).size() == 2,
                 "Item presence cannot satisfy enchantment registry");

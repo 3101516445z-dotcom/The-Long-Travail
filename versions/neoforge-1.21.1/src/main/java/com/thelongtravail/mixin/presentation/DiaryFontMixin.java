@@ -81,7 +81,75 @@ public abstract class DiaryFontMixin {
             int light,
             CallbackInfoReturnable<Integer> cir) {
         int material = DiaryFontEffects.material(text);
-        if (material < 0) return;
+        if (material >= 0) {
+            cir.setReturnValue(
+                    travail$drawMaterial(
+                            text,
+                            material,
+                            x,
+                            y,
+                            color,
+                            shadow,
+                            pose,
+                            buffers,
+                            mode,
+                            background,
+                            light));
+            return;
+        }
+        if (background != 0) return;
+        var runs = DiaryText.coloringRuns(text);
+        if (runs.isEmpty()) return;
+
+        Font font = (Font) (Object) this;
+        int end = (int) x;
+        for (FormattedCharSequence run : runs) {
+            int runMaterial = DiaryFontEffects.material(run);
+            if (runMaterial >= 0) {
+                end =
+                        travail$drawMaterial(
+                                run,
+                                runMaterial,
+                                x,
+                                y,
+                                color,
+                                shadow,
+                                pose,
+                                buffers,
+                                mode,
+                                0,
+                                light);
+            } else {
+                end =
+                        font.drawInBatch(
+                                DiaryText.lazyUnmarked(run),
+                                x,
+                                y,
+                                color,
+                                shadow,
+                                pose,
+                                buffers,
+                                mode,
+                                0,
+                                light);
+            }
+            x += font.getSplitter().stringWidth(run);
+        }
+        cir.setReturnValue(end);
+    }
+
+    private int travail$drawMaterial(
+            FormattedCharSequence text,
+            int material,
+            float x,
+            float y,
+            int color,
+            boolean shadow,
+            Matrix4f pose,
+            MultiBufferSource buffers,
+            Font.DisplayMode mode,
+            int background,
+            int light) {
         var quality =
                 (material >= 3 && material != DiaryFontEffects.AFFIX_DIARY
                                 ? com.thelongtravail.config.TravailClientConfig
@@ -122,22 +190,21 @@ public abstract class DiaryFontMixin {
                 }
             }
         }
-        cir.setReturnValue(
-                ((Font) (Object) this)
-                        .drawInBatch(
-                                cleanText,
+        return ((Font) (Object) this)
+                .drawInBatch(
+                        cleanText,
+                        x,
+                        y,
+                        color,
+                        shadow,
+                        pose,
+                        DiaryFontEffects.buffers(
+                                buffers,
+                                material,
                                 x,
-                                y,
-                                color,
-                                shadow,
-                                pose,
-                                DiaryFontEffects.buffers(
-                                        buffers,
-                                        material,
-                                        x,
-                                        material == 1 ? DiaryFontEffects.sweepWidth(text) : 1),
-                                mode,
-                                background,
-                                light));
+                                material == 1 ? DiaryFontEffects.sweepWidth(text) : 1),
+                        mode,
+                        background,
+                        light);
     }
 }

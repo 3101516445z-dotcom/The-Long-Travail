@@ -111,9 +111,7 @@ public final class GoldenAgeCompatDefaults {
             boolean present,
             Predicate<String> exists) {
         String marker = pool.marker(mod);
-        if (!present
-                || Boolean.TRUE.equals(config.get(marker))
-                || preset.stream().noneMatch(exists)) return false;
+        if (!present || preset.isEmpty() || Boolean.TRUE.equals(config.get(marker))) return false;
         List<String> entries = new ArrayList<>(config.<List<String>>get(pool.path()));
         var configured = new HashSet<>(entries);
         for (String id : preset) if (exists.test(id) && configured.add(id)) entries.add(id);

@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.thelongtravail.TheLongTravail;
 import com.thelongtravail.client.DrawScopedCache;
+import com.thelongtravail.item.NameColoring;
 
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -63,17 +64,7 @@ public final class DiaryFontEffects {
 
         public boolean accept(int index, net.minecraft.network.chat.Style style, int codePoint) {
             if (Character.isWhitespace(codePoint)) return true;
-            String marker = style.getInsertion();
-            int current =
-                    "the_long_travail:name".equals(marker)
-                            ? 0
-                            : marker != null && marker.startsWith("the_long_travail:prose:")
-                                    ? 1
-                                    : -1;
-            var theme = com.thelongtravail.AspectTheme.fromMarker(marker);
-            if (theme != null) current = theme.material();
-            if ("the_long_travail:apotheosis:name".equals(marker)) current = AFFIX_DIARY;
-            if ("the_long_travail:apotheosis:aspect".equals(marker)) current = AFFIX_ASPECT;
+            int current = materialForStyle(style);
             if (current < 0 || (material >= 0 && material != current)) {
                 mixed = true;
                 return false;
@@ -81,6 +72,35 @@ public final class DiaryFontEffects {
             material = current;
             return true;
         }
+    }
+
+    private static String renderMarker(String marker) {
+        return marker != null && marker.startsWith(NameColoring.MARKER_PREFIX)
+                ? marker.substring(NameColoring.MARKER_PREFIX.length())
+                : marker;
+    }
+
+    static boolean isColoring(String marker) {
+        return marker != null
+                && (marker.startsWith(NameColoring.MARKER_PREFIX)
+                        || marker.startsWith("the_long_travail:prose:")
+                                && marker.endsWith(":coloring:auto"));
+    }
+
+    static int materialForStyle(net.minecraft.network.chat.Style style) {
+        return materialForMarker(renderMarker(style.getInsertion()));
+    }
+
+    private static int materialForMarker(String marker) {
+        int current =
+                "the_long_travail:name".equals(marker)
+                        ? 0
+                        : marker != null && marker.startsWith("the_long_travail:prose:") ? 1 : -1;
+        var theme = com.thelongtravail.AspectTheme.fromMarker(marker);
+        if (theme != null) current = theme.material();
+        if ("the_long_travail:apotheosis:name".equals(marker)) current = AFFIX_DIARY;
+        if ("the_long_travail:apotheosis:aspect".equals(marker)) current = AFFIX_ASPECT;
+        return current;
     }
 
     public static int material(FormattedCharSequence text) {
@@ -102,7 +122,7 @@ public final class DiaryFontEffects {
         float[] width = {1};
         text.accept(
                 (index, style, codePoint) -> {
-                    String marker = style.getInsertion();
+                    String marker = renderMarker(style.getInsertion());
                     if (marker != null && marker.startsWith("the_long_travail:prose:")) {
                         if (marker.endsWith(":coloring:auto")) {
                             width[0] =

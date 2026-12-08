@@ -164,13 +164,12 @@ public final class RewardCompatDefaultsTest {
                 config.remove(marker);
                 config.set(pool, List.of());
                 expect(
-                        !RewardCompatDefaults.apply(
-                                config, pool, preset, marker, true, id -> false),
-                        "Unavailable rewards remain pending");
-                expect(!config.contains(marker), "Unavailable rewards leave marker unset");
+                        RewardCompatDefaults.apply(config, pool, preset, marker, true, id -> false),
+                        "No available candidate still records attempt");
+                expect(Boolean.TRUE.equals(config.get(marker)), "Zero additions marked");
                 expect(
-                        RewardCompatDefaults.apply(config, pool, preset, marker, true, id -> true),
-                        "Newly available rewards are added");
+                        !RewardCompatDefaults.apply(config, pool, preset, marker, true, id -> true),
+                        "Later candidate does not trigger retry");
                 config.remove(marker);
                 config.set(pool, preset);
                 expect(

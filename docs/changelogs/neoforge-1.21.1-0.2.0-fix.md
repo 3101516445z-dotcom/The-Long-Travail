@@ -18,3 +18,8 @@
 - Don Quixote's follow-up and Rose Bush retaliation use Direct Strike. Updated the Azrael and Floral Wind death messages.
 - Azrael's execution and self-damage, Direct Strike, and Fluid Erosion can hurt the Ender Dragon and avoid Guardian thorns. Fluid Erosion bypasses invulnerability when The Long Travail allows the penalty to trigger.
 - Maids wearing Everlasting Flower maintain plant growth and its biome movement bonus. The four Touhou Little Maid: Spell flowers can each be used to craft A Corner of Spring.
+
+## Coloring and compatibility presets
+
+- Coloring styles apply to the full item tooltip title, including prefixes and suffixes added by other mods.
+- Biome, structure, weighted reward, effect, and Golden Age blacklist presets record initialization once their source is detected, including when no entries can be added.
