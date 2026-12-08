@@ -320,7 +320,9 @@ public final class ConfigLayoutTest {
                         .contains("custom parent note"),
                 "Parent note retained");
         var zh = codes(ConfigFilesDescription.GUIDE);
-        expect(zh.size() == 27 && !zh.contains("P05"), "27 current guide sections");
+        expect(
+                zh.size() == 28 && zh.contains("P05"),
+                "28 current guide sections including aquatic presets");
         expect(zh.contains("M06"), "Theme item configuration section");
         expect(zh.equals(codes(ConfigFilesDescription.GUIDE_EN)), "Matching bilingual sections");
         checkGuideIndex(ConfigFilesDescription.GUIDE);

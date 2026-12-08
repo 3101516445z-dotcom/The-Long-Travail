@@ -130,6 +130,7 @@ record AbyssDefinition(
                 List.of(
                         "minecraft:monument|@structure.minecraft.monument|1",
                         "minecraft:ruined_portal_ocean|@structure.minecraft.ruined_portal_ocean|1"));
+        com.thelongtravail.config.defaults.AquaticEntityCompatDefaults.define(builder);
         com.thelongtravail.config.defaults.RewardCompatDefaults.define(
                 builder, TravailAspect.ABYSS);
         var fishSpecialChance =
@@ -173,7 +174,7 @@ record AbyssDefinition(
                                 "可触发击杀奖励的水生实体类型 ID。",
                                 "Entity type IDs eligible for aquatic kill rewards.")
                         .defineListAllowEmpty(
-                                "travail.witness.aquatic.entityTypes",
+                                com.thelongtravail.config.defaults.AquaticEntityCompatDefaults.POOL,
                                 List.of(
                                         "minecraft:cod",
                                         "minecraft:salmon",

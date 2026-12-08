@@ -298,5 +298,46 @@ public final class CompatPresets {
                         CelestialEnchantmentsGoldenAgeDefaults.enchantmentBlacklist()));
     }
 
+    public static <T> List<T> aquaticEntities(AquaticFactory<T> factory) {
+        return List.of(
+                factory.create(
+                        "cataclysm",
+                        "L_Ender's Cataclysm",
+                        List.of(
+                                "cataclysm:cindaria",
+                                "cataclysm:deepling",
+                                "cataclysm:deepling_brute",
+                                "cataclysm:deepling_angler",
+                                "cataclysm:deepling_priest",
+                                "cataclysm:lionfish",
+                                "cataclysm:deepling_warlock",
+                                "cataclysm:urchinkin",
+                                "cataclysm:drowned_host",
+                                "cataclysm:symbiocto",
+                                "cataclysm:the_baby_leviathan",
+                                "cataclysm:coral_golem",
+                                "cataclysm:amethyst_crab",
+                                "cataclysm:coralssus",
+                                "cataclysm:hippocamtus",
+                                "cataclysm:clawdian",
+                                "cataclysm:the_leviathan")),
+                factory.create(
+                        "aquamirae",
+                        "Aquamirae",
+                        List.of(
+                                "aquamirae:maw",
+                                "aquamirae:spinefish",
+                                "aquamirae:abyssal_scyphoid",
+                                "aquamirae:anglerfish",
+                                "aquamirae:eel",
+                                "aquamirae:maze_mother",
+                                "aquamirae:golden_moth")));
+    }
+
+    @FunctionalInterface
+    public interface AquaticFactory<T> {
+        T create(String mod, String name, List<String> entities);
+    }
+
     private CompatPresets() {}
 }

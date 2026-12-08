@@ -100,5 +100,8 @@
   "gui.the_long_travail.catalog.glossary.aquatic.title": "水生生物",
   "gui.the_long_travail.catalog.glossary.aquatic.aliases": "水生生物",
   "gui.the_long_travail.catalog.glossary.aquatic.body": "目前未配置水生生物。",
+  "gui.the_long_travail.catalog.glossary.aquatic.mod.minecraft": "原版",
+  "gui.the_long_travail.catalog.glossary.aquatic.mod.cataclysm": "災變",
+  "gui.the_long_travail.catalog.glossary.aquatic.mod.aquamirae": "海靈物語",
   "gui.the_long_travail.catalog.glossary.aquatic.separator": "、"
 }

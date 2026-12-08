@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 public final class TravelDiaryScreen extends Screen {
+    private final CatalogGlossary.Scroll glossaryScroll = new CatalogGlossary.Scroll();
     private static final ResourceLocation BACKGROUND = texture("diary_base");
     private static final ResourceLocation BOOKMARK = texture("diary_bookmark");
     private static final ResourceLocation PAGE_OVERLAY = texture("diary_page_overlay");
@@ -194,7 +195,9 @@ public final class TravelDiaryScreen extends Screen {
         graphics.pose().popPose();
 
         if (hoveredTerm != null)
-            CatalogGlossary.render(graphics, font, hoveredTerm, mouseX, mouseY, width, height, 1F);
+            CatalogGlossary.render(
+                    graphics, font, hoveredTerm, mouseX, mouseY, width, height, 1F, glossaryScroll);
+        else glossaryScroll.reset();
 
         if (overBookmark(localX, localY, 0))
             renderBookmarkHud(

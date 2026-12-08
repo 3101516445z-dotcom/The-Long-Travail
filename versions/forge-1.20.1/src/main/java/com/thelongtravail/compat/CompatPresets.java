@@ -305,5 +305,85 @@ public final class CompatPresets {
                         CelestialEnchantmentsGoldenAgeDefaults.enchantmentBlacklist()));
     }
 
+    public static <T> List<T> aquaticEntities(AquaticFactory<T> factory) {
+        return List.of(
+                factory.create(
+                        "cataclysm",
+                        "L_Ender's Cataclysm",
+                        List.of(
+                                "cataclysm:cindaria",
+                                "cataclysm:deepling",
+                                "cataclysm:deepling_brute",
+                                "cataclysm:deepling_angler",
+                                "cataclysm:deepling_priest",
+                                "cataclysm:lionfish",
+                                "cataclysm:deepling_warlock",
+                                "cataclysm:urchinkin",
+                                "cataclysm:drowned_host",
+                                "cataclysm:symbiocto",
+                                "cataclysm:the_baby_leviathan",
+                                "cataclysm:coral_golem",
+                                "cataclysm:amethyst_crab",
+                                "cataclysm:coralssus",
+                                "cataclysm:hippocamtus",
+                                "cataclysm:clawdian",
+                                "cataclysm:the_leviathan")),
+                factory.create(
+                        "alexsmobs",
+                        "Alex's Mobs",
+                        List.of(
+                                "alexsmobs:lobster",
+                                "alexsmobs:mantis_shrimp",
+                                "alexsmobs:mimic_octopus",
+                                "alexsmobs:giant_squid",
+                                "alexsmobs:rain_frog",
+                                "alexsmobs:orca",
+                                "alexsmobs:seal",
+                                "alexsmobs:cachalot_whale",
+                                "alexsmobs:hammerhead_shark",
+                                "alexsmobs:blobfish",
+                                "alexsmobs:frilled_shark",
+                                "alexsmobs:comb_jelly",
+                                "alexsmobs:devils_hole_pupfish",
+                                "alexsmobs:catfish",
+                                "alexsmobs:flying_fish",
+                                "alexsmobs:mudskipper",
+                                "alexsmobs:terrapin",
+                                "alexsmobs:caiman",
+                                "alexsmobs:skelewag")),
+                factory.create(
+                        "alexscaves",
+                        "Alex's Caves",
+                        List.of(
+                                "alexscaves:trilocaris",
+                                "alexscaves:radgill",
+                                "alexscaves:sea_pig",
+                                "alexscaves:lanternfish",
+                                "alexscaves:hullbreaker",
+                                "alexscaves:gossamer_worm",
+                                "alexscaves:tripodfish",
+                                "alexscaves:deep_one",
+                                "alexscaves:deep_one_knight",
+                                "alexscaves:deep_one_mage",
+                                "alexscaves:mine_guardian",
+                                "alexscaves:sweetish_fish")),
+                factory.create(
+                        "aquamirae",
+                        "Aquamirae",
+                        List.of(
+                                "aquamirae:maw",
+                                "aquamirae:spinefish",
+                                "aquamirae:abyssal_scyphoid",
+                                "aquamirae:anglerfish",
+                                "aquamirae:eel",
+                                "aquamirae:maze_mother",
+                                "aquamirae:golden_moth")));
+    }
+
+    @FunctionalInterface
+    public interface AquaticFactory<T> {
+        T create(String mod, String name, List<String> entities);
+    }
+
     private CompatPresets() {}
 }

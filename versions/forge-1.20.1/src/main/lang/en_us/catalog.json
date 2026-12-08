@@ -100,5 +100,8 @@
   "gui.the_long_travail.catalog.glossary.aquatic.title": "Aquatic Creatures",
   "gui.the_long_travail.catalog.glossary.aquatic.aliases": "aquatic creature",
   "gui.the_long_travail.catalog.glossary.aquatic.body": "No aquatic creatures are configured.",
+  "gui.the_long_travail.catalog.glossary.aquatic.mod.minecraft": "Vanilla",
+  "gui.the_long_travail.catalog.glossary.aquatic.mod.cataclysm": "L_Ender's Cataclysm",
+  "gui.the_long_travail.catalog.glossary.aquatic.mod.aquamirae": "Aquamirae",
   "gui.the_long_travail.catalog.glossary.aquatic.separator": ", "
 }

@@ -23,3 +23,8 @@
 
 - Coloring styles apply to the full item tooltip title, including prefixes and suffixes added by other mods.
 - Biome, structure, weighted reward, effect, and Golden Age blacklist presets record initialization once their source is detected, including when no entries can be added.
+
+## Aquatic creatures and glossary cards
+
+- Dragon Temple recognizes selected creatures from Cataclysm and Aquamirae when their mods are installed. The server stores the resulting list in the Abyss configuration.
+- The Aquatic Creatures card groups names by mod. Long glossary cards in the diary and Shiyi scroll their text while the title stays in place.

@@ -21,3 +21,8 @@
 ## Coloring
 
 - Coloring styles apply to the full item tooltip title, including prefixes and suffixes added by other mods.
+
+## Aquatic creatures and glossary cards
+
+- Dragon Temple recognizes selected creatures from Cataclysm, Alex’s Mobs, Alex’s Caves, and Aquamirae when their mods are installed. The server stores the resulting list in the Abyss configuration.
+- The Aquatic Creatures card groups names by mod. Long glossary cards in the diary and Shiyi scroll their text while the title stays in place.

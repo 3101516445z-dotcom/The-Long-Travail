@@ -45,6 +45,7 @@
   P02  联动群系预设
   P03  联动结构预设
   P04  见证奖励池与联动预设
+  P05  水生生物联动预设
   P06  增益效果联动预设
   P07  黄金时代联动黑名单
   P08  完美流体联动黑名单
@@ -263,6 +264,9 @@ Terralith：繁茂 16、归墟 10、穷遐 19、幽谷 9、冥府 4、无垠 7�
 记录与生效范围
 对应主题的 presets.witness.<命名空间> 下，分别以 fishingItemsAdded、phantomDropsAdded 记录初始化，与群系、结构标记独立。
 物品加入奖励池后，按各自的权重参与抽取。
+
+[P05] 水生生物联动预设
+服务端启动时，检测已加载的联动模组，将预设中已注册的实体 ID 追加到 aspects/abyss.toml 的 travail.witness.aquatic.entityTypes。每个模组的处理标记为 presets.witness.<模组 ID>.aquaticEntityTypesAdded。处理后可直接编辑实体名单。
 
 [P06] 增益效果联动预设
 ------------------------------------------------

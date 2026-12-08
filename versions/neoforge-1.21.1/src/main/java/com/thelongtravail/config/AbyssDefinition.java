@@ -149,6 +149,7 @@ record AbyssDefinition(
                                 "travail.witness.fishing.fishingSpecialItems",
                                 TravailPoolDefaults.defaultFishingItems(),
                                 TravailDefinitionSupport::validRewardEntry);
+        com.thelongtravail.config.defaults.AquaticEntityCompatDefaults.define(builder);
         com.thelongtravail.config.defaults.RewardCompatDefaults.define(
                 builder, TravailAspect.ABYSS);
         return new AbyssDefinition(
@@ -172,7 +173,7 @@ record AbyssDefinition(
                                 "可触发击杀奖励的水生实体类型 ID。",
                                 "Entity type IDs eligible for aquatic kill rewards.")
                         .defineListAllowEmpty(
-                                "travail.witness.aquatic.entityTypes",
+                                com.thelongtravail.config.defaults.AquaticEntityCompatDefaults.POOL,
                                 List.of(
                                         "minecraft:cod",
                                         "minecraft:salmon",

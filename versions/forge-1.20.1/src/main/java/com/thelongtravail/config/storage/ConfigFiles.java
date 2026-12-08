@@ -9,6 +9,7 @@ import com.thelongtravail.config.defaults.BiomeCompatDefaults;
 import com.thelongtravail.config.defaults.EffectCompatDefaults;
 import com.thelongtravail.config.defaults.GoldenAgeCompatDefaults;
 import com.thelongtravail.config.defaults.PerfectFluidCompatDefaults;
+import com.thelongtravail.config.defaults.AquaticEntityCompatDefaults;
 import com.thelongtravail.config.defaults.RewardCompatDefaults;
 import com.thelongtravail.config.defaults.StructureCompatDefaults;
 
@@ -33,6 +34,9 @@ public final class ConfigFiles {
         context.getModEventBus().addListener(BiomeCompatDefaults::loaded);
         context.getModEventBus().addListener(StructureCompatDefaults::loaded);
         context.getModEventBus().addListener(RewardCompatDefaults::loaded);
+        context.getModEventBus().addListener(AquaticEntityCompatDefaults::loaded);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(
+                AquaticEntityCompatDefaults::starting);
         context.getModEventBus().addListener(EffectCompatDefaults::loaded);
         context.getModEventBus().addListener(GoldenAgeCompatDefaults::loaded);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(

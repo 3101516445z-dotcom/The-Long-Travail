@@ -50,6 +50,9 @@ public class TheLongTravail {
         modBus.addListener(com.thelongtravail.config.defaults.RewardCompatDefaults::loaded);
         NeoForge.EVENT_BUS.addListener(
                 com.thelongtravail.config.defaults.RewardCompatDefaults::starting);
+        modBus.addListener(com.thelongtravail.config.defaults.AquaticEntityCompatDefaults::loaded);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                com.thelongtravail.config.defaults.AquaticEntityCompatDefaults::starting);
         modBus.addListener(com.thelongtravail.config.defaults.GoldenAgeCompatDefaults::loaded);
         NeoForge.EVENT_BUS.addListener(
                 com.thelongtravail.config.defaults.GoldenAgeCompatDefaults::starting);

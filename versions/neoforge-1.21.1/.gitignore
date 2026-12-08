@@ -24,3 +24,5 @@
 !/gradle/wrapper/
 !/gradle/language.gradle
 !/gradle/compatibility.gradle
+!/gradle/config-checks.gradle
+!/gradle/compat-checks.gradle

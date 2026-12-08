@@ -48,6 +48,7 @@ See ../Configuration Guide.txt: preset basics [P00], retry/skip [P01], dotted ke
                     "群系预设 / Biome presets|P02",
                     "结构预设 / Structure presets|P03",
                     "奖励预设 / Reward presets|P04",
+                    "水生生物预设 / Aquatic creature presets|P05",
                     "增益效果预设 / Beneficial effect presets|P06",
                     "食物黑名单预设 / Food blacklist presets|P07",
                     "附魔黑名单预设 / Enchantment blacklist presets|P07",
@@ -238,10 +239,11 @@ See ../Configuration Guide.txt: preset basics [P00], retry/skip [P01], dotted ke
         if (key.endsWith("StructuresAdded")) return 1;
         return switch (key) {
             case "fishingItemsAdded", "aquaticRewardsAdded", "phantomDropsAdded" -> 2;
-            case "positiveEffectsAdded" -> 3;
-            case "foodBlacklistAdded" -> 4;
-            case "enchantmentBlacklistAdded" -> 5;
-            case "maidSoulAdded", "monsterBattleDeviceAdded" -> 6;
+            case "aquaticEntityTypesAdded" -> 3;
+            case "positiveEffectsAdded" -> 4;
+            case "foodBlacklistAdded" -> 5;
+            case "enchantmentBlacklistAdded" -> 6;
+            case "maidSoulAdded", "monsterBattleDeviceAdded" -> 7;
             default -> GROUPS.size();
         };
     }

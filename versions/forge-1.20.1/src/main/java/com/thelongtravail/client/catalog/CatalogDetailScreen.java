@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class CatalogDetailScreen extends Screen {
+    private final CatalogGlossary.Scroll glossaryScroll = new CatalogGlossary.Scroll();
     private static final int WRAPPED_LINE_STEP = 12;
     private static final int SENTENCE_STEP = 14;
     private static final int PARAGRAPH_EXTRA_GAP = 10;
@@ -359,7 +360,16 @@ public final class CatalogDetailScreen extends Screen {
                 font, back, left + panelWidth - 33 - font.width(back), footerY, 0x9E886C, false);
         if (hoveredTerm != null)
             CatalogGlossary.render(
-                    g, font, hoveredTerm, mouseX, mouseY, width, height, bodyTextScale);
+                    g,
+                    font,
+                    hoveredTerm,
+                    mouseX,
+                    mouseY,
+                    width,
+                    height,
+                    bodyTextScale,
+                    glossaryScroll);
+        else glossaryScroll.reset();
     }
 
     private Component escapeHint() {
