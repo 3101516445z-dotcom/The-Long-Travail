@@ -6,11 +6,11 @@ import net.minecraft.network.chat.MutableComponent;
 
 enum AbilityText {
     trueForm(Ability.hitFrames, Ability.hitBuff, Ability.hitAll),
-    retaliation(Ability.attackFrames, Ability.attackBuff),
+    retaliation(Ability.targetHatredFire, Ability.attackBuff),
     seamless(Ability.boostBuff, Ability.cleanse),
     defiance(Ability.armorFloor, Ability.stance),
-    avertedEyes(Ability.invisibility, Ability.visual),
-    lifeAndDeath(Ability.stiff, Ability.enemyShield),
+    avertedEyes(Ability.helmetWear, Ability.visual),
+    lifeAndDeath(Ability.stiff, Ability.attackFrames),
     unclouded(Ability.vision, Ability.underground),
     uprootEvil(Ability.swiftness, Ability.randomBuff),
     mercy(Ability.flightDamage, Ability.hitCap),

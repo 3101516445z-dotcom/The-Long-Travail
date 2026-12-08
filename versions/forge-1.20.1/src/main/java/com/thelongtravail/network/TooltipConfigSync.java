@@ -216,10 +216,7 @@ public final class TooltipConfigSync {
                 values,
                 "farReach.hurtCooldownClearChanceOnHit",
                 TravailConfig.FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE.get());
-        put(
-                values,
-                "farReach.hurtCooldownClearChanceOnAttack",
-                TravailConfig.FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE.get());
+        put(values, "farReach.hatredFireSeconds", TravailConfig.FAR_HATRED_FIRE_SECONDS.get());
         put(
                 values,
                 "underworld.environmentClearInterval",
@@ -264,12 +261,12 @@ public final class TooltipConfigSync {
         put(values, "visual.clearFadeOutTicks", TravailConfig.VISUAL_CLEAR_TICKS.get());
         put(
                 values,
-                "deepValley.invisibilitySeconds",
-                TravailConfig.VALLEY_INVISIBILITY_SECONDS.get());
+                "deepValley.helmetWearMultiplier",
+                TravailConfig.VALLEY_HELMET_WEAR_MULTIPLIER.get());
         put(
                 values,
-                "deepValley.damageAbsorptionRatio",
-                TravailConfig.VALLEY_DAMAGE_ABSORPTION_RATIO.get());
+                "deepValley.hurtCooldownClearChanceOnAttack",
+                TravailConfig.VALLEY_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE.get());
         put(values, "deepValley.stiffChance", TravailConfig.VALLEY_STIFF_CHANCE.get());
         put(values, "deepValley.stiffDuration", TravailConfig.VALLEY_STIFF_DURATION_SECONDS.get());
         put(

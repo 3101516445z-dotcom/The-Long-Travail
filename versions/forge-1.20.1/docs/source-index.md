@@ -20,3 +20,4 @@
 | 清除原版受伤冷却 | [HurtCooldown](../src/main/java/com/thelongtravail/combat/HurtCooldown.java) | 服务端调用 `clear` 立即清除受伤冷却。伤害结算中调用 `clearAfterDamage` 会延至当前伤害链结束；在链外调用则立即生效。两者均保留独立无敌状态与 `lastHurt`。 |
 | 获取及清理玩家增益 | [BeneficialEffects](../src/main/java/com/thelongtravail/runtime/effects/BeneficialEffects.java) | `current` 返回当前增益效果类型的快照。`removeRandom` 随机移除一种，`removeAll` 逐项移除全部；`malice` 参数控制移除策略。 |
 | 查询天气及当地降水类型 | [WeatherChecks](../src/main/java/com/thelongtravail/runtime/environment/WeatherChecks.java) | 查询当前降水天气用 `hasPrecipitationWeather`。查询已加载位置的降水类型用 `precipitationAt`，返回 `NONE`、`RAIN` 或 `SNOW`，并计入苦旅唤雨效果。 |
+| 判断追加与反击的触发条件 | [DerivedDamage](../src/main/java/com/thelongtravail/combat/DerivedDamage.java) | 服务端在派生伤害前调用 `allowsTriggers(source, replay)`；通过 `matches` 按来源识别已产生的追加或反击。 |

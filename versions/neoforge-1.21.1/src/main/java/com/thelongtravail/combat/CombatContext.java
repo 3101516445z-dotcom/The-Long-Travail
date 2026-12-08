@@ -48,6 +48,7 @@ public final class CombatContext implements AutoCloseable {
     private boolean icarusImmune;
     private final boolean floralPoison;
     private final boolean roseDamage;
+    private final boolean allowsDerived;
     private final double floralBonus;
     private boolean feedbackHandled;
     private boolean phosphophylliteReceived;
@@ -100,6 +101,7 @@ public final class CombatContext implements AutoCloseable {
         this.replay = com.thelongtravail.combat.DamageReplay.claim(target, source);
         this.execution =
                 com.thelongtravail.valley.execution.AzraelExecution.matches(target, source);
+        this.allowsDerived = DerivedDamage.allowsTriggers(source, replay != null);
         this.quixoteStrike = com.thelongtravail.farreach.DonQuixoteCombat.secondary(source);
         this.insightRetaliation = com.thelongtravail.combat.InsightRetaliation.isInsight(source);
         this.policy =
@@ -309,7 +311,7 @@ public final class CombatContext implements AutoCloseable {
         if (damageRecord.healthLoss() > 0)
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
                     new DamageHealthLossEvent(target, source, damageRecord.healthLoss()));
-        if (damageConfirmed && !execution && !sunFinished) {
+        if (allowsDerived && damageConfirmed && !execution && !sunFinished) {
             sunFinished = true;
             com.thelongtravail.farreach.SunChaser.finish(target, source, sun);
         }
@@ -319,13 +321,13 @@ public final class CombatContext implements AutoCloseable {
                     .travail$lastHurt(previousLastHurt);
         }
         if (!policy.commonFinish()) {
-            if (policy.finishAttributes()) attributeDamage.finish();
+            if (policy.finishAttributes()) attributeDamage.finish(allowsDerived);
             return;
         }
         if (damageConfirmed)
             com.thelongtravail.farreach.DonQuixoteCombat.finish(
                     target, source, quixote, damageRecord.total());
-        if (attackAttemptObserved) {
+        if (allowsDerived && attackAttemptObserved) {
             com.thelongtravail.flourishing.FloralEvents.received(target, source);
             com.thelongtravail.integration.MaidIntegration.retaliate(target, source);
         }
@@ -347,11 +349,14 @@ public final class CombatContext implements AutoCloseable {
             com.thelongtravail.integration.MaidIntegration.successful(target, source);
         }
         if (damageConfirmed && !roseDamage && !source.is(DamageTypes.THORNS))
-            com.thelongtravail.flourishing.EverlastingFlower.successful(
-                    target, source, (float) Math.min(Float.MAX_VALUE, damageRecord.total()), false);
+            com.thelongtravail.flourishing.EverlastingFlower.successfulHit(
+                    target,
+                    source,
+                    (float) Math.min(Float.MAX_VALUE, damageRecord.total()),
+                    allowsDerived);
         com.thelongtravail.underworld.DemonKingCombat.heal(
                 target, source, relicHealing, damageRecord.healthLoss());
-        attributeDamage.finish();
+        attributeDamage.finish(allowsDerived);
     }
 
     @Override

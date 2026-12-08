@@ -4,6 +4,7 @@ import com.thelongtravail.config.Ability;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.abyss.SeaBottle;
 import com.thelongtravail.common.TickDurations;
+import com.thelongtravail.registry.ModRegistry;
 import com.thelongtravail.common.weighted.WeightedTable;
 import com.thelongtravail.config.ModeEffectRules;
 import com.thelongtravail.config.TravailConfig;
@@ -73,26 +74,22 @@ public final class TravailEffectActions {
         processAttackCleanse(player, travail, random);
         if (ModeEffectRules.diaryApplies(player)
                 && !LongTravailData.hasWitness(travail, TravailAspect.FAR_REACH)
-                && Ability.attackFrames.enabled()
-                && random.nextDouble() < TravailConfig.FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE.get())
-            com.thelongtravail.combat.HurtCooldown.clearAfterDamage(player);
+                && Ability.targetHatredFire.enabled()
+                && target != null
+                && target.isAlive()) {
+            int ticks = TickDurations.ceilNonNegative(TravailConfig.FAR_HATRED_FIRE_SECONDS.get());
+            if (ticks > 0)
+                EffectInsertion.addOrGet(
+                        target,
+                        new MobEffectInstance(ModRegistry.HATRED_FIRE.get(), ticks),
+                        player);
+        }
         if (!LongTravailData.hasWitness(travail, TravailAspect.DEEP_VALLEY)) {
             if (!ModeEffectRules.diaryApplies(player)) return;
-            if (target != null && target.isAlive()) {
-                int duration =
-                        TickDurations.ceilNonNegative(
-                                TravailConfig.VALLEY_INVISIBILITY_SECONDS.get());
-                if (Ability.invisibility.enabled() && duration > 0)
-                    EffectInsertion.addOrGet(
-                            target,
-                            new MobEffectInstance(MobEffects.INVISIBILITY, duration),
-                            player);
-                double add =
-                        Math.ceil(healthLoss * TravailConfig.VALLEY_DAMAGE_ABSORPTION_RATIO.get());
-                if (Ability.enemyShield.enabled() && add > 0)
-                    target.setAbsorptionAmount(
-                            (float) Math.min(Float.MAX_VALUE, target.getAbsorptionAmount() + add));
-            }
+            if (Ability.attackFrames.enabled()
+                    && random.nextDouble()
+                            < TravailConfig.VALLEY_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE.get())
+                com.thelongtravail.combat.HurtCooldown.clearAfterDamage(player);
             if (Ability.stiff.enabled()
                     && random.nextDouble() < TravailConfig.VALLEY_STIFF_CHANCE.get()) {
                 StiffState.start(

@@ -17,7 +17,7 @@ record FarReachDefinition(
         ModConfigSpec.DoubleValue farAllClearChance,
         ModConfigSpec.DoubleValue farAttackClearChance,
         ModConfigSpec.DoubleValue farHitHurtCooldownClearChance,
-        ModConfigSpec.DoubleValue farAttackHurtCooldownClearChance,
+        ModConfigSpec.DoubleValue hatredFireSeconds,
         ModConfigSpec.DoubleValue farAttackCooldownSeconds,
         ModConfigSpec.IntValue farWitnessLevelBonus,
         ModConfigSpec.ConfigValue<List<? extends String>> farWitnessLevelBlacklist,
@@ -61,15 +61,15 @@ record FarReachDefinition(
                         1.0D,
                         "受击时清除自身原版无敌帧的概率。",
                         "Chance to clear the wearer's vanilla hurt cooldown when hit.");
-        ModConfigSpec.DoubleValue farAttackHurtCooldownClearChance =
+        var hatredFireSeconds =
                 decimal(
                         builder,
-                        "travail.malice.clearHurtCooldownChanceOnAttack",
-                        0.75D,
-                        0.0D,
-                        1.0D,
-                        "造成伤害时清除自身原版无敌帧的概率。",
-                        "Chance to clear the wearer's vanilla hurt cooldown after dealing damage.");
+                        "travail.malice.hatredFireSeconds",
+                        5D,
+                        0D,
+                        1000000D,
+                        "目标获得恨火的持续时间，单位：秒。",
+                        "Duration of Hatred Fire granted to the target in seconds.");
         ModConfigSpec.DoubleValue farAttackCooldownSeconds =
                 decimal(
                         builder,
@@ -205,7 +205,7 @@ record FarReachDefinition(
                 farAllClearChance,
                 farAttackClearChance,
                 farHitHurtCooldownClearChance,
-                farAttackHurtCooldownClearChance,
+                hatredFireSeconds,
                 farAttackCooldownSeconds,
                 farWitnessLevelBonus,
                 farWitnessLevelBlacklist,

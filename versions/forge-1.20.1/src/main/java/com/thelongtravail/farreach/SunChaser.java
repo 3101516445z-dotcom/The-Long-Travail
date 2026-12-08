@@ -1,12 +1,12 @@
 package com.thelongtravail.farreach;
 
+import com.thelongtravail.combat.DerivedDamage;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.combat.HurtCooldown;
 import com.thelongtravail.common.EntityEnvironment;
 import com.thelongtravail.api.CarryingApi;
 import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.combat.DamageScope;
-import com.thelongtravail.combat.DirectStrikeDamage;
 import com.thelongtravail.combat.SunBladeActors;
 import com.thelongtravail.config.SunBladeConfig;
 import com.thelongtravail.integration.MaidIntegration;
@@ -33,12 +33,6 @@ public final class SunChaser {
 
     private static final Map<LivingEntity, Map<UUID, Long>> LAST_STRIKES = new WeakHashMap<>();
 
-    private static final class Strike extends DamageSource {
-        Strike(LivingEntity target, LivingEntity actor) {
-            super(DirectStrikeDamage.source(target.level(), actor, actor).typeHolder(), actor);
-        }
-    }
-
     public record Hit(boolean witness, boolean burning, double maximum, double bonus) {}
 
     public static boolean carrying(LivingEntity entity) {
@@ -48,7 +42,7 @@ public final class SunChaser {
     }
 
     public static boolean strike(DamageSource source) {
-        return com.thelongtravail.combat.DamageIdentity.original(source) instanceof Strike;
+        return DerivedDamage.matches(source, DerivedDamage.Origin.SUN);
     }
 
     public static boolean immune(LivingEntity target, DamageSource source) {
@@ -119,7 +113,9 @@ public final class SunChaser {
         UUID attacker = actor.getUUID();
         if (strikes.containsKey(attacker) || !DamageScope.claimSun(attacker)) return;
         strikes.put(attacker, now);
-        target.hurt(new Strike(target, actor), (float) Math.min(Float.MAX_VALUE, amount));
+        target.hurt(
+                DerivedDamage.direct(DerivedDamage.Origin.SUN, actor),
+                (float) Math.min(Float.MAX_VALUE, amount));
     }
 
     public static boolean suppressed(LivingEntity target) {

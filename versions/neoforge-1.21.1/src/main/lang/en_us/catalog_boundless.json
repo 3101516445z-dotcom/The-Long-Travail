@@ -25,7 +25,7 @@
   "gui.the_long_travail.catalog.boundless.lorentz.2": "Increase the wearer's Critical chance by %s%%",
   "gui.the_long_travail.catalog.boundless.lorentz.3": "The wearer gains a %s%% damage bonus to projectile damage",
   "gui.the_long_travail.catalog.boundless.lorentz.4": "An arrow headshot gains an additional %s%% damage bonus to that projectile hit",
-  "gui.the_long_travail.catalog.boundless.lorentz.5": "When a fired arrow hits a target, it additionally deals direct-strike damage equal to %s%% of the target's current health. This direct-strike damage is added even if the target is immune to projectile damage.",
+  "gui.the_long_travail.catalog.boundless.lorentz.5": "When a fired arrow hits a target, it triggers additional damage, dealing Direct Strike damage equal to %s%% of the target's current health. This direct-strike damage is added even if the target is immune to projectile damage.",
   "gui.the_long_travail.catalog.boundless.lorentz.6": "The trigger cooldown for the same shooter against the same target is %s seconds.",
   "gui.the_long_travail.catalog.boundless.tales.0": "Shapeless-craft \"Ancient Strange Tales\" with an item and 1 Nether Quartz to transfer the item's enchantments into this book.",
   "gui.the_long_travail.catalog.boundless.tales.1": "Replace Nether Quartz with 1 Lapis Lazuli to transfer the book's enchantments into the target item.",

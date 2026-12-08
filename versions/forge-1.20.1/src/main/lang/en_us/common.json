@@ -48,6 +48,7 @@
   "tooltip.the_long_travail.summary.carrying_non_stacking": "Carrying multiple copies does not stack their effects",
   "effect.the_long_travail.mara_transformation": "Mara Transformation",
   "effect.the_long_travail.among_all_things": "Among All Things",
+  "effect.the_long_travail.hatred_fire": "Hatred Fire",
   "effect.the_long_travail.revival": "Revival",
   "tooltip.the_long_travail.summary.requires_diary_use": "Cannot be used without wearing The Long Travail"
 }

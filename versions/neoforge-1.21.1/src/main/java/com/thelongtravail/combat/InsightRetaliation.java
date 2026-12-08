@@ -15,20 +15,9 @@ public final class InsightRetaliation {
                                     "the_long_travail", "retaliation"));
     private static final ThreadLocal<Boolean> CHAIN = ThreadLocal.withInitial(() -> false);
 
-    private static final class Source extends DamageSource {
-        Source(LivingEntity defender) {
-            super(
-                    defender.level()
-                            .registryAccess()
-                            .registryOrThrow(Registries.DAMAGE_TYPE)
-                            .getHolderOrThrow(DamageTypes.FALLING_ANVIL),
-                    defender);
-        }
-    }
-
     public static boolean isInsight(DamageSource source) {
         source = com.thelongtravail.combat.DamageIdentity.original(source);
-        return source instanceof Source;
+        return DerivedDamage.matches(source, DerivedDamage.Origin.INSIGHT);
     }
 
     public static boolean isRetaliation(DamageSource source) {
@@ -59,7 +48,12 @@ public final class InsightRetaliation {
             return;
         CHAIN.set(true);
         try {
-            attacker.hurt(new Source(defender), (float) Math.min(Float.MAX_VALUE, amount));
+            attacker.hurt(
+                    new DerivedDamage(
+                            DerivedDamage.Origin.INSIGHT,
+                            defender.damageSources().anvil(defender),
+                            defender),
+                    (float) Math.min(Float.MAX_VALUE, amount));
         } finally {
             CHAIN.remove();
         }

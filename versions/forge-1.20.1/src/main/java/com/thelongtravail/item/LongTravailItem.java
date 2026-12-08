@@ -363,12 +363,10 @@ public class LongTravailItem extends Item implements ICurioItem {
                                                     "farReach.hurtCooldownClearChanceOnHit",
                                                     TravailConfig.FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE
                                                             .get())),
-                                    percent(
+                                    number(
                                             d(
-                                                    "farReach.hurtCooldownClearChanceOnAttack",
-                                                    TravailConfig
-                                                            .FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE
-                                                            .get())));
+                                                    "farReach.hatredFireSeconds",
+                                                    TravailConfig.FAR_HATRED_FIRE_SECONDS.get())));
             case DEEP_VALLEY ->
                     completed
                             ? AbilityText.render(
@@ -442,13 +440,14 @@ public class LongTravailItem extends Item implements ICurioItem {
                                                             .get())),
                                     number(
                                             d(
-                                                    "deepValley.invisibilitySeconds",
-                                                    TravailConfig.VALLEY_INVISIBILITY_SECONDS
+                                                    "deepValley.helmetWearMultiplier",
+                                                    TravailConfig.VALLEY_HELMET_WEAR_MULTIPLIER
                                                             .get())),
                                     percent(
                                             d(
-                                                    "deepValley.damageAbsorptionRatio",
-                                                    TravailConfig.VALLEY_DAMAGE_ABSORPTION_RATIO
+                                                    "deepValley.hurtCooldownClearChanceOnAttack",
+                                                    TravailConfig
+                                                            .VALLEY_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE
                                                             .get())));
             case UNDERWORLD ->
                     completed

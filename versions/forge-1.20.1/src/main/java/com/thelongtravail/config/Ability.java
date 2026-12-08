@@ -18,11 +18,11 @@ public enum Ability {
             "原形毕露",
             "受击时有概率清除自身全部增益",
             "Taking a hit can remove all your beneficial effects."),
-    attackFrames(
-            "far_reach.malice.attackFrames",
+    targetHatredFire(
+            "far_reach.malice.targetHatredFire",
             "睚眦必报",
-            "造成伤害时有概率清除自身原版无敌帧",
-            "Dealing damage can clear your vanilla hurt cooldown."),
+            "造成伤害时使目标获得恨火",
+            "Grant Hatred Fire to damaged targets."),
     attackBuff(
             "far_reach.malice.attackBuff",
             "睚眦必报",
@@ -48,22 +48,22 @@ public enum Ability {
             "向死而生",
             "按实际损失的生命值获得死斗架势",
             "Gain Last Stand based on health lost."),
-    invisibility(
-            "deep_valley.malice.invisibility",
+    helmetWear(
+            "deep_valley.malice.helmetWear",
             "非礼勿视",
-            "造成伤害时使目标隐身",
-            "Grant invisibility to targets you damage."),
+            "提高头部装备的基础耐久消耗",
+            "Increase the durability cost of equipped headgear."),
     visual(
             "deep_valley.malice.visual",
             "非礼勿视",
             "受击时有概率获得视觉剥夺",
             "Taking a hit can cause Visual Deprivation."),
     stiff("deep_valley.malice.stiff", "生杀予夺", "造成伤害时自身有概率僵硬", "Dealing damage can make you Stiff."),
-    enemyShield(
-            "deep_valley.malice.enemyShield",
+    attackFrames(
+            "deep_valley.malice.attackFrames",
             "生杀予夺",
-            "按目标损失的生命值给予目标伤害吸收",
-            "Grant targets absorption based on their health lost."),
+            "造成伤害时有概率清除自身原版无敌帧",
+            "Dealing damage can clear your vanilla hurt cooldown."),
     vision(
             "deep_valley.witness.vision",
             "识无垢",

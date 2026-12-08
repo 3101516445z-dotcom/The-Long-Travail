@@ -1,5 +1,6 @@
 package com.thelongtravail.farreach;
 
+import com.thelongtravail.combat.DerivedDamage;
 import com.thelongtravail.TravailAspect;
 
 import com.thelongtravail.api.TravailStateApi;
@@ -15,17 +16,8 @@ import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.*;
 
 public final class DonQuixoteCombat {
-    private static final class Strike extends DamageSource {
-        Strike(LivingEntity actor) {
-            super(
-                    com.thelongtravail.combat.DirectStrikeDamage.source(actor.level(), actor, actor)
-                            .typeHolder(),
-                    actor);
-        }
-    }
-
     public static DamageSource strikeSource(LivingEntity actor) {
-        return new Strike(actor);
+        return DerivedDamage.direct(DerivedDamage.Origin.QUIXOTE, actor);
     }
 
     // 保留旧类型键供已有数据包使用；本模组新伤害统一由直击伤害来源工厂创建。
@@ -65,7 +57,7 @@ public final class DonQuixoteCombat {
 
     public static boolean secondary(DamageSource source) {
         source = com.thelongtravail.combat.DamageIdentity.original(source);
-        return source instanceof Strike || source.is(STRIKE);
+        return DerivedDamage.matches(source, DerivedDamage.Origin.QUIXOTE) || source.is(STRIKE);
     }
 
     public static double sizeBonus(double volume) {
@@ -127,6 +119,8 @@ public final class DonQuixoteCombat {
                                 * FarReachRelicsConfig.value("don_quixote.witnessThreshold"))
             DonQuixoteState.trigger(p, target);
         if (snapshot.strike
+                && DerivedDamage.allowsTriggers(
+                        source, com.thelongtravail.combat.DamageReplay.active(target, source))
                 && target.isAlive()
                 && !target.isRemoved()
                 && target.level() == p.level())
@@ -146,16 +140,8 @@ public final class DonQuixoteCombat {
                         : MaidIntegration.canHarm(p, player))) return;
         if (!DonQuixoteState.tryStartStrikeInterval(p)) return;
         DamageSource source = strikeSource(p);
-        int invulnerable = target.invulnerableTime;
-        var state = (com.thelongtravail.mixin.combat.DamageReplayStateAccessor) target;
-        float last = state.travail$lastHurt();
-        try {
-            target.hurt(source, (float) Math.min(Float.MAX_VALUE, amount));
-        } finally {
-            target.invulnerableTime =
-                    com.thelongtravail.farreach.SunChaser.suppressed(target) ? 0 : invulnerable;
-            state.travail$lastHurt(last);
-        }
+        DerivedDamage.hurtPreservingCooldown(
+                target, target, source, (float) Math.min(Float.MAX_VALUE, amount), false);
     }
 
     private DonQuixoteCombat() {}

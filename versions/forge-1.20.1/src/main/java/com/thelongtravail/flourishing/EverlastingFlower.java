@@ -129,10 +129,19 @@ public final class EverlastingFlower {
 
     public static void successful(
             LivingEntity target, DamageSource source, float amount, boolean replay) {
+        if (replay) return;
+        successfulHit(
+                target,
+                source,
+                amount,
+                com.thelongtravail.combat.DerivedDamage.allowsTriggers(source, false));
+    }
+
+    public static void successfulHit(
+            LivingEntity target, DamageSource source, float amount, boolean allowsDerived) {
         if (!(source.getEntity() instanceof LivingEntity attacker)
                 || attacker == target
                 || !attacker.isAlive()) return;
-        if (replay) return;
         int phase = phase(attacker);
         if (phase == 1
                 && attacker.getRandom().nextDouble()
@@ -146,7 +155,8 @@ public final class EverlastingFlower {
                                     FlourishingGrowthConfig.flower("malice.resistanceSeconds")),
                             amplifier),
                     null);
-        } else if (phase == 2
+        } else if (allowsDerived
+                && phase == 2
                 && amount > 0
                 && Float.isFinite(amount)
                 && attacker.getRandom().nextDouble()

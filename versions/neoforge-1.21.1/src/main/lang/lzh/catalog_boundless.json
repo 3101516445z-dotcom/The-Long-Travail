@@ -25,7 +25,7 @@
   "gui.the_long_travail.catalog.boundless.lorentz.2": "佩者必殺增%s%%",
   "gui.the_long_travail.catalog.boundless.lorentz.3": "佩者所致彈射物傷害獲%s%%傷害加成",
   "gui.the_long_travail.catalog.boundless.lorentz.4": "箭矢中首，此次彈射物傷害另獲%s%%傷害加成",
-  "gui.the_long_travail.catalog.boundless.lorentz.5": "箭矢命中，另施目標當前生命值%s%%之直擊傷害。縱目標免疫彈射物傷害，此直擊傷害亦追加。",
+  "gui.the_long_travail.catalog.boundless.lorentz.5": "箭矢命中，觸發追加傷害，施目標當前生命值%s%%之直擊傷害。縱目標免疫彈射物傷害，此直擊傷害亦追加。",
   "gui.the_long_travail.catalog.boundless.lorentz.6": "同一射手對同一目標，觸發冷卻為%s秒。",
   "gui.the_long_travail.catalog.boundless.tales.0": "以「古今語怪」、一件物品與1個下界石英無序合成，可將物品附魔移入本書。",
   "gui.the_long_travail.catalog.boundless.tales.1": "以下界石英易為1個青金石，則將本書附魔移入目標物品。",

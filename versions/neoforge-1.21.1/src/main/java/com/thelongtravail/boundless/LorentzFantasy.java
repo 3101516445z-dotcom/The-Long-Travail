@@ -2,6 +2,7 @@ package com.thelongtravail.boundless;
 
 import com.thelongtravail.common.ItemCustomData;
 import net.minecraft.core.registries.BuiltInRegistries;
+import com.thelongtravail.combat.DerivedDamage;
 import com.thelongtravail.equipment.CurioLookup;
 
 import com.thelongtravail.equipment.AccessoryEquipRules;
@@ -35,14 +36,6 @@ import java.util.*;
 
 @EventBusSubscriber(modid = TheLongTravail.MODID)
 public final class LorentzFantasy {
-    private static final class Strike extends DamageSource {
-        Strike(LivingEntity target, LivingEntity shooter) {
-            super(
-                    DirectStrikeDamage.source(target.level(), shooter, shooter).typeHolder(),
-                    shooter);
-        }
-    }
-
     private static final net.minecraft.resources.ResourceLocation CRITICAL =
             net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                     "the_long_travail", "lorentz_critical");
@@ -58,7 +51,7 @@ public final class LorentzFantasy {
     private static final Map<LivingEntity, Map<UUID, Long>> COOLDOWNS = new WeakHashMap<>();
 
     public static boolean secondary(DamageSource s) {
-        return com.thelongtravail.combat.DamageIdentity.original(s) instanceof Strike;
+        return DerivedDamage.matches(s, DerivedDamage.Origin.LORENTZ);
     }
 
     public static ItemStack equipped(LivingEntity e) {
@@ -294,6 +287,7 @@ public final class LorentzFantasy {
             else IMPACT.set(previous);
         }
         if (witness
+                && DerivedDamage.allowsTriggers(source, false)
                 && !blocked
                 && phase(shooter) == 2
                 && enemy(shooter, target)
@@ -331,17 +325,9 @@ public final class LorentzFantasy {
                 || hitEntity.isRemoved()
                 || hitEntity.level() != target.level()
                 || livingTarget(hitEntity) != target) return;
-        DamageSource source = new Strike(target, shooter);
-        int invul = target.invulnerableTime;
-        var state = (com.thelongtravail.mixin.combat.DamageReplayStateAccessor) target;
-        float last = state.travail$lastHurt();
-        try {
-            hitEntity.hurt(source, (float) Math.min(Float.MAX_VALUE, amount));
-        } finally {
-            target.invulnerableTime =
-                    com.thelongtravail.farreach.SunChaser.suppressed(target) ? 0 : invul;
-            state.travail$lastHurt(last);
-        }
+        DamageSource source = DerivedDamage.direct(DerivedDamage.Origin.LORENTZ, shooter);
+        DerivedDamage.hurtPreservingCooldown(
+                target, hitEntity, source, (float) Math.min(Float.MAX_VALUE, amount), false);
     }
 
     private LorentzFantasy() {}

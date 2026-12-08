@@ -502,7 +502,9 @@ public final class TravelDiaryScreen extends Screen {
     private void appendEffects(List<PageLine> lines, String effects) {
         List<String> terms =
                 switch (selected) {
-                    case FAR_REACH -> completed() ? List.of("death_stance") : List.of();
+                    case UNDERWORLD -> completed() ? List.of() : List.of("raging_environment");
+                    case FAR_REACH ->
+                            completed() ? List.of("death_stance") : List.of("hatred_fire");
                     case ABYSS -> List.of(completed() ? "aquatic" : "true_damage");
                     case DEEP_VALLEY ->
                             completed() ? List.of() : List.of("visual_deprivation", "stiff");
@@ -526,7 +528,12 @@ public final class TravelDiaryScreen extends Screen {
                                         ? paragraph.substring(2, paragraph.length() - 2)
                                         : paragraph);
                 if (heading) line.withStyle(net.minecraft.ChatFormatting.BOLD);
-                append(lines, line, INK);
+                append(
+                        lines,
+                        heading
+                                ? line
+                                : CatalogGlossary.annotate(List.of(line), terms, seen).get(0),
+                        INK);
             }
         }
     }

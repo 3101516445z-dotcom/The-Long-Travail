@@ -167,12 +167,7 @@ public final class MaidCombatFeedback {
                     && FloralCombat.hasFlowerIntervalElapsed(s.rose, now, Flower.ROSE_BUSH)
                     && ModeEffectRules.FLOWER_THORNS.applies(other)) {
                 s.rose = now;
-                var damage = FloralCombat.roseSource(defender);
-                other.hurt(
-                        damage,
-                        FloralCombat.safe(
-                                defender.getMaxHealth()
-                                        * FlourishingItemsConfig.value(Flower.ROSE_BUSH)));
+                FloralCombat.roseHit(defender, other);
             }
         }
     }

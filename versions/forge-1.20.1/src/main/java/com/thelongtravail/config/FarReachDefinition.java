@@ -18,7 +18,7 @@ record FarReachDefinition(
         ForgeConfigSpec.DoubleValue farAllClearChance,
         ForgeConfigSpec.DoubleValue farAttackClearChance,
         ForgeConfigSpec.DoubleValue farHitHurtCooldownClearChance,
-        ForgeConfigSpec.DoubleValue farAttackHurtCooldownClearChance,
+        ForgeConfigSpec.DoubleValue hatredFireSeconds,
         ForgeConfigSpec.DoubleValue farAttackCooldownSeconds,
         ForgeConfigSpec.IntValue farWitnessLevelBonus,
         ForgeConfigSpec.ConfigValue<List<? extends String>> farWitnessLevelBlacklist,
@@ -63,15 +63,15 @@ record FarReachDefinition(
                         1.0D,
                         "受击时清除自身原版无敌帧的概率。",
                         "Chance to clear the wearer's vanilla hurt cooldown when hit.");
-        ForgeConfigSpec.DoubleValue farAttackHurtCooldownClearChance =
+        var hatredFireSeconds =
                 decimal(
                         builder,
-                        "travail.malice.clearHurtCooldownChanceOnAttack",
-                        0.75D,
-                        0.0D,
-                        1.0D,
-                        "造成伤害时清除自身原版无敌帧的概率。",
-                        "Chance to clear the wearer's vanilla hurt cooldown after dealing damage.");
+                        "travail.malice.hatredFireSeconds",
+                        5D,
+                        0D,
+                        1000000D,
+                        "目标获得恨火的持续时间，单位：秒。",
+                        "Duration of Hatred Fire granted to the target in seconds.");
         ForgeConfigSpec.DoubleValue farAttackCooldownSeconds =
                 decimal(
                         builder,
@@ -205,7 +205,7 @@ record FarReachDefinition(
                 farAllClearChance,
                 farAttackClearChance,
                 farHitHurtCooldownClearChance,
-                farAttackHurtCooldownClearChance,
+                hatredFireSeconds,
                 farAttackCooldownSeconds,
                 farWitnessLevelBonus,
                 farWitnessLevelBlacklist,

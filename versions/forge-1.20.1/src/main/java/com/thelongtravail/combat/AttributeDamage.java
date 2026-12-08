@@ -104,7 +104,11 @@ public final class AttributeDamage {
     }
 
     public void finish() {
-        if (!cancelled && retaliation > 0) {
+        finish(DerivedDamage.allowsTriggers(source, settled));
+    }
+
+    public void finish(boolean allowsRetaliation) {
+        if (allowsRetaliation && !cancelled && retaliation > 0) {
             double amount = retaliation;
             retaliation = 0;
             InsightRetaliation.hit(target, source.getEntity(), amount);

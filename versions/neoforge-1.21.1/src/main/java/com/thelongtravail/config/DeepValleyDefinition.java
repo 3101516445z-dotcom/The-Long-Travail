@@ -16,8 +16,8 @@ import java.util.Map;
 record DeepValleyDefinition(
         ModConfigSpec.DoubleValue undergroundSpeedBonus,
         ModConfigSpec.DoubleValue undergroundHeightThreshold,
-        ModConfigSpec.DoubleValue invisibilitySeconds,
-        ModConfigSpec.DoubleValue damageAbsorptionRatio,
+        ModConfigSpec.IntValue helmetWearMultiplier,
+        ModConfigSpec.DoubleValue valleyAttackHurtCooldownClearChance,
         ModConfigSpec.DoubleValue valleyVisualDeprivationChance,
         ModConfigSpec.DoubleValue valleyVisualDeprivationDurationSeconds,
         ModConfigSpec.IntValue valleyVisualDeprivationFadeInTicks,
@@ -35,24 +35,24 @@ record DeepValleyDefinition(
             ModConfigSpec.Builder builder,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> biomePools,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> structurePools) {
-        var invisibilitySeconds =
+        var helmetWearMultiplier =
+                integer(
+                        builder,
+                        "travail.malice.helmetWearMultiplier",
+                        10,
+                        1,
+                        100,
+                        "头部装备基础耐久消耗倍率。",
+                        "Base durability cost multiplier for equipped headgear.");
+        ModConfigSpec.DoubleValue valleyAttackHurtCooldownClearChance =
                 decimal(
                         builder,
-                        "travail.malice.invisibilitySeconds",
-                        2D,
-                        0D,
-                        1000000D,
-                        "目标获得隐身的持续时间，单位：秒。",
-                        "Duration of target invisibility in seconds.");
-        var damageAbsorptionRatio =
-                decimal(
-                        builder,
-                        "travail.malice.damageAbsorptionRatio",
-                        0.25D,
-                        0D,
-                        1D,
-                        "目标本次损失的生命值转化为伤害吸收的比例；0.25表示25%。",
-                        "Fraction of health lost granted to the target as absorption.");
+                        "travail.malice.clearHurtCooldownChanceOnAttack",
+                        0.75D,
+                        0.0D,
+                        1.0D,
+                        "造成伤害时清除自身原版无敌帧的概率。",
+                        "Chance to clear the wearer's vanilla hurt cooldown after dealing damage.");
         ModConfigSpec.DoubleValue valleyVisualDeprivationChance =
                 decimal(
                         builder,
@@ -210,8 +210,8 @@ record DeepValleyDefinition(
                         1000000,
                         "幽谷见证的移速加成与蜘蛛网豁免在玩家 Y 坐标低于此值时生效。",
                         "Height below which the movement bonus and cobweb immunity apply."),
-                invisibilitySeconds,
-                damageAbsorptionRatio,
+                helmetWearMultiplier,
+                valleyAttackHurtCooldownClearChance,
                 valleyVisualDeprivationChance,
                 valleyVisualDeprivationDurationSeconds,
                 valleyVisualDeprivationFadeInTicks,

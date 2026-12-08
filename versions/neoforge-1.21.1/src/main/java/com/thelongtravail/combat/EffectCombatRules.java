@@ -59,8 +59,18 @@ public final class EffectCombatRules {
 
     public static void confirmed(LivingEntity target, DamageSource source) {
         LivingEntity actor = actor(source);
-        if (!mara(actor) || !target.isAlive()) return;
-        EffectInsertion.addOrGet(target, new MobEffectInstance(MobEffects.WITHER, 100, 1), actor);
+        if (actor == null || !target.isAlive()) return;
+        if (mara(actor))
+            EffectInsertion.addOrGet(
+                    target, new MobEffectInstance(MobEffects.WITHER, 100, 1), actor);
+        if (actor.hasEffect(ModRegistry.HATRED_FIRE)) {
+            int seconds = 4;
+            target.igniteForSeconds(seconds);
+            EffectInsertion.addOrGet(
+                    target, new MobEffectInstance(MobEffects.WITHER, seconds * 20), actor);
+            EffectInsertion.addOrGet(
+                    target, new MobEffectInstance(MobEffects.WEAKNESS, seconds * 20), actor);
+        }
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)

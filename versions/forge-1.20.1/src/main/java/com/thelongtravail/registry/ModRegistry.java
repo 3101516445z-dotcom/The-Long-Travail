@@ -88,6 +88,13 @@ public final class ModRegistry {
             themeItem("everlasting_flower", com.thelongtravail.item.EverlastingFlowerItem::new);
     public static final RegistryObject<Item> IMMORTAL_BUD =
             themeItem("immortal_bud", com.thelongtravail.item.ImmortalBudItem::new);
+    public static final RegistryObject<MobEffect> HATRED_FIRE =
+            EFFECTS.register(
+                    "hatred_fire",
+                    () ->
+                            new com.thelongtravail.effect.FixedCombatEffect(
+                                    net.minecraft.world.effect.MobEffectCategory.BENEFICIAL,
+                                    0xAF3828));
     public static final RegistryObject<MobEffect> MARA_TRANSFORMATION =
             EFFECTS.register(
                     "mara_transformation",

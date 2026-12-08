@@ -87,7 +87,7 @@ public final class TravailConfig {
     public static final ModConfigSpec.DoubleValue FAR_ALL_CLEAR_CHANCE;
     public static final ModConfigSpec.DoubleValue FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE;
     public static final ModConfigSpec.DoubleValue FAR_ATTACK_CLEAR_CHANCE;
-    public static final ModConfigSpec.DoubleValue FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE;
+    public static final ModConfigSpec.DoubleValue FAR_HATRED_FIRE_SECONDS;
     public static final ModConfigSpec.DoubleValue FAR_ATTACK_COOLDOWN_SECONDS;
     public static final ModConfigSpec.IntValue FAR_WITNESS_LEVEL_BONUS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>>
@@ -101,8 +101,8 @@ public final class TravailConfig {
     public static final ModConfigSpec.DoubleValue VALLEY_VISUAL_DEPRIVATION_DURATION_SECONDS;
     public static final ModConfigSpec.IntValue VALLEY_VISUAL_DEPRIVATION_FADE_IN_TICKS;
     public static final ModConfigSpec.IntValue VALLEY_VISUAL_DEPRIVATION_FADE_OUT_TICKS;
-    public static final ModConfigSpec.DoubleValue VALLEY_INVISIBILITY_SECONDS;
-    public static final ModConfigSpec.DoubleValue VALLEY_DAMAGE_ABSORPTION_RATIO;
+    public static final ModConfigSpec.IntValue VALLEY_HELMET_WEAR_MULTIPLIER;
+    public static final ModConfigSpec.DoubleValue VALLEY_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE;
     public static final ModConfigSpec.DoubleValue VALLEY_STIFF_CHANCE;
     public static final ModConfigSpec.DoubleValue VALLEY_STIFF_DURATION_SECONDS;
     public static final ModConfigSpec.DoubleValue VALLEY_SWIFTNESS_DURATION_SECONDS;
@@ -220,7 +220,7 @@ public final class TravailConfig {
         FAR_ALL_CLEAR_CHANCE = farReach.farAllClearChance();
         FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE = farReach.farHitHurtCooldownClearChance();
         FAR_ATTACK_CLEAR_CHANCE = farReach.farAttackClearChance();
-        FAR_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE = farReach.farAttackHurtCooldownClearChance();
+        FAR_HATRED_FIRE_SECONDS = farReach.hatredFireSeconds();
         FAR_ATTACK_COOLDOWN_SECONDS = farReach.farAttackCooldownSeconds();
         FAR_WITNESS_LEVEL_BONUS = farReach.farWitnessLevelBonus();
         FAR_WITNESS_LEVEL_BLACKLIST = farReach.farWitnessLevelBlacklist();
@@ -246,8 +246,8 @@ public final class TravailConfig {
         VALLEY_VISUAL_DEPRIVATION_FADE_OUT_TICKS = deepValley.valleyVisualDeprivationFadeOutTicks();
         VALLEY_HEIGHT = deepValley.undergroundHeightThreshold();
         VALLEY_SPEED = deepValley.undergroundSpeedBonus();
-        VALLEY_INVISIBILITY_SECONDS = deepValley.invisibilitySeconds();
-        VALLEY_DAMAGE_ABSORPTION_RATIO = deepValley.damageAbsorptionRatio();
+        VALLEY_HELMET_WEAR_MULTIPLIER = deepValley.helmetWearMultiplier();
+        VALLEY_ATTACK_HURT_COOLDOWN_CLEAR_CHANCE = deepValley.valleyAttackHurtCooldownClearChance();
         VALLEY_STIFF_CHANCE = deepValley.valleyStiffChance();
         VALLEY_STIFF_DURATION_SECONDS = deepValley.valleyStiffDurationSeconds();
         VALLEY_SWIFTNESS_DURATION_SECONDS = deepValley.valleySwiftnessDurationSeconds();

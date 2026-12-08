@@ -25,6 +25,8 @@ public final class CatalogGlossary {
                     "missing_health",
                     "separation",
                     "growth",
+                    "additional_damage",
+                    "counter_damage",
                     "flower_repeat",
                     "evergreen",
                     "abyss_night",
@@ -55,7 +57,14 @@ public final class CatalogGlossary {
                     "among_all_things");
 
     private static final List<String> DIARY_IDS =
-            List.of("visual_deprivation", "stiff", "true_damage", "aquatic", "death_stance");
+            List.of(
+                    "raging_environment",
+                    "hatred_fire",
+                    "visual_deprivation",
+                    "stiff",
+                    "true_damage",
+                    "aquatic",
+                    "death_stance");
 
     private record Match(int start, int end, String id) {}
 
@@ -205,6 +214,10 @@ public final class CatalogGlossary {
             case "flowers" -> item.equals("spring_corner");
             case "missing_health" -> item.equals("affection");
             case "separation" -> item.equals("mistletoe");
+            case "additional_damage" ->
+                    Set.of("sun_chaser", "don_quixote", "lorentz_fantasy", "everlasting_flower")
+                            .contains(item);
+            case "counter_damage" -> item.equals("spring_corner");
             case "growth", "flower_repeat" -> item.equals("everlasting_flower");
             case "evergreen" -> item.equals("immortal_bud");
             default -> true;
@@ -272,9 +285,10 @@ public final class CatalogGlossary {
                         previous[0] = id;
                     }
                     cursor[0] +=
-                            font.width(
-                                    net.minecraft.util.FormattedCharSequence.forward(
-                                            new String(Character.toChars(cp)), style));
+                            font.getSplitter()
+                                    .stringWidth(
+                                            net.minecraft.util.FormattedCharSequence.forward(
+                                                    new String(Character.toChars(cp)), style));
                     return true;
                 });
         if (previous[0] != null) spans.add(new float[] {cursor[1], cursor[0]});

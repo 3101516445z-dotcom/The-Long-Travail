@@ -149,17 +149,10 @@ public final class DamageReplay {
             return;
         DamageSource source = new DamageSource(t.type, t.direct.get(), attacker, t.position);
         Frame previous = CURRENT.get(), frame = new Frame(target, source, t.amount, t.policy);
-        int invulnerable = target.invulnerableTime;
-        var state = (com.thelongtravail.mixin.combat.DamageReplayStateAccessor) target;
-        float lastHurt = state.travail$lastHurt();
         CURRENT.set(frame);
         try {
-            com.thelongtravail.combat.HurtCooldown.clear(target);
-            target.hurt(source, t.amount);
+            DerivedDamage.hurtPreservingCooldown(target, target, source, t.amount, true);
         } finally {
-            target.invulnerableTime =
-                    com.thelongtravail.farreach.SunChaser.suppressed(target) ? 0 : invulnerable;
-            state.travail$lastHurt(lastHurt);
             if (previous == null) CURRENT.remove();
             else CURRENT.set(previous);
         }
