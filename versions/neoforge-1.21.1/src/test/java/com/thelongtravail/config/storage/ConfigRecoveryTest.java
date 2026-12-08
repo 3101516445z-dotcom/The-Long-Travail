@@ -30,6 +30,58 @@ public final class ConfigRecoveryTest {
         return builder.build();
     }
 
+    private static void checkPresetWriteProtection(Path root) throws Exception {
+        String name = "preset-write.toml";
+        Path path = root.resolve(name);
+        var config = new ManagedConfig(spec(), name, root);
+        var active = ConfigFileIO.read(path);
+        var loadedType = Class.forName("net.neoforged.fml.config.LoadedConfig");
+        var constructor =
+                loadedType.getDeclaredConstructor(
+                        CommentedConfig.class,
+                        Path.class,
+                        net.neoforged.fml.config.ModConfig.class);
+        constructor.setAccessible(true);
+        config.acceptConfig(
+                (net.neoforged.fml.config.IConfigSpec.ILoadedConfig)
+                        constructor.newInstance(active, path, null));
+
+        Files.writeString(path, "# launcher comment\n" + Files.readString(path));
+        expect(
+                config.update(
+                        candidate -> {
+                            candidate.set("group.enabled", false);
+                            return true;
+                        }),
+                "Preset applies after comment-only rewrite");
+        expect(
+                Boolean.FALSE.equals(ConfigFileIO.read(path).get("group.enabled")),
+                "Preset reaches the disk");
+
+        String external = Files.readString(path).replace("count = 4", "count = 17");
+        Files.writeString(path, external);
+        expect(
+                !config.update(
+                        candidate -> {
+                            throw new AssertionError(
+                                    "Preset callback ran after an external value change");
+                        }),
+                "External value change blocks the preset");
+        expect(external.equals(Files.readString(path)), "External value is preserved");
+
+        String malformed = "count = [";
+        Files.writeString(path, malformed);
+        expect(
+                !config.update(
+                        candidate -> {
+                            throw new AssertionError("Preset callback ran on malformed TOML");
+                        }),
+                "Malformed disk configuration skips the preset without aborting startup");
+        expect(
+                malformed.equals(Files.readString(path)),
+                "Malformed file remains available for recovery");
+    }
+
     private static void balanceDefaults(
             Path root,
             String key,
@@ -369,6 +421,7 @@ public final class ConfigRecoveryTest {
         try (var dirs = Files.list(root.resolve("invalid"))) {
             expect(dirs.count() == before + 1, "multiple issues one archive");
         }
+        checkPresetWriteProtection(root);
         var loot =
                 parse(
                         """

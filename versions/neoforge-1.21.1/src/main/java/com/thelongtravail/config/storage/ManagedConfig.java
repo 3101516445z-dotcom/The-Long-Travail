@@ -2,6 +2,7 @@ package com.thelongtravail.config.storage;
 
 import com.electronwill.nightconfig.core.CommentedConfig;
 import com.electronwill.nightconfig.core.UnmodifiableCommentedConfig;
+import com.electronwill.nightconfig.core.io.ParsingException;
 import com.thelongtravail.config.ConfigReloadCoordinator;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -35,7 +36,7 @@ public final class ManagedConfig implements IConfigSpec {
             active.putAll(next);
             definition.afterReload();
             return true;
-        } catch (IOException failure) {
+        } catch (ParsingException | IOException failure) {
             ConfigProblems.report(
                     path, "Cannot update optional mod presets: " + failure.getMessage());
             return false;
