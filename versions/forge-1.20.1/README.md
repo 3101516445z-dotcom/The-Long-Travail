@@ -12,7 +12,7 @@ Minecraft **1.20.1** · Forge **47.4.10 或更高的 47.x 版本** · Java **17*
 
 [可选模组联动记录](../../docs/compatibility.md)
 
-[本版更新日志](../../docs/changelogs/forge-1.20.1-1.2.0-fix.md)
+[本版更新日志](../../docs/changelogs/forge-1.20.1-1.2.0-fix2.zh-CN.md) · [English changelog](../../docs/changelogs/forge-1.20.1-1.2.0-fix2.md)
 
 ## 开发文档
 

@@ -20,10 +20,10 @@
       "item": "minecraft:trident"
     },
     "E": {
-      "item": "minecraft:heart_of_the_sea"
+      "item": "minecraft:conduit"
     },
     "F": {
-      "item": "minecraft:nautilus_shell"
+      "tag": "the_long_travail:froglights"
     },
     "G": {
       "item": "minecraft:sea_pickle"
