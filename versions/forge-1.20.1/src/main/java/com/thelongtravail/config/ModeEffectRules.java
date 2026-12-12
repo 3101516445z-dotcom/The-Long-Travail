@@ -37,8 +37,8 @@ public enum ModeEffectRules {
     FLOWER_EFFECTS(
             "aspects/flourishing.toml",
             "items.spring_corner.harmfulEffectsAffectCreativeAndSpectator",
-            "春日一隅施加的中毒、凋零及丁香对负面效果的延长",
-            "Poison, Wither, and harmful-effect extensions from A Corner of Spring"),
+            "春日一隅施加的中毒、凋零、点燃及丁香对负面效果的延长",
+            "Poison, Wither, ignition, and harmful-effect extensions from A Corner of Spring"),
     FLOWER_THORNS(
             "aspects/flourishing.toml",
             "items.spring_corner.retaliationAffectsCreativeAndSpectator",
@@ -52,8 +52,8 @@ public enum ModeEffectRules {
     ICARUS_FIRE(
             "aspects/far_reach.toml",
             "items.icarus.ignitionAffectsCreativeAndSpectator",
-            "伊卡洛斯对目标的点燃",
-            "Icarus igniting its target");
+            "伊卡洛斯对目标施加阳炎侵蚀",
+            "Icarus applying Solar Flame Erosion");
     public final String file, key;
     private final String description, descriptionEnglish;
     public ForgeConfigSpec.BooleanValue config;

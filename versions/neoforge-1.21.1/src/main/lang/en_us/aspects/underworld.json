@@ -24,7 +24,7 @@
   "tooltip.the_long_travail.summary.book_of_the_dead.1": "- Rebirth of the Dead also works in §aHardcore mode§r, but §6destroys§r this book",
   "item.the_long_travail.demon_king_of_the_sixth_heaven": "Demon King of the Sixth Heaven",
   "item.the_long_travail.myriad_souls_banner": "Myriad Souls Banner",
-  "tooltip.the_long_travail.summary.demon_king_of_the_sixth_heaven.0": "§dWhile wearing Travail and Underworld remains malicious:§r\n- Increases §6damage§r dealt to §aburning targets§r\n- Dealing damage can §6restore your health§r\n- Gain §6damage reduction§r against damage dealt by §aundead§r",
+  "tooltip.the_long_travail.summary.demon_king_of_the_sixth_heaven.0": "§dWhile wearing Travail and Underworld remains malicious:§r\n- Increases §6damage§r dealt to targets in a §aRaging Environment§r\n- Dealing damage can §6restore your health§r\n- Gain §6damage reduction§r against damage dealt by §aundead§r",
   "tooltip.the_long_travail.summary.demon_king_of_the_sixth_heaven.1": "§dWhile wearing Travail and Underworld has been witnessed:§r\n- Increases your §6Overlord§r attribute\n- Gain a §6damage bonus§r §aunder cover or in Nether biomes§r",
   "tooltip.the_long_travail.summary.myriad_souls_banner.0": "§6While equipped:§r\n- Killing creatures accumulates [§6souls§r]",
   "tooltip.the_long_travail.summary.myriad_souls_banner.1": "§dWhile wearing Travail and Underworld remains malicious:§r\n- Increases your §6Critical Chance§r attribute with [§asouls§r]",

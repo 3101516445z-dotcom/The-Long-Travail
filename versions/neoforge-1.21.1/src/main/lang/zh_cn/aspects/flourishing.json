@@ -26,7 +26,7 @@
   "tooltip.the_long_travail.summary.affection.1": "- 佩戴时：与缔约伙伴随彼此已损失生命§6互相强化§r",
   "item.the_long_travail.mistletoe": "槲寄生",
   "effect.the_long_travail.mistletoe": "槲寄生",
-  "effect.the_long_travail.mistletoe.description": "效果持续期间，获得以下增益。效果等级越高，增益越强。\n\n• 提高地面移动速度。\n• 提高造成的伤害。\n• 降低受到的伤害。\n\n效果自然到期时：\n\n• 受到花信风伤害，伤害随效果等级和最大生命值提高。\n• 若宿主为非玩家生物，有概率额外掉落其战利品。效果等级越高，掉落概率越大。",
+  "effect.the_long_travail.mistletoe.description": "提高地面移动速度和造成的伤害，降低受到的伤害。等级越高，增益越强。\n\n自然到期时，宿主受到花信风伤害。伤害随等级和最大生命值提高。非玩家宿主还有概率额外掉落战利品，等级越高，掉落概率越大。",
   "item.the_long_travail.everlasting_flower": "无穷花",
   "message.the_long_travail.mistletoe.rejected": "目标拒绝槲寄生效果。",
   "message.the_long_travail.mistletoe.player_target": "无法对玩家使用槲寄生。",

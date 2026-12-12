@@ -34,7 +34,7 @@
 | Iron’s Spells ’n Spellbooks | ✓ | ✓ |
 | Jade | ✓ | ✓ |
 | Just Enough Items（JEI） | ✓ | ✓ |
-| Just Enough Effect Descriptions（JEED） | 可在 JEI 效果页查看苦旅全部九种状态效果的说明。 | 同左 |
+| Just Enough Effect Descriptions（JEED） | 可在 JEI 效果页查看苦旅全部十种状态效果的说明。 | 同左 |
 | L2 Complements | ✓ | ✓ |
 | L_Ender’s Cataclysm | ✓ | ✓ |
 | Legendary Monsters | ✓ | ✓ |

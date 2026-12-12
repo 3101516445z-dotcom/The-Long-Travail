@@ -1,8 +1,10 @@
 package com.thelongtravail.combat;
 
+import com.thelongtravail.registry.ModAttributes;
 import com.thelongtravail.registry.ModRegistry;
 import com.thelongtravail.runtime.effects.EffectInsertion;
 
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -86,6 +88,11 @@ public final class EffectCombatRules {
         if (blocked(event.getEntity(), event.getSource())) {
             event.setCanceled(true);
             return;
+        }
+        if (event.getSource().is(DamageTypeTags.IS_FIRE)) {
+            var weakness = event.getEntity().getAttribute(ModAttributes.FIRE_WEAKNESS.get());
+            if (weakness != null)
+                event.setAmount(CombatRules.multiply(event.getAmount(), weakness.getValue()));
         }
         // 直接发布 Forge 事件的来源可能没有 hurt 上下文；此时在事件入口补齐效果倍率。
         if (CombatContext.current(event.getEntity(), event.getSource()) == null) {

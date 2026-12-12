@@ -88,6 +88,8 @@ public final class ModRegistry {
             themeItem("everlasting_flower", com.thelongtravail.item.EverlastingFlowerItem::new);
     public static final RegistryObject<Item> IMMORTAL_BUD =
             themeItem("immortal_bud", com.thelongtravail.item.ImmortalBudItem::new);
+    public static final RegistryObject<MobEffect> SOLAR_FLAME =
+            EFFECTS.register("solar_flame", com.thelongtravail.effect.SolarFlameEffect::new);
     public static final RegistryObject<MobEffect> HATRED_FIRE =
             EFFECTS.register(
                     "hatred_fire",
@@ -382,6 +384,7 @@ public final class ModRegistry {
 
     public static void register(IEventBus bus) {
         ModAttributes.register(bus);
+        bus.addListener(ModRegistry::setupSolarFlame);
         com.thelongtravail.valley.lantern.LanternLight.register(bus);
         ITEMS.register(bus);
         MENUS.register(bus);
@@ -389,6 +392,20 @@ public final class ModRegistry {
         ENTITIES.register(bus);
         EFFECTS.register(bus);
         TABS.register(bus);
+    }
+
+    private static void setupSolarFlame(
+            net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) {
+        event.enqueueWork(
+                () ->
+                        SOLAR_FLAME
+                                .get()
+                                .addAttributeModifier(
+                                        ModAttributes.FIRE_WEAKNESS.get(),
+                                        "2942958a-f465-4787-a832-34612d95cc43",
+                                        9.0,
+                                        net.minecraft.world.entity.ai.attributes.AttributeModifier
+                                                .Operation.MULTIPLY_TOTAL));
     }
 
     private ModRegistry() {}

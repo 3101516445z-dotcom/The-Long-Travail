@@ -15,6 +15,8 @@ public final class CatalogGlossary {
     private static final String MARKER = "catalog_glossary:";
     private static final List<String> IDS =
             List.of(
+                    "solar_flame",
+                    "raging_environment",
                     "direct_strike",
                     "other_entity_damage",
                     "execution",
@@ -58,7 +60,6 @@ public final class CatalogGlossary {
 
     private static final List<String> DIARY_IDS =
             List.of(
-                    "raging_environment",
                     "hatred_fire",
                     "visual_deprivation",
                     "stiff",
@@ -163,6 +164,9 @@ public final class CatalogGlossary {
 
     private static boolean enabled(String id, String item) {
         return switch (id) {
+            case "solar_flame" -> item.equals("icarus");
+            case "raging_environment" ->
+                    item.equals("sun_chaser") || item.equals("demon_king_of_the_sixth_heaven");
             case "safe_landing" -> item.equals("free_and_easy_wandering");
             case "magic_damage" -> item.equals("sea_in_a_bottle") || item.equals("icarus");
             case "reapplication" -> item.equals("sea_in_a_bottle");

@@ -17,7 +17,6 @@ import com.thelongtravail.boundless.timestop.TimeStopManager;
 import com.thelongtravail.compat.maid.MaidAccessoryRuntime.Phase;
 import com.thelongtravail.config.AzraelConfig;
 import com.thelongtravail.config.BoundlessItemsConfig;
-import com.thelongtravail.config.FarReachItemsConfig;
 import com.thelongtravail.config.FlourishingItemsConfig;
 import com.thelongtravail.config.ModeEffectRules;
 import com.thelongtravail.flourishing.FloralCombat;
@@ -66,11 +65,8 @@ public final class MaidCombatFeedback {
         if (cause != null && cause != victim && !victim.isSpectator()) {
             rollStar(cause, true);
             if (!rose) {
-                if (has(cause, ModRegistry.ICARUS)
-                        && ModeEffectRules.ICARUS_FIRE.applies(victim)
-                        && !victim.fireImmune()
-                        && FarReachItemsConfig.IGNITE_SECONDS.get() > 0)
-                    victim.setSecondsOnFire(FarReachItemsConfig.IGNITE_SECONDS.get());
+                if (has(cause, ModRegistry.ICARUS))
+                    com.thelongtravail.farreach.FarReachCombat.applyIcarusEffect(cause, victim);
                 azrael(cause, victim);
             }
         }
@@ -148,6 +144,7 @@ public final class MaidCombatFeedback {
         if (FloralCombat.rose(source)) return;
         var m = attacker(source);
         if (m != null && m != victim) {
+            FloralCombat.igniteWithTorchflower(crown(m), victim);
             apply(m, victim, Flower.LILY_OF_THE_VALLEY, MobEffects.POISON);
             apply(m, victim, Flower.WITHER_ROSE, MobEffects.WITHER);
         }

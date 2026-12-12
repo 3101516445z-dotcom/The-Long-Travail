@@ -1,13 +1,13 @@
 package com.thelongtravail.farreach;
 
-import com.thelongtravail.combat.DerivedDamage;
 import com.thelongtravail.TravailAspect;
-import com.thelongtravail.combat.HurtCooldown;
-import com.thelongtravail.common.EntityEnvironment;
 import com.thelongtravail.api.CarryingApi;
 import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.combat.DamageScope;
+import com.thelongtravail.combat.DerivedDamage;
+import com.thelongtravail.combat.HurtCooldown;
 import com.thelongtravail.combat.SunBladeActors;
+import com.thelongtravail.common.EntityEnvironment;
 import com.thelongtravail.config.SunBladeConfig;
 import com.thelongtravail.integration.MaidIntegration;
 import com.thelongtravail.registry.ModRegistry;
@@ -33,7 +33,7 @@ public final class SunChaser {
 
     private static final Map<LivingEntity, Map<UUID, Long>> LAST_STRIKES = new WeakHashMap<>();
 
-    public record Hit(boolean witness, boolean burning, double maximum, double bonus) {}
+    public record Hit(boolean witness, boolean heatHazard, double maximum, double bonus) {}
 
     public static boolean carrying(LivingEntity entity) {
         return entity instanceof ServerPlayer actor
@@ -58,11 +58,11 @@ public final class SunChaser {
         LivingEntity actor = SunBladeActors.attacker(source);
         if (actor == null || actor == target || !carrying(actor))
             return new Hit(false, false, 0, 0);
-        boolean burning = EntityEnvironment.isBurning(target);
+        boolean heatHazard = EntityEnvironment.isInHeatHazard(target);
         var phase = SunBladeActors.phase(actor, TravailAspect.FAR_REACH);
         boolean malice = phase == TravailStateApi.AspectState.MALICE;
         boolean projectile = malice && source.is(DamageTypeTags.IS_PROJECTILE);
-        double bonus = malice && burning ? SunBladeConfig.value("sun_chaser.burningBonus") : 0;
+        double bonus = malice && heatHazard ? SunBladeConfig.value("sun_chaser.burningBonus") : 0;
         if (projectile) {
             bonus += SunBladeConfig.value("sun_chaser.projectileBonus");
             int looting =
@@ -71,7 +71,7 @@ public final class SunChaser {
         }
         return new Hit(
                 phase == TravailStateApi.AspectState.WITNESS,
-                burning,
+                heatHazard,
                 target.getMaxHealth(),
                 bonus);
     }
@@ -91,7 +91,7 @@ public final class SunChaser {
     public static void finish(LivingEntity target, DamageSource source, Hit hit) {
         LivingEntity actor = SunBladeActors.attacker(source);
         if (!hit.witness
-                || !hit.burning
+                || !hit.heatHazard
                 || strike(source)
                 || !target.isAlive()
                 || target.isRemoved()

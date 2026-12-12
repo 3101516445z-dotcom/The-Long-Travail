@@ -11,7 +11,7 @@ import java.util.*;
 public final class FarReachItemsConfig {
     public static final Map<String, ForgeConfigSpec.DoubleValue> NUMBERS = new LinkedHashMap<>();
     public static ForgeConfigSpec.BooleanValue ALLOW_HARMFUL;
-    public static ForgeConfigSpec.IntValue IGNITE_SECONDS;
+    public static ForgeConfigSpec.IntValue EROSION_SECONDS;
     public static ForgeConfigSpec.ConfigValue<List<? extends String>> ENCHANTMENT_BLACKLIST,
             FOOD_BLACKLIST,
             EXTRA_IMMUNITIES;
@@ -118,12 +118,12 @@ public final class FarReachItemsConfig {
                         b,
                         "items.golden_age.foodBlacklist",
                         "禁止抽取的食物物品 ID。\n" + "Food item IDs excluded from selection.");
-        IGNITE_SECONDS =
+        EROSION_SECONDS =
                 b.comment(
-                                "命中后点燃目标的持续时间，单位：秒；0 表示不点燃。\n"
-                                        + "Duration of ignition on hit, in seconds; 0 disables"
-                                        + " ignition.")
-                        .defineInRange("items.icarus.igniteSeconds", 10, 0, 3600);
+                                "命中后施加阳炎侵蚀Ⅰ的持续时间，单位：秒；0 表示禁用。\n"
+                                        + "Solar Flame Erosion duration on hit, in seconds; 0 disables"
+                                        + " the effect.")
+                        .defineInRange("items.icarus.erosionSeconds", 4, 0, 3600);
         n(
                 b,
                 "icarus.malicePeak",

@@ -7,7 +7,9 @@ import net.minecraft.world.entity.LivingEntity;
 final class CombatConsequences {
     static void confirmedLoss(
             LivingEntity target, DamageSource source, ServerPlayer attacker, boolean roseDamage) {
-        com.thelongtravail.farreach.FarReachCombat.ignite(target, source);
+        if (source.getEntity() instanceof ServerPlayer player
+                && com.thelongtravail.farreach.FarReachEquipment.equipped(player, false))
+            com.thelongtravail.farreach.FarReachCombat.applyIcarusEffect(player, target);
         if (!roseDamage)
             com.thelongtravail.valley.lantern.SwordLanternState.confirmed(target, source);
         com.thelongtravail.boundless.timestop.StarVoiceState.confirmed(target, source);

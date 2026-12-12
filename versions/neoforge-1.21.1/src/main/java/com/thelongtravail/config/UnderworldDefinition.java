@@ -32,8 +32,8 @@ record UnderworldDefinition(
                         0.5D,
                         0.0D,
                         1_000_000.0D,
-                        "燃烧、接触火焰或岩浆块、身处岩浆时随机清除自身一个增益的间隔，单位：秒；进入后等待完整间隔，离开后重新计时；0表示每游戏刻。",
-                        "Interval in seconds for removing one beneficial effect while burning, touching fire or magma blocks, or in lava. Waits a full interval on entry and resets on exit; 0 means every tick.");
+                        "受阳炎侵蚀、燃烧、接触火焰或岩浆块、身处岩浆时随机清除自身一个增益的间隔，单位：秒；进入后等待完整间隔，离开后重新计时；0表示每游戏刻。",
+                        "Interval in seconds for removing one beneficial effect while affected by Solar Flame Erosion, burning, touching fire or magma blocks, or in lava. Waits a full interval on entry and resets on exit; 0 means every tick.");
         ModConfigSpec.DoubleValue underworldDamageReduction =
                 decimal(
                         builder,

@@ -26,8 +26,8 @@ public final class CatalogFarReachDetails {
                         ? SunBladeConfig.value(key)
                         : key.startsWith("don_quixote.") || key.startsWith("babel.")
                                 ? FarReachRelicsConfig.value(key)
-                                : key.equals("icarus.igniteSeconds")
-                                        ? FarReachItemsConfig.IGNITE_SECONDS.get()
+                                : key.equals("icarus.erosionSeconds")
+                                        ? FarReachItemsConfig.EROSION_SECONDS.get()
                                         : FarReachItemsConfig.get(key);
         double value =
                 TooltipConfigSync.decimal(
@@ -63,7 +63,7 @@ public final class CatalogFarReachDetails {
                         out,
                         line("icarus.1"),
                         line("icarus.2"),
-                        line("icarus.3", n("icarus.igniteSeconds", 1)));
+                        line("icarus.3", n("icarus.erosionSeconds", 1)));
                 out.add(line("icarus.4"));
                 section(out, "malice");
                 out.add(line("icarus.5", n("icarus.malicePeak", 100)));

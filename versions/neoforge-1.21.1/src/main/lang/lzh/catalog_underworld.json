@@ -11,7 +11,7 @@
   "gui.the_long_travail.catalog.underworld.book.effects": "死之一瞬，身具凋零、中毒、虛弱與緩慢",
   "gui.the_long_travail.catalog.underworld.book.damage": "致死之傷最終所扣生命值，逾己最大生命值",
   "gui.the_long_travail.catalog.underworld.book.exclusions": "遭處決、指令殺死或死於虛空，皆不可觸發死者之書。",
-  "gui.the_long_travail.catalog.underworld.king.burning": "對燃燒目標所致傷害獲%s%%傷害加成",
+  "gui.the_long_travail.catalog.underworld.king.burning": "對身處狂烈之境的目標所致傷害獲%s%%傷害加成",
   "gui.the_long_travail.catalog.underworld.king.heal": "造成傷害時，回復目標此次實損生命值%s%%之生命值",
   "gui.the_long_travail.catalog.underworld.king.undead": "受亡靈生物之傷時，得%s%%之受傷減免",
   "gui.the_long_travail.catalog.underworld.king.overlord": "霸主增%s",

@@ -1,8 +1,8 @@
 package com.thelongtravail.flourishing;
 
-import com.thelongtravail.combat.DerivedDamage;
 import static com.thelongtravail.combat.DamageReduction.remaining;
 
+import com.thelongtravail.combat.DerivedDamage;
 import com.thelongtravail.compat.maidspell.MaidSpellFlowers;
 import com.thelongtravail.config.FlourishingItemsConfig;
 import com.thelongtravail.integration.MaidIntegration;
@@ -27,7 +27,7 @@ public final class FloralCombat {
         return TickDeadline.hasElapsed(lastTick, now, interval);
     }
 
-    /** 调用方传入该目标的冷却记录和攻击者标识，同一朵花按攻击者分别计时。 */
+    // 同一目标的同一朵花按攻击者分别计时。
     public static boolean tryStartFlowerCooldown(
             Map<String, Long> deadlines, UUID attackerId, Flower flower, long now) {
         deadlines.values().removeIf(deadline -> deadline <= now);
@@ -117,13 +117,20 @@ public final class FloralCombat {
         if (poison) multiplier *= remaining(value(crown, Flower.ALLIUM));
         if (source.is(DamageTypeTags.IS_FALL))
             multiplier *= remaining(value(crown, Flower.AZURE_BLUET));
-        if (source.is(DamageTypeTags.IS_FIRE))
-            multiplier *= remaining(value(crown, Flower.TORCHFLOWER));
         if (wearer.getHealth()
                 < wearer.getMaxHealth()
                         * FlourishingItemsConfig.extra(Flower.WHITE_TULIP, "healthThreshold"))
             multiplier *= remaining(value(crown, Flower.WHITE_TULIP));
         return multiplier;
+    }
+
+    public static void igniteWithTorchflower(ItemStack crown, LivingEntity target) {
+        if (!FlowerData.active(crown, Flower.TORCHFLOWER)
+                || target.fireImmune()
+                || !com.thelongtravail.config.ModeEffectRules.FLOWER_EFFECTS.applies(target))
+            return;
+        int seconds = (int) FlourishingItemsConfig.value(Flower.TORCHFLOWER);
+        if (seconds > 0) target.igniteForSeconds(seconds);
     }
 
     public static double healingBonus(LivingEntity wearer) {

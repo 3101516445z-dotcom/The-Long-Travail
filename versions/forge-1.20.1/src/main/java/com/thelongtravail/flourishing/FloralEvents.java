@@ -1,7 +1,7 @@
 package com.thelongtravail.flourishing;
 
-import com.thelongtravail.common.AttributeModifierSet;
 import com.thelongtravail.TheLongTravail;
+import com.thelongtravail.common.AttributeModifierSet;
 import com.thelongtravail.config.FlourishingItemsConfig;
 import com.thelongtravail.mixin.effects.EffectDurationAccessor;
 import com.thelongtravail.registry.RegisteredItems;
@@ -135,6 +135,7 @@ public final class FloralEvents {
         if (p == null) p = Affection.attacker(source.getDirectEntity());
         if (p != null && p != victim) {
             ItemStack crown = Affection.equipped(p, true);
+            FloralCombat.igniteWithTorchflower(crown, victim);
             apply(p, victim, crown, Flower.LILY_OF_THE_VALLEY, MobEffects.POISON);
             apply(p, victim, crown, Flower.WITHER_ROSE, MobEffects.WITHER);
         }

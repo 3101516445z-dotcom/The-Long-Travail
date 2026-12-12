@@ -240,7 +240,7 @@ final class CatalogHighlightRules {
     static final Pattern SUN_CONDITIONS =
             Pattern.compile(
                     "1级有效抢夺|1級有效掠奪|有效掠奪每一級|Each effective level of Looting"
-                            + "|燃烧目标|燃燒目標|burning targets",
+                            + "|狂烈环境|狂烈環境|狂烈之境|Raging Environment",
                     Pattern.CASE_INSENSITIVE);
     static final List<String> SUN_ROW_TERMS =
             java.util.stream.Stream.concat(

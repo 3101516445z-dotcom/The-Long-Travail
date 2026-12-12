@@ -27,8 +27,8 @@ public final class SunBladeConfig {
                 "sun_chaser.burningBonus",
                 .30,
                 100,
-                "对正在燃烧的目标造成伤害时，额外提高的伤害比例；0.3 表示提高 30%。\n"
-                        + "Additional damage bonus against burning targets; 0.3 means 30%.");
+                "对处于狂烈环境的目标造成伤害时，额外提高的伤害比例；0.3 表示提高 30%。\n"
+                        + "Additional damage bonus against targets in a Raging Environment; 0.3 means 30%.");
         define(
                 b,
                 "sun_chaser.healing",

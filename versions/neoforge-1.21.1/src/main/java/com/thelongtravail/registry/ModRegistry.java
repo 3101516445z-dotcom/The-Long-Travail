@@ -31,8 +31,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class ModRegistry {
     private static final DeferredRegister<Item> ITEMS =
@@ -87,6 +87,22 @@ public final class ModRegistry {
             themeItem("everlasting_flower", com.thelongtravail.item.EverlastingFlowerItem::new);
     public static final DeferredHolder<Item, Item> IMMORTAL_BUD =
             themeItem("immortal_bud", com.thelongtravail.item.ImmortalBudItem::new);
+    public static final DeferredHolder<MobEffect, MobEffect> SOLAR_FLAME =
+            EFFECTS.register(
+                    "solar_flame",
+                    () ->
+                            new com.thelongtravail.effect.FixedCombatEffect(
+                                            net.minecraft.world.effect.MobEffectCategory.HARMFUL,
+                                            0xFFAA32)
+                                    .addAttributeModifier(
+                                            ModAttributes.FIRE_WEAKNESS,
+                                            net.minecraft.resources.ResourceLocation
+                                                    .fromNamespaceAndPath(
+                                                            TheLongTravail.MODID, "solar_flame"),
+                                            net.minecraft.world.entity.ai.attributes
+                                                    .AttributeModifier.Operation
+                                                    .ADD_MULTIPLIED_TOTAL,
+                                            amplifier -> 10.0 * (amplifier + 1) - 1.0));
     public static final DeferredHolder<MobEffect, MobEffect> HATRED_FIRE =
             EFFECTS.register(
                     "hatred_fire",

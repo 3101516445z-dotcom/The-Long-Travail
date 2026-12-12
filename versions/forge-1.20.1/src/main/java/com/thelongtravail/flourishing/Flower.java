@@ -22,7 +22,7 @@ public enum Flower {
     CORNFLOWER("cornflower", .20),
     LILY_OF_THE_VALLEY("lily_of_the_valley", 1),
     WITHER_ROSE("wither_rose", 1),
-    TORCHFLOWER("torchflower", .40),
+    TORCHFLOWER("torchflower", 6),
     SUNFLOWER("sunflower", .15),
     LILAC("lilac", .25),
     ROSE_BUSH("rose_bush", .05),

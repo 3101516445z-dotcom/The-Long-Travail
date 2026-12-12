@@ -1,15 +1,15 @@
 package com.thelongtravail.flourishing;
 
-import com.thelongtravail.common.AttributeModifierSet;
-import net.minecraft.resources.ResourceLocation;
-import com.thelongtravail.common.ItemCustomData;
 import com.thelongtravail.TheLongTravail;
+import com.thelongtravail.common.AttributeModifierSet;
+import com.thelongtravail.common.ItemCustomData;
 import com.thelongtravail.config.FlourishingItemsConfig;
 import com.thelongtravail.mixin.effects.EffectDurationAccessor;
 import com.thelongtravail.registry.RegisteredItems;
 import com.thelongtravail.runtime.attributes.GroundSpeed;
 import com.thelongtravail.runtime.effects.EffectInsertion;
 
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
@@ -18,11 +18,10 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.item.ItemStack;
-
-import net.neoforged.neoforge.event.entity.living.*;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.*;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 import java.util.*;
 
@@ -135,6 +134,7 @@ public final class FloralEvents {
         if (p == null) p = Affection.attacker(source.getDirectEntity());
         if (p != null && p != victim) {
             ItemStack crown = Affection.equipped(p, true);
+            FloralCombat.igniteWithTorchflower(crown, victim);
             apply(p, victim, crown, Flower.LILY_OF_THE_VALLEY, MobEffects.POISON);
             apply(p, victim, crown, Flower.WITHER_ROSE, MobEffects.WITHER);
         }

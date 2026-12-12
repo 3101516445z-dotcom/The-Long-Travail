@@ -75,12 +75,7 @@ public final class FlourishingItemsConfig {
                                             + "true: allow this flower and its effects; false: prevent"
                                             + " new use and pause existing effects.")
                             .define(p + ".enabled", true));
-            String value =
-                    switch (f) {
-                        case OXEYE_DAISY -> "healing";
-                        case LILY_OF_THE_VALLEY, WITHER_ROSE -> "level";
-                        default -> "bonus";
-                    };
+            String value = primaryKey(f);
             number(
                     b,
                     "flowers." + f.id + "." + value,
@@ -249,7 +244,6 @@ public final class FlourishingItemsConfig {
                 || f == Flower.AZURE_BLUET
                 || f == Flower.JINGXU_YOULAN
                 || f == Flower.WHITE_TULIP
-                || f == Flower.TORCHFLOWER
                 || f == Flower.SPORE_BLOSSOM
                 || f == Flower.FLOWERING_AZALEA;
     }
@@ -286,8 +280,8 @@ public final class FlourishingItemsConfig {
                     case CORNFLOWER ->
                             "造成的投射物伤害增加比例。\nFractional increase in projectile damage dealt.";
                     case TORCHFLOWER ->
-                            "火焰、燃烧和熔岩伤害的减免比例。\n"
-                                    + "Fractional reduction in fire, burning, and lava damage.";
+                            "点燃目标的秒数，小数向下取整，0 表示禁用。\n"
+                                    + "Ignition duration in seconds, rounded down. Set to 0 to disable.";
                     case LILAC ->
                             "施加的中毒、凋零、缓慢和虚弱效果持续时间延长的比例。\n"
                                     + "Fractional increase in the duration of Poison, Wither, Slowness,"
@@ -364,16 +358,17 @@ public final class FlourishingItemsConfig {
         return NUMBERS.get(key).get();
     }
 
+    public static String primaryKey(Flower f) {
+        return switch (f) {
+            case TORCHFLOWER -> "igniteSeconds";
+            case OXEYE_DAISY -> "healing";
+            case LILY_OF_THE_VALLEY, WITHER_ROSE -> "level";
+            default -> "bonus";
+        };
+    }
+
     public static double value(Flower f) {
-        return get(
-                "flowers."
-                        + f.id
-                        + "."
-                        + (f == Flower.OXEYE_DAISY
-                                ? "healing"
-                                : f == Flower.LILY_OF_THE_VALLEY || f == Flower.WITHER_ROSE
-                                        ? "level"
-                                        : "bonus"));
+        return extra(f, primaryKey(f));
     }
 
     public static double extra(Flower f, String key) {

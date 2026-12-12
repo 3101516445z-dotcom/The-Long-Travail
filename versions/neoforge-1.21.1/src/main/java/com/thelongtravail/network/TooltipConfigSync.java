@@ -155,8 +155,8 @@ public final class TooltipConfigSync {
         values.put(
                 "swordLantern.health", com.thelongtravail.config.SwordLanternConfig.HEALTH.get());
         values.put(
-                "farItem.icarus.igniteSeconds",
-                (double) com.thelongtravail.config.FarReachItemsConfig.IGNITE_SECONDS.get());
+                "farItem.icarus.erosionSeconds",
+                (double) com.thelongtravail.config.FarReachItemsConfig.EROSION_SECONDS.get());
         com.thelongtravail.config.FarReachItemsConfig.NUMBERS.forEach(
                 (k, v) -> values.put("farItem." + k, v.get()));
         values.put(

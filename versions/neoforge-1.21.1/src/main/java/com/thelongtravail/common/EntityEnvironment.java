@@ -1,8 +1,8 @@
 package com.thelongtravail.common;
 
-import net.minecraft.world.entity.Entity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 
@@ -35,7 +35,10 @@ public final class EntityEnvironment {
     }
 
     public static boolean isInHeatHazard(Entity entity) {
-        return isBurningOrInLava(entity) || touchesFireOrMagmaBlock(entity);
+        return isBurningOrInLava(entity)
+                || entity instanceof net.minecraft.world.entity.LivingEntity living
+                        && living.hasEffect(com.thelongtravail.registry.ModRegistry.SOLAR_FLAME)
+                || touchesFireOrMagmaBlock(entity);
     }
 
     private EntityEnvironment() {}

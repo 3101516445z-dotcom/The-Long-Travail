@@ -149,13 +149,13 @@ public enum Ability {
     heatHealing(
             "underworld.malice.heatHealing",
             "狂烈之阵",
-            "燃烧、接触火焰或岩浆块、身处岩浆时阻止正常治疗",
-            "Prevent normal healing while burning or in contact with fire, magma blocks or lava."),
+            "受阳炎侵蚀、燃烧、接触火焰或岩浆块、身处岩浆时阻止正常治疗",
+            "Prevent normal healing while affected by Solar Flame Erosion, burning or in contact with fire, magma blocks or lava."),
     heatBuff(
             "underworld.malice.heatBuff",
             "狂烈之阵",
-            "燃烧、接触火焰或岩浆块、身处岩浆时定期清除一个自身增益",
-            "Periodically remove a beneficial effect while burning or in contact with fire, magma blocks or lava."),
+            "受阳炎侵蚀、燃烧、接触火焰或岩浆块、身处岩浆时定期清除一个自身增益",
+            "Periodically remove a beneficial effect while affected by Solar Flame Erosion, burning or in contact with fire, magma blocks or lava."),
     fortune("underworld.witness.fortune", "招财进宝", "提高时运等级", "Raise Fortune levels."),
     looting("underworld.witness.looting", "招财进宝", "提高抢夺等级", "Raise Looting levels."),
     anvil("underworld.witness.anvil", "地官赐福", "限制铁砧消耗的经验等级", "Cap anvil level costs."),

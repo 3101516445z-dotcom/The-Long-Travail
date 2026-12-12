@@ -13,9 +13,9 @@ public final class UnderworldItemsConfig {
         String description =
                 switch (key) {
                     case "king.burningBonus" ->
-                            "冥府之恶意下，对燃烧目标造成的伤害加成比例；0.15 表示增加 15%。\n"
-                                    + "Under Underworld Malice, fractional damage bonus against burning"
-                                    + " targets; 0.30 means +30%.";
+                            "冥府之恶意下，对处于狂烈环境的目标造成的伤害加成比例；0.30 表示增加 30%。\n"
+                                    + "Under Underworld Malice, fractional damage bonus against"
+                                    + " targets in a Raging Environment; 0.30 means +30%.";
                     case "king.lifesteal" ->
                             "冥府之恶意下，按目标实际损失生命值恢复自身生命的比例；0.05 表示 5%。见切反伤不触发。\n"
                                     + "Under Underworld Malice, heal for this fraction of the target's"

@@ -55,7 +55,7 @@
   "gui.the_long_travail.catalog.floral.flower.cornflower": "Projectile damage gains a %s%% damage bonus",
   "gui.the_long_travail.catalog.floral.flower.lily_of_the_valley": "When dealing damage, apply Poison %s to the target for %s seconds. Trigger cooldown for the same target: %s seconds",
   "gui.the_long_travail.catalog.floral.flower.wither_rose": "When dealing damage, apply Wither %s to the target for %s seconds. Trigger cooldown for the same target: %s seconds",
-  "gui.the_long_travail.catalog.floral.flower.torchflower": "Gain %s%% damage reduction against fire, burning and lava damage",
+  "gui.the_long_travail.catalog.floral.flower.torchflower": "Dealing damage ignites the target for %s seconds",
   "gui.the_long_travail.catalog.floral.flower.sunflower": "During daytime under open skies, movement speed increases by %s%% and damage dealt increases by %s%%",
   "gui.the_long_travail.catalog.floral.flower.lilac": "Poison, Wither, Slowness and Weakness effects applied by the wearer last %s%% longer",
   "gui.the_long_travail.catalog.floral.flower.rose_bush": "When struck by a melee attack, trigger counterattack damage, dealing direct strike damage to the attacker equal to %s%% of the wearer's maximum health. Trigger cooldown: %s seconds",

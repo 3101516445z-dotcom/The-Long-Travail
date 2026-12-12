@@ -55,7 +55,7 @@
   "gui.the_long_travail.catalog.floral.flower.cornflower": "彈射物傷害獲得%s%%的傷害加成",
   "gui.the_long_travail.catalog.floral.flower.lily_of_the_valley": "造成傷害時，對目標施加中毒%s，持續%s秒，對同一目標的觸發冷卻為%s秒",
   "gui.the_long_travail.catalog.floral.flower.wither_rose": "造成傷害時，對目標施加凋零%s，持續%s秒，對同一目標的觸發冷卻為%s秒",
-  "gui.the_long_travail.catalog.floral.flower.torchflower": "受到火焰、燃燒或熔巖傷害時，獲得%s%%的受傷減免",
+  "gui.the_long_travail.catalog.floral.flower.torchflower": "造成傷害時，點燃目標%s秒",
   "gui.the_long_travail.catalog.floral.flower.sunflower": "白天且露天時，移動速度提高%s%%，造成的傷害提高%s%%",
   "gui.the_long_travail.catalog.floral.flower.lilac": "施加的中毒、凋零、緩速和虛弱效果持續時間延長%s%%",
   "gui.the_long_travail.catalog.floral.flower.rose_bush": "受到近戰攻擊時，對攻擊者造成反擊傷害，其傷害為相當於佩戴者最大生命值%s%%的直擊傷害，觸發冷卻為%s秒",

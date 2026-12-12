@@ -11,7 +11,7 @@
   "gui.the_long_travail.catalog.underworld.book.effects": "死亡瞬间持有凋零、中毒、虚弱和缓慢状态",
   "gui.the_long_travail.catalog.underworld.book.damage": "致死伤害的最终扣血数额超过自身最大生命值",
   "gui.the_long_travail.catalog.underworld.book.exclusions": "被处决、被指令杀死或死于虚空时，无法触发死者之书。",
-  "gui.the_long_travail.catalog.underworld.king.burning": "对燃烧目标造成的伤害获得%s%%的伤害加成",
+  "gui.the_long_travail.catalog.underworld.king.burning": "对身处狂烈环境的目标造成的伤害获得%s%%的伤害加成",
   "gui.the_long_travail.catalog.underworld.king.heal": "造成伤害时，恢复相当于目标此次实际损失生命值%s%%的生命值",
   "gui.the_long_travail.catalog.underworld.king.undead": "受到亡灵生物造成的伤害时，获得%s%%的受伤减免",
   "gui.the_long_travail.catalog.underworld.king.overlord": "霸主提高%s",

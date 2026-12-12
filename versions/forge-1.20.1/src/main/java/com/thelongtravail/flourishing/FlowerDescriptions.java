@@ -40,15 +40,9 @@ public final class FlowerDescriptions {
 
     public static Component describe(Flower f, String key) {
         String root = "flowers." + f.id + ".";
-        double v =
-                FlourishingItemsConfig.shown(
-                        root
-                                + (f == Flower.OXEYE_DAISY
-                                        ? "healing"
-                                        : f == Flower.LILY_OF_THE_VALLEY || f == Flower.WITHER_ROSE
-                                                ? "level"
-                                                : "bonus"));
+        double v = FlourishingItemsConfig.shown(root + FlourishingItemsConfig.primaryKey(f));
         return switch (f) {
+            case TORCHFLOWER -> FloralText.text(key, number((int) v));
             case CHORUS_FLOWER, FLOWERING_AZALEA, FLOWERING_AZALEA_LEAVES ->
                     FloralText.text(key, number(v));
             case DANDELION ->
