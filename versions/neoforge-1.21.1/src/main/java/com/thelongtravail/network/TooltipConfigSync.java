@@ -336,7 +336,7 @@ public final class TooltipConfigSync {
                 "floral.growthDefault",
                 com.thelongtravail.config.FlourishingGrowthConfig.DEFAULT_GROWTH.get() ? 1D : 0D);
         com.thelongtravail.config.FlourishingItemsConfig.NUMBERS.forEach(
-                (k, v) -> values.put("floral." + k, v.get()));
+                (k, v) -> values.put("floral." + k, v.get().doubleValue()));
         com.thelongtravail.config.FlourishingItemsConfig.ENABLED.forEach(
                 (k, v) -> values.put("floral.enabled." + k.id, v.get() ? 1D : 0D));
         values.put("azrael.malice", com.thelongtravail.config.AzraelConfig.MALICE.get());

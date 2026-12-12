@@ -51,7 +51,7 @@ public enum ModeEffectRules {
             "Nausea extension from Midnight Lafite"),
     ICARUS_FIRE(
             "aspects/far_reach.toml",
-            "items.icarus.ignitionAffectsCreativeAndSpectator",
+            "items.icarus.erosionAffectsCreativeAndSpectator",
             "伊卡洛斯对目标施加阳炎侵蚀",
             "Icarus applying Solar Flame Erosion");
     public final String file, key;

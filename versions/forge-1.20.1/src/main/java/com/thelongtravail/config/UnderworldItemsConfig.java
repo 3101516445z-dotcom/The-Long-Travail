@@ -12,7 +12,7 @@ public final class UnderworldItemsConfig {
     private static void relic(ForgeConfigSpec.Builder b, String key, double value, double max) {
         String description =
                 switch (key) {
-                    case "king.burningBonus" ->
+                    case "king.ragingEnvironmentBonus" ->
                             "冥府之恶意下，对处于狂烈环境的目标造成的伤害加成比例；0.30 表示增加 30%。\n"
                                     + "Under Underworld Malice, fractional damage bonus against"
                                     + " targets in a Raging Environment; 0.30 means +30%.";
@@ -64,7 +64,7 @@ public final class UnderworldItemsConfig {
 
     public static void define(ForgeConfigSpec.Builder b) {
         SunBladeConfig.blade(b);
-        relic(b, "king.burningBonus", .30, 1000);
+        relic(b, "king.ragingEnvironmentBonus", .30, 1000);
         relic(b, "king.lifesteal", .05, 1);
         relic(b, "king.undeadReduction", .25, 1);
         relic(b, "king.overlord", .10, 1);

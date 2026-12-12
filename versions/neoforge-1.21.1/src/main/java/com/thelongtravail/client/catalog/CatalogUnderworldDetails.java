@@ -77,7 +77,7 @@ public final class CatalogUnderworldDetails {
                 heading(out, "malice");
                 bullets(
                         out,
-                        line("king.burning", relic("king.burningBonus", 100)),
+                        line("king.burning", relic("king.ragingEnvironmentBonus", 100)),
                         line("king.heal", relic("king.lifesteal", 100)),
                         line("king.undead", relic("king.undeadReduction", 100)));
                 section(out, "witness");

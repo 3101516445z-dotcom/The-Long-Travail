@@ -103,6 +103,7 @@ public final class ConfigUpgrade {
                 "items.kagotsurube.insight",
                 15,
                 12);
+        migrateFireSettings(config, spec, issues);
         ConfigPresetMigration.migrate(config, spec);
         migrateEnvironmentPeak(
                 config, spec, "items.icarus.", "sunnyPeak", "sunnyExtraPeak", issues);
@@ -127,6 +128,47 @@ public final class ConfigUpgrade {
                 && !config.contains(newKey)
                 && config.getRaw(key) instanceof Number value
                 && value.doubleValue() == oldDefault) config.set(key, newDefault);
+    }
+
+    private static void renameKey(
+            CommentedConfig config,
+            ModConfigSpec spec,
+            String oldKey,
+            String newKey,
+            List<String> issues) {
+        if (!spec.getSpec().contains(newKey) || !config.contains(oldKey)) return;
+        if (!config.contains(newKey)) config.set(newKey, config.getRaw(oldKey));
+        removeKey(config, oldKey);
+        issues.add(oldKey + " -> " + newKey + ": 配置键已迁移 / Setting renamed");
+    }
+
+    private static void migrateFireSettings(
+            CommentedConfig config, ModConfigSpec spec, List<String> issues) {
+        renameKey(
+                config,
+                spec,
+                "items.icarus.ignitionAffectsCreativeAndSpectator",
+                "items.icarus.erosionAffectsCreativeAndSpectator",
+                issues);
+        for (String group : List.of("items.sun_chaser.", "items.relics.king.")) {
+            renameKey(
+                    config, spec, group + "burningBonus", group + "ragingEnvironmentBonus", issues);
+        }
+
+        // 旧点燃与旧减伤没有对应的新数值，交由校验流程移除并补齐新默认值。
+        String key = "items.spring_corner.flowers.torchflower.igniteSeconds";
+        if (!spec.getSpec().contains(key) || !config.contains(key)) return;
+        Object raw = config.getRaw(key);
+        if (raw instanceof Integer) return;
+        try {
+            double seconds = ConfigValidation.number(raw).doubleValue();
+            if (seconds >= 0 && seconds <= 3600) {
+                config.set(key, (int) seconds);
+                issues.add(key + ": 点燃秒数已向下取整 / Ignition duration converted to whole seconds");
+            }
+        } catch (IllegalArgumentException ignored) {
+            // 无效值由后续校验按默认值或上次有效值恢复。
+        }
     }
 
     private static void migrateEnvironmentPeak(

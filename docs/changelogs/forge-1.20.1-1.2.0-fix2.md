@@ -1,19 +1,26 @@
 # The Long Travail 1.2.0-fix2 (Forge 1.20.1)
 
-## Abyss Stone
+This update introduces Solar Flame Erosion and the Fire Weakness Multiplier, revises Raging Environment conditions and the Abyss Stone recipe, adds two fisherman trades, and fixes glossary text in Shiyi.
 
-The Abyss Stone recipe now uses a Conduit in place of the Heart of the Sea in the center slot and any Froglight in place of the Nautilus Shell in the middle-right slot. All other ingredients stay in their original slots. Each craft still yields one Abyss Stone.
+## Ability and Combat Changes
 
-## Fisherman Trades
+- **Icarus** now inflicts Solar Flame Erosion I instead of igniting targets when dealing damage. The effect lasts 4 seconds by default. Further hits refresh the duration without raising the level.
+- **Solar Flame Erosion** multiplies the Fire Weakness Multiplier by 10 at level I, 20 at level II, and so on. This attribute scales incoming fire damage and defaults to 1.
+- **A Corner of Spring** now lets Torchflower ignite targets for 6 seconds by default instead of reducing incoming fire damage.
+- Creatures affected by Solar Flame Erosion now count as being in a **Raging Environment**. **Sun Chaser** and **Demon King of the Sixth Heaven** effects that previously required burning targets now use the same Raging Environment check as Ring of Raging Flame from **Underworld Malice**.
 
-- Expert fishermen can sell 1 Sponge for 8 emeralds, up to 4 times per restock.
-- Master fishermen can sell 1 Nautilus Shell for 5 emeralds, up to 8 times per restock.
+## Crafting and Trading
 
-These are base prices. Demand and discounts can change the final price. Fishermen roll these trades using the vanilla selection rules. Fishermen who have already unlocked trades for a level keep their existing offers for that level.
+- **Abyss Stone** now requires a Conduit instead of a Heart of the Sea in the center slot and any Froglight instead of a Nautilus Shell in the middle-right slot.
+- **Fishermen** may offer a Sponge at Expert level (8 emeralds each, up to 4 per restock) and a Nautilus Shell at Master level (5 emeralds each, up to 8 per restock). Prices vary with demand and discounts. Previously unlocked offers stay unchanged.
 
-## Solar Flame Erosion and Raging Environments
+## Shiyi and Mod Integration
 
-- Icarus inflicts Solar Flame Erosion I for 4 seconds by default. Further hits refresh its duration. Torchflower in A Corner of Spring now ignites targets for 6 seconds by default in place of fire damage reduction.
-- Fire Weakness Multiplier scales incoming fire damage and defaults to 1. Solar Flame Erosion multiplies it by 10 at level I, 20 at level II and so on.
-- Solar Flame Erosion, burning, contact with fire or magma blocks, and immersion in lava each count as a Raging Environment. This applies to the Sun Chaser and Demon King of the Sixth Heaven effects that previously required burning targets, as well as the corresponding Underworld Malice penalties.
-- Shiyi adds a glossary card for Solar Flame Erosion. JEED now describes all ten effects.
+- **Shiyi** adds a glossary card for Solar Flame Erosion.
+- Fixed missing or partially clipped text on Shiyi glossary cards at some GUI scales.
+- **JEED** now shows revised descriptions for all 10 effects.
+
+## Configuration
+
+- Creative and Spectator settings for Icarus and damage bonuses for Sun Chaser and Demon King of the Sixth Heaven carry over automatically. The old Icarus ignition duration and Torchflower damage reduction do not carry over to the new effect durations.
+- Torchflower ignition now uses whole seconds (0–3600). Existing fractional values round down. Set the duration to 0 to disable ignition.

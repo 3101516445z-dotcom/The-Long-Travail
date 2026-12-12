@@ -24,7 +24,7 @@ public final class SunBladeConfig {
                 "造成的弹射物伤害提高的比例；0.5 表示提高 50%。\nFractional projectile damage bonus; 0.5 means 50%.");
         define(
                 b,
-                "sun_chaser.burningBonus",
+                "sun_chaser.ragingEnvironmentBonus",
                 .30,
                 100,
                 "对处于狂烈环境的目标造成伤害时，额外提高的伤害比例；0.3 表示提高 30%。\n"

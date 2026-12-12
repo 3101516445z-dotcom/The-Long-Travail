@@ -10,7 +10,8 @@ import net.minecraftforge.common.ForgeConfigSpec;
 import java.util.*;
 
 public final class FlourishingItemsConfig {
-    public static final Map<String, ForgeConfigSpec.DoubleValue> NUMBERS = new LinkedHashMap<>();
+    public static final Map<String, ForgeConfigSpec.ConfigValue<? extends Number>> NUMBERS =
+            new LinkedHashMap<>();
     public static final Map<Flower, ForgeConfigSpec.BooleanValue> ENABLED =
             new EnumMap<>(Flower.class);
     public static ForgeConfigSpec.ConfigValue<List<? extends String>> BLACKLIST;
@@ -76,6 +77,15 @@ public final class FlourishingItemsConfig {
                                         + " new use and pause existing effects.")
                             .define(p + ".enabled", true));
             String value = primaryKey(f);
+            if (f == Flower.TORCHFLOWER) {
+                NUMBERS.put(
+                        "flowers." + f.id + "." + value,
+                        b.comment(
+                                        "点燃目标的持续时间，单位：秒；0 表示禁用。",
+                                        "Ignition duration in seconds. Set to 0 to disable.")
+                                .defineInRange(p + "." + value, (int) f.initial, 0, 3600));
+                continue;
+            }
             number(
                     b,
                     "flowers." + f.id + "." + value,
@@ -279,9 +289,6 @@ public final class FlourishingItemsConfig {
                                     + "Fractional increase in healing received by the wearer.";
                     case CORNFLOWER ->
                             "造成的投射物伤害增加比例。\nFractional increase in projectile damage dealt.";
-                    case TORCHFLOWER ->
-                            "点燃目标的秒数，小数向下取整，0 表示禁用。\n"
-                                    + "Ignition duration in seconds, rounded down. Set to 0 to disable.";
                     case LILAC ->
                             "施加的中毒、凋零、缓慢和虚弱效果持续时间延长的比例。\n"
                                     + "Fractional increase in the duration of Poison, Wither, Slowness,"
@@ -360,7 +367,7 @@ public final class FlourishingItemsConfig {
     }
 
     public static double get(String key) {
-        return NUMBERS.get(key).get();
+        return NUMBERS.get(key).get().doubleValue();
     }
 
     public static String primaryKey(Flower f) {

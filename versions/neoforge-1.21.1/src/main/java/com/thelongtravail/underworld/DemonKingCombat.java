@@ -13,7 +13,7 @@ public final class DemonKingCombat {
                 || UnderworldRelics.equipped(actor, false).isEmpty()) return 0;
         return UnderworldRelics.phase(actor) == 1
                 ? (com.thelongtravail.common.EntityEnvironment.isInHeatHazard(target)
-                        ? UnderworldRelics.value("king.burningBonus")
+                        ? UnderworldRelics.value("king.ragingEnvironmentBonus")
                         : 0)
                 : actor.level().getBiome(actor.blockPosition()).is(BiomeTags.IS_NETHER)
                                 || !IcarusEnvironment.openSky(actor)

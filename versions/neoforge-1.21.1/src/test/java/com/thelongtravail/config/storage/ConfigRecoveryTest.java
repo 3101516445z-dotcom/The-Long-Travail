@@ -119,6 +119,73 @@ public final class ConfigRecoveryTest {
         }
     }
 
+    private static void fireSettings(Path root) throws Exception {
+        var builder = new ModConfigSpec.Builder();
+        String icarus = "items.icarus.";
+        String flower = "items.spring_corner.flowers.torchflower.";
+        String oldMode = icarus + "ignitionAffectsCreativeAndSpectator";
+        String mode = icarus + "erosionAffectsCreativeAndSpectator";
+        String seconds = flower + "igniteSeconds";
+        String sun = "items.sun_chaser.";
+        String king = "items.relics.king.";
+        builder.define(mode, false);
+        builder.defineInRange(icarus + "erosionSeconds", 4, 0, 3600);
+        builder.defineInRange(seconds, 6, 0, 3600);
+        builder.define(flower + "enabled", true);
+        for (String group : List.of(sun, king))
+            builder.defineInRange(group + "ragingEnvironmentBonus", .3, 0, 100);
+        var definition = builder.build();
+        for (int scenario = 0; scenario < 5; scenario++) {
+            Path directory = root.resolve("fire-" + scenario);
+            Path file = directory.resolve("aspect.toml");
+            var config = parse("");
+            config.set(oldMode, true);
+            config.set(sun + "burningBonus", 0.0);
+            config.set(king + "burningBonus", .77);
+            config.set(icarus + "igniteSeconds", 0);
+            config.set(flower + "bonus", 0.0);
+            config.set(flower + "enabled", false);
+            if (scenario == 1) {
+                config.set(mode, false);
+                config.set(king + "ragingEnvironmentBonus", .42);
+                config.set(icarus + "erosionSeconds", 9);
+                config.set(seconds, 8.9);
+            }
+            if (scenario == 2) config.set(seconds, 0.0);
+            if (scenario == 3) config.set(seconds, 3600);
+            if (scenario == 4) config.set(seconds, -1.5);
+            ConfigFileIO.write(file, config);
+            var result = ConfigRecovery.prepare(directory, file, definition);
+            expect(Boolean.valueOf(scenario != 1).equals(result.get(mode)), "mode priority");
+            expect(
+                    Double.valueOf(0).equals(result.get(sun + "ragingEnvironmentBonus")),
+                    "zero bonus");
+            expect(
+                    Double.valueOf(scenario == 1 ? .42 : .77)
+                            .equals(result.get(king + "ragingEnvironmentBonus")),
+                    "king bonus");
+            expect(
+                    Integer.valueOf(scenario == 1 ? 9 : 4)
+                            .equals(result.get(icarus + "erosionSeconds")),
+                    "erosion default");
+            expect(
+                    Integer.valueOf(List.of(6, 8, 0, 3600, 6).get(scenario))
+                            .equals(result.get(seconds)),
+                    "whole seconds");
+            expect(Boolean.FALSE.equals(result.get(flower + "enabled")), "flower switch");
+            for (String old :
+                    List.of(
+                            oldMode,
+                            sun + "burningBonus",
+                            king + "burningBonus",
+                            icarus + "igniteSeconds",
+                            flower + "bonus")) expect(!result.contains(old), "obsolete key " + old);
+            byte[] once = Files.readAllBytes(file);
+            ConfigRecovery.prepare(directory, file, definition);
+            expect(Arrays.equals(once, Files.readAllBytes(file)), "stable fire migration");
+        }
+    }
+
     private static void fixedAccessorySlots(Path root) throws Exception {
         for (String group : List.of("items.spring_corner", "items.affection", "items.tokaido")) {
             var builder = new ModConfigSpec.Builder();
@@ -309,6 +376,7 @@ public final class ConfigRecoveryTest {
     public static void main(String[] args) throws Exception {
         Path root = Files.createTempDirectory(Path.of(args[0]), "config-recovery-");
         fixedAccessorySlots(root);
+        fireSettings(root);
         balanceDefaults(
                 root,
                 "items.sun_chaser.lootingBonusPerLevel",

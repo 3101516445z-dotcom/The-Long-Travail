@@ -61,7 +61,10 @@ public final class SunChaser {
         var phase = SunBladeActors.phase(actor, TravailAspect.FAR_REACH);
         boolean malice = phase == TravailStateApi.AspectState.MALICE;
         boolean projectile = malice && source.is(DamageTypeTags.IS_PROJECTILE);
-        double bonus = malice && heatHazard ? SunBladeConfig.value("sun_chaser.burningBonus") : 0;
+        double bonus =
+                malice && heatHazard
+                        ? SunBladeConfig.value("sun_chaser.ragingEnvironmentBonus")
+                        : 0;
         if (projectile) {
             bonus += SunBladeConfig.value("sun_chaser.projectileBonus");
             int looting =

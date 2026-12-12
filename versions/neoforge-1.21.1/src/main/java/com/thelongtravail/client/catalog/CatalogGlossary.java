@@ -455,7 +455,15 @@ public final class CatalogGlossary {
         int clipTop = y + (int) Math.ceil(bodyTop * scale);
         int clipBottom = y + (int) Math.floor((bodyTop + bodyHeight) * scale);
         if (clipBottom <= clipTop) return;
-        g.enableScissor(x, clipTop, x + visualWidth, clipBottom);
+        // 拾遗在缩放后的页面中绘制术语卡，札记则直接使用屏幕坐标。
+        var pose = g.pose().last().pose();
+        var start = pose.transformPosition(x, clipTop, 0, new org.joml.Vector3f());
+        var end = pose.transformPosition(x + visualWidth, clipBottom, 0, new org.joml.Vector3f());
+        g.enableScissor(
+                (int) Math.floor(start.x),
+                (int) Math.floor(start.y),
+                (int) Math.ceil(end.x),
+                (int) Math.ceil(end.y));
         g.pose().pushPose();
         try {
             g.pose().translate(x, y, 200);

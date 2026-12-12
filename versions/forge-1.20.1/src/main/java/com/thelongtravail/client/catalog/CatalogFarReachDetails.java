@@ -123,7 +123,7 @@ public final class CatalogFarReachDetails {
                         out,
                         line("sun.4", n("sun_chaser.projectileBonus", 100)),
                         line("sun.3", n("sun_chaser.lootingBonusPerLevel", 100)),
-                        line("sun.5", n("sun_chaser.burningBonus", 100)));
+                        line("sun.5", n("sun_chaser.ragingEnvironmentBonus", 100)));
                 section(out, "witness");
                 bullets(
                         out,
