@@ -18,7 +18,7 @@
   "tooltip.the_long_travail.underworld.witness.title": "-- 冥府之見證 --",
   "tooltip.the_long_travail.underworld.witness.effect": "**招財進寶**\n• 時運+%2$s；\n• 搶奪+%3$s。\n\n**地官賜福**\n• 用鐵砧所耗經驗不逾%1$s級；\n• 通用飾品欄+%4$s。",
   "tooltip.the_long_travail.book_of_dead.revival_name": "死者蘇生",
-  "tooltip.the_long_travail.summary.a_thousand_years_later.0": "§d佩戴苦旅且冥府尚有惡意時：§r\n- 擊敵時，依其§a凋零等級§r增對其所致§6傷害§r",
+  "tooltip.the_long_travail.summary.a_thousand_years_later.0": "§d佩戴苦旅且冥府尚有惡意時：§r\n- 擊敵時，依其§6凋零§r等級增對其所致§6傷害§r",
   "tooltip.the_long_travail.summary.a_thousand_years_later.1": "§d佩戴苦旅且冥府已然見證時：§r\n- 攻擊時，將目標視為§6亡靈生物§r",
   "tooltip.the_long_travail.summary.book_of_the_dead.0": "§6攜之效：§r\n- 死亡後可選擇「死者蘇生」於§6原地復活§r",
   "tooltip.the_long_travail.summary.book_of_the_dead.1": "- §a極限模式§r下同樣可復活，但本書會隨之§6銷毀§r",

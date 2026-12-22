@@ -149,6 +149,7 @@ public final class CatalogGlossary {
                     }
                 }
             }
+            if (colorCatalogTerms) CatalogEmphasis.apply(text, styles);
             var line = Component.empty();
             for (int start = 0; start < text.length(); ) {
                 int stop = start + 1;

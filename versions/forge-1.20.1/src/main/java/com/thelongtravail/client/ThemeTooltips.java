@@ -278,6 +278,8 @@ public final class ThemeTooltips {
                 com.thelongtravail.client.TooltipTranslations.text(
                                 "tooltip.the_long_travail.book_of_dead.revival_name")
                         .getString();
+        String quoted = "「" + revival + "」";
+        if (text.contains(quoted)) revival = quoted;
         int at = text.indexOf(revival);
         if (at < 0) {
             target.append(Component.literal(text).setStyle(style));

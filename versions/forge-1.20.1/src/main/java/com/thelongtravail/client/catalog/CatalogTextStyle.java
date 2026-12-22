@@ -395,19 +395,20 @@ public final class CatalogTextStyle {
                 if (color(f.styles.get(diaryName.start())) != WARNING)
                     paint(result, f.styles, diaryName.start(), diaryName.end(), GOLD);
             }
-            // 明确等级属于效果名称的一部分，罗马数字与效果名整体标金。
-            var rankedEffect =
-                    Pattern.compile(
-                                    "(?:凋零|中毒|抗性提升|Wither|Poison|Resistance)\\s*(?:[Ⅰ-Ⅿ]+|[IVXLCDM]+\\b)",
-                                    Pattern.CASE_INSENSITIVE)
-                            .matcher(text);
-            while (rankedEffect.find())
-                paint(result, f.styles, rankedEffect.start(), rankedEffect.end(), GOLD);
             if (usesGlossaryEmphasis(source)) {
                 for (int i = 0; i < result.length; i++) {
                     if (!protectedName(f.styles.get(i)) && color(result[i]) == GOLD)
                         result[i] = result[i].withColor(BODY);
                 }
+            }
+            // 食物效果由原版或模组提供，直接使用本行的本地化名称和实际等级。
+            if (source.getContents() instanceof TranslatableContents food
+                    && food.getKey().startsWith("gui.the_long_travail.catalog.theme_items.food.effect")
+                    && food.getArgs().length >= 2
+                    && food.getArgs()[0] instanceof Component effect) {
+                String label = effect.getString() + food.getArgs()[1];
+                int start = text.indexOf(label);
+                if (start >= 0) paint(result, f.styles, start, start + label.length(), GOLD);
             }
             MutableComponent line = Component.empty();
             for (int start = 0; start < result.length; ) {

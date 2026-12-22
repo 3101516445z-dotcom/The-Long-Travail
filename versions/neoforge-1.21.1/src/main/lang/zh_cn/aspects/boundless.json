@@ -50,7 +50,7 @@
   "tooltip.the_long_travail.flavor.holy_fool": "忠诚笃实的人死了，这虔信的囚徒！",
   "message.the_long_travail.holy_fool.cooldown": "盲目痴愈的呓语尚未消散……%s",
   "message.the_long_travail.holy_fool.success": "我于万物之中……",
-  "tooltip.the_long_travail.summary.theme_items.holy_fool": "§6主动技能·呢喃：§r\n- 按[§a%1$s§r]§6呢喃§r，获得§a%2$s秒§r「§6我于万物之中§r」",
+  "tooltip.the_long_travail.summary.theme_items.holy_fool": "§6主动技能·呢喃：§r\n- 按[§a%1$s§r]§6呢喃§r，获得§a%2$s秒§r§6「我于万物之中」§r",
   "tooltip.the_long_travail.boundless.malice.effect.mercy.heading": "**慈悲为怀**",
   "tooltip.the_long_travail.boundless.malice.effect.mercy.flightDamage": "• 飞行与鞘翅飞行时，无法造成伤害；",
   "tooltip.the_long_travail.boundless.malice.effect.mercy.hitCap": "• 单次造成的伤害不超过目标最大生命值的%3$s，处决不受此限制。",
