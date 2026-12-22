@@ -59,5 +59,14 @@
   "gui.the_long_travail.catalog.boundless.dream.5": "当前位置不安全且已离开原维度时，从当前维度的出生点开始寻找安全落点",
   "gui.the_long_travail.catalog.glossary.safe_landing.title": "安全落点",
   "gui.the_long_travail.catalog.glossary.safe_landing.aliases": "安全落点",
-  "gui.the_long_travail.catalog.glossary.safe_landing.body": "默认情况下，梦醒时不可低于世界底部、陷入会窒息的方块或接触岩浆。脚下距地面或水面须不足16格。梦醒后仍可能摔伤。"
+  "gui.the_long_travail.catalog.glossary.safe_landing.below_world": "低于世界底部",
+  "gui.the_long_travail.catalog.glossary.safe_landing.suffocation": "陷入会窒息的方块",
+  "gui.the_long_travail.catalog.glossary.safe_landing.lava": "接触岩浆",
+  "gui.the_long_travail.catalog.glossary.safe_landing.one": "梦醒时不可%s。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.two": "梦醒时不可%s或%s。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.three": "梦醒时不可%s、%s或%s。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.distance_one": "脚下距地面或水面须不足1格。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.distance": "脚下距地面或水面须不足%s格。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.bounds": "梦醒位置须位于世界边界内且所在区块已加载。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.fall": "梦醒后仍可能摔伤。"
 }

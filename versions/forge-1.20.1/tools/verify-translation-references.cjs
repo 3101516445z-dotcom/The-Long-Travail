@@ -31,7 +31,9 @@ const glossary = fs.readFileSync(
 const ids = glossary.slice(
     glossary.indexOf('private static final List<String> IDS'),
     glossary.indexOf('private record Match'));
-const dynamicBodies = ['lantern_enemies', 'lantern_combat', 'gold_panning', 'delicacy', 'growth'];
+const dynamicBodies = [
+    'lantern_enemies', 'lantern_combat', 'gold_panning', 'delicacy', 'growth', 'safe_landing',
+];
 for (const match of ids.matchAll(/"([a-z_]+)"/g)) {
     for (const suffix of ['title', 'aliases', 'body']) {
         // 这些正文由专门的动态卡片生成器提供。
@@ -39,6 +41,13 @@ for (const match of ids.matchAll(/"([a-z_]+)"/g)) {
         references.set(
             `gui.the_long_travail.catalog.glossary.${match[1]}.${suffix}`, 'CatalogGlossary.IDS');
     }
+}
+
+const boundless = fs.readFileSync(
+    'src/main/java/com/thelongtravail/client/catalog/CatalogBoundlessDetails.java', 'utf8');
+for (const match of boundless.matchAll(/landingText\("([a-z_]+)"/g)) {
+    references.set(
+        `gui.the_long_travail.catalog.glossary.safe_landing.${match[1]}`, 'CatalogBoundlessDetails');
 }
 
 const errors = [];

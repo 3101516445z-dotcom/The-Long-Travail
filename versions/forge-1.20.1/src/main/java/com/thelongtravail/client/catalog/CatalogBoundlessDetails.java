@@ -17,13 +17,52 @@ public final class CatalogBoundlessDetails {
                 "gui.the_long_travail.catalog.boundless." + key, args);
     }
 
+    private static double value(String key) {
+        return TooltipConfigSync.decimal("boundlessItem." + key, BoundlessItemsConfig.get(key));
+    }
+
     private static String n(String key, int multiplier) {
-        return BigDecimal.valueOf(
-                        TooltipConfigSync.decimal(
-                                "boundlessItem." + key, BoundlessItemsConfig.get(key)))
+        return BigDecimal.valueOf(value(key))
                 .multiply(BigDecimal.valueOf(multiplier))
                 .stripTrailingZeros()
                 .toPlainString();
+    }
+
+    private static Component landingText(String key, Object... args) {
+        return com.thelongtravail.client.TooltipTranslations.text(
+                "gui.the_long_travail.catalog.glossary.safe_landing." + key, args);
+    }
+
+    private static boolean landingCheck(String key, boolean fallback) {
+        return TooltipConfigSync.integer("boundlessItem.dream." + key, fallback ? 1 : 0) != 0;
+    }
+
+    static Component safeLandingCard() {
+        var checks = new ArrayList<Component>(3);
+        if (landingCheck("preventBelowWorld", BoundlessItemsConfig.PREVENT_BELOW_WORLD.get()))
+            checks.add(landingText("below_world"));
+        if (landingCheck("preventSuffocation", BoundlessItemsConfig.PREVENT_SUFFOCATION.get()))
+            checks.add(landingText("suffocation"));
+        if (landingCheck("preventLava", BoundlessItemsConfig.PREVENT_LAVA.get()))
+            checks.add(landingText("lava"));
+
+        var body = Component.empty();
+        // 由各语言决定并列条件的语序和连接词。
+        switch (checks.size()) {
+            case 1 -> body.append(landingText("one", checks.get(0)));
+            case 2 -> body.append(landingText("two", checks.get(0), checks.get(1)));
+            case 3 -> body.append(landingText("three", checks.get(0), checks.get(1), checks.get(2)));
+        }
+        double distance = value("dream.maxAirborneDistance");
+        if (distance == 1) {
+            body.append(landingText("distance_one"));
+        } else if (distance > 0) {
+            String blocks = BigDecimal.valueOf(distance).stripTrailingZeros().toPlainString();
+            body.append(landingText("distance", blocks));
+        } else if (checks.isEmpty()) {
+            body.append(landingText("bounds"));
+        }
+        return body.append(landingText("fall"));
     }
 
     private static void heading(List<Component> out, String key) {

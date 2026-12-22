@@ -59,5 +59,14 @@
   "gui.the_long_travail.catalog.boundless.dream.5": "所處若險而已離原界，則自今界出生處始覓安地",
   "gui.the_long_travail.catalog.glossary.safe_landing.title": "安地",
   "gui.the_long_travail.catalog.glossary.safe_landing.aliases": "安地",
-  "gui.the_long_travail.catalog.glossary.safe_landing.body": "依初设，梦觉之处不得低于地界之底，不得窒于方块、触及熔岩。足下距地或水面须不足十六格，仍有坠伤之虞。"
+  "gui.the_long_travail.catalog.glossary.safe_landing.below_world": "低於地界之底",
+  "gui.the_long_travail.catalog.glossary.safe_landing.suffocation": "窒於方塊",
+  "gui.the_long_travail.catalog.glossary.safe_landing.lava": "觸及熔岩",
+  "gui.the_long_travail.catalog.glossary.safe_landing.one": "夢覺之時，不可%s。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.two": "夢覺之時，不可%s或%s。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.three": "夢覺之時，不可%s、%s或%s。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.distance_one": "足下距地或水面須不足1格。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.distance": "足下距地或水面須不足%s格。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.bounds": "夢覺之處須在世界之界內，且所在區塊已載入。",
+  "gui.the_long_travail.catalog.glossary.safe_landing.fall": "夢覺之後，仍有墜傷之虞。"
 }

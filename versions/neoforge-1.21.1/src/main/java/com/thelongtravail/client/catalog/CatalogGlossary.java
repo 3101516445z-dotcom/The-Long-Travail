@@ -235,6 +235,7 @@ public final class CatalogGlossary {
                     PREFIX + "death_stance.body",
                     com.thelongtravail.item.LongTravailItem.witnessAbsorptionCap());
         if (id.equals("aquatic")) return aquaticBody();
+        if (id.equals("safe_landing")) return CatalogBoundlessDetails.safeLandingCard();
         if (id.equals("lantern_enemies") || id.equals("lantern_combat"))
             return CatalogValleyDetails.card(id);
         if (id.equals("gold_panning") || id.equals("delicacy"))
@@ -380,13 +381,25 @@ public final class CatalogGlossary {
         }
     }
 
+    private static final Pattern DISTANCE = Pattern.compile("[0-9]+(?:\\.[0-9]+)?");
+
+    // 原版换行可能把悬空距离拆成两行，仅在数字被拆开时将它移至下一行。
+    private static String wrapLandingDistance(Font font, String text, int width) {
+        var distance = DISTANCE.matcher(text);
+        if (!distance.find() || font.width(text) <= width) return text;
+        for (var line : font.getSplitter().splitLines(text, width, Style.EMPTY)) {
+            if (line.getString().contains(distance.group())) return text;
+        }
+        return text.substring(0, distance.start()) + "\n" + text.substring(distance.start());
+    }
+
     static CardBody layoutBody(Font font, String id, int textWidth) {
         var lines = new ArrayList<net.minecraft.util.FormattedCharSequence>();
         var indents = new ArrayList<Integer>();
         var bulletRows = new java.util.BitSet();
         var content = body(id);
         String text = content.getString();
-        // 仅根据正文是否含分段或列表选择文字处理，与术语登记位置无关。
+        if (id.equals("safe_landing")) text = wrapLandingDistance(font, text, textWidth);
         boolean structured =
                 !id.equals("aquatic") && (text.contains("\n") || text.startsWith("- "));
         if (structured) {

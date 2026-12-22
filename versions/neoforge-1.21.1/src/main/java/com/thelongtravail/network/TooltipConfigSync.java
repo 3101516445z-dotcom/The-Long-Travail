@@ -1,5 +1,6 @@
 package com.thelongtravail.network;
 
+import com.thelongtravail.config.BoundlessItemsConfig;
 import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.common.weighted.WeightedEntry;
@@ -166,10 +167,22 @@ public final class TooltipConfigSync {
         values.put(
                 "boundlessItem.prince.breakAcquisitionEnabled",
                 ItemAcquisitionConfig.enabled("little_prince")
-                                && com.thelongtravail.config.BoundlessItemsConfig.PRINCE_BREAK_ACQUISITION.get()
+                                && BoundlessItemsConfig.PRINCE_BREAK_ACQUISITION.get()
                         ? 1.0
                         : 0.0);
-        com.thelongtravail.config.BoundlessItemsConfig.NUMBERS.forEach(
+        put(
+                values,
+                "boundlessItem.dream.preventBelowWorld",
+                BoundlessItemsConfig.PREVENT_BELOW_WORLD.get() ? 1 : 0);
+        put(
+                values,
+                "boundlessItem.dream.preventSuffocation",
+                BoundlessItemsConfig.PREVENT_SUFFOCATION.get() ? 1 : 0);
+        put(
+                values,
+                "boundlessItem.dream.preventLava",
+                BoundlessItemsConfig.PREVENT_LAVA.get() ? 1 : 0);
+        BoundlessItemsConfig.NUMBERS.forEach(
                 (k, v) -> values.put("boundlessItem." + k, v.get()));
         put(
                 values,
