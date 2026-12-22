@@ -17,7 +17,7 @@
       "item": "minecraft:tropical_fish"
     },
     "D": {
-      "item": "minecraft:trident"
+      "tag": "forge:tools/tridents"
     },
     "E": {
       "item": "minecraft:conduit"

@@ -29,6 +29,10 @@
     {
       "type": "neoforge:item_exists",
       "item": "touhou_little_maid_spell:yue_linglan"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "spring_corner"
     }
   ]
 }

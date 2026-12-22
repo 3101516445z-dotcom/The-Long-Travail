@@ -11,6 +11,9 @@ public final class BoundlessItemsConfig {
 
     public static ModConfigSpec.BooleanValue PRINCE_BREAK_ACQUISITION;
 
+    public static ModConfigSpec.BooleanValue PREVENT_BELOW_WORLD,
+            PREVENT_SUFFOCATION, PREVENT_LAVA;
+
     public static void define(ModConfigSpec.Builder b) {
         LorentzGeometryConfig.define(b);
         PRINCE_BREAK_ACQUISITION =
@@ -113,6 +116,24 @@ public final class BoundlessItemsConfig {
                 "入梦成功后开始计算的技能冷却时间，单位：秒。每名玩家单独计时，离线时暂停。\nSkill cooldown starting after a "
                         + "successful dream entry, in seconds. Tracked separately for each player and "
                         + "paused while offline.");
+        PREVENT_BELOW_WORLD =
+                b.comment("禁止在世界最低建筑高度以下梦醒。", "Prevent waking below the minimum build height.")
+                        .define("items.boundless.dream.preventBelowWorld", true);
+        PREVENT_SUFFOCATION =
+                b.comment("禁止在站立时会窒息的位置梦醒。", "Prevent waking where standing would cause suffocation.")
+                        .define("items.boundless.dream.preventSuffocation", true);
+        PREVENT_LAVA =
+                b.comment("禁止在身体接触岩浆时梦醒。", "Prevent waking in contact with lava.")
+                        .define("items.boundless.dream.preventLava", true);
+        n(
+                b,
+                "dream.maxAirborneDistance",
+                16,
+                0,
+                1024,
+                "脚下到地面或水面的距离达到此值时禁止梦醒，单位为格。0 表示不限制。\n"
+                        + "Prevent waking at or above this distance from ground or water, in blocks. "
+                        + "Set to 0 to disable the distance check.");
         n(
                 b,
                 "star.maliceChance",

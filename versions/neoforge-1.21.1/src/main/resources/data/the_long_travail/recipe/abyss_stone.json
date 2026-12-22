@@ -17,7 +17,7 @@
       "item": "minecraft:tropical_fish"
     },
     "D": {
-      "item": "minecraft:trident"
+      "tag": "c:tools/spear"
     },
     "E": {
       "item": "minecraft:conduit"

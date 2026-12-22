@@ -33,6 +33,10 @@
     {
       "type": "forge:item_exists",
       "item": "the_long_travail:myriad_souls_banner"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "myriad_souls_banner"
     }
   ]
 }

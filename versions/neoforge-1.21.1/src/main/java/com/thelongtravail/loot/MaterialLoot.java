@@ -83,7 +83,7 @@ public final class MaterialLoot {
                             new SingleRollLootInjector.Reward(sourceItem("phosphophyllite"), .20));
         }
         rewards.removeIf(
-                reward -> com.thelongtravail.config.ItemRegistrationConfig.disabled(reward.item()));
+                reward -> com.thelongtravail.config.ItemAcquisitionConfig.disabled(reward.item()));
         if (!SingleRollLootInjector.inject(table, POOL, rewards, registries)) unsupported(table);
     }
 

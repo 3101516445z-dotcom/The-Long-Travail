@@ -1,5 +1,6 @@
 package com.thelongtravail.compat.jei;
 
+import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.compat.jei.FloralRecipeDisplays.*;
 import com.thelongtravail.config.FlourishingItemsConfig;
 import com.thelongtravail.flourishing.*;
@@ -119,13 +120,18 @@ public final class FloralJeiPlugin implements IModPlugin {
                 || revision == TooltipConfigSync.revision()) return;
         revision = TooltipConfigSync.revision();
         var manager = runtime.getRecipeManager();
+        boolean showCrown =
+                TooltipConfigSync.decimal(
+                                "acquisition.spring_corner",
+                                ItemAcquisitionConfig.enabled("spring_corner") ? 1 : 0)
+                        != 0;
         var originals =
                 manager.createRecipeLookup(RecipeTypes.CRAFTING)
                         .includeHidden()
                         .get()
                         .filter(r -> r instanceof SpringRecipes.Crown)
                         .toList();
-        manager.hideRecipes(RecipeTypes.CRAFTING, originals);
+        if (showCrown) manager.hideRecipes(RecipeTypes.CRAFTING, originals);
         int mask = 0;
         for (Flower f : Flower.values())
             if (f.craftable() && FlourishingItemsConfig.shownEnabled(f)) mask |= 1 << f.ordinal();
@@ -134,10 +140,12 @@ public final class FloralJeiPlugin implements IModPlugin {
                 manager.hideRecipes(RecipeTypes.CRAFTING, List.of(active.crown()));
             manager.hideRecipes(TYPE, active.changes());
         }
-        Snapshot next = snapshots.get(mask);
+        int key = showCrown ? mask : ~mask;
+        Snapshot next = snapshots.get(key);
         if (next == null) {
             next = FloralRecipeDisplays.build(mask);
-            snapshots.put(mask, next);
+            if (!showCrown) next = new Snapshot(null, next.changes());
+            snapshots.put(key, next);
             if (next.crown() != null)
                 manager.addRecipes(RecipeTypes.CRAFTING, List.of(next.crown()));
             manager.addRecipes(TYPE, next.changes());

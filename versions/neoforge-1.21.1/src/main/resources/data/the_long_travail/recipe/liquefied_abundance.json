@@ -34,10 +34,14 @@
     "id": "the_long_travail:liquefied_abundance",
     "count": 6
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "the_long_travail:liquefied_abundance"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "liquefied_abundance"
     }
   ]
 }

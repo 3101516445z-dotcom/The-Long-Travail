@@ -22,6 +22,10 @@
     {
       "type": "forge:item_exists",
       "item": "the_long_travail:mistletoe"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "mistletoe"
     }
   ]
 }

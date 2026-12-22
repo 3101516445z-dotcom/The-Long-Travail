@@ -1,5 +1,7 @@
 package com.thelongtravail.flourishing;
 
+import com.thelongtravail.loot.BuiltInTrades;
+import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.registry.RegisteredItems;
 
 import com.thelongtravail.registry.ModRegistry;
@@ -25,7 +27,8 @@ public final class MistletoeTrades {
 
     @net.minecraftforge.eventbus.api.SubscribeEvent
     public static void register(net.minecraftforge.event.village.VillagerTradesEvent event) {
-        if (!ModRegistry.MISTLETOE.isPresent()) return;
+        if (!ItemAcquisitionConfig.enabled("mistletoe")
+                || !ModRegistry.MISTLETOE.isPresent()) return;
         if (event.getType() == VillagerProfession.FARMER
                 && !event.getTrades().get(5).contains(LISTING))
             event.getTrades().get(5).add(LISTING);
@@ -44,6 +47,10 @@ public final class MistletoeTrades {
         if (villager.level().isClientSide
                 || villager.getVillagerData().getProfession() != VillagerProfession.FARMER
                 || villager.getVillagerData().getLevel() < 5) return;
+        if (!ItemAcquisitionConfig.enabled("mistletoe")) {
+            BuiltInTrades.remove(offers, createOffer());
+            return;
+        }
         boolean found = false;
         for (var iterator = offers.listIterator(); iterator.hasNext(); ) {
             var offer = iterator.next();

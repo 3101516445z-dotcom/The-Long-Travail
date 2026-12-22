@@ -20,6 +20,7 @@ public class TheLongTravail {
 
     public TheLongTravail(IEventBus modBus, net.neoforged.fml.ModContainer container) {
         com.thelongtravail.underworld.CursedBookIngredient.register(modBus);
+        com.thelongtravail.registry.AcquisitionCondition.register(modBus);
         var mods = net.neoforged.fml.ModList.get();
         com.thelongtravail.compat.OptionalCompatState.GRAVESTONE.check(
                 mods.isLoaded("gravestone"), () -> true);

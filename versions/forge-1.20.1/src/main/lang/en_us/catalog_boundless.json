@@ -59,5 +59,5 @@
   "gui.the_long_travail.catalog.boundless.dream.5": "If it is unsafe and you have left the original dimension, seek a safe landing spot starting at the current dimension’s spawn point",
   "gui.the_long_travail.catalog.glossary.safe_landing.title": "Safe landing spot",
   "gui.the_long_travail.catalog.glossary.safe_landing.aliases": "Safe landing spot",
-  "gui.the_long_travail.catalog.glossary.safe_landing.body": "You need room to stand and a supporting surface within five blocks below. Both the standing space and the path down must be clear of hazards such as fluids, fire and magma blocks."
+  "gui.the_long_travail.catalog.glossary.safe_landing.body": "By default, you cannot wake below the world, suffocating in blocks or touching lava. The ground or water must be less than 16 blocks below your feet. You can still take fall damage."
 }

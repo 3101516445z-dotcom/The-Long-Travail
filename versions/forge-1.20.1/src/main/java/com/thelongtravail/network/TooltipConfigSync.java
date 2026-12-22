@@ -1,5 +1,6 @@
 package com.thelongtravail.network;
 
+import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.common.weighted.WeightedEntry;
 import com.thelongtravail.config.TravailConfig;
@@ -160,8 +161,12 @@ public final class TooltipConfigSync {
         com.thelongtravail.config.FarReachItemsConfig.NUMBERS.forEach(
                 (k, v) -> values.put("farItem." + k, v.get()));
         values.put(
+                "acquisition.spring_corner",
+                ItemAcquisitionConfig.enabled("spring_corner") ? 1D : 0D);
+        values.put(
                 "boundlessItem.prince.breakAcquisitionEnabled",
-                com.thelongtravail.config.BoundlessItemsConfig.PRINCE_BREAK_ACQUISITION.get()
+                ItemAcquisitionConfig.enabled("little_prince")
+                                && com.thelongtravail.config.BoundlessItemsConfig.PRINCE_BREAK_ACQUISITION.get()
                         ? 1.0
                         : 0.0);
         com.thelongtravail.config.BoundlessItemsConfig.NUMBERS.forEach(

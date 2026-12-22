@@ -1,5 +1,6 @@
 package com.thelongtravail.loot;
 
+import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.registry.RegisteredItems;
 
 import com.thelongtravail.TheLongTravail;
@@ -55,6 +56,12 @@ public final class ArchaeologyTrades {
     @SubscribeEvent
     public static void register(VillagerTradesEvent event) {
         var profession = event.getType();
+        if (profession == VillagerProfession.FLETCHER
+                && !ItemAcquisitionConfig.enabled("sun_chaser")) return;
+        if (profession == VillagerProfession.SHEPHERD
+                && !ItemAcquisitionConfig.enabled("don_quixote")) return;
+        if (profession == VillagerProfession.MASON
+                && !ItemAcquisitionConfig.enabled("phosphophyllite")) return;
         if (profession == VillagerProfession.FLETCHER) {
             if (!ModRegistry.ICARUS.isBound() || !ModRegistry.SUN_CHASER.isBound()) return;
             if (!event.getTrades().get(5).contains(FLETCHER))
@@ -90,6 +97,10 @@ public final class ArchaeologyTrades {
         if (villager.level().isClientSide || !eligible(villager)) return;
         if (villager.getVillagerData().getProfession() == VillagerProfession.FLETCHER) {
             if (!ModRegistry.ICARUS.isBound() || !ModRegistry.SUN_CHASER.isBound()) return;
+            if (!ItemAcquisitionConfig.enabled("sun_chaser")) {
+                BuiltInTrades.remove(offers, sunOffer());
+                return;
+            }
             boolean found = false;
             for (var iterator = offers.iterator(); iterator.hasNext(); ) {
                 var offer = iterator.next();
@@ -103,6 +114,10 @@ public final class ArchaeologyTrades {
         boolean shepherd =
                 villager.getVillagerData().getProfession() == VillagerProfession.SHEPHERD;
         if (!(shepherd ? ModRegistry.DON_QUIXOTE : ModRegistry.PHOSPHOPHYLLITE).isBound()) return;
+        if (!ItemAcquisitionConfig.enabled(shepherd ? "don_quixote" : "phosphophyllite")) {
+            BuiltInTrades.remove(offers, offer(shepherd));
+            return;
+        }
         boolean found = false;
         for (var iterator = offers.listIterator(); iterator.hasNext(); ) {
             var current = iterator.next();

@@ -4,6 +4,8 @@
 
 可在 `config/the_long_travail/travail_abilities.toml` 中分别启用或关闭六个主题的49项恶意与见证能力。所有能力默认启用，旅行日记会按配置显示说明。
 
+整合包作者可在 `config/the_long_travail/item-acquisition.toml` 中逐件关闭 36 件主题物品的内置获取方式，再通过任务或自定义配方发放。保留 `item-registration.toml` 中的物品注册，已有物品仍可正常使用。修改这两份文件后需重启。
+
 ## 选择游戏版本
 
 | Minecraft | 加载器 | 必需模组 | 安装与玩法 |

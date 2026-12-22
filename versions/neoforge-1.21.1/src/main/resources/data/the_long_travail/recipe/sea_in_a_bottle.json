@@ -1,9 +1,13 @@
 {
   "type": "the_long_travail:sea_in_a_bottle",
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "the_long_travail:sea_in_a_bottle"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "sea_in_a_bottle"
     }
   ]
 }

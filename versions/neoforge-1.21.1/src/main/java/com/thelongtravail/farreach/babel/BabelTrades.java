@@ -1,5 +1,7 @@
 package com.thelongtravail.farreach.babel;
 
+import com.thelongtravail.loot.BuiltInTrades;
+import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.registry.RegisteredItems;
 import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.config.FarReachRelicsConfig;
@@ -29,7 +31,8 @@ public final class BabelTrades {
 
     @net.neoforged.bus.api.SubscribeEvent
     public static void register(net.neoforged.neoforge.event.village.VillagerTradesEvent event) {
-        if (!ModRegistry.TOWER_OF_BABEL.isBound()) return;
+        if (!ItemAcquisitionConfig.enabled("tower_of_babel")
+                || !ModRegistry.TOWER_OF_BABEL.isBound()) return;
         if (event.getType() == VillagerProfession.LEATHERWORKER
                 && !event.getTrades().get(5).contains(LISTING))
             event.getTrades().get(5).add(LISTING);
@@ -67,6 +70,10 @@ public final class BabelTrades {
         if (v.level().isClientSide
                 || v.getVillagerData().getProfession() != VillagerProfession.LEATHERWORKER
                 || v.getVillagerData().getLevel() < 5) return;
+        if (!ItemAcquisitionConfig.enabled("tower_of_babel")) {
+            BuiltInTrades.remove(offers, createOffer());
+            return;
+        }
         boolean found = false;
         for (var iterator = offers.iterator(); iterator.hasNext(); ) {
             if (!RegisteredItems.is(iterator.next().getResult(), ModRegistry.TOWER_OF_BABEL))

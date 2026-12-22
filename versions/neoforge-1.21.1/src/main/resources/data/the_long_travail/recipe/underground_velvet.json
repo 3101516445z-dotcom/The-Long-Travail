@@ -20,10 +20,14 @@
     "id": "the_long_travail:underground_velvet",
     "count": 16
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "the_long_travail:underground_velvet"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "underground_velvet"
     }
   ]
 }

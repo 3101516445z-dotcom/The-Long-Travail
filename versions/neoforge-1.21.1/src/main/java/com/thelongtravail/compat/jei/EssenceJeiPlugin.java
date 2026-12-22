@@ -1,5 +1,6 @@
 package com.thelongtravail.compat.jei;
 
+import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.registry.ModRegistry;
 import java.util.List;
@@ -124,7 +125,10 @@ public final class EssenceJeiPlugin implements IModPlugin {
         boolean enabled =
                 TooltipConfigSync.decimal(
                                 "boundlessItem.prince.breakAcquisitionEnabled",
-                                BoundlessItemsConfig.PRINCE_BREAK_ACQUISITION.get() ? 1 : 0)
+                                ItemAcquisitionConfig.enabled("little_prince")
+                                        && BoundlessItemsConfig.PRINCE_BREAK_ACQUISITION.get()
+                                        ? 1
+                                        : 0)
                         != 0;
         if (visible != null && visible == enabled) return;
         if (enabled) runtime.getRecipeManager().unhideRecipes(TYPE, princeDrops);

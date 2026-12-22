@@ -12,10 +12,14 @@
   "result": {
     "id": "the_long_travail:immortal_bud"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "the_long_travail:immortal_bud"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "immortal_bud"
     }
   ]
 }

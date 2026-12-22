@@ -23,10 +23,14 @@
     "id": "the_long_travail:last_affairs",
     "count": 4
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "the_long_travail:last_affairs"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "last_affairs"
     }
   ]
 }

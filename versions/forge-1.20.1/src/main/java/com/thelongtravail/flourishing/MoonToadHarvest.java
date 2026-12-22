@@ -1,5 +1,6 @@
 package com.thelongtravail.flourishing;
 
+import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.common.ItemDelivery;
 import com.thelongtravail.registry.ModRegistry;
 
@@ -20,7 +21,8 @@ public final class MoonToadHarvest {
                 || !frog.isAlive()
                 || !(event.getItemStack().is(Tags.Items.SHEARS)
                         || event.getItemStack().getItem() instanceof ShearsItem)
-                || !ModRegistry.MOON_TOAD_PASTRY.isPresent()) return;
+                || !ModRegistry.MOON_TOAD_PASTRY.isPresent()
+                || !ItemAcquisitionConfig.enabled("moon_toad_pastry")) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
         if (event.getLevel().isClientSide) return;

@@ -29,10 +29,14 @@
     "id": "the_long_travail:myriad_souls_banner",
     "count": 1
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "the_long_travail:myriad_souls_banner"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "myriad_souls_banner"
     }
   ]
 }

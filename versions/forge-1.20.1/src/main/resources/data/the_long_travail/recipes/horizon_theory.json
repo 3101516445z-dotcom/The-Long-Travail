@@ -33,6 +33,10 @@
     {
       "type": "forge:item_exists",
       "item": "the_long_travail:horizon_theory"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "horizon_theory"
     }
   ]
 }

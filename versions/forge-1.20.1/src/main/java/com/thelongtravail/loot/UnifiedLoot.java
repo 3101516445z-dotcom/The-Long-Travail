@@ -155,7 +155,7 @@ public final class UnifiedLoot {
                 if (parts.length != 4) throw new IllegalArgumentException("格式为物品ID|权重|最小数量|最大数量");
                 var itemId = ResourceLocation.tryParse(parts[0].trim());
                 boolean disabled =
-                        com.thelongtravail.config.ItemRegistrationConfig.disabled(itemId);
+                        com.thelongtravail.config.ItemAcquisitionConfig.disabled(itemId);
                 if (itemId == null
                         || !parts[0].contains(":")
                         || (!disabled && !ForgeRegistries.ITEMS.containsKey(itemId)))

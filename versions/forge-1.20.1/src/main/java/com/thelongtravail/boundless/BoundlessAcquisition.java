@@ -1,5 +1,7 @@
 package com.thelongtravail.boundless;
 
+import com.thelongtravail.loot.BuiltInTrades;
+import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.registry.RegisteredItems;
 
 import com.thelongtravail.TheLongTravail;
@@ -32,6 +34,7 @@ public final class BoundlessAcquisition {
 
     public static void broken(ServerPlayer p, BlockPos pos, BlockState before, boolean success) {
         if (!ModRegistry.LITTLE_PRINCE.isPresent()
+                || !ItemAcquisitionConfig.enabled("little_prince")
                 || !BoundlessItemsConfig.PRINCE_BREAK_ACQUISITION.get()) return;
         if (!success
                 || p.isCreative()
@@ -92,7 +95,8 @@ public final class BoundlessAcquisition {
 
     @SubscribeEvent
     public static void trades(VillagerTradesEvent e) {
-        if (!ModRegistry.LORENTZ_FANTASY.isPresent()) return;
+        if (!ItemAcquisitionConfig.enabled("lorentz_fantasy")
+                || !ModRegistry.LORENTZ_FANTASY.isPresent()) return;
         if (e.getType() == VillagerProfession.FLETCHER && !e.getTrades().get(5).contains(LISTING))
             e.getTrades().get(5).add(LISTING);
     }
@@ -110,6 +114,10 @@ public final class BoundlessAcquisition {
         if (v.level().isClientSide
                 || v.getVillagerData().getProfession() != VillagerProfession.FLETCHER
                 || v.getVillagerData().getLevel() < 5) return;
+        if (!ItemAcquisitionConfig.enabled("lorentz_fantasy")) {
+            BuiltInTrades.remove(offers, offer());
+            return;
+        }
         boolean found = false;
         for (var it = offers.listIterator(); it.hasNext(); ) {
             var current = it.next();

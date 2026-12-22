@@ -59,5 +59,5 @@
   "gui.the_long_travail.catalog.boundless.dream.5": "当前位置不安全且已离开原维度时，从当前维度的出生点开始寻找安全落点",
   "gui.the_long_travail.catalog.glossary.safe_landing.title": "安全落点",
   "gui.the_long_travail.catalog.glossary.safe_landing.aliases": "安全落点",
-  "gui.the_long_travail.catalog.glossary.safe_landing.body": "站立空间须无遮挡，下方五格内须有支撑。站立处及落地途中须避开流体、火焰、岩浆块等危险。"
+  "gui.the_long_travail.catalog.glossary.safe_landing.body": "默认情况下，梦醒时不可低于世界底部、陷入会窒息的方块或接触岩浆。脚下距地面或水面须不足16格。梦醒后仍可能摔伤。"
 }

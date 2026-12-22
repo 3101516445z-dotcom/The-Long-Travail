@@ -23,10 +23,14 @@
     "id": "the_long_travail:living_flesh",
     "count": 1
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "the_long_travail:living_flesh"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "living_flesh"
     }
   ]
 }

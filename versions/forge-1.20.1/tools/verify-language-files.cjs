@@ -78,10 +78,29 @@ function selfTest() {
     );
 }
 
+// 注册和获取开关共用的中英文名称必须与正式物品翻译一致。
+function verifyThemeItemNames(merged) {
+    const dir = path.resolve(__dirname, '../src/main/java/com/thelongtravail/config');
+    const groups = fs.readFileSync(path.join(dir, 'ItemRegistrationConfig.java'), 'utf8');
+    const labels = fs.readFileSync(path.join(dir, 'storage/ConfigFilesDescription.java'), 'utf8');
+    const ids = [...groups.matchAll(/groups\.put\(\s*"\w+",\s*List\.of\(([^)]+)\)/g)]
+        .flatMap(match => [...match[1].matchAll(/"(\w+)"/g)].map(entry => entry[1]));
+    assert.equal(ids.length, 36, 'Expected 36 theme item switches');
+    assert.equal(new Set(ids).size, ids.length, 'Duplicate theme item switch');
+    const names = new Map([...labels.matchAll(/case "(\w+)" -> "([^"]+)";/g)]
+        .map(match => [match[1], match[2]]));
+    for (const id of ids) {
+        const key = 'item.the_long_travail.' + id;
+        assert.ok(merged.zh_cn[key] && merged.en_us[key], 'Missing item name for ' + id);
+        assert.equal(names.get(id), merged.zh_cn[key] + '\\n' + merged.en_us[key], key);
+    }
+}
+
 function verify() {
     selfTest();
     const { readGroups } = require('./generate-language-files.cjs');
     const merged = readGroups(path.resolve(__dirname, '../src/main/lang'));
+    verifyThemeItemNames(merged);
     console.log(`PASS: ${Object.keys(merged.zh_cn).length} language keys, groups and arguments.`);
 }
 

@@ -26,10 +26,14 @@
     "id": "the_long_travail:moon_toad_pastry",
     "count": 1
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "the_long_travail:moon_toad_pastry"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "moon_toad_pastry"
     }
   ]
 }

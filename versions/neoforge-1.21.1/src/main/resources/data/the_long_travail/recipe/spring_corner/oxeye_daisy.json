@@ -21,10 +21,14 @@
   "result": {
     "id": "the_long_travail:spring_corner"
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "the_long_travail:spring_corner"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "spring_corner"
     }
   ]
 }

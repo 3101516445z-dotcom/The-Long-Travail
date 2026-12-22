@@ -22,6 +22,7 @@ public class TheLongTravail {
     public TheLongTravail(FMLJavaModLoadingContext context) {
         IEventBus modBus = context.getModEventBus();
         com.thelongtravail.underworld.CursedBookIngredient.register();
+        com.thelongtravail.registry.AcquisitionCondition.register();
         ModRegistry.register(modBus);
         TravailNetwork.register();
         modBus.addListener(ConfigReloadCoordinator::onConfigReloading);

@@ -9,7 +9,6 @@ import com.thelongtravail.runtime.player.PlayerCooldowns;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Pose;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 
@@ -82,54 +81,7 @@ public final class DreamState {
     }
 
     static boolean safe(ServerPlayer p, Vec3 v) {
-        BlockPos b = BlockPos.containing(v);
-        var l = p.serverLevel();
-        var box = p.getDimensions(Pose.STANDING).makeBoundingBox(v);
-        if (!chunksLoaded(p, v)
-                || !l.getWorldBorder().isWithinBounds(b)
-                || v.y < l.getMinBuildHeight()
-                || v.y + 2 >= l.getMaxBuildHeight()
-                || !l.noCollision(null, box)) return false;
-        double search = 5.0001;
-        double drop =
-                net.minecraft.world.phys.shapes.Shapes.collide(
-                        net.minecraft.core.Direction.Axis.Y,
-                        box,
-                        l.getBlockCollisions(null, box.expandTowards(0, -search, 0)),
-                        -search);
-        if (drop < -5.00001) return false;
-        // 检查整个站立身体与落地路径，包含实际支撑表面；仅查脚底中心会漏掉侧面危险。
-        var path = box.expandTowards(0, drop, 0);
-        for (BlockPos at :
-                BlockPos.betweenClosed(
-                        BlockPos.containing(path.minX, path.minY - 1e-7, path.minZ),
-                        BlockPos.containing(
-                                path.maxX - 1e-7, path.maxY - 1e-7, path.maxZ - 1e-7))) {
-            var block = l.getBlockState(at);
-            if (!l.getFluidState(at).isEmpty()
-                    || block.is(net.minecraft.tags.BlockTags.FIRE)
-                    || block.is(net.minecraft.world.level.block.Blocks.POWDER_SNOW)
-                    || block.is(net.minecraft.world.level.block.Blocks.WITHER_ROSE)
-                    || block.is(net.minecraft.world.level.block.Blocks.MAGMA_BLOCK)
-                    || block.is(net.minecraft.world.level.block.Blocks.CACTUS)
-                    || block.is(net.minecraft.world.level.block.Blocks.SWEET_BERRY_BUSH)
-                    || block.is(net.minecraft.tags.BlockTags.CAMPFIRES)
-                            && block.hasProperty(net.minecraft.world.level.block.CampfireBlock.LIT)
-                            && block.getValue(net.minecraft.world.level.block.CampfireBlock.LIT))
-                return false;
-        }
-        return true;
-    }
-
-    private static boolean chunksLoaded(ServerPlayer p, Vec3 v) {
-        var box = p.getDimensions(Pose.STANDING).makeBoundingBox(v);
-        for (int x = net.minecraft.util.Mth.floor(box.minX) >> 4;
-                x <= net.minecraft.util.Mth.floor(box.maxX) >> 4;
-                x++)
-            for (int z = net.minecraft.util.Mth.floor(box.minZ) >> 4;
-                    z <= net.minecraft.util.Mth.floor(box.maxZ) >> 4;
-                    z++) if (!p.serverLevel().hasChunk(x, z)) return false;
-        return true;
+        return DreamLandingRules.allows(p, v);
     }
 
     private static Vec3 near(ServerPlayer p, Vec3 anchor, int radius) {
@@ -215,17 +167,14 @@ public final class DreamState {
                             return;
                         }
                         landing = found;
-                    } else {
+                    }
+                    // 搜索耗尽时返回的原始坐标仍须通过落点检查。
+                    if (anchor == null || !safe(p, landing)) {
                         DreamLandingSearch.cancel(p);
-                        anchor = Vec3.atBottomCenterOf(p.serverLevel().getSharedSpawnPos());
-                        Vec3 found = safe(p, anchor) ? anchor : near(p, anchor, 8);
-                        if (found == null) found = surface(p, anchor);
-                        if (found == null) {
-                            Vec3 spawn = Vec3.atBottomCenterOf(p.serverLevel().getSharedSpawnPos());
-                            found = near(p, spawn, 8);
-                            if (found == null) found = surface(p, spawn);
-                        }
-                        landing = found == null ? anchor : found;
+                        Vec3 spawn = Vec3.atBottomCenterOf(p.serverLevel().getSharedSpawnPos());
+                        landing = safe(p, spawn) ? spawn : near(p, spawn, 8);
+                        if (landing == null) landing = surface(p, spawn);
+                        if (landing == null) return;
                     }
                 }
                 p.teleportTo(
