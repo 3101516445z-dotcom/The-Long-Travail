@@ -1,9 +1,9 @@
 {
   "type": "the_long_travail:spring_change",
   "category": "equipment",
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "the_long_travail:spring_corner"
     }
   ]

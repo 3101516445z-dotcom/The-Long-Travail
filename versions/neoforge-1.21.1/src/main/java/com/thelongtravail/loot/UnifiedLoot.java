@@ -1,11 +1,12 @@
 package com.thelongtravail.loot;
 
-import net.minecraft.core.registries.BuiltInRegistries;
 import com.electronwill.nightconfig.core.UnmodifiableConfig;
 import com.thelongtravail.config.storage.ConfigFileIO;
 import com.thelongtravail.config.storage.ConfigProblems;
 import com.thelongtravail.config.storage.ConfigValidation;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -16,7 +17,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCon
 import net.minecraft.world.level.storage.loot.providers.number.*;
 import net.neoforged.fml.loading.FMLPaths;
 
-
+import java.lang.ref.WeakReference;
 import java.util.*;
 
 public final class UnifiedLoot {
@@ -32,6 +33,15 @@ public final class UnifiedLoot {
     public record Rule(float chance, List<Entry> items) {}
 
     private static volatile Map<ResourceLocation, Rule> rules = Map.of();
+
+    // 每轮 ReloadableServerRegistries.reload 都创建新的查询器，同轮的战利品表共享它。
+    private static WeakReference<HolderLookup.Provider> loadedFor = new WeakReference<>(null);
+
+    static synchronized void prepare(HolderLookup.Provider registries) {
+        if (loadedFor.get() == registries) return;
+        reload();
+        loadedFor = new WeakReference<>(registries);
+    }
 
     public static synchronized void reload() {
         var path = FMLPaths.CONFIGDIR.get().resolve("the_long_travail/general.toml");
@@ -208,6 +218,7 @@ public final class UnifiedLoot {
     }
 
     static synchronized void reset() {
+        loadedFor.clear();
         rules = Map.of();
         lastTreasureChance = .1;
         fishingTreasureChance = .1;

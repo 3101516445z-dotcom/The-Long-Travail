@@ -2,6 +2,9 @@ package com.thelongtravail.loot;
 
 import com.thelongtravail.TheLongTravail;
 
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -59,7 +62,8 @@ public final class MaterialLoot {
                         percent));
     }
 
-    private static void injectSpecial(LootTable table, SpecialReward rule, net.minecraft.core.HolderLookup.Provider registries) {
+    private static void injectSpecial(
+            LootTable table, SpecialReward rule, HolderLookup.Provider registries) {
         var rewards = new java.util.ArrayList<SingleRollLootInjector.Reward>();
         rewards.add(new SingleRollLootInjector.Reward(rule.item(), rule.percent() / 100));
         if (source("gameplay/fishing/treasure").equals(table.getLootTableId()))
@@ -106,6 +110,7 @@ public final class MaterialLoot {
     @net.neoforged.bus.api.SubscribeEvent
     public static void load(net.neoforged.neoforge.event.LootTableLoadEvent event) {
         LootTable table = event.getTable();
+        UnifiedLoot.prepare(event.getRegistries());
         UnifiedLoot.inject(table);
         if (table.getLootTableId() == null || table.getPool(POOL) != null) return;
         var id = table.getLootTableId();
@@ -121,7 +126,8 @@ public final class MaterialLoot {
                         .name(POOL)
                         .setRolls(ConstantValue.exactly(1))
                         .setBonusRolls(ConstantValue.exactly(0))
-                        .add(NestedLootTable.lootTableReference(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, extra)))
+                        .add(NestedLootTable.lootTableReference(
+                                ResourceKey.create(Registries.LOOT_TABLE, extra)))
                         .build());
     }
 

@@ -4,6 +4,7 @@ import com.thelongtravail.common.ItemCustomData;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.runtime.scheduling.TickDeadline;
 
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -65,12 +66,13 @@ public final class LongTravailData {
             for (TravailAspect aspect : TravailAspect.values())
                 if (JourneyState.identity(existing, aspect) == null) return ItemStack.EMPTY;
         ItemStack refreshed = original.copy();
-        if (refreshed.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)) ItemCustomData.update(refreshed, tag -> tag.remove(ROOT));
+        if (refreshed.has(DataComponents.CUSTOM_DATA))
+            ItemCustomData.update(refreshed, tag -> tag.remove(ROOT));
         return tryInitialize(refreshed, player) ? refreshed : ItemStack.EMPTY;
     }
 
     public static boolean isInitialized(ItemStack stack) {
-        return stack.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)
+        return stack.has(DataComponents.CUSTOM_DATA)
                 && ItemCustomData.read(stack).contains(ROOT, Tag.TAG_COMPOUND)
                 && ItemCustomData.read(stack).getCompound(ROOT).getBoolean(INITIALIZED);
     }
@@ -97,12 +99,16 @@ public final class LongTravailData {
 
         @Override
         public int hashCode() {
-            return java.util.Objects.hash(System.identityHashCode(stack), System.identityHashCode(component), journey, revision);
+            return java.util.Objects.hash(
+                    System.identityHashCode(stack),
+                    System.identityHashCode(component),
+                    journey,
+                    revision);
         }
     }
 
     public static RequirementIdentity queryIdentity(ItemStack stack) {
-        var component = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
+        var component = stack.get(DataComponents.CUSTOM_DATA);
         var root = component == null ? null : component.copyTag().getCompound(ROOT);
         return new RequirementIdentity(stack, component,
                 root != null && root.hasUUID(JOURNEY_ID) ? root.getUUID(JOURNEY_ID) : null,
@@ -242,10 +248,12 @@ public final class LongTravailData {
     }
 
     private static CompoundTag root(ItemStack stack) {
-        return stack.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA) ? ItemCustomData.read(stack).getCompound(ROOT) : new CompoundTag();
+        return stack.has(DataComponents.CUSTOM_DATA)
+                ? ItemCustomData.read(stack).getCompound(ROOT)
+                : new CompoundTag();
     }
 
-    private static void saveRoot(ItemStack stack, CompoundTag root) {
+    static void saveRoot(ItemStack stack, CompoundTag root) {
         ItemCustomData.update(stack, tag -> tag.put(ROOT, root));
     }
 

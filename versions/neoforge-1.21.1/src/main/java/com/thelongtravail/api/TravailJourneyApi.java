@@ -19,40 +19,38 @@ public final class TravailJourneyApi {
 
     public static JourneyService.OperationResult completeRequirement(
             ServerPlayer player, TravailAspect aspect, JourneyOperations.RequirementRef target) {
-        return JourneyService.mutate(
+        return JourneyService.mutateRoot(
                 player,
                 Set.of(aspect),
                 Set.of(),
                 false,
                 JourneyService.QueryPolicy.INVALIDATE,
                 null,
-                copy -> JourneyOperations.complete(JourneyState.root(copy), aspect, target));
+                root -> JourneyOperations.complete(root, aspect, target));
     }
 
     public static JourneyService.OperationResult completeRandomRequirement(
             ServerPlayer player, TravailAspect aspect) {
-        return JourneyService.mutate(
+        return JourneyService.mutateRoot(
                 player,
                 Set.of(aspect),
                 Set.of(),
                 false,
                 JourneyService.QueryPolicy.INVALIDATE,
                 null,
-                copy ->
-                        JourneyOperations.completeRandom(
-                                JourneyState.root(copy), aspect, player.getRandom()));
+                root -> JourneyOperations.completeRandom(root, aspect, player.getRandom()));
     }
 
     public static JourneyService.OperationResult resetAspect(
             ServerPlayer player, TravailAspect aspect) {
-        return JourneyService.mutate(
+        return JourneyService.mutateRoot(
                 player,
                 Set.of(aspect),
                 Set.of(aspect),
                 false,
                 JourneyService.QueryPolicy.INVALIDATE,
                 null,
-                copy -> JourneyOperations.resetAspect(JourneyState.root(copy), aspect, player));
+                root -> JourneyOperations.resetAspect(root, aspect, player));
     }
 
     public static JourneyService.OperationResult resetJourney(ServerPlayer player) {
@@ -62,14 +60,14 @@ public final class TravailJourneyApi {
     public static JourneyService.OperationResult grantWitness(
             ServerPlayer player, JourneyState.AspectJourneyKey key, ResourceLocation source) {
         Objects.requireNonNull(key);
-        return JourneyService.mutate(
+        return JourneyService.mutateRoot(
                 player,
                 Set.of(key.aspect()),
                 Set.of(),
                 false,
                 JourneyService.QueryPolicy.KEEP,
                 null,
-                copy -> JourneyOperations.grantWitness(JourneyState.root(copy), key, source));
+                root -> JourneyOperations.grantWitness(root, key, source));
     }
 
     public static JourneyService.OperationResult setOverride(
@@ -93,14 +91,14 @@ public final class TravailJourneyApi {
 
     private static JourneyService.OperationResult override(
             ServerPlayer player, Set<TravailAspect> aspects, JourneyOperations.Override value) {
-        return JourneyService.mutate(
+        return JourneyService.mutateRoot(
                 player,
                 aspects,
                 Set.of(),
                 false,
                 JourneyService.QueryPolicy.KEEP,
                 null,
-                copy -> JourneyOperations.override(JourneyState.root(copy), aspects, value));
+                root -> JourneyOperations.override(root, aspects, value));
     }
 
     private TravailJourneyApi() {}

@@ -7,20 +7,18 @@ import com.thelongtravail.loot.WeightedLootSampler;
 import com.thelongtravail.registry.ModRegistry;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.storage.loot.*;
 import net.minecraft.world.level.storage.loot.parameters.*;
 
+import net.neoforged.neoforge.common.Tags;
+
 import java.util.*;
 
 public final class UndergroundVelvet {
-    private static final TagKey<Item> ORES =
-            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ores"));
-    private static final TagKey<Item> INGOTS =
-            TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("forge", "ingots"));
     private static long nextWarning;
 
     public static boolean use(ServerPlayer player, ItemStack stack) {
@@ -34,7 +32,7 @@ public final class UndergroundVelvet {
                         < DeepValleyItemsConfig.get("underground_velvet.oreChance");
         ItemStack base =
                 TagItemSampler.choose(
-                        ore ? ORES : INGOTS,
+                        ore ? Tags.Items.ORES : Tags.Items.INGOTS,
                         ore
                                 ? DeepValleyItemsConfig.EXTRA_ORES.get()
                                 : DeepValleyItemsConfig.EXTRA_INGOTS.get(),
@@ -60,11 +58,16 @@ public final class UndergroundVelvet {
                                     .withParameter(LootContextParams.THIS_ENTITY, player)
                                     .withLuck(0)
                                     .create(LootContextParamSets.CHEST);
-                    LootContext context = new LootContext.Builder(params).create(null);
+                    LootContext context = new LootContext.Builder(params).create(Optional.empty());
                     var result =
                             WeightedLootSampler.sample(
                                     ResourceLocation.fromNamespaceAndPath("minecraft", "chests/" + table),
-                                    id -> player.server.reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE, id)),
+                                    id ->
+                                            player.server
+                                                    .reloadableRegistries()
+                                                    .getLootTable(
+                                                            ResourceKey.create(
+                                                                    Registries.LOOT_TABLE, id)),
                                     context,
                                     table.equals("ancient_city") ? 2 : 4,
                                     1,

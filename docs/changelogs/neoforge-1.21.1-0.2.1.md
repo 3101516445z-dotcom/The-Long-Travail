@@ -1,0 +1,11 @@
+# The Long Travail 0.2.1 (NeoForge 1.21.1)
+
+## Items and Journeys
+
+- **Underground Velvet** can once again grant ores and ingots. Fixed activation failures when Deep Valley Malice grants bonus loot from an abandoned mineshaft or an ancient city.
+- Fixed an issue where using an **Essence** consumed it without advancing your journey. Once you have earned a Witness, using the matching Essence now resets that aspect’s journey correctly.
+
+## Loot and Recipes
+
+- Fixed missing rewards in some chests when first loading a world. Loot configuration changes now take effect after a single `/reload`.
+- After a restart, disabling an item’s registration also disables special recipes and recipe advancements that depend on it. The **High Frequency Tremor** advancement is disabled along with its recipe if either **Azrael** or **Immortal Bud** is disabled.

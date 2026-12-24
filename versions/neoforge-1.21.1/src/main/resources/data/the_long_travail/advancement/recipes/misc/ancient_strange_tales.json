@@ -31,9 +31,9 @@
       "the_long_travail:ancient_strange_tales"
     ]
   },
-  "conditions": [
+  "neoforge:conditions": [
     {
-      "type": "forge:item_exists",
+      "type": "neoforge:item_exists",
       "item": "the_long_travail:ancient_strange_tales"
     }
   ]

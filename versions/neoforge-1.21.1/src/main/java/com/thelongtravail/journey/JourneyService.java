@@ -5,6 +5,8 @@ import com.thelongtravail.TravailAspect;
 import com.thelongtravail.journey.runtime.JourneyRuntimeMaintenance;
 import com.thelongtravail.equipment.TravailCurios;
 import com.thelongtravail.registry.ModRegistry;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -48,6 +50,26 @@ public final class JourneyService {
 
     private static final Set<UUID> ACTIVE = new HashSet<>();
 
+    public static OperationResult mutateRoot(
+            ServerPlayer player,
+            Set<TravailAspect> aspects,
+            Set<TravailAspect> resets,
+            boolean whole,
+            QueryPolicy queries,
+            InteractionHand hand,
+            Function<CompoundTag, JourneyOperations.Status> action) {
+        return mutate(
+                player, aspects, resets, whole, queries, hand,
+                copy -> {
+                    // CUSTOM_DATA 提供独立副本，成功后必须在比较和提交饰品之前写回。
+                    CompoundTag root = JourneyState.root(copy);
+                    var status = action.apply(root);
+                    if (status == JourneyOperations.Status.SUCCESS)
+                        LongTravailData.saveRoot(copy, root);
+                    return status;
+                });
+    }
+
     public static OperationResult mutate(
             ServerPlayer player,
             Set<TravailAspect> aspects,
@@ -77,16 +99,18 @@ public final class JourneyService {
                     || !JourneyState.supported(JourneyState.root(original)))
                 return failure(JourneyOperations.Status.INVALID_DATA);
             ItemStack baseline = original.copy(), replacement = original.copy();
-            if (!replacement.has(net.minecraft.core.component.DataComponents.CUSTOM_DATA)
+            if (!replacement.has(DataComponents.CUSTOM_DATA)
                     || !ItemCustomData.read(replacement)
                             .contains("LongTravail", net.minecraft.nbt.Tag.TAG_COMPOUND))
-                ItemCustomData.update(replacement, tag -> tag.put("LongTravail", new net.minecraft.nbt.CompoundTag()));
+                ItemCustomData.update(replacement, tag -> tag.put("LongTravail", new CompoundTag()));
             ItemStack used = hand == null ? ItemStack.EMPTY : player.getItemInHand(hand);
             ItemStack usedBaseline = used.copy();
             if (hand != null && used.isEmpty()) return failure(JourneyOperations.Status.STALE);
             int before = JourneyState.effectiveMask(JourneyState.root(original));
             var status = action.apply(replacement);
-            if (status == JourneyOperations.Status.NO_CHANGE) {
+            if (status == JourneyOperations.Status.NO_CHANGE
+                    || status == JourneyOperations.Status.SUCCESS
+                            && ItemStack.matches(baseline, replacement)) {
                 var keys =
                         new EnumMap<TravailAspect, JourneyState.AspectJourneyKey>(
                                 TravailAspect.class);
@@ -95,7 +119,7 @@ public final class JourneyService {
                     if (key != null) keys.put(aspect, key);
                 }
                 return new OperationResult(
-                        status,
+                        JourneyOperations.Status.NO_CHANGE,
                         Set.of(),
                         Set.of(),
                         before,
@@ -153,11 +177,12 @@ public final class JourneyService {
                                                 .getCompound("Requirements")
                                                 .getCompound(aspect.id()))) changed.add(aspect);
             }
-            if (queries == QueryPolicy.KEEP) {
+            // Curios 按游戏刻缓存查找结果。单主题修改保留原栈引用，避免同刻读到旧进度。
+            if (!whole || queries == QueryPolicy.KEEP) {
                 original.applyComponents(replacement.getComponentsPatch());
                 replacement = original;
             } else slots.setStackInSlot(index, replacement);
-            // 当前版本的 Curios 会在游戏刻中执行装备回调；须先消耗原物品，再主动返还因槽位撤销而卸下的饰品。
+            // Curios 在游戏刻内执行装备回调，先消耗手持物品，再返还因槽位撤销而卸下的饰品。
             if (hand != null && !player.getAbilities().instabuild) used.shrink(1);
             var result =
                     new OperationResult(
@@ -227,19 +252,17 @@ public final class JourneyService {
     public static OperationResult essence(
             ServerPlayer player, TravailAspect aspect, InteractionHand hand) {
         boolean reset = LongTravailData.hasWitness(TravailCurios.stack(player), aspect);
-        return mutate(
+        return mutateRoot(
                 player,
                 Set.of(aspect),
                 reset ? Set.of(aspect) : Set.of(),
                 false,
                 QueryPolicy.INVALIDATE,
                 hand,
-                copy ->
+                root ->
                         reset
-                                ? JourneyOperations.resetAspect(
-                                        JourneyState.root(copy), aspect, player)
-                                : JourneyOperations.completeRandom(
-                                        JourneyState.root(copy), aspect, player.getRandom()));
+                                ? JourneyOperations.resetAspect(root, aspect, player)
+                                : JourneyOperations.completeRandom(root, aspect, player.getRandom()));
     }
 
     private JourneyService() {}
