@@ -9,3 +9,8 @@
 
 - Fixed missing rewards in some chests when first loading a world. Loot configuration changes now take effect after a single `/reload`.
 - After a restart, disabling an item’s registration also disables special recipes and recipe advancements that depend on it. The **High Frequency Tremor** advancement is disabled along with its recipe if either **Azrael** or **Immortal Bud** is disabled.
+
+## New Structure: Tree of Longing
+
+- Look for the **Tree of Longing** in plains, sunflower plains, forests and other biomes. The barrel at the center of the altar holds **Ancient Offerings**. Each barrel contains at least one pottery sherd and may also hold an armor trim smithing template, a music disc or a sniffer egg.
+- Each barrel has a separate 1% chance to contain one **Flourishing Essence**.

@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "the_long_travail:tree_of_longing",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 20,
+    "salt": 153017927
+  }
+}

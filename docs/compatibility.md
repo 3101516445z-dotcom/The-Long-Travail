@@ -4,6 +4,7 @@
 
 | 联动模组 | 1.20.1（Forge） | 1.21.1（NeoForge） |
 | --- | :---: | --- |
+| Advanced Loot Info | 在 JEI 的「箱子战利品」中显示「古代供物」。 | 提供「古代供物」战利品表译名。 |
 | Alex’s Caves | ✓ | 按保留的条目 ID 匹配。可用的社区移植包括 [NeoForge 移植版](https://www.curseforge.com/minecraft/mc-mods/alexs-caves-unofficial-port)。 |
 | Alex’s Mobs | ✓ | 保留效果预设的条目 ID 匹配。水生生物预设仅随 Forge 版提供。 |
 | Apotheosis | ✓ | ✓ |
@@ -22,6 +23,7 @@
 | Enigmatic Addons | ✓ | 按保留的旧条目 ID 匹配。[原作者](https://www.curseforge.com/minecraft/mc-mods/enigmatic-addons)说明 1.21.1 内容已并入 Enigmatic Legacy Plus。 |
 | Enigmatic Delicacy | ✓ | 按保留的条目 ID 匹配。上游提供 [1.21.1 版](https://www.curseforge.com/minecraft/mc-mods/enigmatic-delicacy/files/all)。 |
 | Enigmatic Legacy | ✓ | Enigmatic Legacy Plus 1.1.2 的天体果可加入黄金时代的食物黑名单。该版没有以太合金碎片供钓鱼或幻翼掉落。 |
+| Explorer’s Compass（结构罗盘） | 可按「相思树」检索和定位。 | 提供「相思树」结构译名。 |
 | Farmer’s Delight（农夫乐事） | ✓ | ✓ |
 | 游戏内配置 | 通过 Forge Config Screens 编辑。 | 由苦旅提供配置界面，可编辑、保存并重载配置。 |
 | FTB Teams | ✓ | ✓ |
