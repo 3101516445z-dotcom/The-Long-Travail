@@ -1,6 +1,9 @@
 {
-  "structure.the_long_travail.tree_of_longing": "相思樹",
+  "structure.the_long_travail.celestial_jade_tree": "仙瑤樹",
+  "structure.the_long_travail.mirage_dojo": "蜃氣道場",
   "ali/loot_table/chests/ancient_offerings": "古代供物",
+  "ali/loot_table/chests/tidal_offerings": "沉海供物",
+  "ali/loot_table/archaeology/mirage_dojo": "沉海遺物",
   "curios.identifier.feet": "足飾",
   "curios.identifier.travel_diary": "旅行日記",
   "tooltip.the_long_travail.maid_compat.basic": "作為女僕的飾品時僅在女僕的原生飾品欄中生效。",

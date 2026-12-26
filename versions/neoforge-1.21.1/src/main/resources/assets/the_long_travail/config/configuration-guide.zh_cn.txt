@@ -162,6 +162,7 @@ example:stronghold|@structure.example.stronghold|3
 [C06] 共享战利品写法与概率
 ------------------------------------------------
 位置：general.toml / loot。loot.enabled 是总开关；保存后执行 /reload 或重启。
+仙瑶树的古代供物、蜃气道场的沉海供物与沉海遗物由数据包定义。关闭 loot.enabled 后，这些表内的原有奖励仍可抽取。要单独停用駅、东海道五十三次或完美流体，请在 item-acquisition.toml 中关闭对应物品并重启。
 
 完整示例（只演示写法，不代表默认概率）
 [loot.tables."minecraft:chests/ancient_city"]

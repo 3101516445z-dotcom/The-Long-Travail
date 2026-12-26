@@ -103,6 +103,7 @@ public final class MaterialLoot {
     }
 
     public static void inject(LootTable table) {
+        StructureLoot.applySwitches(table);
         if (table.getLootTableId() == null || table.getPool(POOL) != null) return;
         var id = table.getLootTableId();
         var rule = SPECIAL_REWARDS.get(id);

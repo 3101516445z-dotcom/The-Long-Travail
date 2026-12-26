@@ -1,6 +1,9 @@
 {
-  "structure.the_long_travail.tree_of_longing": "Tree of Longing",
+  "structure.the_long_travail.celestial_jade_tree": "Celestial Jade Tree",
+  "structure.the_long_travail.mirage_dojo": "Mirage Dojo",
   "ali/loot_table/chests/ancient_offerings": "Ancient Offerings",
+  "ali/loot_table/chests/tidal_offerings": "Sunken Offerings",
+  "ali/loot_table/archaeology/mirage_dojo": "Sunken Relics",
   "curios.identifier.feet": "Feet",
   "curios.identifier.travel_diary": "Travel Diary",
   "tooltip.the_long_travail.maid_compat.basic": "Functions as a maid accessory only when equipped in the maid's native bauble slots.",

@@ -1,0 +1,15 @@
+{
+  "name": "the_long_travail:mirage_dojo/0_1",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "the_long_travail:mirage_dojo/0_1",
+        "processors": "the_long_travail:mirage_dojo/footings",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

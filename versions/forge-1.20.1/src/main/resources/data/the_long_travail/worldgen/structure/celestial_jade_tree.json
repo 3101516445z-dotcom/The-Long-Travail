@@ -1,9 +1,9 @@
 {
   "type": "minecraft:jigsaw",
-  "biomes": "#the_long_travail:has_structure/tree_of_longing",
+  "biomes": "#the_long_travail:has_structure/celestial_jade_tree",
   "step": "surface_structures",
   "spawn_overrides": {},
-  "start_pool": "the_long_travail:tree_of_longing",
+  "start_pool": "the_long_travail:celestial_jade_tree",
   "size": 1,
   "start_height": {
     "absolute": 0

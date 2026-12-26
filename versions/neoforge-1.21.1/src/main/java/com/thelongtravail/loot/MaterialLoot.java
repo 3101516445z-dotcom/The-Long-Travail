@@ -112,6 +112,7 @@ public final class MaterialLoot {
         LootTable table = event.getTable();
         UnifiedLoot.prepare(event.getRegistries());
         UnifiedLoot.inject(table);
+        StructureLoot.applySwitches(table, event.getRegistries());
         if (table.getLootTableId() == null || table.getPool(POOL) != null) return;
         var id = table.getLootTableId();
         var rule = SPECIAL_REWARDS.get(id);

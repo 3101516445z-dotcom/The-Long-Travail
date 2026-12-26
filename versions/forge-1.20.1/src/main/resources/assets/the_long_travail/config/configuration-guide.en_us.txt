@@ -157,6 +157,7 @@ A nonempty enabled pool with no valid targets blocks new journey generation.
 [C06] Shared loot syntax and probability
 ------------------------------------------------
 Location: general.toml / loot. loot.enabled is the master switch. Save, then use /reload or restart.
+Data packs define Ancient Offerings at the Celestial Jade Tree and Sunken Offerings and Sunken Relics at the Mirage Dojo. Their built-in rewards remain available when loot.enabled is false. To disable Eki, The Fifty-three Stations of the Tokaido or Perfect Fluid individually, turn off the corresponding item in item-acquisition.toml and restart.
 
 Complete syntax example (not the default chance)
 [loot.tables."minecraft:chests/ancient_city"]

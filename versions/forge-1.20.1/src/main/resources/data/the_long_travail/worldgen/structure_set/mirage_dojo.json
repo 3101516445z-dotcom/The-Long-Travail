@@ -1,0 +1,19 @@
+{
+  "structures": [
+    {
+      "structure": "the_long_travail:mirage_dojo",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spread_type": "triangular",
+    "spacing": 64,
+    "separation": 36,
+    "salt": 194621607,
+    "exclusion_zone": {
+      "other_set": "minecraft:ocean_monuments",
+      "chunk_count": 10
+    }
+  }
+}
