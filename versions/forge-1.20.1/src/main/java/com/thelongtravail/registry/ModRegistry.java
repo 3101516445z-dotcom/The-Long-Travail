@@ -82,6 +82,8 @@ public final class ModRegistry {
     public static final RegistryObject<Item> PRIME_MOVER =
             ITEMS.register(
                     "prime_mover", () -> new BowItem(new Item.Properties().durability(384)));
+    public static final RegistryObject<Item> LORDS_DELAY =
+            ITEMS.register("lords_delay", () -> new Item(new Item.Properties().stacksTo(1)));
 
     public static final RegistryObject<Item> SPRING_CORNER =
             themeItem(
@@ -304,6 +306,7 @@ public final class ModRegistry {
                                                 output.accept(HOMECOMING.get());
                                                 output.accept(WAYGUIDE.get());
                                                 output.accept(PRIME_MOVER.get());
+                                                output.accept(LORDS_DELAY.get());
                                                 output.accept(COLORING.get());
                                                 for (TravailAspect aspect :
                                                         TravailAspect.values()) {

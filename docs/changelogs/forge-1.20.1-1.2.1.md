@@ -8,3 +8,7 @@
 ## New Bow · The Prime Mover
 
 - Find **The Prime Mover** in The Long Travail’s Creative tab. It has 384 durability and uses the same arrows and enchantments as a vanilla bow. As you draw, pale blue light connects the golden segments of its limbs. A sun disk forms at full draw.
+
+## New Staff · The Lord's Delay
+
+- Find **The Lord's Delay** in The Long Travail’s Creative tab. Its inventory icon shows the staff in miniature. Hold it to see the stars and dawn light in the purple crystal.

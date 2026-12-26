@@ -1,0 +1,46 @@
+{
+  "loader": "neoforge:separate_transforms",
+  "gui_light": "front",
+  "textures": {
+    "particle": "the_long_travail:item/lords_delay"
+  },
+  "base": {
+    "parent": "the_long_travail:item/lords_delay_3d"
+  },
+  "perspectives": {
+    "gui": {
+      "gui_light": "front",
+      "ambientocclusion": false,
+      "textures": {
+        "icon": "the_long_travail:item/lords_delay_icon",
+        "particle": "#icon"
+      },
+      "elements": [
+        {
+          "from": [
+            0,
+            0,
+            8
+          ],
+          "to": [
+            16,
+            16,
+            8
+          ],
+          "shade": false,
+          "faces": {
+            "south": {
+              "texture": "#icon",
+              "uv": [
+                0,
+                0,
+                16,
+                16
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}
