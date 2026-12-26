@@ -14,3 +14,7 @@
 
 - Look for the **Tree of Longing** in plains, sunflower plains, forests and other biomes. The barrel at the center of the altar holds **Ancient Offerings**. Each barrel contains at least one pottery sherd and may also hold an armor trim smithing template, a music disc or a sniffer egg.
 - Each barrel has a separate 1% chance to contain one **Flourishing Essence**.
+
+## New Bow · The Prime Mover
+
+- Find **The Prime Mover** in The Long Travail’s Creative tab. It has 384 durability and uses the same arrows and enchantments as a vanilla bow. As you draw, pale blue light connects the golden segments of its limbs. A sun disk forms at full draw.

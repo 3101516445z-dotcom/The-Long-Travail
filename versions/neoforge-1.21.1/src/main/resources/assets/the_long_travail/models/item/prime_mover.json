@@ -1,0 +1,35 @@
+{
+  "parent": "the_long_travail:item/prime_mover_base",
+  "textures": {
+    "layer0": "the_long_travail:item/prime_mover"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "pulling": 1
+      },
+      "model": "the_long_travail:item/prime_mover_pulling_0"
+    },
+    {
+      "predicate": {
+        "pulling": 1,
+        "pull": 0.4
+      },
+      "model": "the_long_travail:item/prime_mover_pulling_1"
+    },
+    {
+      "predicate": {
+        "pulling": 1,
+        "pull": 0.75
+      },
+      "model": "the_long_travail:item/prime_mover_pulling_2"
+    },
+    {
+      "predicate": {
+        "pulling": 1,
+        "pull": 1.0
+      },
+      "model": "the_long_travail:item/prime_mover_full"
+    }
+  ]
+}

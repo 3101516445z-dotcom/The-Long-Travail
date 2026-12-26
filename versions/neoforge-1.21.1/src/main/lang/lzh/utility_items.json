@@ -1,6 +1,7 @@
 {
   "item.the_long_travail.homecoming": "歸鄉",
   "item.the_long_travail.renewal": "全修",
+  "item.the_long_travail.prime_mover": "第一推動力",
   "item.the_long_travail.wayguide": "路引",
   "entity.the_long_travail.wayguide": "路引",
   "message.the_long_travail.homecoming.success": "汝已解%s。",

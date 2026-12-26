@@ -10,6 +10,8 @@ import com.thelongtravail.compat.sounds.EffectSounds;
 import com.thelongtravail.registry.ModRegistry;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.item.ItemProperties;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.client.event.RegisterClientTooltipComponentFactoriesEvent;
 import net.minecraftforge.client.event.RegisterKeyMappingsEvent;
 
@@ -24,10 +26,30 @@ final class ClientSetup {
                                 context, 1.0F, true));
     }
 
+    private static void registerPrimeMoverProperties() {
+        // 按物品栈实例判断，双持时只有正在使用的弓切换模型。
+        var bow = ModRegistry.PRIME_MOVER.get();
+        ItemProperties.register(
+                bow,
+                ResourceLocation.withDefaultNamespace("pulling"),
+                (stack, level, entity, seed) ->
+                        entity != null && entity.isUsingItem() && entity.getUseItem() == stack
+                                ? 1.0F
+                                : 0.0F);
+        ItemProperties.register(
+                bow,
+                ResourceLocation.withDefaultNamespace("pull"),
+                (stack, level, entity, seed) ->
+                        entity != null && entity.getUseItem() == stack
+                                ? entity.getTicksUsingItem() / 20.0F
+                                : 0.0F);
+    }
+
     static void setup(net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent event) {
         event.enqueueWork(
                 () -> {
                     AbundanceUseClient.initialize();
+                    registerPrimeMoverProperties();
                     com.thelongtravail.network.InsertedEffectPacket.receiver =
                             InsertedEffectClient::receive;
                     com.thelongtravail.item.ItemSummary.generator = ThemeTooltips::append;

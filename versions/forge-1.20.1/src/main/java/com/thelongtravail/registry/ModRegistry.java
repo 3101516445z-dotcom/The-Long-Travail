@@ -26,6 +26,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -78,6 +79,10 @@ public final class ModRegistry {
             ITEMS.register("homecoming", HomecomingItem::new);
     public static final RegistryObject<Item> WAYGUIDE =
             ITEMS.register("wayguide", WayguideItem::new);
+    public static final RegistryObject<Item> PRIME_MOVER =
+            ITEMS.register(
+                    "prime_mover", () -> new BowItem(new Item.Properties().durability(384)));
+
     public static final RegistryObject<Item> SPRING_CORNER =
             themeItem(
                     "spring_corner",
@@ -298,6 +303,7 @@ public final class ModRegistry {
                                                 output.accept(RENEWAL.get());
                                                 output.accept(HOMECOMING.get());
                                                 output.accept(WAYGUIDE.get());
+                                                output.accept(PRIME_MOVER.get());
                                                 output.accept(COLORING.get());
                                                 for (TravailAspect aspect :
                                                         TravailAspect.values()) {

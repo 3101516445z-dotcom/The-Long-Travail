@@ -1,0 +1,6 @@
+{
+  "parent": "the_long_travail:item/prime_mover_base",
+  "textures": {
+    "layer0": "the_long_travail:item/prime_mover_pulling_1"
+  }
+}
