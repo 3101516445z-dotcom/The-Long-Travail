@@ -1,8 +1,6 @@
 {
   "item.the_long_travail.homecoming": "Homecoming",
   "item.the_long_travail.renewal": "Renewal",
-  "item.the_long_travail.prime_mover": "The Prime Mover",
-  "item.the_long_travail.lords_delay": "The Lord's Delay",
   "item.the_long_travail.wayguide": "Wayguide",
   "entity.the_long_travail.wayguide": "Wayguide",
   "message.the_long_travail.homecoming.success": "You have unequipped %s.",

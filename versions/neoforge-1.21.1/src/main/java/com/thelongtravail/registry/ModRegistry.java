@@ -18,6 +18,7 @@ import com.thelongtravail.item.SeaBottleItem;
 import com.thelongtravail.item.ThemedFoodItem;
 import com.thelongtravail.item.WayguideItem;
 import com.thelongtravail.menu.ColoringMenu;
+import com.thelongtravail.wip.WipItems;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -26,7 +27,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -78,11 +78,7 @@ public final class ModRegistry {
             ITEMS.register("homecoming", HomecomingItem::new);
     public static final DeferredHolder<Item, Item> WAYGUIDE =
             ITEMS.register("wayguide", WayguideItem::new);
-    public static final DeferredHolder<Item, Item> PRIME_MOVER =
-            ITEMS.register(
-                    "prime_mover", () -> new BowItem(new Item.Properties().durability(384)));
-    public static final DeferredHolder<Item, Item> LORDS_DELAY =
-            ITEMS.register("lords_delay", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final WipItems WIP = new WipItems(ITEMS);
 
     public static final DeferredHolder<Item, Item> SPRING_CORNER =
             themeItem(
@@ -318,8 +314,7 @@ public final class ModRegistry {
                                                 output.accept(RENEWAL.get());
                                                 output.accept(HOMECOMING.get());
                                                 output.accept(WAYGUIDE.get());
-                                                output.accept(PRIME_MOVER.get());
-                                                output.accept(LORDS_DELAY.get());
+                                                WIP.addToTab(output);
                                                 output.accept(COLORING.get());
                                                 for (TravailAspect aspect :
                                                         TravailAspect.values()) {

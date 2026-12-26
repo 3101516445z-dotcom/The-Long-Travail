@@ -27,7 +27,7 @@ final class ClientSetup {
 
     private static void registerPrimeMoverProperties() {
         // 按物品栈实例判断，双持时只有正在使用的弓切换模型。
-        var bow = ModRegistry.PRIME_MOVER.get();
+        var bow = ModRegistry.WIP.primeMover();
         ItemProperties.register(
                 bow,
                 ResourceLocation.withDefaultNamespace("pulling"),

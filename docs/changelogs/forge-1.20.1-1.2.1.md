@@ -12,3 +12,7 @@
 ## New Staff · The Lord's Delay
 
 - Find **The Lord's Delay** in The Long Travail’s Creative tab. Its inventory icon shows the staff in miniature. Hold it to see the stars and dawn light in the purple crystal.
+
+## New Items · From the New World and Sea Salt Holiday
+
+- Find **From the New World** and **Sea Salt Holiday** after **The Lord's Delay** in The Long Travail’s Creative tab. Each occupies its own slot.
