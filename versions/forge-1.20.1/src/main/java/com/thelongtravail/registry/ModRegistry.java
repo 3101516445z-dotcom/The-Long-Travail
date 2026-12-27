@@ -31,12 +31,15 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public final class ModRegistry {
+    private static final DeferredRegister<Block> BLOCKS =
+            DeferredRegister.create(ForgeRegistries.BLOCKS, TheLongTravail.MODID);
     private static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, TheLongTravail.MODID);
     private static final DeferredRegister<EntityType<?>> ENTITIES =
@@ -79,7 +82,7 @@ public final class ModRegistry {
             ITEMS.register("homecoming", HomecomingItem::new);
     public static final RegistryObject<Item> WAYGUIDE =
             ITEMS.register("wayguide", WayguideItem::new);
-    public static final WipItems WIP = new WipItems(ITEMS);
+    public static final WipItems WIP = new WipItems(BLOCKS, ITEMS);
 
     public static final RegistryObject<Item> SPRING_CORNER =
             themeItem(
@@ -390,6 +393,7 @@ public final class ModRegistry {
         ModAttributes.register(bus);
         bus.addListener(ModRegistry::setupSolarFlame);
         com.thelongtravail.valley.lantern.LanternLight.register(bus);
+        BLOCKS.register(bus);
         ITEMS.register(bus);
         MENUS.register(bus);
         RECIPES.register(bus);

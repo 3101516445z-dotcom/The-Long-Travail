@@ -1,0 +1,390 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "the_long_travail:block/treasure_beneath_the_canopy/slate",
+    "fringe_band": "the_long_travail:block/treasure_beneath_the_canopy/fringe_band",
+    "fringe_roof": "the_long_travail:block/treasure_beneath_the_canopy/fringe_roof",
+    "shadow": "the_long_travail:block/treasure_beneath_the_canopy/shadow",
+    "slate": "the_long_travail:block/treasure_beneath_the_canopy/slate",
+    "fringe_silk": "the_long_travail:block/treasure_beneath_the_canopy/fringe_silk",
+    "fringe_hem": "the_long_travail:block/treasure_beneath_the_canopy/fringe_hem",
+    "gilt": "the_long_travail:block/treasure_beneath_the_canopy/gilt",
+    "fringe_pool": "the_long_travail:block/treasure_beneath_the_canopy/fringe_pool",
+    "gem": "the_long_travail:block/treasure_beneath_the_canopy/gem",
+    "light": "the_long_travail:block/treasure_beneath_the_canopy/light"
+  },
+  "elements": [
+    {
+      "name": "平顶",
+      "from": [0, 14, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {"texture": "#fringe_band", "uv": [0, 0, 16, 2]},
+        "south": {"texture": "#fringe_band", "uv": [0, 0, 16, 2]},
+        "east": {"texture": "#fringe_band", "uv": [0, 0, 16, 2]},
+        "west": {"texture": "#fringe_band", "uv": [0, 0, 16, 2]},
+        "up": {"texture": "#fringe_roof", "uv": [0, 0, 16, 16]},
+        "down": {"texture": "#shadow", "uv": [0, 0, 16, 16]}
+      }
+    },
+    {
+      "name": "底座",
+      "from": [0, 0, 0],
+      "to": [16, 2, 16],
+      "faces": {
+        "north": {"texture": "#fringe_band", "uv": [0, 14, 16, 16]},
+        "south": {"texture": "#fringe_band", "uv": [0, 14, 16, 16]},
+        "east": {"texture": "#fringe_band", "uv": [0, 14, 16, 16]},
+        "west": {"texture": "#fringe_band", "uv": [0, 14, 16, 16]},
+        "up": {"texture": "#slate", "uv": [0, 0, 16, 16]},
+        "down": {"texture": "#slate", "uv": [0, 0, 16, 16]}
+      }
+    },
+    {
+      "name": "帐柱",
+      "from": [0, 2, 0],
+      "to": [1, 14, 1],
+      "faces": {
+        "north": {"texture": "#fringe_band", "uv": [15, 2, 16, 14]},
+        "south": {"texture": "#fringe_band", "uv": [0, 2, 1, 14]},
+        "east": {"texture": "#fringe_band", "uv": [15, 2, 16, 14]},
+        "west": {"texture": "#fringe_band", "uv": [0, 2, 1, 14]},
+        "up": {"texture": "#fringe_band", "uv": [0, 0, 1, 1]},
+        "down": {"texture": "#fringe_band", "uv": [0, 15, 1, 16]}
+      }
+    },
+    {
+      "name": "帐柱",
+      "from": [0, 2, 15],
+      "to": [1, 14, 16],
+      "faces": {
+        "north": {"texture": "#fringe_band", "uv": [15, 2, 16, 14]},
+        "south": {"texture": "#fringe_band", "uv": [0, 2, 1, 14]},
+        "east": {"texture": "#fringe_band", "uv": [0, 2, 1, 14]},
+        "west": {"texture": "#fringe_band", "uv": [15, 2, 16, 14]},
+        "up": {"texture": "#fringe_band", "uv": [0, 15, 1, 16]},
+        "down": {"texture": "#fringe_band", "uv": [0, 0, 1, 1]}
+      }
+    },
+    {
+      "name": "帐柱",
+      "from": [15, 2, 0],
+      "to": [16, 14, 1],
+      "faces": {
+        "north": {"texture": "#fringe_band", "uv": [0, 2, 1, 14]},
+        "south": {"texture": "#fringe_band", "uv": [15, 2, 16, 14]},
+        "east": {"texture": "#fringe_band", "uv": [15, 2, 16, 14]},
+        "west": {"texture": "#fringe_band", "uv": [0, 2, 1, 14]},
+        "up": {"texture": "#fringe_band", "uv": [15, 0, 16, 1]},
+        "down": {"texture": "#fringe_band", "uv": [15, 15, 16, 16]}
+      }
+    },
+    {
+      "name": "帐柱",
+      "from": [15, 2, 15],
+      "to": [16, 14, 16],
+      "faces": {
+        "north": {"texture": "#fringe_band", "uv": [0, 2, 1, 14]},
+        "south": {"texture": "#fringe_band", "uv": [15, 2, 16, 14]},
+        "east": {"texture": "#fringe_band", "uv": [0, 2, 1, 14]},
+        "west": {"texture": "#fringe_band", "uv": [15, 2, 16, 14]},
+        "up": {"texture": "#fringe_band", "uv": [15, 15, 16, 16]},
+        "down": {"texture": "#fringe_band", "uv": [15, 0, 16, 1]}
+      }
+    },
+    {
+      "name": "帷幕",
+      "from": [0.25, 2, 1],
+      "to": [0.25, 14, 15],
+      "faces": {
+        "east": {"texture": "#fringe_silk", "uv": [1, 2, 15, 14]},
+        "west": {"texture": "#fringe_silk", "uv": [1, 2, 15, 14]}
+      }
+    },
+    {
+      "name": "帷幕",
+      "from": [15.75, 2, 1],
+      "to": [15.75, 14, 15],
+      "faces": {
+        "east": {"texture": "#fringe_silk", "uv": [1, 2, 15, 14]},
+        "west": {"texture": "#fringe_silk", "uv": [1, 2, 15, 14]}
+      }
+    },
+    {
+      "name": "帷幕",
+      "from": [1, 2, 0.25],
+      "to": [15, 14, 0.25],
+      "faces": {
+        "north": {"texture": "#fringe_silk", "uv": [1, 2, 15, 14]},
+        "south": {"texture": "#fringe_silk", "uv": [1, 2, 15, 14]}
+      }
+    },
+    {
+      "name": "帷幕",
+      "from": [1, 2, 15.75],
+      "to": [15, 14, 15.75],
+      "faces": {
+        "north": {"texture": "#fringe_silk", "uv": [1, 2, 15, 14]},
+        "south": {"texture": "#fringe_silk", "uv": [1, 2, 15, 14]}
+      }
+    },
+    {
+      "name": "前层披檐",
+      "from": [0, 10, 1],
+      "to": [0, 14, 15],
+      "faces": {
+        "east": {"texture": "#fringe_hem", "uv": [1, 2, 15, 6]},
+        "west": {"texture": "#fringe_hem", "uv": [1, 2, 15, 6]}
+      }
+    },
+    {
+      "name": "垂穗",
+      "from": [0, 8, 1],
+      "to": [0.22, 10, 2],
+      "faces": {
+        "north": {"texture": "#gilt", "uv": [15.78, 6, 16, 8]},
+        "south": {"texture": "#gilt", "uv": [0, 6, 0.22, 8]},
+        "east": {"texture": "#gilt", "uv": [14, 6, 15, 8]},
+        "west": {"texture": "#gilt", "uv": [1, 6, 2, 8]},
+        "up": {"texture": "#gilt", "uv": [0, 1, 0.22, 2]},
+        "down": {"texture": "#gilt", "uv": [0, 14, 0.22, 15]}
+      }
+    },
+    {
+      "name": "垂穗",
+      "from": [0, 8, 14],
+      "to": [0.22, 10, 15],
+      "faces": {
+        "north": {"texture": "#gilt", "uv": [15.78, 6, 16, 8]},
+        "south": {"texture": "#gilt", "uv": [0, 6, 0.22, 8]},
+        "east": {"texture": "#gilt", "uv": [1, 6, 2, 8]},
+        "west": {"texture": "#gilt", "uv": [14, 6, 15, 8]},
+        "up": {"texture": "#gilt", "uv": [0, 14, 0.22, 15]},
+        "down": {"texture": "#gilt", "uv": [0, 1, 0.22, 2]}
+      }
+    },
+    {
+      "name": "前层披檐",
+      "from": [16, 10, 1],
+      "to": [16, 14, 15],
+      "faces": {
+        "east": {"texture": "#fringe_hem", "uv": [1, 2, 15, 6]},
+        "west": {"texture": "#fringe_hem", "uv": [1, 2, 15, 6]}
+      }
+    },
+    {
+      "name": "垂穗",
+      "from": [15.78, 8, 1],
+      "to": [16, 10, 2],
+      "faces": {
+        "north": {"texture": "#gilt", "uv": [0, 6, 0.22000000000000064, 8]},
+        "south": {"texture": "#gilt", "uv": [15.78, 6, 16, 8]},
+        "east": {"texture": "#gilt", "uv": [14, 6, 15, 8]},
+        "west": {"texture": "#gilt", "uv": [1, 6, 2, 8]},
+        "up": {"texture": "#gilt", "uv": [15.78, 1, 16, 2]},
+        "down": {"texture": "#gilt", "uv": [15.78, 14, 16, 15]}
+      }
+    },
+    {
+      "name": "垂穗",
+      "from": [15.78, 8, 14],
+      "to": [16, 10, 15],
+      "faces": {
+        "north": {"texture": "#gilt", "uv": [0, 6, 0.22000000000000064, 8]},
+        "south": {"texture": "#gilt", "uv": [15.78, 6, 16, 8]},
+        "east": {"texture": "#gilt", "uv": [1, 6, 2, 8]},
+        "west": {"texture": "#gilt", "uv": [14, 6, 15, 8]},
+        "up": {"texture": "#gilt", "uv": [15.78, 14, 16, 15]},
+        "down": {"texture": "#gilt", "uv": [15.78, 1, 16, 2]}
+      }
+    },
+    {
+      "name": "前层披檐",
+      "from": [1, 10, 0],
+      "to": [15, 14, 0],
+      "faces": {
+        "north": {"texture": "#fringe_hem", "uv": [1, 2, 15, 6]},
+        "south": {"texture": "#fringe_hem", "uv": [1, 2, 15, 6]}
+      }
+    },
+    {
+      "name": "垂穗",
+      "from": [1, 8, 0],
+      "to": [2, 10, 0.22],
+      "faces": {
+        "north": {"texture": "#gilt", "uv": [14, 6, 15, 8]},
+        "south": {"texture": "#gilt", "uv": [1, 6, 2, 8]},
+        "east": {"texture": "#gilt", "uv": [15.78, 6, 16, 8]},
+        "west": {"texture": "#gilt", "uv": [0, 6, 0.22, 8]},
+        "up": {"texture": "#gilt", "uv": [1, 0, 2, 0.22]},
+        "down": {"texture": "#gilt", "uv": [1, 15.78, 2, 16]}
+      }
+    },
+    {
+      "name": "垂穗",
+      "from": [14, 8, 0],
+      "to": [15, 10, 0.22],
+      "faces": {
+        "north": {"texture": "#gilt", "uv": [1, 6, 2, 8]},
+        "south": {"texture": "#gilt", "uv": [14, 6, 15, 8]},
+        "east": {"texture": "#gilt", "uv": [15.78, 6, 16, 8]},
+        "west": {"texture": "#gilt", "uv": [0, 6, 0.22, 8]},
+        "up": {"texture": "#gilt", "uv": [14, 0, 15, 0.22]},
+        "down": {"texture": "#gilt", "uv": [14, 15.78, 15, 16]}
+      }
+    },
+    {
+      "name": "前层披檐",
+      "from": [1, 10, 16],
+      "to": [15, 14, 16],
+      "faces": {
+        "north": {"texture": "#fringe_hem", "uv": [1, 2, 15, 6]},
+        "south": {"texture": "#fringe_hem", "uv": [1, 2, 15, 6]}
+      }
+    },
+    {
+      "name": "垂穗",
+      "from": [1, 8, 15.78],
+      "to": [2, 10, 16],
+      "faces": {
+        "north": {"texture": "#gilt", "uv": [14, 6, 15, 8]},
+        "south": {"texture": "#gilt", "uv": [1, 6, 2, 8]},
+        "east": {"texture": "#gilt", "uv": [0, 6, 0.22000000000000064, 8]},
+        "west": {"texture": "#gilt", "uv": [15.78, 6, 16, 8]},
+        "up": {"texture": "#gilt", "uv": [1, 15.78, 2, 16]},
+        "down": {"texture": "#gilt", "uv": [1, 0, 2, 0.22000000000000064]}
+      }
+    },
+    {
+      "name": "垂穗",
+      "from": [14, 8, 15.78],
+      "to": [15, 10, 16],
+      "faces": {
+        "north": {"texture": "#gilt", "uv": [1, 6, 2, 8]},
+        "south": {"texture": "#gilt", "uv": [14, 6, 15, 8]},
+        "east": {"texture": "#gilt", "uv": [0, 6, 0.22000000000000064, 8]},
+        "west": {"texture": "#gilt", "uv": [15.78, 6, 16, 8]},
+        "up": {"texture": "#gilt", "uv": [14, 15.78, 15, 16]},
+        "down": {"texture": "#gilt", "uv": [14, 0, 15, 0.22000000000000064]}
+      }
+    },
+    {
+      "name": "祭台",
+      "from": [3, 2, 3],
+      "to": [13, 3, 13],
+      "faces": {
+        "north": {"texture": "#slate", "uv": [3, 13, 13, 14]},
+        "south": {"texture": "#slate", "uv": [3, 13, 13, 14]},
+        "east": {"texture": "#slate", "uv": [3, 13, 13, 14]},
+        "west": {"texture": "#slate", "uv": [3, 13, 13, 14]},
+        "up": {"texture": "#fringe_pool", "uv": [3, 3, 13, 13]},
+        "down": {"texture": "#slate", "uv": [3, 3, 13, 13]}
+      }
+    },
+    {
+      "name": "承光池",
+      "from": [6, 3, 6],
+      "to": [10, 3.25, 10],
+      "faces": {
+        "north": {"texture": "#gilt", "uv": [6, 12.75, 10, 13]},
+        "south": {"texture": "#gilt", "uv": [6, 12.75, 10, 13]},
+        "east": {"texture": "#gilt", "uv": [6, 12.75, 10, 13]},
+        "west": {"texture": "#gilt", "uv": [6, 12.75, 10, 13]},
+        "up": {"texture": "#gem", "uv": [6, 6, 10, 10]},
+        "down": {"texture": "#gilt", "uv": [6, 6, 10, 10]}
+      }
+    },
+    {
+      "name": "悬索",
+      "from": [7.5, 10, 7.5],
+      "to": [8.5, 14, 8.5],
+      "faces": {
+        "north": {"texture": "#gilt", "uv": [7.5, 2, 8.5, 6]},
+        "south": {"texture": "#gilt", "uv": [7.5, 2, 8.5, 6]},
+        "east": {"texture": "#gilt", "uv": [7.5, 2, 8.5, 6]},
+        "west": {"texture": "#gilt", "uv": [7.5, 2, 8.5, 6]},
+        "up": {"texture": "#gilt", "uv": [7.5, 7.5, 8.5, 8.5]},
+        "down": {"texture": "#gilt", "uv": [7.5, 7.5, 8.5, 8.5]}
+      }
+    },
+    {
+      "name": "晶体",
+      "from": [7, 4, 7],
+      "to": [9, 5, 9],
+      "faces": {
+        "north": {"texture": "#gem", "uv": [3, 5, 5, 6]},
+        "south": {"texture": "#gem", "uv": [3, 5, 5, 6]},
+        "east": {"texture": "#gem", "uv": [3, 5, 5, 6]},
+        "west": {"texture": "#gem", "uv": [3, 5, 5, 6]},
+        "up": {"texture": "#gilt", "uv": [7, 7, 9, 9]},
+        "down": {"texture": "#gem", "uv": [7, 7, 9, 9]}
+      }
+    },
+    {
+      "name": "晶体",
+      "from": [6, 5, 6],
+      "to": [10, 6, 10],
+      "faces": {
+        "north": {"texture": "#gem", "uv": [2, 4, 6, 5]},
+        "south": {"texture": "#gem", "uv": [2, 4, 6, 5]},
+        "east": {"texture": "#gem", "uv": [2, 4, 6, 5]},
+        "west": {"texture": "#gem", "uv": [2, 4, 6, 5]},
+        "up": {"texture": "#gilt", "uv": [6, 6, 10, 10]},
+        "down": {"texture": "#gem", "uv": [6, 6, 10, 10]}
+      }
+    },
+    {
+      "name": "晶体",
+      "from": [5, 6, 5],
+      "to": [11, 7, 11],
+      "faces": {
+        "north": {"texture": "#gem", "uv": [1, 3, 7, 4]},
+        "south": {"texture": "#gem", "uv": [1, 3, 7, 4]},
+        "east": {"texture": "#gem", "uv": [1, 3, 7, 4]},
+        "west": {"texture": "#gem", "uv": [1, 3, 7, 4]},
+        "up": {"texture": "#gilt", "uv": [5, 5, 11, 11]},
+        "down": {"texture": "#gem", "uv": [5, 5, 11, 11]}
+      }
+    },
+    {
+      "name": "晶体",
+      "from": [5, 7, 5],
+      "to": [11, 8, 11],
+      "faces": {
+        "north": {"texture": "#gem", "uv": [1, 2, 7, 3]},
+        "south": {"texture": "#gem", "uv": [1, 2, 7, 3]},
+        "east": {"texture": "#gem", "uv": [1, 2, 7, 3]},
+        "west": {"texture": "#gem", "uv": [1, 2, 7, 3]},
+        "up": {"texture": "#light", "uv": [5, 5, 11, 11]},
+        "down": {"texture": "#gem", "uv": [5, 5, 11, 11]}
+      }
+    },
+    {
+      "name": "晶体",
+      "from": [6, 8, 6],
+      "to": [10, 9, 10],
+      "faces": {
+        "north": {"texture": "#gem", "uv": [2, 1, 6, 2]},
+        "south": {"texture": "#gem", "uv": [2, 1, 6, 2]},
+        "east": {"texture": "#gem", "uv": [2, 1, 6, 2]},
+        "west": {"texture": "#gem", "uv": [2, 1, 6, 2]},
+        "up": {"texture": "#light", "uv": [6, 6, 10, 10]},
+        "down": {"texture": "#gem", "uv": [6, 6, 10, 10]}
+      }
+    },
+    {
+      "name": "晶体",
+      "from": [7, 9, 7],
+      "to": [9, 10, 9],
+      "faces": {
+        "north": {"texture": "#gem", "uv": [3, 0, 5, 1]},
+        "south": {"texture": "#gem", "uv": [3, 0, 5, 1]},
+        "east": {"texture": "#gem", "uv": [3, 0, 5, 1]},
+        "west": {"texture": "#gem", "uv": [3, 0, 5, 1]},
+        "up": {"texture": "#light", "uv": [7, 7, 9, 9]},
+        "down": {"texture": "#gem", "uv": [7, 7, 9, 9]}
+      }
+    }
+  ]
+}
