@@ -19,7 +19,8 @@
 
 - Find **The Lord's Delay** in The Long Travail’s Creative tab. Its inventory icon shows the staff in miniature. Hold it to see the stars and dawn light in the purple crystal.
 
-## New Items · From the New World, Sea Salt Holiday and Treasure Beneath the Canopy
+## New Items · From the New World, Sea Salt Holiday, Impermanence and Treasure Beneath the Canopy
 
-- **From the New World**, **Sea Salt Holiday** and **Treasure Beneath the Canopy** appear in that order after **The Lord's Delay** in The Long Travail’s Creative tab. Each occupies its own slot.
+- **From the New World**, **Sea Salt Holiday**, **Impermanence** and **Treasure Beneath the Canopy** appear in that order after **The Lord's Delay** in The Long Travail’s Creative tab. Each occupies its own slot.
+- On the **Impermanence** icon, wisps of teal fire sway on either side of a white crown. Violet eyes glow and fade beneath the brim.
 - Place **Treasure Beneath the Canopy** to see a golden crystal suspended between two layers of drapery. In Survival, you can break it by hand and pick it back up.

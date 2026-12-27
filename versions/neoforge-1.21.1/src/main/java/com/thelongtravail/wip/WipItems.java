@@ -17,6 +17,7 @@ public final class WipItems {
     private final Supplier<Item> lordsDelay;
     private final Supplier<Item> fromTheNewWorld;
     private final Supplier<Item> seaSaltHoliday;
+    private final Supplier<Item> wuchang;
     private final Supplier<Item> treasureBeneathTheCanopy;
 
     // 注册阶段只保存句柄，创造栏和客户端模型绑定在注册完成后取值。
@@ -27,6 +28,7 @@ public final class WipItems {
         lordsDelay = items.register("lords_delay", WipItems::placeholder);
         fromTheNewWorld = items.register("from_the_new_world", WipItems::placeholder);
         seaSaltHoliday = items.register("sea_salt_holiday", WipItems::placeholder);
+        wuchang = items.register("wuchang", WipItems::placeholder);
 
         Supplier<Block> canopy =
                 blocks.register(
@@ -51,6 +53,7 @@ public final class WipItems {
         output.accept(lordsDelay.get());
         output.accept(fromTheNewWorld.get());
         output.accept(seaSaltHoliday.get());
+        output.accept(wuchang.get());
         output.accept(treasureBeneathTheCanopy.get());
     }
 }
