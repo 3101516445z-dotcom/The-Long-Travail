@@ -32,6 +32,8 @@ record FarReachDefinition(
         ModConfigSpec.ConfigValue<List<? extends String>> farReachPositiveEffects) {
     static FarReachDefinition define(
             ModConfigSpec.Builder builder,
+            ModConfigSpec.Builder exploration,
+            ModConfigSpec.Builder pools,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> biomePools,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> structurePools) {
         ModConfigSpec.DoubleValue farAllClearChance =
@@ -178,7 +180,7 @@ record FarReachDefinition(
                         "每轮最多清除的减益效果数。",
                         "Maximum harmful effects removed per cycle.");
         defineRequirements(
-                builder,
+                exploration,
                 biomePools,
                 structurePools,
                 TravailAspect.FAR_REACH,
@@ -193,13 +195,13 @@ record FarReachDefinition(
                         "minecraft:pillager_outpost|@structure.minecraft.pillager_outpost|1",
                         "minecraft:village_desert|@structure.minecraft.village_desert|1"));
         ModConfigSpec.ConfigValue<List<? extends String>> farReachPositiveEffects =
-                builder.comment("格式：效果ID|最高等级|权重", "Format: effect_id|max_level|weight")
+                pools.comment("格式：效果ID|最高等级|权重", "Format: effect_id|max_level|weight")
                         .defineListAllowEmpty(
-                                "travail.witness.positiveEffects",
+                                "positiveEffects",
                                 defaultFarReachEffects(),
                                 TravailDefinitionSupport::validEffectEntry);
         com.thelongtravail.config.defaults.EffectCompatDefaults.define(
-                builder, TravailAspect.FAR_REACH);
+                pools, TravailAspect.FAR_REACH);
         return new FarReachDefinition(
                 farAllClearChance,
                 farAttackClearChance,

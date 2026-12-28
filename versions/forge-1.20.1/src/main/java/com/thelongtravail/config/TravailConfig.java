@@ -177,10 +177,17 @@ public final class TravailConfig {
         REWARD_QUEUE_CAPACITY = rewards.rewardQueueCapacity();
         REWARD_OVERFLOW = rewards.rewardOverflow();
         REWARD_LIMIT = rewards.rewardLimit();
+        var exploration = new ForgeConfigSpec.Builder();
+        builders.put(PoolFiles.EXPLORATION, exploration);
+        var rewardPools = new ForgeConfigSpec.Builder();
+        builders.put(PoolFiles.REWARDS, rewardPools);
+        var effects = new ForgeConfigSpec.Builder();
+        builders.put(PoolFiles.EFFECTS, effects);
         var flourishing =
                 FlourishingDefinition.define(
                         builders.computeIfAbsent(
                                 "aspects/flourishing.toml", key -> new ForgeConfigSpec.Builder()),
+                        exploration,
                         BIOME_POOLS,
                         STRUCTURE_POOLS);
         MAX_HEALING_BONUS = flourishing.maxHealingBonus();
@@ -196,8 +203,11 @@ public final class TravailConfig {
                 AbyssDefinition.define(
                         builders.computeIfAbsent(
                                 "aspects/abyss.toml", key -> new ForgeConfigSpec.Builder()),
+                        exploration,
+                        rewardPools.push("abyss"),
                         BIOME_POOLS,
                         STRUCTURE_POOLS);
+        rewardPools.pop();
         AQUATIC_KILL_CHANCE = abyss.aquaticKillChance();
         AQUATIC_ENTITIES = abyss.aquaticEntities();
         AQUATIC_REWARDS = abyss.aquaticRewards();
@@ -215,8 +225,11 @@ public final class TravailConfig {
                 FarReachDefinition.define(
                         builders.computeIfAbsent(
                                 "aspects/far_reach.toml", key -> new ForgeConfigSpec.Builder()),
+                        exploration,
+                        effects.push("far_reach"),
                         BIOME_POOLS,
                         STRUCTURE_POOLS);
+        effects.pop();
         FAR_ALL_CLEAR_CHANCE = farReach.farAllClearChance();
         FAR_HIT_HURT_COOLDOWN_CLEAR_CHANCE = farReach.farHitHurtCooldownClearChance();
         FAR_ATTACK_CLEAR_CHANCE = farReach.farAttackClearChance();
@@ -237,8 +250,11 @@ public final class TravailConfig {
                 DeepValleyDefinition.define(
                         builders.computeIfAbsent(
                                 "aspects/deep_valley.toml", key -> new ForgeConfigSpec.Builder()),
+                        exploration,
+                        effects.push("deep_valley"),
                         BIOME_POOLS,
                         STRUCTURE_POOLS);
+        effects.pop();
         VALLEY_VISUAL_DEPRIVATION_CHANCE = deepValley.valleyVisualDeprivationChance();
         VALLEY_VISUAL_DEPRIVATION_DURATION_SECONDS =
                 deepValley.valleyVisualDeprivationDurationSeconds();
@@ -261,6 +277,7 @@ public final class TravailConfig {
                 UnderworldDefinition.define(
                         builders.computeIfAbsent(
                                 "aspects/underworld.toml", key -> new ForgeConfigSpec.Builder()),
+                        exploration,
                         BIOME_POOLS,
                         STRUCTURE_POOLS);
         UNDERWORLD_DAMAGE_REDUCTION = underworld.underworldDamageReduction();
@@ -275,8 +292,11 @@ public final class TravailConfig {
                 BoundlessDefinition.define(
                         builders.computeIfAbsent(
                                 "aspects/boundless.toml", key -> new ForgeConfigSpec.Builder()),
+                        exploration,
+                        rewardPools.push("boundless"),
                         BIOME_POOLS,
                         STRUCTURE_POOLS);
+        rewardPools.pop();
         BOUNDLESS_HEIGHT_THRESHOLD = boundless.boundlessHeightThreshold();
         BOUNDLESS_CAP = boundless.damageCapRatio();
         BOUNDLESS_ARMOR = boundless.armorReduction();

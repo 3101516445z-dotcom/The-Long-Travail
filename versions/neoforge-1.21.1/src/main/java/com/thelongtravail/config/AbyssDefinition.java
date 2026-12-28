@@ -28,6 +28,8 @@ record AbyssDefinition(
         ModConfigSpec.EnumValue<FluidProtection> fluidProtection) {
     static AbyssDefinition define(
             ModConfigSpec.Builder builder,
+            ModConfigSpec.Builder exploration,
+            ModConfigSpec.Builder pools,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> biomePools,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> structurePools) {
         ModConfigSpec.DoubleValue abyssFluidDamage =
@@ -112,7 +114,7 @@ record AbyssDefinition(
                                 "travail.malice.fluidErosionProtectionMode",
                                 FluidProtection.ENFORCED);
         defineRequirements(
-                builder,
+                exploration,
                 biomePools,
                 structurePools,
                 TravailAspect.ABYSS,
@@ -139,19 +141,19 @@ record AbyssDefinition(
                         "钓鱼获得额外物品的概率。",
                         "Chance to receive an extra item when fishing.");
         ModConfigSpec.ConfigValue<List<? extends String>> fishSpecialItems =
-                builder.comment(
+                pools.comment(
                                 "格式：物品ID|权重|最小数量|最大数量",
                                 "Format: item_id|weight|min_count|max_count",
                                 "不可堆叠的物品每件都会生成一个掉落实体；一次发放过多可能造成卡顿。",
                                 "Each non-stackable item creates a separate dropped item entity."
                                         + " Delivering too many at once may cause lag.")
                         .defineListAllowEmpty(
-                                "travail.witness.fishing.fishingSpecialItems",
+                                "fishing.fishingSpecialItems",
                                 TravailPoolDefaults.defaultFishingItems(),
                                 TravailDefinitionSupport::validRewardEntry);
-        com.thelongtravail.config.defaults.AquaticEntityCompatDefaults.define(builder);
+        com.thelongtravail.config.defaults.AquaticEntityCompatDefaults.define(pools);
         com.thelongtravail.config.defaults.RewardCompatDefaults.define(
-                builder, TravailAspect.ABYSS);
+                pools, TravailAspect.ABYSS);
         return new AbyssDefinition(
                 TravailDefinitionSupport.decimal(
                         builder,
@@ -169,7 +171,7 @@ record AbyssDefinition(
                         1,
                         "击杀水生生物获得额外战利品的概率。",
                         "Chance of an extra reward per aquatic kill."),
-                builder.comment(
+                pools.comment(
                                 "可触发击杀奖励的水生实体类型 ID。",
                                 "Entity type IDs eligible for aquatic kill rewards.")
                         .defineListAllowEmpty(
@@ -193,11 +195,11 @@ record AbyssDefinition(
                                                 && net.minecraft.resources.ResourceLocation
                                                                 .tryParse(id)
                                                         != null),
-                builder.comment(
+                pools.comment(
                                 "格式：物品ID|权重|最小数量|最大数量",
                                 "Format: item_id|weight|min_count|max_count")
                         .defineListAllowEmpty(
-                                "travail.witness.aquatic.rewards",
+                                "aquatic.rewards",
                                 TravailPoolDefaults.defaultAquaticKillItems(),
                                 TravailDefinitionSupport::validRewardEntry),
                 fishSpecialChance,

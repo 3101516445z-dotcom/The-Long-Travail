@@ -68,7 +68,8 @@ See ../Configuration Guide.txt: preset basics [P00], retry/skip [P01], dotted ke
         boolean first = true;
         for (Table table : writer.presets) {
             if (first) writer.comments(PRESETS, "");
-            if (table.path().equals(List.of("presets"))) writer.table(table, false, false);
+            if (table.path().get(table.path().size() - 1).equals("presets"))
+                writer.table(table, false, false);
             else writer.presetTable(table);
             first = false;
         }
@@ -78,14 +79,15 @@ See ../Configuration Guide.txt: preset basics [P00], retry/skip [P01], dotted ke
     private void table(Table table, boolean array, boolean defer) {
         if (defer
                 && !table.path().isEmpty()
-                && (table.path().equals(List.of("presets"))
+                && (table.path().get(table.path().size() - 1).equals("presets")
                         || table.path()
                                 .get(table.path().size() - 1)
                                 .equals("compatInitialization"))) {
             presets.add(table);
             return;
         }
-        if (!array && table.path().size() == 2 && table.path().get(0).equals("presets")) {
+        if (!array && table.path().size() >= 2
+                && table.path().get(table.path().size() - 2).equals("presets")) {
             presetTable(table);
             return;
         }

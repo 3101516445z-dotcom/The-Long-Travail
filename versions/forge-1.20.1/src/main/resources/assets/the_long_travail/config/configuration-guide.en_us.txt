@@ -1,34 +1,26 @@
 The Long Travail Configuration Guide
 Generated and updated automatically at startup. Do not store personal notes here.
-Edit the TOML files in this directory. Legacy root-level files are not loaded.
+Edit the TOML files here and in subdirectories. Legacy root-level files are not loaded.
 
-Theme item registration: item-registration.toml contains 36 switches grouped by theme. true registers an item; false disables registration. All default to true.
-These switches require a full game/server restart; /reload cannot apply them. Clients and servers must use matching values.
-Disabling registration may remove items from existing saves. Back up your world first. Dependent built-in recipes, trades and displays are disabled; external scripts and data packs may need adjustments.
-Missing switches default to true. Syntax, boolean-type or read errors stop startup until repaired, rather than using ordinary numeric-config recovery.
+Find a setting
+- Disable an item → item-registration.toml
+- Keep an item but disable built-in sources → item-acquisition.toml
+- Toggle a single ability → travail_abilities.toml
+- Adjust values, trigger chances or cooldowns → theme files under aspects/
+- Change exploration targets → pools/exploration.toml
+- Change draw counts, carrying checks or server limits → general.toml
+- Edit fishing, phantom and aquatic rewards or eligible creatures → pools/rewards.toml
+- Edit random beneficial effects for Far Reach and Deep Valley → pools/effects.toml
+- Configure the Wayguide → utility_items.toml
+- Change visuals or skill messages → client.toml
+- Edit chest and block loot → data packs [C06]. See [C07] for single rolls such as archaeology.
+- Change skill keys → Options > Controls > Key Binds in game
 
-item-acquisition.toml controls the built-in sources of 36 items across six themes. All switches default to true. Restart after editing.
-Set a switch to false to disable the mod's recipes, brewing, loot, trades and special events that produce that item. Existing items remain usable, including as ingredients.
-For example, keep Immortal Bud registered and set flourishing.immortal_bud to false to grant it through a quest or custom recipe. It still protects equipment.
-External recipes and rewards remain available. Existing villager offers are identified by profession, ingredients, output and trade settings. Identical custom offers may also be removed.
-
-Find the setting you need
-- To toggle an individual diary ability, open travail_abilities.toml and find its theme and malice or witness section. All 49 abilities default to true. Set an ability to false to disable it; the diary updates its description accordingly.
-- Item effects: open the corresponding theme file and search for the item name with Ctrl+F.
-- Enable or disable an item: use item-registration.toml, then restart.
-- To change built-in sources, edit item-acquisition.toml and restart.
-- Visuals and skill messages: use client.toml.
-- Wayguide: use utility_items.toml.
-- Shared rules or chest rewards: use general.toml.
-- Skill keys: use Options > Controls > Key Binds in the game, not these files.
-
-Theme files are under aspects/:
-Flourishing: flourishing.toml; Abyss: abyss.toml; Far Reach: far_reach.toml;
-Deep Valley: deep_valley.toml; Underworld: underworld.toml; Boundless: boundless.toml.
-
+When changes take effect
+Ordinary settings reload on save. Restart after changing registration or acquisition switches. Use /reload or restart after editing data packs.
+Exploration pools and draw counts affect new journeys only. Check individual comments for active skills and cooldowns.
 Normally edit only the value after = and keep the setting name. Defaults apply when settings are first generated; valid customized values are retained.
-Ordinary settings reload after saving. Item registration requires a restart; loot requires /reload or a restart.
-Exploration pools affect new journeys only. Read each setting's comment for effects on active skills and existing cooldowns.
+
 
 QUICK INDEX
 To find a section, open this guide and use the editor's Find command: hold Ctrl and press F, then type the code from the config comment (for example, P06). This searches the current file without changing it.
@@ -43,7 +35,8 @@ Editing configuration
   E01  Exploration pools
   E02  Localized names
   E03  Selection and invalid entries
-  C06  Shared loot syntax and probability
+  C06  Chest and block additions in data packs
+  C07  Single-roll loot in data packs
 
 Presets
   P00  What is a preset?
@@ -75,18 +68,46 @@ Editing configuration
 
 [C01] Files
 ------------------------------------------------
-general.toml: shared rules, exploration draw counts, unified loot, and carrying location switches.
+general.toml: shared rules, exploration draw counts, and carrying location switches.
 For shared and per-item carrying switches, see [C03].
 utility_items.toml: general-purpose items such as the Wayguide.
 client.toml: local display preferences only.
-aspects/: six themes, their associated items, and separate exploration pools.
-Most settings reload after saving; unified loot also needs /reload or a restart.
-Pool and draw-count changes affect new journeys only.
+aspects/ stores theme and item settings, including trigger chances and quantity limits. A Corner of Spring appears last among the items in flourishing.toml.
+Theme files group journey settings under travail and item settings under items. Item preset records remain at the end of the relevant theme file.
+Item effects: open the corresponding theme file and search for the item name with Ctrl+F.
+Theme files are under aspects/:
+Flourishing: aspects/flourishing.toml; Abyss: aspects/abyss.toml; Far Reach: aspects/far_reach.toml;
+Deep Valley: aspects/deep_valley.toml; Underworld: aspects/underworld.toml; Boundless: aspects/boundless.toml.
 
-Reading order
-general.toml: starter items, exploration rules, Malice, carrying and limits, compatibility, loot, internal upgrade records.
-Theme files: three top-level sections, travail (The Long Travail), items, and presets (preset injection). Compatibility presets are grouped at the end of the file.
-The mod maintains upgrades; do not edit them manually. Compatibility preset initialization markers may be reset as described below.
+Common settings (file → full key)
+general.toml → requirements.biomeDrawCount
+general.toml → requirements.structureDrawCount
+aspects/abyss.toml → travail.witness.fishing.fishingSpecialItemChance
+aspects/abyss.toml → travail.witness.aquatic.killChance
+pools/rewards.toml → abyss.fishing.fishingSpecialItems
+pools/rewards.toml → abyss.aquatic.entityTypes
+pools/rewards.toml → abyss.aquatic.rewards
+pools/rewards.toml → boundless.phantom.phantomDrops
+pools/effects.toml → far_reach.positiveEffects
+pools/effects.toml → deep_valley.positiveEffects
+
+pools/exploration.toml lists biomes and structures by theme. Set draw counts under requirements in general.toml.
+pools/rewards.toml lists Witness rewards and aquatic creatures. See aspects/abyss.toml and aspects/boundless.toml for triggers.
+pools/effects.toml lists beneficial effects. See aspects/far_reach.toml and aspects/deep_valley.toml for Witness settings.
+The presets sections at the end of each pool file track compatibility. See [P01] to retry or skip presets.
+Upgrades move lists and preset records automatically and back up affected theme files in a before-pool-split- directory. Existing destination values take priority, including [] and false.
+
+To toggle an individual diary ability, open travail_abilities.toml and find its theme and malice or witness section. All 49 abilities default to true. Set an ability to false to disable it; the diary updates its description accordingly.
+
+Theme item registration: item-registration.toml contains 36 switches grouped by theme. true registers an item; false disables registration. All default to true.
+These switches require a full game/server restart; /reload cannot apply them. Clients and servers must use matching values.
+Disabling registration may remove items from existing saves. Back up your world first. Dependent built-in recipes, trades and displays are disabled; external scripts and data packs may need adjustments.
+Missing switches default to true. Syntax, boolean-type or read errors stop startup until repaired, rather than using ordinary numeric-config recovery.
+
+item-acquisition.toml controls the built-in sources of 36 items across six themes. All switches default to true. Restart after editing.
+Set a switch to false to disable the mod's recipes, brewing, loot, trades and special events that produce that item. Existing items remain usable, including as ingredients.
+For example, keep Immortal Bud registered and set flourishing.immortal_bud to false to grant it through a quest or custom recipe. It still protects equipment.
+External recipes and rewards remain available. Existing villager offers are identified by profession, ingredients, output and trade settings. Identical custom offers may also be removed.
 
 [C04] Basic syntax and units
 ------------------------------------------------
@@ -107,11 +128,11 @@ items = [
 ]
 Quote each string, separate entries with ASCII commas, and keep the closing ]. Preserve the field's type; not all lists use this item format.
 [] is an empty list. The effects of 0 and empty lists depend on the setting. An empty pool can still receive eligible presets while its record is false; see [P01].
-Do not define a key twice in the same table. Quote full resource IDs containing colons in table names, as shown in [C06].
+Do not define a key twice in the same table.
 
 [C02] Reading configuration keys
 ------------------------------------------------
-Under [presets.witness], goety.positiveEffectsAdded = false has the full path presets.witness.goety.positiveEffectsAdded.
+Under [far_reach.presets.witness], goety.positiveEffectsAdded = false has the full path far_reach.presets.witness.goety.positiveEffectsAdded.
 Dotted keys express the original nested tables on one line without changing their meaning. Grouping by type does not merge records for different sources or pools.
 
 [C05] List format reference
@@ -119,7 +140,7 @@ Dotted keys express the original nested tables on one line without changing thei
 Choose the format for the pool. The | character separates fields; do not enter placeholder angle brackets.
 
 Biomes/structures: id|display_name|positive_integer_weight, e.g. minecraft:plains|@biome.minecraft.plains|3. See [E01], [E02].
-Item rewards/shared loot: item_id|weight|min_count|max_count, e.g. minecraft:apple|6|1|5. See [C06], [P04].
+Witness item rewards: item_id|weight|min_count|max_count, e.g. minecraft:apple|6|1|5. See [P04].
 Beneficial effects: effect_id|max_level|weight, e.g. minecraft:jump_boost|5|5. See [P06].
 Item/enchantment blacklists: full IDs only, e.g. "enigmaticlegacy:astral_fruit", without weights. See [P07], [P08].
 
@@ -154,28 +175,24 @@ Invalid or unavailable targets are logged and skipped.
 If too few valid targets remain, all remaining targets are selected.
 A nonempty enabled pool with no valid targets blocks new journey generation.
 
-[C06] Shared loot syntax and probability
-------------------------------------------------
-Location: general.toml / loot. loot.enabled is the master switch. Save, then use /reload or restart.
-Data packs define Ancient Offerings at the Celestial Jade Tree and Sunken Offerings and Sunken Relics at the Mirage Dojo. Their built-in rewards remain available when loot.enabled is false. To disable Eki, The Fifty-three Stations of the Tokaido or Perfect Fluid individually, turn off the corresponding item in item-acquisition.toml and restart.
+[C06] Chest and block additions in data packs
 
-Complete syntax example (not the default chance)
-[loot.tables."minecraft:chests/ancient_city"]
-chance = 0.2
-items = [
-    "minecraft:apple|1|1|2",
-    "minecraft:emerald|3|1|1"
-]
+Override this file to change Ancient City rewards, then run /reload.
+data/the_long_travail/loot_tables/additions/minecraft/chests/ancient_city.json
+After additions/ use the target namespace and loot table path. For example, othermod/chests/ruin.json targets othermod:chests/ruin.
+Use vanilla loot table JSON. Each target gets one independent reference pool. Override with {"pools":[]} to disable this addition.
+Block additions must declare minecraft:block, e.g. additions/minecraft/blocks/budding_amethyst.json. Move custom pools from materials/ into the corresponding additions/ files. An override replaces both accessory and material pools.
+The offering hall barrel at the Mirage Dojo follows minecraft:chests/buried_treasure. Sunken Offerings and Sunken Relics use separate data pack tables.
+Convert old custom TOML rewards to data packs. Built-in item switches remain in item-acquisition.toml and require a restart.
 
-First roll chance for this table, then select one entry by relative weight, then choose a count within its range.
-The example triggers 20% of the time. Given a trigger, apples have 1/4 of the weight and emeralds 3/4, so their final per-table-execution chances are 5% and 15%.
-Adding candidates changes relative weights, not chance. chance = 0 or items = [] disables this table's Long Travail reward; chance = 1 always triggers it.
-Item IDs must exist, weights must be positive integers, and counts must be 1–2304 with minimum no greater than maximum. Parent and child tables roll independently; no extra Looting, Fortune, Silk Touch or player-kill conditions are added.
-Invalid configuration and preserved originals: [T01].
+[C07] Single-roll loot in data packs
 
-Fishing treasure item chance (separate setting)
-loot.fishing_treasure.itemChance
-Individual chance of Eki, Tokaido and Perfect Fluid within fishing treasure, default 0.1 (10% each). Abyss Essence retains 20%, leaving 50% for vanilla entries. Range: 0 to 0.2; 0 disables these three rewards. Requires loot.enabled. Save and run /reload to apply.
+To change Desert Pyramid archaeology rewards, override the following file and run /reload.
+data/the_long_travail/loot_tables/single_roll/minecraft/archaeology/desert_pyramid.json
+After single_roll/ use the target namespace and loot table path. This covers archaeology, fishing treasure, piglin bartering, sniffer digging, cat morning gifts and cartographer hero gifts.
+Use one pool with rolls set to 1. The random_chance condition sets the total chance. Item weights split that chance.
+For example, a chance of 0.4 and weights of 2, 3 and 3 yield 10%, 15% and 15%. A disabled item's share returns to the original table.
+Override with {"pools":[]} to disable this group. Complex targets are skipped. Archaeology protection still follows compatibility.protectArchaeologyLoot.
 
 ====================================================================
 Presets
@@ -183,7 +200,7 @@ Presets
 
 [P00] What is a preset?
 ------------------------------------------------
-The presets section is alongside travail and items and groups mod compatibility presets.
+Preset records appear at the end of the file containing the corresponding settings or lists.
 A preset is a built-in list of configuration entries prepared by The Long Travail for supported content. When the corresponding source is available and processing is allowed, the mod adds its missing entries to the appropriate pools, saving players from entering each ID manually.
 
 For example, with Terralith available, an eligible theme can receive its predefined biome candidates. Existing entries for the same IDs keep their names and weights. You can edit or remove the appended entries afterward.
@@ -226,7 +243,7 @@ Sources and counts
 Terralith: Flourishing 16, Abyss 10, Far Reach 19, Deep Valley 9, Underworld 4, Boundless 7. Incendium: Underworld 8. Alex's Caves: Deep Valley 2.
 
 Records and scope
-Under each applicable theme's presets.exploration, terralithBiomesAdded, incendiumBiomesAdded, and alexsCavesBiomesAdded record independent processing states.
+Under each applicable theme's pools/exploration.toml → <theme>.presets.exploration, terralithBiomesAdded, incendiumBiomesAdded, and alexsCavesBiomesAdded record independent processing states.
 Themes without entries for an integration do not receive its marker.
 Translations come from mods or resource packs; see [E02]. Structure pools, draw counts, and existing journeys are unchanged.
 
@@ -241,17 +258,17 @@ Sources and counts
 Supported candidates: Terralith 18, Goety Awaken 9, Towns and Towers 8, Goety 8, Incendium 6, Iron's Spells and Spellbooks 4, Touhou Little Maid: Spell 4, Ars Nouveau 3, Aquamirae 2, Alex's Caves 1, Mowzie's Mobs 1, and T.O Magic 'n Extras 1; 65 in total.
 
 Records and scope
-Each applicable theme records independent *StructuresAdded markers under presets.exploration. Biome markers do not block structure initialization; unrelated themes do not receive a marker.
+Each applicable theme records independent *StructuresAdded markers under pools/exploration.toml → <theme>.presets.exploration. Biome markers do not block structure initialization; unrelated themes do not receive a marker.
 Existing names, weights, and order are retained. Mods or resource packs supply translations; missing translations show the ID. Unsupported sources and vanilla structures are not added automatically; manual entries remain.
-Draw counts and existing journeys are unchanged. requirements.structureDrawCount in general.toml still defaults to 0; set a count to enable structure objectives.
+Set requirements.structureDrawCount in general.toml to change the structure draw count for new journeys.
 
 [P04] Witness reward pools and compatibility presets
 ------------------------------------------------
 Shared record rules and retry steps: [P01].
 
 Settings and format
-Abyss fishingSpecialItems and Boundless phantomDrops use item_id|weight|min_count|max_count, without a display-name field.
-Vanilla defaults and compatibility presets are defined separately for fishing and phantom rewards. They currently match but can be adjusted independently.
+In pools/rewards.toml, abyss.fishing.fishingSpecialItems, abyss.aquatic.rewards and boundless.phantom.phantomDrops use item_id|weight|min_count|max_count.
+Adjust items, weights and counts separately for each pool. The defaults below cover fishing and phantoms.
 
 Vanilla defaults
 Both vanilla defaults currently contain 12 items: apples and emeralds have weight 6 and counts 1-5; iron ingots, gold ingots, diamonds and nautilus shells have weight 6 and counts 1-3.
@@ -264,18 +281,19 @@ L2, Pandora and Apprentice Codex rewards have weight 2; the others have weight 3
 Add only registered IDs missing from that pool, preserving existing weights, quantities and order. ROR is excluded from presets; manual entries remain.
 
 Records and scope
-Under each applicable theme's presets.witness.<namespace>, fishingItemsAdded and phantomDropsAdded track independent initialization, separate from biome and structure markers.
+Under <theme>.presets.witness.<mod ID>, fishingItemsAdded, aquaticRewardsAdded and phantomDropsAdded track each pool independently.
 Added items are drawn according to their weights in the reward pool.
 
 [P05] Aquatic creature compatibility presets
-On server startup, registered entity IDs from loaded compatibility mods are appended to travail.witness.aquatic.entityTypes in aspects/abyss.toml. Each mod has its own presets.witness.<mod ID>.aquaticEntityTypesAdded marker. You can edit the entity list after the preset is applied.
+Aquatic presets for this version include cataclysm, aquamirae, alexsmobs, alexscaves.
+On server startup, registered entity IDs from loaded compatibility mods are appended to abyss.aquatic.entityTypes in pools/rewards.toml. Each mod has its own abyss.presets.witness.<mod ID>.aquaticEntityTypesAdded marker. You can edit the entity list after the preset is applied.
 
 [P06] Beneficial-effect compatibility presets
 ------------------------------------------------
 Shared record rules and retry steps: [P01].
 
 Settings and format
-Each theme's travail.witness.positiveEffects uses effect_id|max_level|weight. Far Reach and Deep Valley maintain separate defaults, presets and initialization records.
+In pools/effects.toml, far_reach.positiveEffects and deep_valley.positiveEffects use effect_id|max_level|weight. Far Reach and Deep Valley maintain separate defaults, presets and initialization records.
 
 Vanilla defaults
 Vanilla defaults remain: jump_boost 5|5, regeneration 5|3, resistance 4|2, haste 3|2, strength 3|2 (max level|weight). Existing valid settings are preserved.
@@ -287,7 +305,7 @@ astral_dimension, esoteric_spell, projectile_damage and gtbcs_geomancy_plus are 
 
 Detection and processing
 On world startup, detect effect registry namespaces and append only registered beneficial effects missing from the pool, preserving existing level caps, weights and order.
-Each theme file independently stores presets.witness.<namespace>.positiveEffectsAdded.
+Each theme in pools/effects.toml independently stores <theme>.presets.witness.<namespace>.positiveEffectsAdded.
 Effect triggers, durations and level handling retain their existing rules. Far Reach's level-bonus cap still uses the higher cap for each ID across both pools.
 
 [P07] Golden Age compatibility blacklists
@@ -494,14 +512,12 @@ Ordinary settings with invalid types or out-of-range values use their defaults i
 During play: files that cannot be parsed remain on disk for repair, while the loaded configuration stays active. Save the corrected file to retry.
 Invalid ordinary values retain their effective values from this session; other valid edits still apply.
 
-Loot: each table is validated as a whole. Invalid chances, item IDs, weights or quantities retain that table's effective rules from this session; without previous rules, its added rewards are disabled.
-Other valid tables and fishing treasure item chances are handled independently. Valid deletions, zero chance and empty item lists stop the affected rewards.
 
 Originals and repair: before restoring a damaged file or correcting existing values, the original contents are saved under invalid/<timestamp-and-unique-id>/ with theme subdirectories preserved and an errors.txt report.
 If preserving the original fails, the configuration is not overwritten. Backups are not deleted or restored automatically; recover any wanted settings from the original, correct them, and put them into the current TOML file.
 
 Logs and notices: single-player users or server administrators receive one summary notice. Duplicate warnings are suppressed. At most 20 detailed warnings are logged per 60 seconds; omitted counts and affected files are summarized about once a minute, with any pending summary flushed when the server stops.
-Locate the issue using the log or errors.txt, then correct and save the current configuration. Unified loot also needs /reload or a restart.
+Locate the issue using the log or errors.txt, then correct and save the current configuration.
 
 [M01] Maid compatibility
 ------------------------------------------------
@@ -546,7 +562,7 @@ The three combat effects have fixed strength regardless of their amplifier.
 [M08] Six themed item parameters
 ------------------------------------------------
 Parameters are stored under items.<item_id> in each aspect file. Both foods expose nutrition, saturation points, effect durations and levels; fixed-strength effects expose duration only. Sea in a Bottle exposes healing and magic-class damage bonuses and extra slots. Horizon Theory exposes the maximum-health loss cap, independent invulnerability duration, Malice and Witness height-difference thresholds in blocks, and the Witness damage bonus. Last Affairs exposes hold and Revival durations. Holy Fool exposes skill duration and cooldown. Durations use seconds; bonuses and ratios use decimal fractions.
-Frog harvesting yields one item, deals one point of input damage and consumes one base point of shears durability. Recipes use data packs; Holy Fool loot probabilities use general.toml / loot.tables. Old default tables are upgraded; custom tables retain their settings.
+Frog harvesting yields one item, deals one point of input damage and consumes one base point of shears durability. Recipes use data packs. See [C06] for Holy Fool chest rewards.
 
 [M09] Phosphophyllite healing trigger
 ------------------------------------------------

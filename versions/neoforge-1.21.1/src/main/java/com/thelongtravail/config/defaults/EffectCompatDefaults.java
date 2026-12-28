@@ -2,6 +2,7 @@ package com.thelongtravail.config.defaults;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.thelongtravail.config.TravailConfig;
+import com.thelongtravail.config.PoolFiles;
 import com.thelongtravail.config.storage.ConfigFilesDescription;
 import com.thelongtravail.config.storage.ManagedConfig;
 
@@ -14,14 +15,12 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.fml.event.config.ModConfigEvent;
 
-import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Predicate;
 
 public final class EffectCompatDefaults {
-    public static final String POOL = "travail.witness.positiveEffects";
+    public static final String POOL = "positiveEffects";
 
     record Preset(String namespace, String name, List<String> farReach, List<String> deepValley) {
         List<String> entries(TravailAspect aspect) {
@@ -37,8 +36,7 @@ public final class EffectCompatDefaults {
             List.of(TravailAspect.FAR_REACH, TravailAspect.DEEP_VALLEY);
     private static final List<Preset> PRESETS =
             com.thelongtravail.compat.CompatPresets.effects(Preset::new);
-    private static final Map<TravailAspect, ManagedConfig> LOADED =
-            new EnumMap<>(TravailAspect.class);
+    private static ManagedConfig loaded;
 
     private static String marker(Preset preset) {
         return "presets.witness." + preset.namespace() + ".positiveEffectsAdded";
@@ -56,12 +54,11 @@ public final class EffectCompatDefaults {
 
     public static void loaded(ModConfigEvent.Loading event) {
         if (!(event.getConfig().getSpec() instanceof ManagedConfig config)) return;
-        for (TravailAspect aspect : ASPECTS)
-            if (config.definition() == TravailConfig.SPECS.get("aspects/" + aspect.id() + ".toml"))
-                LOADED.put(aspect, config);
+        if (config.definition() == TravailConfig.SPECS.get(PoolFiles.EFFECTS)) loaded = config;
     }
 
     public static void starting(ServerStartingEvent event) {
+        if (loaded == null) return;
         var namespaces = new HashSet<String>();
         BuiltInRegistries.MOB_EFFECT.keySet().forEach(id -> namespaces.add(id.getNamespace()));
         var presets =
@@ -74,17 +71,16 @@ public final class EffectCompatDefaults {
                     return BuiltInRegistries.MOB_EFFECT.get(key).getCategory()
                             == MobEffectCategory.BENEFICIAL;
                 };
-        for (TravailAspect aspect : ASPECTS) {
-            ManagedConfig file = LOADED.get(aspect);
-            if (file == null) continue;
-            file.update(
-                    config -> {
-                        boolean changed = false;
-                        for (Preset preset : presets)
-                            changed = apply(config, aspect, preset, true, eligible) || changed;
-                        return changed;
-                    });
-        }
+        loaded.update(
+                config -> {
+                    boolean changed = false;
+                    for (TravailAspect aspect : ASPECTS) {
+                        CommentedConfig section = config.get(aspect.id());
+                        for (var preset : presets)
+                            changed |= apply(section, aspect, preset, true, eligible);
+                    }
+                    return changed;
+                });
     }
 
     static boolean apply(

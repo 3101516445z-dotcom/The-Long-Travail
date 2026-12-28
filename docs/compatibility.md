@@ -1,11 +1,11 @@
 # 可选模组联动记录
 
-✓ 表示支持。两个版本均需安装 Curios。
+按 Minecraft 版本选择对应列。✓ 表示该版苦旅提供联动，条目匹配取决于加载后的注册 ID。两个版本均需安装 Curios。
 
 | 联动模组 | 1.20.1（Forge） | 1.21.1（NeoForge） |
 | --- | :---: | --- |
 | Advanced Loot Info | 提供「古代供物」「沉海供物」「沉海遗物」的战利品表译名。 | 同左。 |
-| Alex’s Caves | ✓ | 按保留的条目 ID 匹配。可用的社区移植包括 [NeoForge 移植版](https://www.curseforge.com/minecraft/mc-mods/alexs-caves-unofficial-port)。 |
+| Alex’s Caves | ✓ | 按群系 ID 匹配。水生生物预设仅随 Forge 版提供。 |
 | Alex’s Mobs | ✓ | 保留效果预设的条目 ID 匹配。水生生物预设仅随 Forge 版提供。 |
 | Apotheosis | ✓ | ✓ |
 | Apothic Attributes（AttributesLib） | ✓ | ✓ |
@@ -20,23 +20,23 @@
 | Curse of Pandora | ✓ | ✓ |
 | EEEAB’s Mobs | ✓ | ✓ |
 | Embeddium | ✓ | ✓ |
-| Enigmatic Addons | ✓ | 按保留的旧条目 ID 匹配。[原作者](https://www.curseforge.com/minecraft/mc-mods/enigmatic-addons)说明 1.21.1 内容已并入 Enigmatic Legacy Plus。 |
-| Enigmatic Delicacy | ✓ | 按保留的条目 ID 匹配。上游提供 [1.21.1 版](https://www.curseforge.com/minecraft/mc-mods/enigmatic-delicacy/files/all)。 |
-| Enigmatic Legacy | ✓ | Enigmatic Legacy Plus 1.1.2 的天体果可加入黄金时代的食物黑名单。该版没有以太合金碎片供钓鱼或幻翼掉落。 |
+| Enigmatic Addons | ✓ | 按 `enigmaticaddons` 的奖励和效果 ID 匹配。 |
+| Enigmatic Delicacy | ✓ | 按 `enigmaticdelicacy` 的奖励和食物 ID 匹配。 |
+| Enigmatic Legacy | ✓ | 黄金时代的食物黑名单同时支持 `enigmaticlegacy:astral_fruit` 和 `enigmaticlegacyplus:astral_fruit`。钓鱼和幻翼奖励使用 `enigmaticlegacy:etherium_scraps`。 |
 | Explorer’s Compass（结构罗盘） | 提供「仙瑶树」和「蜃气道场」的结构译名。 | 同左。 |
 | Farmer’s Delight（农夫乐事） | ✓ | ✓ |
 | 游戏内配置 | 通过 Forge Config Screens 编辑。 | 由苦旅提供配置界面，可编辑、保存并重载配置。 |
 | FTB Teams | ✓ | ✓ |
 | FTB Ultimine | ✓ | ✓ |
 | Goety | ✓ | ✓ |
-| Goety: Awaken | ✓ | 按 `goetyawaken` 的结构与效果 ID 匹配。可用版本见[项目文件页](https://www.curseforge.com/minecraft/mc-mods/goety-awaken/files/all)。 |
+| Goety: Awaken | ✓ | 按 `goetyawaken` 的结构与效果 ID 匹配。 |
 | GraveStone Mod | ✓ | ✓ |
 | Incendium | ✓ | ✓ |
-| Iron’s Spells Delight | ✓ | 按保留的条目 ID 匹配。上游提供 [1.21.1 版](https://www.curseforge.com/minecraft/mc-mods/project-1094462/files/6219427)。 |
+| Iron’s Spells Delight | ✓ | 按 `irons_spells_delight` 的效果 ID 匹配。 |
 | Iron’s Spells ’n Spellbooks | ✓ | ✓ |
 | Jade | ✓ | ✓ |
 | Just Enough Items（JEI） | ✓ | ✓ |
-| Just Enough Effect Descriptions（JEED） | 可在 JEI 效果页查看苦旅全部十种状态效果的说明。 | 同左 |
+| Just Enough Effect Descriptions（JEED） | 可在 JEI 效果页查看苦旅全部十种状态效果的说明。 | 同左。 |
 | L2 Complements | ✓ | ✓ |
 | L_Ender’s Cataclysm | ✓ | ✓ |
 | Legendary Monsters | ✓ | ✓ |
@@ -55,9 +55,3 @@
 | Towns and Towers | ✓ | ✓ |
 | Youkai’s Feasts（幻想乡乐事） | ✓ | ✓ |
 | Youkai’s Homecoming（妖怪们的归家） | ✓ | ✓ |
-
-## 版本记录
-
-- **1.21.1 · 苦旅 0.1.0**　首发提供本体玩法。表中 1.21.1 的可选联动从 0.1.1 开始接入。
-- **1.21.1 · 苦旅 0.1.1**　妖怪们的归家 3.0.8 可搭配农夫乐事 1.2.11a。搭配 1.3.4 时缺少旧卷心菜卷标签。万法皆通 1.9.3-alpha.1 则要求农夫乐事至少为 1.3.0。
-- **1.21.1 · 苦旅 0.1.1**　完美流体可复制精妙背包、RS 存储盘、AE2 存储元件及 Beyond Dimensions 物质压缩球中的物品。

@@ -29,25 +29,6 @@ public final class ConfigValidation {
         List<String> issues = new ArrayList<>();
         ConfigUpgrade.beforeValidation(config, spec, issues);
         boolean rejected = values(config, spec.getSpec(), previous, List.of(), issues);
-        Object raw = config.get("loot.tables");
-        if (raw instanceof UnmodifiableConfig tables) {
-            for (var entry : tables.entrySet()) {
-                if (entry.getValue() instanceof CommentedConfig table
-                        && table.get("chance") instanceof String text) {
-                    try {
-                        double number = number(text).doubleValue();
-                        if (number >= 0 && number <= 1) {
-                            table.set("chance", number);
-                            issues.add(
-                                    "loot.tables.\""
-                                            + entry.getKey()
-                                            + "\".chance: 数字字符串已转换 / Numeric string converted");
-                        }
-                    } catch (IllegalArgumentException ignored) {
-                    }
-                }
-            }
-        }
         spec.correct(
                 config,
                 (action, path, oldValue, newValue) -> {

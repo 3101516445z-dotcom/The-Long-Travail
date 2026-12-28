@@ -1,9 +1,11 @@
 package com.thelongtravail.runtime.effects;
 
+import com.thelongtravail.farreach.WitnessAbsorption;
 import com.thelongtravail.mixin.effects.EffectAttributesAccessor;
 import com.thelongtravail.mixin.effects.EffectDurationAccessor;
 import com.thelongtravail.mixin.effects.LivingEffectsAccessor;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -33,6 +35,7 @@ final class EffectInsertionState {
     private final EffectAttributesAccessor attributeAccess;
     private final float health;
     private final float absorption;
+    private final float witnessBalance;
     private final boolean marked;
 
     EffectInsertionState(LivingEntity target, MobEffect effect) {
@@ -60,6 +63,7 @@ final class EffectInsertionState {
                         });
         health = target.getHealth();
         absorption = target.getAbsorptionAmount();
+        witnessBalance = target instanceof ServerPlayer player ? WitnessAbsorption.balance(player) : 0;
         marked = InsertedEffectSync.isMarked(target, effect);
     }
 
@@ -107,6 +111,9 @@ final class EffectInsertionState {
                     if (target.getAbsorptionAmount() != absorption)
                         target.setAbsorptionAmount(absorption);
                 });
+        // 即使回调已自行恢复总量，中间的扣减也可能已改变归属。
+        if (target instanceof ServerPlayer player)
+            attempt(failures, () -> WitnessAbsorption.restoreBalance(player, witnessBalance));
         // 修正已发送的中间效果状态，不调用添加/更新/移除回调。
         if (failures.isEmpty())
             attempt(failures, () -> InsertedEffectSync.restore(target, effect, previous, marked));

@@ -29,6 +29,7 @@
     "interaction.ColoringBrushMixin",
     "farreach.GoldenAgePlayerDropMixin",
     "farreach.GoldenAgeMenuDropMixin",
+    "loot.LootAdditionsMixin",
     "loot.ArchaeologyLootMixin",
     "rain.RainFireMixin",
     "rain.RainServerMixin",

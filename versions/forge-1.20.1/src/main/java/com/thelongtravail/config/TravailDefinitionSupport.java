@@ -19,6 +19,7 @@ final class TravailDefinitionSupport {
             TravailAspect aspect,
             List<String> biomes,
             List<String> structures) {
+        builder.push(aspect.id());
         BiomeCompatDefaults.define(builder, aspect);
         StructureCompatDefaults.define(builder, aspect);
         biomePools.put(
@@ -28,7 +29,7 @@ final class TravailDefinitionSupport {
                                         + "Format: biome_id|display_name|positive_integer_weight."
                                         + " Example: minecraft:plains|Plains|1.")
                         .defineListAllowEmpty(
-                                "travail.requirements.biomes",
+                                "biomes",
                                 biomes,
                                 TravailDefinitionSupport::validRequirementEntry));
         structurePools.put(
@@ -38,9 +39,10 @@ final class TravailDefinitionSupport {
                                         + "Format: structure_id|display_name|positive_integer_weight."
                                         + " Example: minecraft:stronghold|Stronghold|1.")
                         .defineListAllowEmpty(
-                                "travail.requirements.structures",
+                                "structures",
                                 structures,
                                 TravailDefinitionSupport::validRequirementEntry));
+        builder.pop();
     }
 
     static ForgeConfigSpec.IntValue integer(

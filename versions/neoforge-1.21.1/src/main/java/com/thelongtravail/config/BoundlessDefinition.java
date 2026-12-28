@@ -26,6 +26,8 @@ record BoundlessDefinition(
         ModConfigSpec.ConfigValue<List<? extends String>> phantomDrops) {
     static BoundlessDefinition define(
             ModConfigSpec.Builder builder,
+            ModConfigSpec.Builder exploration,
+            ModConfigSpec.Builder pools,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> biomePools,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> structurePools) {
         ModConfigSpec.DoubleValue boundlessHeightThreshold =
@@ -78,7 +80,7 @@ record BoundlessDefinition(
                         "Maximum phantom kill attempts per player per scan, including attempts"
                                 + " whose damage is canceled.");
         defineRequirements(
-                builder,
+                exploration,
                 biomePools,
                 structurePools,
                 TravailAspect.BOUNDLESS,
@@ -93,7 +95,7 @@ record BoundlessDefinition(
                         "minecraft:stronghold|@structure.minecraft.stronghold|1",
                         "minecraft:end_city|@structure.minecraft.end_city|1"));
         ModConfigSpec.ConfigValue<List<? extends String>> phantomDrops =
-                builder.comment(
+                pools.comment(
                                 "格式：物品ID|权重|最小数量|最大数量",
                                 "Format: item_id|weight|min_count|max_count",
                                 "不可堆叠的物品每件都会生成一个掉落实体；多只幻翼同时产生大量奖励时可能造成卡顿。",
@@ -101,11 +103,11 @@ record BoundlessDefinition(
                                         + " Large rewards from multiple phantoms at once may cause"
                                         + " lag.")
                         .defineListAllowEmpty(
-                                "travail.witness.phantom.phantomDrops",
+                                "phantom.phantomDrops",
                                 defaultPhantomDrops(),
                                 TravailDefinitionSupport::validRewardEntry);
         com.thelongtravail.config.defaults.RewardCompatDefaults.define(
-                builder, TravailAspect.BOUNDLESS);
+                pools, TravailAspect.BOUNDLESS);
         return new BoundlessDefinition(
                 TravailDefinitionSupport.decimal(
                         builder,

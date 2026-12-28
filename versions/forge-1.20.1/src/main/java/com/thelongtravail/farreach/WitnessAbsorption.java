@@ -41,6 +41,11 @@ public final class WitnessAbsorption {
         return player.getPersistentData().getFloat(KEY);
     }
 
+    // 效果回滚先恢复吸收总量，再恢复归属，避免将其他来源的吸收计入回收。
+    public static void restoreBalance(ServerPlayer player, float previous) {
+        save(player, Math.min(previous, player.getAbsorptionAmount()));
+    }
+
     public static void clamp(ServerPlayer player, float amount) {
         if (balance(player) > amount) save(player, Math.max(0, amount));
     }

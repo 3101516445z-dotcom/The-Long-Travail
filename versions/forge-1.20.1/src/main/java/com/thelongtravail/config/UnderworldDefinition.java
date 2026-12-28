@@ -22,6 +22,7 @@ record UnderworldDefinition(
         ForgeConfigSpec.IntValue underworldExtraCurioSlots) {
     static UnderworldDefinition define(
             ForgeConfigSpec.Builder builder,
+            ForgeConfigSpec.Builder exploration,
             Map<TravailAspect, ForgeConfigSpec.ConfigValue<List<? extends String>>> biomePools,
             Map<TravailAspect, ForgeConfigSpec.ConfigValue<List<? extends String>>>
                     structurePools) {
@@ -33,7 +34,9 @@ record UnderworldDefinition(
                         0.0D,
                         1_000_000.0D,
                         "受阳炎侵蚀、燃烧、接触火焰或岩浆块、身处岩浆时随机清除自身一个增益的间隔，单位：秒；进入后等待完整间隔，离开后重新计时；0表示每游戏刻。",
-                        "Interval in seconds for removing one beneficial effect while affected by Solar Flame Erosion, burning, touching fire or magma blocks, or in lava. Waits a full interval on entry and resets on exit; 0 means every tick.");
+                        "Interval in seconds for removing one beneficial effect while affected by Solar Flame Erosion,"
+                                + " burning, touching fire or magma blocks, or in lava. Waits a full"
+                                + " interval on entry and resets on exit; 0 means every tick.");
         ForgeConfigSpec.DoubleValue underworldDamageReduction =
                 decimal(
                         builder,
@@ -90,7 +93,7 @@ record UnderworldDefinition(
                         "冥府之见证提供的通用Curios饰品槽数量。",
                         "Number of generic Curios accessory slots granted by Underworld Witness.");
         defineRequirements(
-                builder,
+                exploration,
                 biomePools,
                 structurePools,
                 TravailAspect.UNDERWORLD,

@@ -1,34 +1,26 @@
 苦旅配置说明
 本文件由模组在启动时自动生成和更新，请勿在这里保存个人备注。
-实际配置位于同目录的 TOML 文件；旧版根目录配置不再读取。
+配置文件位于本目录及其子目录中。旧版根目录配置不再读取。
 
-主题物品注册：item-registration.toml 按六主题列出 36 个开关，true 启用注册，false 关闭注册，默认全部 true。
-这组开关必须重启游戏或服务器才生效，/reload 无效；联机双方的设置必须一致。
-关闭注册可能导致旧存档中的物品丢失，请先备份世界。依赖关闭物品的内置配方、交易和展示会停用，其他模组的脚本或数据包引用需自行调整。
-此文件缺项补 true；语法、布尔值或读取错误会阻止启动，修复后重启，不套用普通数值配置的自动恢复策略。
+按用途查找
+- 禁用物品注册 → item-registration.toml
+- 保留物品，关闭内置获取 → item-acquisition.toml
+- 开关单项苦旅能力 → travail_abilities.toml
+- 调整数值、触发概率或冷却 → aspects/ 下的主题文件
+- 修改探索目标 → pools/exploration.toml
+- 修改抽取数量、携带检测或全服限制 → general.toml
+- 调整钓鱼、幻翼、水生击杀奖励和水生生物名单 → pools/rewards.toml
+- 调整穷遐和幽谷的随机增益效果 → pools/effects.toml
+- 修改路引 → utility_items.toml
+- 调整画面和技能消息 → client.toml
+- 修改宝箱与方块奖励 → 数据包 [C06]，考古等单次抽取见 [C07]
+- 修改技能按键 → 游戏内“选项 → 控制 → 按键绑定”
 
-item-acquisition.toml 按六个主题列出 36 件物品的内置获取开关，默认全部为 true，修改后重启生效。
-设为 false 后，苦旅停止通过自身的合成、酿造、战利品、交易和特殊事件提供该物品。已有物品仍可使用，也可作为其他配方的材料。
-例如，保留永生芽的注册，将 flourishing.immortal_bud 设为 false，即可通过任务或自定义配方安排获取进度。永生芽仍能为耐久物品赋予「恒久长青」。
-外部配方和奖励不受限制。旧村民的内置交易按职业、材料、产物与交易参数识别，参数完全相同的自定义交易也可能被移除。
-
-先找到要改的内容
-- 独立开启或关闭苦旅能力：打开 travail_abilities.toml，在对应主题的 malice（恶意）或 witness（见证）下修改单项开关。49项默认全部启用；设为 false 后，札记同步调整该项说明。
-- 修改物品效果：打开对应主题文件，用 Ctrl+F 搜索物品的中文名称。
-- 开启或关闭某件物品：打开 item-registration.toml，修改后重启。
-- 单独调整物品的内置获取方式，打开 item-acquisition.toml，修改后重启。
-- 修改画面和技能提示：打开 client.toml。
-- 修改路引：打开 utility_items.toml。
-- 修改公共规则或箱子奖励：打开 general.toml。
-- 修改技能按键：进入游戏的“选项 → 控制 → 按键绑定”，不在这些文件中修改。
-
-六个主题文件位于 aspects/：
-繁茂 flourishing.toml；归墟 abyss.toml；穷遐 far_reach.toml；
-幽谷 deep_valley.toml；冥府 underworld.toml；无垠 boundless.toml。
-
+何时生效
+普通参数保存后自动重载。修改注册或获取开关后须重启，数据包修改后执行 /reload 或重启。
+探索池与抽取数量只影响新生成的旅程。已有技能和冷却的变化见对应注释。
 一般只需修改等号右边的值，保留配置名称。默认值是首次生成时的设置，不会自动覆盖你已修改的有效数值。
-普通参数保存后会自动重新加载；物品注册需重启，战利品需 /reload 或重启。
-探索池只影响新旅程；技能时长、已有冷却等是否随修改变化，以对应注释为准。
+
 
 快速索引
 查找章节：打开本说明后，按住键盘上的 Ctrl，再按一下 F，打开“查找”框；输入配置注释中的章节编号（例如 P06）。这只会查找当前文件中的文字，不会修改文件。
@@ -43,7 +35,8 @@ item-acquisition.toml 按六个主题列出 36 件物品的内置获取开关，
   E01  探索条件池
   E02  多语言名称
   E03  抽取与无效条目
-  C06  共享战利品写法与概率
+  C06  宝箱与方块追加奖励数据包
+  C07  考古等单次抽取数据包
 
 预设
   P00  预设是什么
@@ -75,18 +68,46 @@ item-acquisition.toml 按六个主题列出 36 件物品的内置获取开关，
 
 [C01] 文件分组
 ------------------------------------------------
-general.toml：跨主题公共规则、探索抽取数量、统一战利品及 carrying 携带位置开关。
+general.toml：跨主题公共规则、探索抽取数量及 carrying 携带位置开关。
 全局与物品独立携带开关的关系见 [C03]。
 utility_items.toml：路引等通用功能物品。
 client.toml：仅影响本客户端的显示偏好。
-aspects/：六个主题及其关联物品。各主题保留独立的探索条件池。
-修改一般配置后会自动重新加载；统一战利品还需执行 /reload 或重启。
-探索池和抽取数量的修改只影响新生成的旅程，不改写已有苦旅。
+aspects/ 保存六个主题的苦旅和物品参数，包括触发概率与数量限制。春日一隅位于 flourishing.toml 的物品区末尾。
+主题文件内，travail 管理苦旅，items 管理物品。物品联动记录保留在对应主题文件末尾。
+修改物品效果：打开对应主题文件，用 Ctrl+F 搜索物品的中文名称。
+六个主题文件位于 aspects/：
+繁茂 aspects/flourishing.toml；归墟 aspects/abyss.toml；穷遐 aspects/far_reach.toml；
+幽谷 aspects/deep_valley.toml；冥府 aspects/underworld.toml；无垠 aspects/boundless.toml。
 
-阅读顺序
-general.toml：初始物品、探索规则、恶意、携带检测与限制、兼容、状态效果、战利品、内部升级记录。
-主题文件：travail（苦旅）、items（物品）、presets（预设注入区）三个一级分组；联动预设集中放在文件末尾。
-upgrades 由模组维护，请勿手动修改；联动预设的初始化标记可按下文说明重置。
+常用设置（文件 → 完整键名）
+general.toml → requirements.biomeDrawCount
+general.toml → requirements.structureDrawCount
+aspects/abyss.toml → travail.witness.fishing.fishingSpecialItemChance
+aspects/abyss.toml → travail.witness.aquatic.killChance
+pools/rewards.toml → abyss.fishing.fishingSpecialItems
+pools/rewards.toml → abyss.aquatic.entityTypes
+pools/rewards.toml → abyss.aquatic.rewards
+pools/rewards.toml → boundless.phantom.phantomDrops
+pools/effects.toml → far_reach.positiveEffects
+pools/effects.toml → deep_valley.positiveEffects
+
+pools/exploration.toml 按主题列出 biomes 和 structures，抽取数量见 general.toml 的 requirements。
+pools/rewards.toml 保存见证奖励和水生生物名单。触发条件见 aspects/abyss.toml 和 aspects/boundless.toml。
+pools/effects.toml 保存增益效果名单。见证参数见 aspects/far_reach.toml 和 aspects/deep_valley.toml。
+每份候选池文件末尾的 presets 分组记录联动状态，重试和跳过方法见 [P01]。
+升级时自动迁移名单和对应的预设记录，原主题文件备份在 before-pool-split- 开头的目录中。新文件已有的值优先，包括空列表和 false。
+
+独立开启或关闭苦旅能力：打开 travail_abilities.toml，在对应主题的 malice（恶意）或 witness（见证）下修改单项开关。49 项默认全部启用；设为 false 后，旅行日记同步调整该项说明。
+
+主题物品注册：item-registration.toml 按六主题列出 36 个开关，true 启用注册，false 关闭注册，默认全部 true。
+这组开关必须重启游戏或服务器才生效，/reload 无效；联机双方的设置必须一致。
+关闭注册可能导致旧存档中的物品丢失，请先备份世界。依赖关闭物品的内置配方、交易和展示会停用，其他模组的脚本或数据包引用需自行调整。
+此文件缺项补 true；语法、布尔值或读取错误会阻止启动，修复后重启，不套用普通数值配置的自动恢复策略。
+
+item-acquisition.toml 按六个主题列出 36 件物品的内置获取开关，默认全部为 true，修改后重启生效。
+设为 false 后，苦旅停止通过自身的合成、酿造、战利品、交易和特殊事件提供该物品。已有物品仍可使用，也可作为其他配方的材料。
+例如，保留永生芽的注册，将 flourishing.immortal_bud 设为 false，即可通过任务或自定义配方安排获取进度。永生芽仍能为耐久物品赋予「恒久长青」。
+外部配方和奖励不受限制。旧村民的内置交易按职业、材料、产物与交易参数识别，参数完全相同的自定义交易也可能被移除。
 
 [C04] 基础写法与单位
 ------------------------------------------------
@@ -107,11 +128,11 @@ items = [
 ]
 每个字符串用英文双引号包围，条目之间加英文逗号；不能缺少末尾的 ]。保留字段原有类型，不把所有列表都写成这种物品格式。
 [] 表示空列表；0 和空列表的效果依字段而定，不一定禁用功能。联动记录仍为 false 时，空池也可能在满足条件后补入预设，见 [P01]。
-同一表内不要重复定义同名键。表名中的完整资源 ID 含冒号，应按 [C06] 的示例用引号包围。
+同一表内不要重复定义同名键。
 
 [C02] 配置键的读法
 ------------------------------------------------
-例如在 [presets.witness] 下，goety.positiveEffectsAdded = false 的完整路径为 presets.witness.goety.positiveEffectsAdded。
+例如在 [far_reach.presets.witness] 下，goety.positiveEffectsAdded = false 的完整路径为 far_reach.presets.witness.goety.positiveEffectsAdded。
 点号只是把原来的嵌套表写成一行，配置含义不变；按类型集中排版不会合并各模组或各池的记录。
 
 [C05] 列表格式速查
@@ -119,7 +140,7 @@ items = [
 按配置池选择格式；竖线 | 分隔字段，不填写尖括号占位符。
 
 群系／结构：ID|显示名称|正整数权重；例 minecraft:plains|@biome.minecraft.plains|3。见 [E01]、[E02]。
-物品奖励／共享战利品：物品ID|权重|最小数量|最大数量；例 minecraft:apple|6|1|5。见 [C06]、[P04]。
+见证物品奖励：物品ID|权重|最小数量|最大数量；例 minecraft:apple|6|1|5。见 [P04]。
 增益效果：效果ID|最高等级|权重；例 minecraft:jump_boost|5|5。见 [P06]。
 物品／附魔黑名单：每项只填完整 ID，例如 "enigmaticlegacy:astral_fruit"；不加权重。见 [P07]、[P08]。
 
@@ -159,28 +180,24 @@ example:stronghold|@structure.example.stronghold|3
 有效目标不足时抽取全部有效目标；无效或未注册条目会被跳过并记录日志。
 非空池中没有有效目标时，会阻止新旅程生成，须先修正该池。
 
-[C06] 共享战利品写法与概率
-------------------------------------------------
-位置：general.toml / loot。loot.enabled 是总开关；保存后执行 /reload 或重启。
-仙瑶树的古代供物、蜃气道场的沉海供物与沉海遗物由数据包定义。关闭 loot.enabled 后，这些表内的原有奖励仍可抽取。要单独停用駅、东海道五十三次或完美流体，请在 item-acquisition.toml 中关闭对应物品并重启。
+[C06] 宝箱与方块追加奖励数据包
 
-完整示例（只演示写法，不代表默认概率）
-[loot.tables."minecraft:chests/ancient_city"]
-chance = 0.2
-items = [
-    "minecraft:apple|1|1|2",
-    "minecraft:emerald|3|1|1"
-]
+例如，修改远古城市追加奖励时，覆盖以下文件并执行 /reload。
+data/the_long_travail/loot_tables/additions/minecraft/chests/ancient_city.json
+additions/ 后依次填写目标命名空间和战利品表路径。othermod/chests/ruin.json 对应 othermod:chests/ruin。
+使用原版战利品表格式。每个目标独立追加一个引用池，原有池保持不变。覆盖为 {"pools":[]} 可关闭该处追加奖励。
+方块追加表须声明 minecraft:block，例如 additions/minecraft/blocks/budding_amethyst.json。原 materials/ 奖励已并入 additions/，旧数据包需将材料池合入对应文件。整表覆盖会同时替换饰品池和材料池。
+蜃气道场奉纳殿木桶跟随 minecraft:chests/buried_treasure，沉海供物与沉海遗物分别使用自身的数据包表。
+旧 TOML 自定义奖励需转写为数据包。物品的内置获取开关仍在 item-acquisition.toml 中，修改后需重启。
 
-先按 chance 判定本表是否触发，再按权重选择一个条目，最后在该条目的数量范围内取数量。
-上例有 20% 概率触发；触发后苹果占 1/4，绿宝石占 3/4，因此每次执行本表时两者的最终概率分别为 5% 和 15%。
-添加候选会改变相对权重，不会自动增大 chance。chance = 0 或 items = [] 停止本表的苦旅奖励；chance = 1 表示必定触发。
-物品 ID 必须存在，权重须为正整数，数量范围为 1～2304，最小值不能大于最大值。父表和子表独立抽取；不会额外附加抢夺、时运、精准采集或玩家击杀条件。
-错误配置与保留原件的处理见 [T01]。
+[C07] 考古等单次抽取数据包
 
-钓鱼宝藏单件概率（独立字段）
-loot.fishing_treasure.itemChance
-駅、东海道五十三次、完美流体在钓鱼宝藏子表内各自的概率，默认 0.1，即各 10%。归墟精粹保留 20%，原版物品合计占 50%。范围 0~0.2；0 禁用这三件奖励，同时受 loot.enabled 控制。保存后执行 /reload 生效。
+例如，修改沙漠神殿考古奖励时，覆盖以下文件并执行 /reload。
+data/the_long_travail/loot_tables/single_roll/minecraft/archaeology/desert_pyramid.json
+single_roll/ 后依次填写目标命名空间和战利品表路径。适用于考古、钓鱼宝藏、猪灵交易、嗅探兽挖掘、猫咪晨礼和制图师英雄赠礼。
+保持单池、rolls 为 1。random_chance 的 chance 是这组奖励的总概率，物品的 weight 决定组内比例。
+例如，总概率 0.4 配合 2、3、3 的权重，三项实际概率分别为 10%、15%、15%。关闭某项后，该份额归还原表。
+覆盖为 {"pools":[]} 可停用该处奖励。复杂目标表会跳过注入。考古保护仍由 compatibility.protectArchaeologyLoot 控制。
 
 ====================================================================
 预设
@@ -188,7 +205,7 @@ loot.fishing_treasure.itemChance
 
 [P00] 预设是什么
 ------------------------------------------------
-预设注入区 presets 与 travail、items 并列，用于集中管理模组联动预设。
+预设记录位于对应配置文件末尾的 presets 区。候选池与其联动记录在同一文件内。
 预设是苦旅事先整理好的一组配置条目。检测到对应联动内容、且允许处理时，模组会把其中缺少的条目补进相应配置池，省去玩家逐个查找、填写 ID 的过程。
 
 例如安装 Terralith 后，符合条件的主题会补入预先选定的群系；玩家已配置同 ID 群系时，保留玩家的名称和权重。补入后仍可以自行修改或删除。
@@ -231,7 +248,7 @@ false：等待一次处理机会，不表示联动被禁用。来源缺席或不
 Terralith：繁茂 16、归墟 10、穷遐 19、幽谷 9、冥府 4、无垠 7；Incendium：冥府 8；Alex 的洞穴：幽谷 2。
 
 记录与生效范围
-对应主题的 presets.exploration 下，分别用 terralithBiomesAdded、incendiumBiomesAdded、alexsCavesBiomesAdded 记录处理状态。
+对应主题的 pools/exploration.toml → <主题>.presets.exploration 下，分别用 terralithBiomesAdded、incendiumBiomesAdded、alexsCavesBiomesAdded 记录处理状态。
 无对应预设的主题不生成该联动标记。
 译名由模组或资源包提供，见 [E02]。结构池与抽取数量不变，已有旅程不重新抽取。
 
@@ -246,17 +263,17 @@ Terralith：繁茂 16、归墟 10、穷遐 19、幽谷 9、冥府 4、无垠 7�
 已接入 Terralith 18、诡厄巫法：觉醒 9、Towns and Towers 8、诡厄巫法 8、Incendium 6、Iron 的法术与魔法书 4、万法皆通 4、新生魔艺 3、海灵物语 2、Alex 的洞穴 1、Mowzie 的生物 1、T.O Magic 'n Extras 1，共 65 个结构。
 
 记录与生效范围
-各主题的 presets.exploration 下以 *StructuresAdded 独立记录，不受群系的 *BiomesAdded 标记影响。无对应预设的主题不生成该标记。
+各主题的 pools/exploration.toml → <主题>.presets.exploration 下以 *StructuresAdded 独立记录，不受群系的 *BiomesAdded 标记影响。无对应预设的主题不生成该标记。
 已有名称、权重和顺序保留；译文由模组或资源包提供，缺译显示 ID。未接入的模组及原版结构不自动补入，已有手动条目保留。
-不改变结构抽取数量和已有旅程；general.toml 的 requirements.structureDrawCount 默认仍为 0，需要结构目标时自行设置数量。
+结构抽取数量由 general.toml 中的 requirements.structureDrawCount 控制，不影响已有旅程。
 
 [P04] 见证奖励池与联动预设
 ------------------------------------------------
 通用记录规则与重试步骤见 [P01]。
 
 配置位置与格式
-归墟 fishingSpecialItems 与无垠 phantomDrops 的格式为 物品ID|权重|最小数量|最大数量，没有独立名称字段。
-两池的原版默认值和联动预设分别维护，目前内容相同，可分别调整物品、权重与数量。
+pools/rewards.toml 中的归墟钓鱼（abyss.fishing.fishingSpecialItems）、水生击杀（abyss.aquatic.rewards）与无垠幻翼（boundless.phantom.phantomDrops）均使用 物品ID|权重|最小数量|最大数量。
+三个池的物品、权重和数量可以分别调整。下文列出钓鱼与幻翼的默认值。
 
 原版默认值
 当前原版默认值：苹果、绿宝石各权重 6、数量 1～5；铁锭、金锭、钻石、鹦鹉螺壳各权重 6、数量 1～3。
@@ -269,18 +286,19 @@ Terralith：繁茂 16、归墟 10、穷遐 19、幽谷 9、冥府 4、无垠 7�
 仅补入已注册且本池没有的 ID；已有同 ID 权重、数量和顺序优先。ROR 不加入预设，手动配置保留。
 
 记录与生效范围
-对应主题的 presets.witness.<命名空间> 下，分别以 fishingItemsAdded、phantomDropsAdded 记录初始化，与群系、结构标记独立。
+<主题>.presets.witness.<模组ID> 下的 fishingItemsAdded、aquaticRewardsAdded、phantomDropsAdded 分别记录三个池的初始化状态。
 物品加入奖励池后，按各自的权重参与抽取。
 
 [P05] 水生生物联动预设
-服务端启动时，检测已加载的联动模组，将预设中已注册的实体 ID 追加到 aspects/abyss.toml 的 travail.witness.aquatic.entityTypes。每个模组的处理标记为 presets.witness.<模组 ID>.aquaticEntityTypesAdded。处理后可直接编辑实体名单。
+本版水生生物预设支持 cataclysm、aquamirae、alexsmobs、alexscaves。
+服务端启动时，检测已加载的联动模组，将预设中已注册的实体 ID 追加到 pools/rewards.toml 的 abyss.aquatic.entityTypes。每个模组的处理标记为 abyss.presets.witness.<模组 ID>.aquaticEntityTypesAdded。处理后可直接编辑实体名单。
 
 [P06] 增益效果联动预设
 ------------------------------------------------
 通用记录规则与重试步骤见 [P01]。
 
 配置位置与格式
-穷遐与幽谷各自的 travail.witness.positiveEffects 使用 效果ID|最高等级|权重；两池的默认值、预设与初始化记录分别维护。
+在 pools/effects.toml 中，穷遐和幽谷分别使用 far_reach.positiveEffects 和 deep_valley.positiveEffects。条目格式为 效果ID|最高等级|权重；两池的默认值、预设与初始化记录分别维护。
 
 原版默认值
 原版默认值保留：跳跃提升 5|5、生命恢复 5|3、抗性提升 4|2、急迫 3|2、力量 3|2；后两列为最高等级和权重。已有合法配置不覆盖。
@@ -292,7 +310,7 @@ AD（astral_dimension）、esoteric_spell、projectile_damage、gtbcs_geomancy_p
 
 检测与处理规则
 加载世界时按效果注册表命名空间检测来源，只补入已注册、属于增益类型且本池缺少的 ID；已有最高等级、权重与顺序优先。
-各主题文件的 presets.witness.<命名空间>.positiveEffectsAdded 独立记录处理状态。
+pools/effects.toml 中的 <主题>.presets.witness.<命名空间>.positiveEffectsAdded 独立记录处理状态。
 效果触发、持续时间与等级处理沿用原规则；穷遐等级加成上限仍取两池同 ID 的较高上限。
 
 [P07] 黄金时代联动黑名单
@@ -499,14 +517,12 @@ timeStop.boundaryLevel
 运行时：无法解析的文件保留原处，继续使用已加载的配置，等待修正后保存。
 普通配置项的非法值沿用本次运行的有效值，其他合法修改继续生效。
 
-战利品：按整张表校验。某表的概率、物品 ID、权重或数量有误时，沿用该表本次运行的有效规则；没有旧规则则暂停该表的苦旅奖励。
-其他有效表和钓鱼宝藏单件概率独立处理。合法删除、概率为 0 或物品列表为空会停止对应奖励。
 
 原件与修复：恢复损坏文件或自动纠正已有值前，原始内容会保存到 invalid/<时间与唯一编号>/，保留主题子目录，并附 errors.txt 说明原因。
 原件保存失败时不覆盖配置。备份不自动删除，也不会在重启后自动恢复；需要旧设置时，从原件中取回并修正后填入当前 TOML 文件。
 
 日志与提醒：单人玩家或服务器管理员会收到一次汇总提醒。重复警告会被抑制，每 60 秒最多输出 20 条详细警告，其余约每分钟汇总数量和涉及文件，停服时补齐剩余汇总。
-按日志或 errors.txt 定位问题，修正当前配置并保存；共享战利品还需执行 /reload 或重启。
+按日志或 errors.txt 定位问题，修正当前配置并保存。
 
 [M01] 女仆兼容
 ------------------------------------------------
@@ -551,7 +567,7 @@ general.toml 的 effects.amongAllThings.immuneToKill 默认为 true：开启时�
 [M08] 六主题物品参数
 ------------------------------------------------
 六个物品的参数位于各主题文件的 items.<物品ID>。两种食物开放饱食度、饱和度点数及效果时长、等级；固定强度效果仅开放时长。瓶中海开放治疗增幅、魔法类伤害增幅与额外栏位；地平论开放最大生命限伤比例、独立无敌时间、恶意免伤与见证增伤的高度差阈值（格）及见证增伤比例；身后事开放长按时间与还魂时长；圣愚开放技能时长与冷却。时间单位均为秒，增幅与比例使用小数。
-青蛙采集数量、伤害与剪刀基础耐久消耗固定为1。配方由数据包调整；圣愚来源概率沿用 general.toml / loot.tables。旧默认表自动升级，自定义表保留原设置。
+青蛙采集数量、伤害与剪刀基础耐久消耗固定为1。配方由数据包调整，圣愚的宝箱奖励见 [C06]。
 
 [M09] 磷叶石治疗触发
 ------------------------------------------------

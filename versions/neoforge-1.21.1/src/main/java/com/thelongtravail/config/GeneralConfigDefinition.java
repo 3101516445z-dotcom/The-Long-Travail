@@ -21,7 +21,6 @@ record GeneralConfigDefinition(
         ModConfigSpec.IntValue maxAutomaticEffectActions,
         ModConfigSpec.ConfigValue<List<? extends String>> receivedExclusions) {
     static GeneralConfigDefinition define(ModConfigSpec.Builder builder) {
-        com.thelongtravail.loot.UnifiedLootConfig.define(builder);
         JourneyDetectionConfig.define(builder);
         ModConfigSpec.BooleanValue amongAllThingsImmuneToKill =
                 builder.comment(

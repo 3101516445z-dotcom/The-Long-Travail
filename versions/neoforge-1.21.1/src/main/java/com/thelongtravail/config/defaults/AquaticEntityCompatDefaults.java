@@ -2,6 +2,7 @@ package com.thelongtravail.config.defaults;
 
 import com.thelongtravail.compat.CompatPresets;
 import com.thelongtravail.config.TravailConfig;
+import com.thelongtravail.config.PoolFiles;
 import com.thelongtravail.config.storage.ConfigFilesDescription;
 import com.thelongtravail.config.storage.ManagedConfig;
 
@@ -19,7 +20,7 @@ import java.util.List;
 import java.util.function.Predicate;
 
 public final class AquaticEntityCompatDefaults {
-    public static final String POOL = "travail.witness.aquatic.entityTypes";
+    public static final String POOL = "aquatic.entityTypes";
 
     record Preset(String mod, String name, List<String> entities) {
         String marker() {
@@ -40,7 +41,7 @@ public final class AquaticEntityCompatDefaults {
 
     public static void loaded(ModConfigEvent.Loading event) {
         if (event.getConfig().getSpec() instanceof ManagedConfig config
-                && config.definition() == TravailConfig.SPECS.get("aspects/abyss.toml"))
+                && config.definition() == TravailConfig.SPECS.get(PoolFiles.REWARDS))
             loaded = config;
     }
 
@@ -49,7 +50,7 @@ public final class AquaticEntityCompatDefaults {
         loaded.update(
                 config ->
                         apply(
-                                config,
+                                config.get("abyss"),
                                 PRESETS,
                                 ModList.get()::isLoaded,
                                 id ->

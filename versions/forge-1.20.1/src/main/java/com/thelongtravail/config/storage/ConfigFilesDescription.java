@@ -79,7 +79,10 @@ public final class ConfigFilesDescription {
                 section(
                         builder,
                         "far_reach",
-                        "苦旅本体能力开关。true 启用，false 关闭。数值与奖励池见 aspects/。\nSet an ability to true to enable it or false to disable it. Values and reward pools are configured under aspects/.\n穷遐 / Far Reach");
+                        "苦旅本体能力开关。true 启用，false 关闭。数值见 aspects/，奖励池见 pools/rewards.toml，效果池见 pools/effects.toml。\n"
+                                + "Set an ability to true to enable it or false to disable it. See aspects/ for values,"
+                                + " pools/rewards.toml for rewards and pools/effects.toml for effects.\n"
+                                + "穷遐 / Far Reach");
                 section(builder, "deep_valley", "幽谷 / Deep Valley");
                 section(builder, "boundless", "无垠 / Boundless");
                 section(builder, "abyss", "归墟 / Abyss");
@@ -94,10 +97,10 @@ public final class ConfigFilesDescription {
                 section(
                         builder,
                         "requirements",
-                        "六类主题共用探索抽取数量。仅影响新生成的旅程；各自候选池见 aspects/。\n"
+                        "六类主题共用探索抽取数量。仅影响新生成的旅程；各自候选池见 pools/exploration.toml。\n"
                                 + "Exploration draw counts shared by all six themes. Only affects newly"
                                 + " generated journeys; each theme's candidate pools are under"
-                                + " aspects/.");
+                                + " pools/exploration.toml.");
                 section(builder, "malice", "恶意生效的通用条件。\nShared conditions for Malice effects.");
                 section(
                         builder,
@@ -120,42 +123,12 @@ public final class ConfigFilesDescription {
                 section(
                         builder,
                         "rewardDelivery",
-                        "全服额外奖励的发放上限；具体奖励池位于对应主题文件中。\n"
-                                + "Server-wide extra-reward delivery limits. Reward pools are in the"
-                                + " corresponding theme files.\n"
+                        "全服额外奖励的发放上限。见证奖励池见 pools/rewards.toml。\n"
+                                + "Server-wide extra-reward delivery limits. Witness rewards are in"
+                                + " pools/rewards.toml.\n"
                                 + "详细规则见同目录“配置说明.txt”[M02]。\n"
                                 + "Details: Configuration Guide.txt [M02].");
                 section(builder, "compatibility", "其他功能开关\n" + "Other feature switches");
-                section(
-                        builder,
-                        "loot",
-                        "共享战利品：各表独立判定，触发后按权重选一个条目。保存后执行 /reload 或重启。\n"
-                                + "Shared loot: tables roll independently, then select one weighted"
-                                + " entry on success. Save and use /reload or restart.\n"
-                                + "详细规则见同目录“配置说明.txt”[C06]。\n"
-                                + "Details: Configuration Guide.txt [C06].");
-                section(
-                        builder,
-                        "loot.fishing_treasure",
-                        "详细规则见同目录“配置说明.txt”[C06]。\nDetails: Configuration Guide.txt [C06].");
-                section(
-                        builder,
-                        "loot.tables",
-                        "按完整战利品表 ID 分组，可新增原版或模组表；表 ID 须用双引号包围。\n"
-                                + "Group by quoted full loot-table IDs; vanilla and modded tables may"
-                                + " be added.\n"
-                                + "chance 为总概率（0～1）；items 格式为 物品ID|正整数权重|最小数量|最大数量。\n"
-                                + "chance is the total probability (0–1); items use"
-                                + " item_id|positive_integer_weight|min_count|max_count.\n"
-                                + "每次最多选中一个条目；数量范围 1～2304；概率为 0 或列表为空时停止本表奖励。\n"
-                                + "Select at most one entry per roll; counts range from 1 to 2304. Zero"
-                                + " chance or an empty list disables this table.");
-                section(
-                        builder,
-                        "upgrades",
-                        "内部配置升级记录，由模组维护，请勿修改。\n"
-                                + "Internal configuration upgrade records maintained by the mod. Do not"
-                                + " edit.");
             }
             case "utility_items.toml" -> {
                 section(
@@ -183,23 +156,53 @@ public final class ConfigFilesDescription {
                         "高级设置：搜索结果保留多久，通常无需修改。\n"
                                 + "Advanced: search-result cache; usually no change is needed.");
             }
+            case "pools/exploration.toml" -> {
+                section(
+                        builder,
+                        "flourishing",
+                        "探索候选池，仅影响新旅程。抽取数量见 general.toml。\n"
+                                + "Exploration pools for new journeys. See general.toml for draw counts.");
+            }
+            case "pools/rewards.toml" -> {
+                section(
+                        builder,
+                        "abyss",
+                        "归墟见证奖励。触发概率见 aspects/abyss.toml。\n"
+                                + "Abyss Witness rewards. See aspects/abyss.toml for chances.");
+                section(
+                        builder,
+                        "boundless",
+                        "无垠见证奖励。幻翼参数见 aspects/boundless.toml。\n"
+                                + "Boundless Witness rewards. See aspects/boundless.toml for phantom settings.");
+            }
+            case "pools/effects.toml" -> {
+                section(
+                        builder,
+                        "far_reach",
+                        "穷遐见证增益效果。参数见 aspects/far_reach.toml。\n"
+                                + "Far Reach Witness effects. See aspects/far_reach.toml for settings.");
+                section(
+                        builder,
+                        "deep_valley",
+                        "幽谷见证增益效果。参数见 aspects/deep_valley.toml。\n"
+                                + "Deep Valley Witness effects. See aspects/deep_valley.toml for settings.");
+            }
             case "aspects/abyss.toml" -> {
                 section(
                         builder,
                         "travail",
                         "The Long Travail / 苦旅 — aspects/abyss.toml\n" + "归墟主题\n" + "Abyss theme");
-                section(
-                        builder,
-                        "travail.requirements",
-                        "探索条件池，仅影响新旅程。抽取数量见 general.toml 的 requirements。\n"
-                                + "Exploration pools for new journeys; draw counts are in general.toml"
-                                + " under requirements.");
                 section(builder, "travail.malice", "苦旅恶意\n" + "The Long Travail: Malice");
                 section(
                         builder,
                         "travail.witness.fishing",
                         "归墟见证钓鱼奖励。\nAbyss Witness fishing rewards.");
-                section(builder, "travail.witness", "苦旅见证\n" + "The Long Travail: Witness");
+                section(
+                        builder,
+                        "travail.witness",
+                        "苦旅见证。钓鱼和水生击杀的奖励名单及水生生物名单见 pools/rewards.toml。\n"
+                                + "Witness. See pools/rewards.toml for fishing rewards,"
+                                + " aquatic kill rewards and eligible creatures.");
                 section(builder, "items", "归墟主题物品\n" + "Abyss items");
                 section(builder, "items.eki", itemLabel("eki"));
                 section(
@@ -226,19 +229,14 @@ public final class ConfigFilesDescription {
                         "The Long Travail / 苦旅 — aspects/boundless.toml\n"
                                 + "无垠主题\n"
                                 + "Boundless theme");
-                section(
-                        builder,
-                        "travail.requirements",
-                        "探索条件池，仅影响新旅程。抽取数量见 general.toml 的 requirements。\n"
-                                + "Exploration pools for new journeys; draw counts are in general.toml"
-                                + " under requirements.");
                 section(builder, "travail.malice", "苦旅恶意\n" + "The Long Travail: Malice");
                 section(builder, "travail.witness", "苦旅见证\n" + "The Long Travail: Witness");
                 section(
                         builder,
                         "travail.witness.phantom",
-                        "无垠见证：幻翼检测、处死限制及奖励池；全服发放上限见 general.toml。\n"
-                                + "Boundless Witness: phantom detection, kill limits, and reward pools."
+                        "无垠见证：幻翼检测与处死限制，奖励池见 pools/rewards.toml；全服发放上限见 general.toml。\n"
+                                + "Boundless Witness: phantom detection and kill limits."
+                                + " See pools/rewards.toml for rewards."
                                 + " Server-wide delivery limits are in general.toml.");
             }
             case "aspects/deep_valley.toml" -> {
@@ -248,14 +246,12 @@ public final class ConfigFilesDescription {
                         "The Long Travail / 苦旅 — aspects/deep_valley.toml\n"
                                 + "幽谷主题\n"
                                 + "Deep Valley theme");
+                section(builder, "travail.malice", "苦旅恶意\n" + "The Long Travail: Malice");
                 section(
                         builder,
-                        "travail.requirements",
-                        "探索条件池，仅影响新旅程。抽取数量见 general.toml 的 requirements。\n"
-                                + "Exploration pools for new journeys; draw counts are in general.toml"
-                                + " under requirements.");
-                section(builder, "travail.malice", "苦旅恶意\n" + "The Long Travail: Malice");
-                section(builder, "travail.witness", "苦旅见证\n" + "The Long Travail: Witness");
+                        "travail.witness",
+                        "苦旅见证。增益效果候选池见 pools/effects.toml。\n"
+                                + "Witness. See pools/effects.toml for beneficial effects.");
                 section(
                         builder,
                         "travail.visualDeprivation",
@@ -275,14 +271,12 @@ public final class ConfigFilesDescription {
                         "The Long Travail / 苦旅 — aspects/far_reach.toml\n"
                                 + "穷遐主题\n"
                                 + "Far Reach theme");
+                section(builder, "travail.malice", "苦旅恶意\n" + "The Long Travail: Malice");
                 section(
                         builder,
-                        "travail.requirements",
-                        "探索条件池，仅影响新旅程。抽取数量见 general.toml 的 requirements。\n"
-                                + "Exploration pools for new journeys; draw counts are in general.toml"
-                                + " under requirements.");
-                section(builder, "travail.malice", "苦旅恶意\n" + "The Long Travail: Malice");
-                section(builder, "travail.witness", "苦旅见证\n" + "The Long Travail: Witness");
+                        "travail.witness",
+                        "苦旅见证。增益效果候选池见 pools/effects.toml。\n"
+                                + "Witness. See pools/effects.toml for beneficial effects.");
                 section(builder, "items", "穷遐主题物品\n" + "Far Reach items");
                 section(
                         builder,
@@ -301,12 +295,6 @@ public final class ConfigFilesDescription {
                         "The Long Travail / 苦旅 — aspects/flourishing.toml\n"
                                 + "繁茂主题\n"
                                 + "Flourishing theme");
-                section(
-                        builder,
-                        "travail.requirements",
-                        "探索条件池，仅影响新旅程。抽取数量见 general.toml 的 requirements。\n"
-                                + "Exploration pools for new journeys; draw counts are in general.toml"
-                                + " under requirements.");
                 section(builder, "travail.malice", "苦旅恶意\n" + "The Long Travail: Malice");
                 section(builder, "travail.witness", "苦旅见证\n" + "The Long Travail: Witness");
                 section(builder, "items", "繁茂主题物品\n" + "Flourishing items");
@@ -321,12 +309,6 @@ public final class ConfigFilesDescription {
                         "The Long Travail / 苦旅 — aspects/underworld.toml\n"
                                 + "冥府主题\n"
                                 + "Underworld theme");
-                section(
-                        builder,
-                        "travail.requirements",
-                        "探索条件池，仅影响新旅程。抽取数量见 general.toml 的 requirements。\n"
-                                + "Exploration pools for new journeys; draw counts are in general.toml"
-                                + " under requirements.");
                 section(builder, "travail.malice", "苦旅恶意\n" + "The Long Travail: Malice");
                 section(builder, "travail.witness", "苦旅见证\n" + "The Long Travail: Witness");
                 section(builder, "items.relics.king", itemLabel("demon_king_of_the_sixth_heaven"));

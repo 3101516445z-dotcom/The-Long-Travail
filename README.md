@@ -2,9 +2,11 @@
 
 佩戴「苦旅」，背负六种恶意，前往旅程指定的群系与结构，将恶意逐一反转为见证。旅行日记记录你的进度，解密之石能揭开各篇章的反转条件。
 
-可在 `config/the_long_travail/travail_abilities.toml` 中分别启用或关闭六个主题的49项恶意与见证能力。所有能力默认启用，旅行日记会按配置显示说明。
+可在 `config/the_long_travail/travail_abilities.toml` 中分别启用或关闭六个主题的 49 项恶意与见证能力。所有能力默认启用，旅行日记会按配置显示说明。
 
 整合包作者可在 `config/the_long_travail/item-acquisition.toml` 中逐件关闭 36 件主题物品的内置获取方式，再通过任务或自定义配方发放。保留 `item-registration.toml` 中的物品注册，已有物品仍可正常使用。修改这两份文件后需重启。
+
+在 `config/the_long_travail/` 中，`aspects/` 保存各主题的游戏参数，`pools/` 保存探索目标、见证奖励和增益效果。打开同目录的《配置说明.txt》可按用途查找设置。自定义宝箱、方块和考古奖励见[战利品数据包](docs/structures.md)。
 
 在平原、向日葵平原和森林等群系中寻找「仙瑶树」。树下供台中央的木桶藏有「古代供物」，其中有纹样陶片，也有机会获得繁茂精粹。
 

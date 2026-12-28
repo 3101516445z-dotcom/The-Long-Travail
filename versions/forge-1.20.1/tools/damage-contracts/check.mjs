@@ -36,6 +36,9 @@ export function compare(expected, actual) {
         .sort().filter(file => expected.files[file] !== actual.files[file]);
 }
 
+// 同时检查公共伤害辅助方法的调用方，防止提取方法后丢失业务入口。
+const entryPattern = /(?:\.\s*(?:hurt|setHealth|setAbsorptionAmount|die|kill|hurtPreservingCooldown|tryPlayerKill|roseHit)|travail\$commitHealth)\s*\(/;
+
 export function validate(catalog, inputs) {
     const errors = [];
     if (catalog.version !== 1 || !Array.isArray(catalog.effects)) return ['目录格式错误'];
@@ -54,18 +57,24 @@ export function validate(catalog, inputs) {
             if (!catalog.effects.some(other => other.id === successor))
                 errors.push(`${effect.id}: 后继不存在 ${successor}`);
     }
-    for (const [file, owner] of Object.entries(catalog.entryOwners ?? {})) {
-        if (!(file in inputs)) errors.push(`入口文件不存在: ${file}`);
-        if (!ids.has(owner)) errors.push(`入口分类不存在: ${owner}`);
-        if (!catalog.effects.find(effect => effect.id === owner)?.sources.includes(file))
-            errors.push(`入口未列入所属效果源码: ${file}`);
+    const entries = new Set(Object.entries(inputs)
+        .filter(([file, content]) => file.endsWith('.java') && entryPattern.test(content))
+        .map(([file]) => file));
+    for (const [file, value] of Object.entries(catalog.entryOwners ?? {})) {
+        if (!Object.hasOwn(inputs, file)) errors.push(`入口文件不存在: ${file}`);
+        else if (!entries.has(file)) errors.push(`入口已移除或迁移: ${file}`);
+        const owners = Array.isArray(value) ? value : [value];
+        if (!owners.length || new Set(owners).size !== owners.length)
+            errors.push(`入口分类为空或重复: ${file}`);
+        for (const owner of owners) {
+            const effect = catalog.effects.find(item => item.id === owner);
+            if (!effect) errors.push(`入口分类不存在: ${owner}`);
+            else if (!effect.sources?.includes(file))
+                errors.push(`入口未列入所属效果源码: ${file} (${owner})`);
+        }
     }
-    // 候选点扫描用于定位；完整性由上面的全量源码指纹复查保证。
-    for (const [file, content] of Object.entries(inputs)) {
-        if (!file.endsWith('.java')) continue;
-        if (/(?:\.\s*(?:hurt|setHealth|setAbsorptionAmount|die|kill)|travail\$commitHealth)\s*\(/.test(content)
-            && !catalog.entryOwners?.[file]) errors.push(`未分类的伤害或生命写入入口: ${file}`);
-    }
+    for (const file of entries)
+        if (!catalog.entryOwners?.[file]) errors.push(`未分类的伤害或生命写入入口: ${file}`);
     return errors;
 }
 
@@ -76,7 +85,7 @@ export function inspect(base = root) {
     if (expected.version !== 1 || !expected.files || !Object.keys(expected.files).length)
         throw new Error('源码基线格式错误或为空');
     const current = snapshot(inputs);
-    return { errors: validate(catalog, inputs), changed: compare(expected, current), current };
+    return { errors: validate(catalog, inputs), changed: compare(expected, current), expected, current };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -84,14 +93,22 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
         const args = process.argv.slice(2);
         if (args.some(arg => arg !== '--candidate')) throw new Error('用法: node tools/damage-contracts/check.mjs [--candidate]');
         const result = inspect();
-        if (args.includes('--candidate')) {
+        if (args.includes('--candidate') && !result.errors.length) {
             const output = path.join(root, 'build/damage-contracts/candidate.json');
             fs.mkdirSync(path.dirname(output), { recursive: true });
             fs.writeFileSync(output, JSON.stringify(result.current, null, 2) + '\n');
             console.log('候选指纹已写入 build/damage-contracts/candidate.json；基线保持原样。');
         }
         for (const error of result.errors) console.error(error);
-        for (const file of result.changed) console.error(`需要复查: ${file}`);
+        const counts = { 新增: 0, 删除: 0, 修改: 0 };
+        for (const file of result.changed) {
+            const kind = !Object.hasOwn(result.current.files, file) ? '删除'
+                : !Object.hasOwn(result.expected.files, file) ? '新增' : '修改';
+            counts[kind]++;
+            console.error(`需要复查 [${kind}]: ${file}`);
+        }
+        if (result.changed.length)
+            console.error(`指纹差异 ${result.changed.length}（新增 ${counts.新增}，删除 ${counts.删除}，修改 ${counts.修改}）`);
         if (result.errors.length || result.changed.length) process.exitCode = 1;
         else console.log('伤害目录结构、入口分类及源码基线一致。');
     } catch (error) {

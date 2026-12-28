@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "the_long_travail:perfect_fluid",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

@@ -42,7 +42,7 @@ final class ConfigPresetMigration {
         }
     }
 
-    private static void mergeMissing(CommentedConfig target, CommentedConfig source) {
+    static void mergeMissing(CommentedConfig target, CommentedConfig source) {
         for (var entry : source.entrySet()) {
             List<String> key = List.of(entry.getKey());
             Object current = target.getRaw(key);

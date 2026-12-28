@@ -12,10 +12,10 @@ import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
 import net.minecraft.world.level.storage.loot.entries.TagEntry;
 
 // 可选标签允许物品未注册。关闭内置获取时保留空项权重，避免提高其他奖励的概率。
-final class StructureLoot {
+public final class StructureLoot {
     private static final String PREFIX = "the_long_travail:acquisition/";
 
-    static void applySwitches(LootTable table) {
+    public static void applySwitches(LootTable table) {
         var id = table.getLootTableId();
         if (id == null || !TheLongTravail.MODID.equals(id.getNamespace())) return;
 

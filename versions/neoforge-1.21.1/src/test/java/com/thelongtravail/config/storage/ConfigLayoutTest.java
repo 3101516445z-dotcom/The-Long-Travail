@@ -169,9 +169,9 @@ public final class ConfigLayoutTest {
         var config =
                 parse(
                         """
-                        [upgrades]
-                        internal = true
                         [effects]
+                        internal = true
+                        [starter]
                         enabled = true
                         [items.phosphophyllite]
                         witnessDamage = 0.2
@@ -193,8 +193,8 @@ public final class ConfigLayoutTest {
         var result = ConfigFileIO.read(file);
         String text = Files.readString(file);
         expect(
-                text.indexOf("[effects]") < text.indexOf("[upgrades]"),
-                "Public effects before internal records");
+                text.indexOf("[starter]") < text.indexOf("[effects]"),
+                "Starter before effects");
         UnmodifiableConfig item = result.get("items.phosphophyllite");
         expect(
                 List.copyOf(item.valueMap().keySet())
@@ -247,25 +247,7 @@ public final class ConfigLayoutTest {
                 "Ability fields follow diary text order");
         expect(values(ordered).equals(values(abilities)), "Ability reordering preserves values");
         var specs = new LinkedHashMap<String, net.neoforged.neoforge.common.ModConfigSpec>();
-        if (args.length > 1 && args[1].equals("--forge")) specs.putAll(TravailConfig.SPECS);
-        else {
-            var builder = new net.neoforged.neoforge.common.ModConfigSpec.Builder();
-            builder.define("travail.witness.enabled", true);
-            builder.define("travail.malice.enabled", false);
-            builder.defineListAllowEmpty(
-                    "travail.requirements.biomes",
-                    List.of("minecraft:plains|@biome.minecraft.plains|1"),
-                    x -> x instanceof String);
-            builder.defineListAllowEmpty(
-                    "travail.requirements.structures", List.of(), x -> x instanceof String);
-            builder.comment("Terralith").define("presets.exploration.terralithBiomesAdded", false);
-            builder.comment("Goety").define("presets.witness.goety.positiveEffectsAdded", true);
-            builder.comment("L2 Complements")
-                    .define("presets.witness.l2complements.fishingItemsAdded", false);
-            builder.defineInRange("items.book.spawnProtectionTicks", 60, 0, 12000);
-            ConfigFilesDescription.describe(builder, "aspects/underworld.toml");
-            specs.put("aspects/underworld.toml", builder.build());
-        }
+        specs.putAll(TravailConfig.SPECS);
         specs.put("client.toml", TravailClientConfig.SPEC);
         for (var entry : specs.entrySet()) {
             var config = parse("");
@@ -276,14 +258,27 @@ public final class ConfigLayoutTest {
             expect(
                     !text.contains("旧版携带") && !text.contains("Legacy Eki"),
                     "Current carrying wording");
-            if (entry.getKey().startsWith("aspects/")) {
-                expect(
-                        text.indexOf("[travail.requirements]") < text.indexOf("[travail.malice]"),
-                        "Exploration first");
+            if (text.contains("[presets]")) {
                 expect(text.indexOf("[presets]") > text.lastIndexOf("[items."), "Records at end");
                 expect(text.split("Preset injection", -1).length == 2, "One footer");
             }
         }
+        com.thelongtravail.config.ConfigFilesTest.verify(directory, specs.keySet());
+        var items = ConfigLayout.arrange(Path.of("aspects/flourishing.toml"),
+                parse("items.spring_corner.x = 1\nitems.other.x = 2\n"));
+        CommentedConfig section = items.get("items");
+        expect(List.copyOf(section.valueMap().keySet()).equals(List.of("other", "spring_corner")),
+                "Spring Corner is the final item");
+        Path effects = directory.resolve("ordering/pools/effects.toml");
+        roundTrip(effects, parse("""
+                far_reach.presets.witness.demo.positiveEffectsAdded = true
+                far_reach.positiveEffects = []
+                deep_valley.presets.witness.demo.positiveEffectsAdded = false
+                deep_valley.positiveEffects = []
+                """));
+        String rendered = Files.readString(effects);
+        expect(rendered.indexOf("Preset injection") > rendered.lastIndexOf("positiveEffects =")
+                && rendered.split("Preset injection", -1).length == 2, "One shared pool footer");
         var custom =
                 parse(
                         """
@@ -343,8 +338,8 @@ public final class ConfigLayoutTest {
                 "Parent note retained");
         var zh = codes(ConfigFilesDescription.GUIDE);
         expect(
-                zh.size() == 28 && zh.contains("P05"),
-                "28 current guide sections including aquatic presets");
+                zh.size() == 29 && zh.contains("P05") && zh.contains("C07"),
+                "29 guide sections including aquatic presets and single-roll loot");
         expect(zh.contains("M06"), "Theme item configuration section");
         expect(zh.equals(codes(ConfigFilesDescription.GUIDE_EN)), "Matching bilingual sections");
         checkGuideIndex(ConfigFilesDescription.GUIDE);

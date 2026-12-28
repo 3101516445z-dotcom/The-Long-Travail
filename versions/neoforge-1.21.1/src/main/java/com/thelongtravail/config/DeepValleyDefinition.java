@@ -33,6 +33,8 @@ record DeepValleyDefinition(
         ModConfigSpec.ConfigValue<List<? extends String>> deepValleyPositiveEffects) {
     static DeepValleyDefinition define(
             ModConfigSpec.Builder builder,
+            ModConfigSpec.Builder exploration,
+            ModConfigSpec.Builder pools,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> biomePools,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> structurePools) {
         var helmetWearMultiplier =
@@ -170,7 +172,7 @@ record DeepValleyDefinition(
                         "Cooldown for random beneficial effects triggered by dealing damage with Deep Valley Witness,"
                                 + " in seconds; 0 means no cooldown.");
         defineRequirements(
-                builder,
+                exploration,
                 biomePools,
                 structurePools,
                 TravailAspect.DEEP_VALLEY,
@@ -185,13 +187,13 @@ record DeepValleyDefinition(
                         "minecraft:mineshaft|@structure.minecraft.mineshaft|1",
                         "minecraft:ancient_city|@structure.minecraft.ancient_city|1"));
         ModConfigSpec.ConfigValue<List<? extends String>> deepValleyPositiveEffects =
-                builder.comment("格式：效果ID|最高等级|权重", "Format: effect_id|max_level|weight")
+                pools.comment("格式：效果ID|最高等级|权重", "Format: effect_id|max_level|weight")
                         .defineListAllowEmpty(
-                                "travail.witness.positiveEffects",
+                                "positiveEffects",
                                 defaultDeepValleyEffects(),
                                 TravailDefinitionSupport::validEffectEntry);
         com.thelongtravail.config.defaults.EffectCompatDefaults.define(
-                builder, TravailAspect.DEEP_VALLEY);
+                pools, TravailAspect.DEEP_VALLEY);
         return new DeepValleyDefinition(
                 TravailDefinitionSupport.decimal(
                         builder,

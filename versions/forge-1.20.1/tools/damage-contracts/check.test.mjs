@@ -52,3 +52,32 @@ test('错误后继、重复 ID、失效源码引用不能通过', () => {
 test('仅 CRLF 与 LF 转换不导致源码变化', () => {
     assert.deepEqual(snapshot({ a: 'x\r\ny\r\n' }), snapshot({ a: 'x\ny\n' }));
 });
+
+test('共享入口逐项核对归属，禁止空分类、重复及错误关联', () => {
+    const file = 'src/main/java/com/thelongtravail/combat/DerivedDamage.java';
+    assert.deepEqual(new Set(catalog.entryOwners[file]), new Set(['quixote', 'lorentz', 'replay']));
+    for (const owners of [[], ['replay', 'replay'], ['replay', 'missing'], ['replay', 'phantom']]) {
+        const copy = structuredClone(catalog);
+        copy.entryOwners[file] = owners;
+        assert.ok(validate(copy, inputs).length > 0);
+    }
+});
+
+test('公共结算调用方也须登记，入口迁移后旧登记失效', () => {
+    for (const method of ['hurtPreservingCooldown', 'tryPlayerKill', 'roseHit']) {
+        const changed = { ...inputs, 'New.java': `Helper.${method}(target);` };
+        assert.ok(validate(catalog, changed).some(error => error.includes('未分类')));
+    }
+    const file = 'src/main/java/com/thelongtravail/combat/DirectDeath.java';
+    assert.ok(validate(catalog, { ...inputs, [file]: 'class DirectDeath {}' })
+        .some(error => error.includes('入口已移除')));
+});
+
+test('区分直接死亡、派生阻断与重放自身续接', () => {
+    const edges = id => catalog.effects.find(effect => effect.id === id).successors;
+    assert.deepEqual(edges('phantom'), ['death']);
+    for (const id of ['sun', 'quixote', 'insight', 'rose', 'lorentz', 'replay']) {
+        assert.ok(!edges(id).includes('sun') && !edges(id).includes('insight'));
+    }
+    assert.ok(edges('replay').includes('replay'));
+});

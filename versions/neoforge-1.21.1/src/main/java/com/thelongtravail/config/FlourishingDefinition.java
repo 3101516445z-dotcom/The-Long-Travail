@@ -24,6 +24,7 @@ record FlourishingDefinition(
         ModConfigSpec.DoubleValue foodRecoveryReduction) {
     static FlourishingDefinition define(
             ModConfigSpec.Builder builder,
+            ModConfigSpec.Builder exploration,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>> biomePools,
             Map<TravailAspect, ModConfigSpec.ConfigValue<List<? extends String>>>
                     structurePools) {
@@ -112,7 +113,7 @@ record FlourishingDefinition(
                         "食物补给降低比例。",
                         "Fractional reduction in food recovery.");
         defineRequirements(
-                builder,
+                exploration,
                 biomePools,
                 structurePools,
                 TravailAspect.FLOURISHING,

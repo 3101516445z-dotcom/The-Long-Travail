@@ -7,7 +7,7 @@
 
 ## Loot and Recipes
 
-- Fixed missing rewards in some chests when first loading a world. Loot configuration changes now take effect after a single `/reload`.
+- Fixed missing rewards in some chests when first loading a world. Loot data pack changes now take effect after a single `/reload`.
 - After a restart, disabling an item’s registration also disables special recipes and recipe advancements that depend on it. The **High Frequency Tremor** advancement is disabled along with its recipe if either **Azrael** or **Immortal Bud** is disabled.
 
 ## New Structure · Celestial Jade Tree
@@ -34,3 +34,16 @@
 - **From the New World**, **Sea Salt Holiday**, **Impermanence** and **Treasure Beneath the Canopy** appear in that order after **The Lord's Delay** in The Long Travail’s Creative tab. Each occupies its own slot.
 - On the **Impermanence** icon, wisps of teal fire sway on either side of a white crown. Violet eyes glow and fade beneath the brim.
 - Place **Treasure Beneath the Canopy** to see a golden crystal suspended between two layers of drapery. In Survival, you can break it by hand and pick it back up.
+
+## Exploration rewards and configuration
+
+- Desert pyramid and desert well archaeology give a 10% chance of Underworld Essence and Far Reach Essence respectively. Both common and rare trail ruins tables give a 10% chance of Deep Valley Essence.
+- A Corner of Spring no longer appears in exploration loot. Jungle temples no longer offer Flourishing Essence or Holy Fool. Farmers no longer give Flourishing Essence to village heroes. End city and desert pyramid chests no longer contain Holy Fool. Nether fortress chests no longer contain Golden Age.
+- Fishing treasure no longer includes Eki, The Fifty-three Stations of the Tokaido or Perfect Fluid. Shipwrecks no longer contain Perfect Fluid. Buried treasure and ocean ruin archaeology no longer yield Abyss Essence. You can still brush for Perfect Fluid in ocean ruins and the Mirage Dojo.
+- Use [data packs](../structures.md) to change chest, block and single-roll rewards. Convert custom loot settings from the old `general.toml` to data packs.
+- Exploration lists, Witness rewards, beneficial effects and their preset records move automatically to `pools/`. Trigger chances and item settings remain under `aspects/`. A Corner of Spring comes last in the Flourishing item section.
+
+## Absorption
+
+- Fixed an issue where **To Live Toward Death** could leave extra absorption hearts behind if applying a status effect failed.
+- Fixed an issue where a failed status effect application could reduce the absorption cap twice.

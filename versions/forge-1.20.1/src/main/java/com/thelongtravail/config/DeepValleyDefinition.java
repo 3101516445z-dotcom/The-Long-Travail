@@ -35,6 +35,8 @@ record DeepValleyDefinition(
         ForgeConfigSpec.ConfigValue<List<? extends String>> deepValleyPositiveEffects) {
     static DeepValleyDefinition define(
             ForgeConfigSpec.Builder builder,
+            ForgeConfigSpec.Builder exploration,
+            ForgeConfigSpec.Builder pools,
             Map<TravailAspect, ForgeConfigSpec.ConfigValue<List<? extends String>>> biomePools,
             Map<TravailAspect, ForgeConfigSpec.ConfigValue<List<? extends String>>>
                     structurePools) {
@@ -173,7 +175,7 @@ record DeepValleyDefinition(
                         "Cooldown for random beneficial effects triggered by dealing damage with Deep Valley Witness,"
                                 + " in seconds; 0 means no cooldown.");
         defineRequirements(
-                builder,
+                exploration,
                 biomePools,
                 structurePools,
                 TravailAspect.DEEP_VALLEY,
@@ -187,11 +189,11 @@ record DeepValleyDefinition(
                 List.of(
                         "minecraft:mineshaft|@structure.minecraft.mineshaft|1",
                         "minecraft:ancient_city|@structure.minecraft.ancient_city|1"));
-        EffectCompatDefaults.define(builder, TravailAspect.DEEP_VALLEY);
+        EffectCompatDefaults.define(pools, TravailAspect.DEEP_VALLEY);
         ForgeConfigSpec.ConfigValue<List<? extends String>> deepValleyPositiveEffects =
-                builder.comment("格式：效果ID|最高等级|权重", "Format: effect_id|max_level|weight")
+                pools.comment("格式：效果ID|最高等级|权重", "Format: effect_id|max_level|weight")
                         .defineListAllowEmpty(
-                                "travail.witness.positiveEffects",
+                                "positiveEffects",
                                 defaultDeepValleyEffects(),
                                 TravailDefinitionSupport::validEffectEntry);
         return new DeepValleyDefinition(

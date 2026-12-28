@@ -22,6 +22,8 @@ final class ConfigLayout {
         for (String key : source.valueMap().keySet()) {
             if (!keys.contains(key)) keys.add(key);
         }
+        if (file.equals("flourishing.toml") && path.equals(List.of("items"))
+                && keys.remove("spring_corner")) keys.add("spring_corner");
         for (String key : keys) {
             if (!source.valueMap().containsKey(key)) continue;
             Object value = source.valueMap().get(key);
@@ -43,6 +45,10 @@ final class ConfigLayout {
         if (file.equals("travail_abilities.toml")) return Ability.configOrder(path);
         if (path.isEmpty()) {
             return switch (file) {
+                case "exploration.toml" ->
+                        List.of("flourishing", "abyss", "far_reach", "deep_valley", "underworld", "boundless");
+                case "rewards.toml" -> List.of("abyss", "boundless");
+                case "effects.toml" -> List.of("far_reach", "deep_valley");
                 case "general.toml" ->
                         List.of(
                                 "starter",
@@ -54,9 +60,7 @@ final class ConfigLayout {
                                 "effectLimits",
                                 "rewardDelivery",
                                 "compatibility",
-                                "effects",
-                                "loot",
-                                "upgrades");
+                                "effects");
                 case "client.toml" ->
                         List.of("nameEffects", "visualDeprivation", "messages", "timeStop");
                 default -> List.of("travail", "items", "presets");

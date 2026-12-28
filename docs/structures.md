@@ -40,6 +40,66 @@
 
 两版战利品表 ID 相同。`minecraft:enchant_randomly` 的候选附魔列表字段在 1.20.1 为 `enchantments`，在 1.21.1 为 `options`。
 
+## 给原版或其他模组的宝箱与方块追加奖励
+
+在数据包中提供独立的原版战利品表。例如，给 `goety:chests/crypt_loot` 追加一项奖励时，文件放在对应版本的路径中。
+
+- Forge 1.20.1 使用 `data/the_long_travail/loot_tables/additions/goety/chests/crypt_loot.json`
+- NeoForge 1.21.1 使用 `data/the_long_travail/loot_table/additions/goety/chests/crypt_loot.json`
+
+以下示例有 10% 概率额外生成一件物品。其中死告天使的概率为 7.5%，剑与灯为 2.5%。
+
+```json
+{
+  "type": "minecraft:chest",
+  "pools": [{
+    "rolls": 1,
+    "conditions": [{"condition": "minecraft:random_chance", "chance": 0.1}],
+    "entries": [
+      {"type": "minecraft:item", "name": "the_long_travail:azrael", "weight": 3},
+      {"type": "minecraft:item", "name": "the_long_travail:sword_and_lantern", "weight": 1}
+    ]
+  }]
+}
+```
+
+每次加载数据包时，苦旅按 `additions/<目标命名空间>/<表路径>.json` 找到目标表，保留原池，追加一个指向上述文件的独立奖励池。目标已有名为 `the_long_travail:shared_items` 的池时跳过追加，请为自定义池使用其他名称。目标表不存在时跳过。方块追加表须声明 `"type": "minecraft:block"`，宝箱使用 `minecraft:chest`。若目标未声明类型或类型为 `minecraft:generic`，分别按 `blocks/` 和 `chests/` 路径匹配。考古、钓鱼等单次抽取表不使用此机制。
+
+修改已有追加奖励时，使用同路径的高优先级文件覆盖整个追加表。用 `{"pools":[]}` 关闭该处追加，执行 `/reload` 生效。多个数据包提供同一路径时只使用优先级最高的一份。原先 `general.toml` 中的 `loot.tables` 自定义奖励需按目标表转换为数据包，首次升级清理旧字段时原件保存于配置目录的 `invalid/` 下。
+
+追加表中直接指向苦旅物品的 `minecraft:item` 条目遵守物品注册和获取开关。被关闭的条目保留原权重，抽中时不发放物品。标签和外部引用表遵循各自的数据定义。
+
+### 材料追加表迁移
+
+旧的 `materials/` 文件不再自动注入。下表路径均相对于 `additions/minecraft/`。如有旧数据包，请复制新版对应文件，将原有自定义池的内容合并进去，保留每个池的独立判定。覆盖整份追加表会同时替换其中的饰品和材料池。
+
+| 新文件 | 材料奖励 | 同表另有独立饰品池 |
+| --- | --- | --- |
+| `chests/pillager_outpost.json` | 12% 三叉戟 ×1 | 无 |
+| `chests/woodland_mansion.json` | 18% 三叉戟 ×1 | 有 |
+| `chests/desert_pyramid.json` | 15% 鹦鹉螺壳 ×1～2 | 有 |
+| `chests/village/village_fisher.json` | 单抽，30% 鹦鹉螺壳 ×1～2、22.5% 海绵 ×1、47.5% 无材料 | 有 |
+| `chests/abandoned_mineshaft.json` | 12% 海绵 ×1～2 | 有 |
+| `chests/stronghold_library.json` | 1% 无垠精粹 ×1 | 有 |
+| `blocks/budding_amethyst.json` | 玩家破坏时 0.5% 幽谷精粹 ×1 | 无 |
+
+## 考古等单次抽取
+
+要修改某一处奖励，复制对应的苦旅子表到高优先级数据包，保留相对路径并执行 `/reload`。同一路径只使用优先级最高的一份。覆盖为 `{"pools":[]}` 可停用该组奖励。以沙漠神殿考古为例，目标是 `minecraft:archaeology/desert_pyramid`。
+
+| 平台 | 数据包内路径 |
+| --- | --- |
+| Forge 1.20.1 | [data/the_long_travail/loot_tables/single_roll/minecraft/archaeology/desert_pyramid.json](../versions/forge-1.20.1/src/main/resources/data/the_long_travail/loot_tables/single_roll/minecraft/archaeology/desert_pyramid.json) |
+| NeoForge 1.21.1 | [data/the_long_travail/loot_table/single_roll/minecraft/archaeology/desert_pyramid.json](../versions/neoforge-1.21.1/src/main/resources/data/the_long_travail/loot_table/single_roll/minecraft/archaeology/desert_pyramid.json) |
+
+`single_roll/<目标命名空间>/<表路径>.json` 在原池内增加一个子表候选。子表使用一个池，`rolls` 为 1，唯一条件 `minecraft:random_chance` 给出整组概率（0 至 1，最多六位小数）。子表省略加载条件、表级函数和池级函数，`bonus_rolls` 与候选的 `quality` 均取 0。子表仅放已注册、无条件、无函数的 `minecraft:item` 条目，用正整数 `weight` 分配概率。加载时总概率换算为父池权重，抽中子表时不再判定一次。
+
+沙漠神殿的总概率为 40%，三项权重分别为 2、3、3。冥府精粹占 10%，其余两项各占 15%。若通过物品开关关闭冥府精粹，原表份额从 60% 恢复到 70%，其余两项仍各占 15%。钓鱼宝藏的概率以已抽中宝藏表为前提。
+
+目标表必须固定单池单抽，无额外抽取、池条件及表级或池级函数。原有物品与空条目保留相对权重和条目函数。遇到多池、嵌套、条件候选、幸运值修正或权重溢出时跳过该处注入，保留目标表并记录警告。目标不存在时静默跳过。其他模组若在加载后继续修改权重，最终比例可能发生变化。
+
+考古保护沿用 `compatibility.protectArchaeologyLoot`。开启时跳过考古结果的全局战利品修改器，表内数据包改动仍会生效。蜃气道场的沉海遗物继续使用独立考古表。
+
 ## 受物品开关控制的奖励
 
 蜃气道场的 `eki`、`tokaido`、`perfect_fluid` 分别通过单物品标签 `the_long_travail:acquisition/<物品名>` 引用。标签文件在 1.20.1 的 `tags/items/acquisition/` 与 1.21.1 的 `tags/item/acquisition/`。标签中使用 `required: false`，战利品条目使用 `expand: false`，避免物品未注册时整张表解析失败。
@@ -51,4 +111,4 @@
 | 沉海供物 | `the_long_travail:tidal_offerings/relics` | `eki`、`tokaido` |
 | 沉海遗物 | `the_long_travail:mirage_dojo/relics` | `perfect_fluid` |
 
-关闭相应物品后，原权重留空，其他内置奖励概率不变。直接以 `minecraft:item` 指定的物品由数据包作者控制，需确保该物品已注册。
+关闭相应物品后，原权重留空，其他内置奖励概率不变。在这些结构专属表中直接以 `minecraft:item` 指定物品时，需确保物品已注册。

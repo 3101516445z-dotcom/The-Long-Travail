@@ -1,128 +1,187 @@
 package com.thelongtravail.loot;
 
-import com.google.gson.*;
-
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.mojang.logging.LogUtils;
+import com.thelongtravail.config.ItemAcquisitionConfig;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.storage.loot.*;
-import net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
-import java.util.*;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.Map;
+import java.util.function.Predicate;
 
+// 在数据包已选定的单抽表中追加一个子表候选。所有校验通过后才改动目标。
 public final class SingleRollLootInjector {
-    public record Reward(ResourceLocation item, double chance) {}
+    private static final String PREFIX = "single_roll/";
+    private static final int SCALE = 1_000_000;
 
-    public static boolean inject(LootTable table, String name, List<Reward> rewards) {
-        if (table.getPool(name) != null) return true;
-        var gson = Deserializers.createLootTableSerializer().create();
-        var json = gson.toJsonTree(table, LootTable.class).getAsJsonObject();
-        var pools = json.getAsJsonArray("pools");
-        if (pools == null || pools.size() != 1 || !empty(json, "functions")) return false;
-        var pool = pools.get(0).getAsJsonObject();
-        if (!pool.has("name")
-                || pool.get("name").isJsonNull()
-                || !number(pool, "rolls", 1)
-                || !number(pool, "bonus_rolls", 0)
-                || !empty(pool, "conditions")
-                || !empty(pool, "functions")) return false;
-        var entries = pool.getAsJsonArray("entries");
-        if (entries == null || entries.isEmpty()) return false;
-        long total = 0;
-        for (var element : entries) {
-            var e = element.getAsJsonObject();
-            String type = e.get("type").getAsString();
-            if (!Set.of("minecraft:item", "minecraft:loot_table", "minecraft:empty").contains(type)
-                    || !empty(e, "conditions")
-                    || !number(e, "quality", 0)) return false;
-            int weight = e.has("weight") ? e.get("weight").getAsInt() : 1;
-            if (weight <= 0) return false;
-            total += weight;
-        }
-        long nativeWeight = 1_000_000;
-        List<Long> weights = new ArrayList<>();
-        for (var reward : rewards) {
-            if (!Double.isFinite(reward.chance) || reward.chance < 0 || reward.chance > 1)
-                return false;
-            long weight = Math.round(reward.chance * 1_000_000);
-            weights.add(weight);
-            nativeWeight -= weight;
-        }
-        if (nativeWeight < 0) return false;
-        long divisor = nativeWeight;
-        for (long weight : weights) divisor = gcd(divisor, weight);
-        if (divisor == 0) return false;
-        nativeWeight /= divisor;
-        long sum = nativeWeight;
-        for (int i = 0; i < weights.size(); i++) {
-            weights.set(i, weights.get(i) / divisor);
-            sum += weights.get(i);
-        }
-        if (total <= 0 || sum <= 0 || total > Integer.MAX_VALUE / sum) return false;
-        JsonArray rebuilt = new JsonArray();
-        if (nativeWeight > 0)
-            for (var element : entries) {
-                var e = element.getAsJsonObject().deepCopy();
-                e.addProperty(
-                        "weight",
-                        (e.has("weight") ? e.get("weight").getAsInt() : 1) * nativeWeight);
-                rebuilt.add(e);
+    public static void apply(Map<ResourceLocation, JsonElement> tables) {
+        apply(tables, ItemAcquisitionConfig::disabled, BuiltInRegistries.ITEM::containsKey);
+    }
+
+    static void apply(Map<ResourceLocation, JsonElement> tables,
+            Predicate<ResourceLocation> disabled, Predicate<ResourceLocation> registered) {
+        for (var file : tables.entrySet()) {
+            var id = file.getKey();
+            if (!isRule(id)) continue;
+            try {
+                var target = targetOf(id);
+                var original = tables.get(target);
+                if (original == null) {
+                    file.setValue(emptyTable());
+                    continue;
+                }
+                var rule = file.getValue().getAsJsonObject();
+                if (array(rule, "pools").size() == 0) continue;
+                var table = original.getAsJsonObject();
+                if (alreadyLinked(table, id)) continue;
+                if (!link(table, id, rule, disabled, registered)) file.setValue(emptyTable());
+            } catch (IllegalArgumentException | ArithmeticException | IllegalStateException
+                    | UnsupportedOperationException ex) {
+                file.setValue(emptyTable());
+                LogUtils.getLogger().warn("跳过单次抽取规则 {}，保留目标表：{}", id, ex.getMessage());
             }
-        for (int i = 0; i < rewards.size(); i++)
-            if (weights.get(i) > 0) {
-                var e = new JsonObject();
-                e.addProperty("type", "minecraft:item");
-                e.addProperty("name", rewards.get(i).item.toString());
-                e.addProperty("weight", total * weights.get(i));
-                rebuilt.add(e);
+        }
+    }
+
+    private static boolean isRule(ResourceLocation id) {
+        return id.getNamespace().equals("the_long_travail") && id.getPath().startsWith(PREFIX);
+    }
+
+    private static ResourceLocation targetOf(ResourceLocation id) {
+        String path = id.getPath().substring(PREFIX.length());
+        int slash = path.indexOf('/');
+        require(slash > 0 && slash < path.length() - 1, "缺少命名空间或表路径");
+        var target = ResourceLocation.tryParse(path.substring(0, slash) + ":" + path.substring(slash + 1));
+        require(target != null && !isRule(target), "无效目标或循环引用");
+        return target;
+    }
+
+    private static JsonObject emptyTable() {
+        var table = new JsonObject();
+        table.add("pools", new JsonArray());
+        return table;
+    }
+
+    private static boolean alreadyLinked(JsonObject table, ResourceLocation id) {
+        for (var pool : array(table, "pools")) {
+            for (var value : array(pool.getAsJsonObject(), "entries")) {
+                var entry = value.getAsJsonObject();
+                if ("minecraft:loot_table".equals(text(entry, "type"))
+                        && id.toString().equals(text(entry, "name"))) return true;
             }
-        var builder =
-                LootPool.lootPool()
-                        .name(name)
-                        .setRolls(ConstantValue.exactly(1))
-                        .setBonusRolls(ConstantValue.exactly(0));
-        for (var element : rebuilt)
-            builder.add(new Loaded(gson.fromJson(element, LootPoolEntryContainer.class)));
-        LootPool replacement = builder.build();
-        table.removePool(pool.get("name").getAsString());
-        table.addPool(replacement);
+        }
+        return false;
+    }
+
+    private static boolean link(JsonObject table, ResourceLocation id, JsonObject rule,
+            Predicate<ResourceLocation> disabled, Predicate<ResourceLocation> registered) {
+        JsonObject pool = singlePool(table);
+        JsonObject child = singlePool(rule);
+        require(array(pool, "conditions").isEmpty(), "目标池带条件");
+        require(array(rule, "forge:conditions").isEmpty()
+                && array(rule, "neoforge:conditions").isEmpty(), "子表含加载条件");
+        var conditions = array(child, "conditions");
+        require(conditions.size() == 1, "子表需要一个 random_chance");
+        var condition = conditions.get(0).getAsJsonObject();
+        require("minecraft:random_chance".equals(text(condition, "condition")), "不支持的概率条件");
+        var chance = number(condition, "chance", -1);
+        require(chance.signum() >= 0 && chance.compareTo(BigDecimal.ONE) <= 0, "概率超出范围");
+        int millionths = chance.movePointRight(6).intValueExact();
+
+        var entries = array(pool, "entries");
+        int originalWeight = 0;
+        for (var value : entries) {
+            var entry = value.getAsJsonObject();
+            String type = text(entry, "type");
+            require(type.equals("minecraft:item") || type.equals("minecraft:empty"),
+                    "目标含嵌套表或非固定候选");
+            originalWeight = Math.addExact(originalWeight, weight(entry));
+        }
+        require(originalWeight > 0, "目标池为空");
+
+        JsonArray active = new JsonArray();
+        int total = 0, enabled = 0;
+        for (var value : array(child, "entries")) {
+            var entry = value.getAsJsonObject();
+            require("minecraft:item".equals(text(entry, "type"))
+                    && array(entry, "functions").isEmpty(), "子表只接受直接物品候选");
+            var item = ResourceLocation.tryParse(text(entry, "name"));
+            require(item != null && !item.toString().equals("minecraft:air"), "无效物品");
+            int weight = weight(entry);
+            total = Math.addExact(total, weight);
+            if (disabled.test(item)) continue;
+            require(registered.test(item), "物品未注册 " + item);
+            active.add(entry);
+            enabled += weight;
+        }
+        if (enabled == 0 || millionths == 0) return false;
+
+        // 关闭的份额归还原池。令子表概率为 n/d，则引用权重与原候选放大倍数之比为 W*n : (d-n)。
+        var n = BigInteger.valueOf((long) millionths * enabled);
+        var d = BigInteger.valueOf((long) SCALE * total);
+        var reference = n.multiply(BigInteger.valueOf(originalWeight));
+        var remaining = d.subtract(n);
+        var gcd = reference.gcd(remaining);
+        int factor = remaining.divide(gcd).intValueExact();
+        int added = reference.divide(gcd).intValueExact();
+        Math.addExact(Math.multiplyExact(originalWeight, factor), added);
+
+        var ref = new JsonObject();
+        ref.addProperty("type", "minecraft:loot_table");
+        ref.addProperty("name", id.toString());
+        ref.addProperty("weight", added);
+        child.remove("conditions"); // 总概率已计入父池权重，不再二次判定。
+        child.add("entries", active);
+        if (factor != 1) {
+            for (var value : entries) {
+                var entry = value.getAsJsonObject();
+                entry.addProperty("weight", weight(entry) * factor);
+            }
+        }
+        entries.add(ref);
         return true;
     }
 
-    private static long gcd(long a, long b) {
-        while (b != 0) {
-            long r = a % b;
-            a = b;
-            b = r;
-        }
-        return a;
+    private static JsonObject singlePool(JsonObject table) {
+        var pools = array(table, "pools");
+        require(pools.size() == 1 && array(table, "functions").isEmpty(), "需要单池且无表级函数");
+        var pool = pools.get(0).getAsJsonObject();
+        require(number(pool, "rolls", -1).intValueExact() == 1
+                && number(pool, "bonus_rolls", 0).signum() == 0
+                && array(pool, "functions").isEmpty(), "需要固定单抽且无池级函数");
+        return pool;
     }
 
-    private static boolean empty(JsonObject j, String key) {
-        return !j.has(key) || j.getAsJsonArray(key).isEmpty();
+    private static int weight(JsonObject entry) {
+        int weight = number(entry, "weight", 1).intValueExact();
+        require(weight > 0 && number(entry, "quality", 0).signum() == 0
+                && array(entry, "conditions").isEmpty(), "候选权重必须固定且为正");
+        return weight;
     }
 
-    private static boolean number(JsonObject j, String key, int value) {
-        if (!j.has(key)) return value == 0;
-        var e = j.get(key);
-        return e.isJsonPrimitive() && e.getAsJsonPrimitive().isNumber() && e.getAsDouble() == value;
+    private static BigDecimal number(JsonObject object, String key, int fallback) {
+        if (!object.has(key)) return BigDecimal.valueOf(fallback);
+        var value = object.get(key);
+        require(value.isJsonPrimitive() && value.getAsJsonPrimitive().isNumber(), "需要固定数值 " + key);
+        return value.getAsBigDecimal();
     }
 
-    private static final class Loaded extends LootPoolEntryContainer.Builder<Loaded> {
-        private final LootPoolEntryContainer entry;
+    private static JsonArray array(JsonObject object, String key) {
+        if (!object.has(key)) return new JsonArray();
+        return object.get(key).getAsJsonArray();
+    }
 
-        Loaded(LootPoolEntryContainer entry) {
-            this.entry = entry;
-        }
+    private static String text(JsonObject object, String key) {
+        var value = object.get(key);
+        return value != null && value.isJsonPrimitive() ? value.getAsString() : "";
+    }
 
-        @Override
-        protected Loaded getThis() {
-            return this;
-        }
-
-        @Override
-        public LootPoolEntryContainer build() {
-            return entry;
-        }
+    private static void require(boolean valid, String message) {
+        if (!valid) throw new IllegalArgumentException(message);
     }
 
     private SingleRollLootInjector() {}

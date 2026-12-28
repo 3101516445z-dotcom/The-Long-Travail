@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:archaeology",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.3
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "the_long_travail:deep_valley_essence",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "the_long_travail:phosphophyllite",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

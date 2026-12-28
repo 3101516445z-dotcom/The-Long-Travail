@@ -173,6 +173,11 @@ public final class WeightedLootSampler {
                                             List.copyOf(gates),
                                             List.copyOf(functions)));
                     } else if (entry.getClass() == LootTableReference.class) {
+                        // 地下丝绒按原池抽样。追加池的唯一引用只是包装，权重由子表候选决定。
+                        boolean addition = depth == 0 && LootAdditions.POOL.equals(pool.getName());
+                        Integer nestedWeight = weight;
+                        if (!addition && nestedWeight == null)
+                            nestedWeight = ((LootSingletonAccess) entry).travail$weight();
                         var nestedGates = new ArrayList<>(gates);
                         nestedGates.add(
                                 new Gate(entry, ((LootEntryAccess) entry).travail$condition()));
@@ -184,12 +189,10 @@ public final class WeightedLootSampler {
                                 ((ExecutionLootReferenceAccessor) entry).travail$name(),
                                 nestedGates,
                                 nestedFunctions,
-                                weight == null
-                                        ? ((LootSingletonAccess) entry).travail$weight()
-                                        : weight,
+                                nestedWeight,
                                 path,
                                 depth + 1,
-                                true);
+                                !addition);
                     } else if (entry.getClass() != EmptyLootItem.class) skipped++;
                 }
             }

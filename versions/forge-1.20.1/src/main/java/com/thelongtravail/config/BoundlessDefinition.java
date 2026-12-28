@@ -27,6 +27,8 @@ record BoundlessDefinition(
         ForgeConfigSpec.ConfigValue<List<? extends String>> phantomDrops) {
     static BoundlessDefinition define(
             ForgeConfigSpec.Builder builder,
+            ForgeConfigSpec.Builder exploration,
+            ForgeConfigSpec.Builder pools,
             Map<TravailAspect, ForgeConfigSpec.ConfigValue<List<? extends String>>> biomePools,
             Map<TravailAspect, ForgeConfigSpec.ConfigValue<List<? extends String>>>
                     structurePools) {
@@ -80,7 +82,7 @@ record BoundlessDefinition(
                         "Maximum phantom kill attempts per player per scan, including attempts"
                                 + " whose damage is canceled.");
         defineRequirements(
-                builder,
+                exploration,
                 biomePools,
                 structurePools,
                 TravailAspect.BOUNDLESS,
@@ -94,9 +96,9 @@ record BoundlessDefinition(
                 List.of(
                         "minecraft:stronghold|@structure.minecraft.stronghold|1",
                         "minecraft:end_city|@structure.minecraft.end_city|1"));
-        RewardCompatDefaults.define(builder, TravailAspect.BOUNDLESS);
+        RewardCompatDefaults.define(pools, TravailAspect.BOUNDLESS);
         ForgeConfigSpec.ConfigValue<List<? extends String>> phantomDrops =
-                builder.comment(
+                pools.comment(
                                 "格式：物品ID|权重|最小数量|最大数量",
                                 "Format: item_id|weight|min_count|max_count",
                                 "不可堆叠的物品每件都会生成一个掉落实体；多只幻翼同时产生大量奖励时可能造成卡顿。",
@@ -104,7 +106,7 @@ record BoundlessDefinition(
                                         + " Large rewards from multiple phantoms at once may cause"
                                         + " lag.")
                         .defineListAllowEmpty(
-                                "travail.witness.phantom.phantomDrops",
+                                "phantom.phantomDrops",
                                 defaultPhantomDrops(),
                                 TravailDefinitionSupport::validRewardEntry);
         return new BoundlessDefinition(

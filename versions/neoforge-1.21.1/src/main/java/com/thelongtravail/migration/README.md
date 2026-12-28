@@ -9,10 +9,10 @@
 | 入口 | 调用时机 | 已有规则 |
 | --- | --- | --- |
 | `witnessRewards` | 主题配置加载前 | 在主题文件之间迁移钓鱼奖励和通用饰品栏配置 |
-| `upgradeGeneral` | 恢复流程读取 general.toml 后 | 更新旧版默认战利品表，保留自定义条目 |
+| `beforeRegistration` | 各配置注册前 | 先执行 `witnessRewards`，再由 `PoolMigration` 将名单和对应预设记录分入 `pools/`。备份涉及的主题文件，先写目标再清理来源。目标已有值优先，记录逐项补缺，可重复执行。 |
 | `beforeValidation` | 按现行配置规范校验前 | 迁移旧预设分组，换算环境峰值，迁移伊卡洛斯、逐日、第六天魔王与火把花配置 |
 
-配置读写、校验和备份由 `config/storage/` 负责。
+`config/storage/` 负责读写、校验与异常配置归档。`PoolMigration` 在写入前将涉及的主题文件原样保存到 `before-pool-split-*` 目录。战利品表的旧自定义条目由整合包作者按[数据包格式](../../../../../../../../docs/structures.md)迁移。
 
 ## 其他已有兼容读取
 

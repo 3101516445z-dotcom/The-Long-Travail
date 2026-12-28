@@ -321,8 +321,82 @@ public final class ConfigRecoveryTest {
         }
     }
 
+    private static void poolSplit(Path root) throws Exception {
+        Path aspects = Files.createDirectories(root.resolve("aspects"));
+        Path pools = Files.createDirectories(root.resolve("pools"));
+        for (var theme : com.thelongtravail.TravailAspect.values()) {
+            Files.writeString(aspects.resolve(theme.id() + ".toml"), """
+                    [travail.requirements]
+                    biomes = ["minecraft:plains|Custom|27"]
+                    structures = []
+                    [travail.requirements.compatInitialization]
+                    terralithBiomesAdded = true
+                    [presets.exploration]
+                    terralithBiomesAdded = false
+                    """);
+        }
+        Path abyss = aspects.resolve("abyss.toml");
+        Files.writeString(abyss, """
+                [travail.witness.fishing]
+                fishingSpecialItems = ["minecraft:stone|23|1|2"]
+                fishingSpecialItemChance = 0.37
+                [travail.witness.aquatic]
+                entityTypes = ["minecraft:cod", "minecraft:salmon"]
+                rewards = ["minecraft:apple|1|1|1"]
+                [presets.witness.demo]
+                fishingItemsAdded = true
+                aquaticRewardsAdded = true
+                [presets.perfect_fluid]
+                demo = false
+                """, StandardOpenOption.APPEND);
+        Files.writeString(aspects.resolve("deep_valley.toml"),
+                "[travail.witness]\npositiveEffects = []\n", StandardOpenOption.APPEND);
+        Path rewards = pools.resolve("rewards.toml");
+        Files.writeString(rewards, """
+                abyss.aquatic.rewards = []
+                abyss.presets.witness.demo.fishingItemsAdded = false
+                """);
+        byte[] original = Files.readAllBytes(abyss);
+        ConfigUpgrade.beforeRegistration(root);
+        var exploration = ConfigFileIO.read(pools.resolve("exploration.toml"));
+        for (var theme : com.thelongtravail.TravailAspect.values()) {
+            String prefix = theme.id() + ".";
+            expect(List.of("minecraft:plains|Custom|27").equals(exploration.getRaw(prefix + "biomes"))
+                    && List.of().equals(exploration.getRaw(prefix + "structures")), prefix + "lists");
+            expect(Boolean.FALSE.equals(exploration.getRaw(prefix + "presets.exploration.terralithBiomesAdded")),
+                    prefix + "current marker wins");
+        }
+        var r = ConfigFileIO.read(rewards);
+        expect(List.of("minecraft:stone|23|1|2").equals(r.getRaw("abyss.fishing.fishingSpecialItems"))
+                && List.of("minecraft:cod", "minecraft:salmon").equals(r.getRaw("abyss.aquatic.entityTypes")),
+                "Custom reward and entity order");
+        expect(List.of().equals(r.getRaw("abyss.aquatic.rewards"))
+                && Boolean.FALSE.equals(r.getRaw("abyss.presets.witness.demo.fishingItemsAdded"))
+                && Boolean.TRUE.equals(r.getRaw("abyss.presets.witness.demo.aquaticRewardsAdded")),
+                "New empty list and false win, missing marker merged");
+        expect(List.of().equals(ConfigFileIO.read(pools.resolve("effects.toml"))
+                .getRaw("deep_valley.positiveEffects")), "Empty effects survive migration");
+        var remaining = ConfigFileIO.read(abyss);
+        expect(!remaining.contains("travail.requirements") && !remaining.contains("presets.witness")
+                && remaining.contains("presets.perfect_fluid.demo")
+                && Double.valueOf(0.37).equals(remaining.getRaw("travail.witness.fishing.fishingSpecialItemChance")),
+                "Only pool settings moved");
+        byte[] once = Files.readAllBytes(rewards);
+        ConfigUpgrade.beforeRegistration(root);
+        try (var entries = Files.list(root)) {
+            var backups = entries.filter(p -> p.getFileName().toString().startsWith("before-pool-split-")).toList();
+            expect(backups.size() == 1
+                    && Arrays.equals(original, Files.readAllBytes(backups.get(0).resolve("abyss.toml")))
+                    && Arrays.equals(once, Files.readAllBytes(rewards)), "Exact backup and idempotent restart");
+        }
+        Files.move(rewards, root.resolve("removed.toml"));
+        ConfigUpgrade.beforeRegistration(root);
+        expect(!Files.exists(rewards), "Do not restore retired keys");
+    }
+
     public static void main(String[] args) throws Exception {
         Path root = Files.createTempDirectory(Path.of(args[0]), "config-recovery-");
+        poolSplit(root.resolve("pool-split"));
         fixedAccessorySlots(root);
         fireSettings(root);
         balanceDefaults(
@@ -457,36 +531,6 @@ public final class ConfigRecoveryTest {
         } catch (java.io.IOException expected) {
             checks++;
         }
-        var loot =
-                parse(
-                        """
-[loot.tables."minecraft:chests/desert_pyramid"]
-chance = 0.15
-items = ["the_long_travail:book_of_the_dead|1|1|1", "the_long_travail:icarus|1|1|1"]
-[loot.tables."minecraft:chests/jungle_temple"]
-chance = 0.42
-items = ["the_long_travail:affection|1|1|1"]
-""");
-        expect(ConfigUpgrade.upgradeGeneral(file, loot), "six item upgrade applied");
-        com.electronwill.nightconfig.core.Config tables = loot.get("loot.tables");
-        com.electronwill.nightconfig.core.Config desert =
-                tables.get(List.of("minecraft:chests/desert_pyramid"));
-        com.electronwill.nightconfig.core.Config jungle =
-                tables.get(List.of("minecraft:chests/jungle_temple"));
-        expect(((Number) desert.get("chance")).doubleValue() == .2, "default loot total upgraded");
-        expect(
-                desert.get("items")
-                        .equals(
-                                List.of(
-                                        "the_long_travail:book_of_the_dead|3|1|1",
-                                        "the_long_travail:icarus|3|1|1",
-                                        "the_long_travail:holy_fool|2|1|1")),
-                "old per-item probabilities preserved");
-        expect(
-                ((Number) jungle.get("chance")).doubleValue() == .42
-                        && jungle.get("items").equals(List.of("the_long_travail:affection|1|1|1")),
-                "custom loot unchanged");
-        expect(!ConfigUpgrade.upgradeGeneral(file, loot), "upgrade idempotent");
         System.out.println("CONFIG_RECOVERY_PASS checks=" + checks + " directory=" + root);
     }
 }

@@ -1,6 +1,7 @@
 package com.thelongtravail.config.defaults;
 
 import com.thelongtravail.config.TravailConfig;
+import com.thelongtravail.config.PoolFiles;
 import com.thelongtravail.config.storage.ConfigFilesDescription;
 import com.thelongtravail.config.storage.ManagedConfig;
 
@@ -14,14 +15,12 @@ import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.event.server.ServerStartingEvent;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
 
-import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Predicate;
 
 public final class BiomeCompatDefaults {
-    public static final String POOL = "travail.requirements.biomes";
+    public static final String POOL = "biomes";
     public static final String TERRALITH_MARKER = "presets.exploration.terralithBiomesAdded";
     public static final String INCENDIUM_MARKER = "presets.exploration.incendiumBiomesAdded";
     public static final String ALEXS_CAVES_MARKER = "presets.exploration.alexsCavesBiomesAdded";
@@ -34,8 +33,7 @@ public final class BiomeCompatDefaults {
 
     private static final List<Preset> PRESETS =
             com.thelongtravail.compat.CompatPresets.biomes(Preset::new);
-    private static final Map<TravailAspect, ManagedConfig> LOADED =
-            new EnumMap<>(TravailAspect.class);
+    private static ManagedConfig loaded;
 
     public static void define(ForgeConfigSpec.Builder builder, TravailAspect aspect) {
         for (Preset preset : PRESETS) {
@@ -47,41 +45,29 @@ public final class BiomeCompatDefaults {
 
     public static void loaded(ModConfigEvent.Loading event) {
         if (!(event.getConfig() instanceof ManagedConfig config)) return;
-        for (TravailAspect aspect : TravailAspect.values()) {
-            if (config.getSpec() == TravailConfig.SPECS.get("aspects/" + aspect.id() + ".toml"))
-                LOADED.put(aspect, config);
-        }
+        if (config.getSpec() == TravailConfig.SPECS.get(PoolFiles.EXPLORATION)) loaded = config;
     }
 
     public static void starting(ServerStartingEvent event) {
+        if (loaded == null) return;
         var biomes = event.getServer().registryAccess().registryOrThrow(Registries.BIOME);
         var namespaces = new HashSet<String>();
         biomes.keySet().forEach(id -> namespaces.add(id.getNamespace()));
         Predicate<String> exists = id -> biomes.containsKey(new ResourceLocation(id));
-        for (var entry : LOADED.entrySet()) {
-            var presets =
-                    PRESETS.stream()
-                            .filter(preset -> namespaces.contains(preset.namespace()))
-                            .filter(preset -> !preset.biomes().apply(entry.getKey()).isEmpty())
-                            .toList();
-            if (presets.isEmpty()) continue;
-            entry.getValue()
-                    .update(
-                            config -> {
-                                boolean changed = false;
-                                for (Preset preset : presets) {
-                                    changed =
-                                            apply(
-                                                            config,
-                                                            preset.biomes().apply(entry.getKey()),
-                                                            preset.marker(),
-                                                            true,
-                                                            exists)
-                                                    || changed;
-                                }
-                                return changed;
-                            });
-        }
+        loaded.update(
+                config -> {
+                    boolean changed = false;
+                    for (var aspect : TravailAspect.values()) {
+                        CommentedConfig section = config.get(aspect.id());
+                        for (var preset : PRESETS) {
+                            if (!namespaces.contains(preset.namespace())) continue;
+                            var entries = preset.biomes().apply(aspect);
+                            if (entries.isEmpty()) continue;
+                            changed |= apply(section, entries, preset.marker(), true, exists);
+                        }
+                    }
+                    return changed;
+                });
         RequirementPools.invalidate();
     }
 

@@ -56,7 +56,7 @@ public final class ConfigFiles {
                         });
         Path configDirectory = FMLPaths.CONFIGDIR.get();
         try {
-            ConfigUpgrade.witnessRewards(configDirectory.resolve(DIRECTORY).resolve("aspects"));
+            ConfigUpgrade.beforeRegistration(configDirectory.resolve(DIRECTORY));
             writeGuides(configDirectory.resolve(DIRECTORY));
             for (var entry : TravailConfig.SPECS.entrySet()) {
                 register(

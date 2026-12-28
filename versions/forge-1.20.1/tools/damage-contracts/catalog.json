@@ -15,7 +15,9 @@
         "src/main/java/com/thelongtravail/mixin/combat/LivingCombatMixin.java",
         "src/main/java/com/thelongtravail/mixin/combat/PlayerCombatMixin.java",
         "src/main/java/com/thelongtravail/combat/DamagePolicy.java",
-        "src/main/java/com/thelongtravail/diagnostics/DamageTrace.java"
+        "src/main/java/com/thelongtravail/diagnostics/DamageTrace.java",
+        "src/main/java/com/thelongtravail/combat/DerivedDamage.java",
+        "src/main/java/com/thelongtravail/combat/HurtCooldown.java"
       ],
       "successors": [
         "sun",
@@ -24,22 +26,25 @@
         "replay",
         "insight",
         "rose",
-        "feedback"
+        "feedback",
+        "witness_absorption"
       ]
     },
     {
       "id": "amount",
       "name": "金额与确认",
       "stage": "Hurt、吸收前、Damage、实际写入",
-      "amount": "total 包含生命与吸收；healthLoss 仅实际生命损失",
+      "amount": "total 汇总生命与吸收损失或假人确认值，healthLoss 只计零以上的实际生命损失",
       "ownership": "原来源决定资格，有效来源决定适用类型防御",
-      "guard": "每上下文确认一次；同目标嵌套确认影响冷却恢复",
+      "guard": "同一上下文只确认一次，同目标嵌套确认影响冷却恢复。单次伤害上限在吸收后扣除已消耗的吸收量，地平论另按阶段限制普通伤害",
       "sources": [
         "src/main/java/com/thelongtravail/combat/CombatDamageRecord.java",
         "src/main/java/com/thelongtravail/combat/CombatRules.java",
         "src/main/java/com/thelongtravail/mixin/combat/FluidErosionUnavoidableMixin.java",
         "src/main/java/com/thelongtravail/mixin/combat/DamageReplayMixin.java",
-        "src/main/java/com/thelongtravail/combat/DamageReduction.java"
+        "src/main/java/com/thelongtravail/combat/DamageReduction.java",
+        "src/main/java/com/thelongtravail/combat/DamageHealthLossEvent.java",
+        "src/main/java/com/thelongtravail/farreach/HorizonTheory.java"
       ],
       "successors": []
     },
@@ -78,14 +83,14 @@
       "stage": "确认后 finish",
       "amount": "开始时最大生命快照乘比例；不获普通饰品增伤或必杀，仍受独立效果规则处理",
       "ownership": "玩家或女仆自身",
-      "guard": "自身 Strike 拒绝；同步范围每攻击者 UUID 一次",
+      "guard": "派生来源、重放和反击不触发逐日追加，同步范围每攻击者 UUID 一次",
       "sources": [
         "src/main/java/com/thelongtravail/farreach/SunChaser.java",
-        "src/main/java/com/thelongtravail/combat/DamageScope.java"
+        "src/main/java/com/thelongtravail/combat/DamageScope.java",
+        "src/main/java/com/thelongtravail/combat/DerivedDamage.java"
       ],
       "successors": [
-        "blade",
-        "insight"
+        "blade"
       ]
     },
     {
@@ -108,13 +113,13 @@
       "stage": "确认后 finish",
       "amount": "原攻击结算前目标当前生命快照乘比例；不重复普通输出加成，仍受独立效果规则处理",
       "ownership": "来源责任实体",
-      "guard": "通过 QUIXOTE 来源标记识别；不重复必杀、见切或普通成功分派",
+      "guard": "QUIXOTE 标记阻断重复分派，追加和重放共用受伤冷却与 lastHurt 恢复逻辑",
       "sources": [
         "src/main/java/com/thelongtravail/farreach/DonQuixoteCombat.java",
-        "src/main/java/com/thelongtravail/farreach/DonQuixoteState.java"
+        "src/main/java/com/thelongtravail/farreach/DonQuixoteState.java",
+        "src/main/java/com/thelongtravail/combat/DerivedDamage.java"
       ],
       "successors": [
-        "sun",
         "blade"
       ]
     },
@@ -127,10 +132,10 @@
       "guard": "CHAIN 包住嵌套 hurt；来源标记、THORNS、ROSE、retaliation 标签阻断继续反击",
       "sources": [
         "src/main/java/com/thelongtravail/combat/AttributeDamage.java",
-        "src/main/java/com/thelongtravail/combat/InsightRetaliation.java"
+        "src/main/java/com/thelongtravail/combat/InsightRetaliation.java",
+        "src/main/java/com/thelongtravail/combat/DerivedDamage.java"
       ],
       "successors": [
-        "sun",
         "blade"
       ]
     },
@@ -144,10 +149,10 @@
       "sources": [
         "src/main/java/com/thelongtravail/flourishing/FloralCombat.java",
         "src/main/java/com/thelongtravail/flourishing/FloralEvents.java",
-        "src/main/java/com/thelongtravail/compat/maid/MaidCombatFeedback.java"
+        "src/main/java/com/thelongtravail/compat/maid/MaidCombatFeedback.java",
+        "src/main/java/com/thelongtravail/combat/DerivedDamage.java"
       ],
       "successors": [
-        "sun",
         "blade",
         "feedback"
       ]
@@ -158,13 +163,13 @@
       "stage": "确认后入队；服务器 END tick",
       "amount": "已确认总损失；重放不重复必杀、见切及原版护甲/魔法防御",
       "ownership": "保留责任实体、直接实体和来源位置，伤害类型固定为花信风",
-      "guard": "Frame 单次认领；每 tick 一笔 FIFO；容量 4096；Policy 独立续接",
+      "guard": "Frame 单次认领，每 tick 一笔 FIFO，容量 4096。仅已确认且未取消的重放可按 Policy 续接，不触发普通追加",
       "sources": [
         "src/main/java/com/thelongtravail/combat/DamageReplay.java",
-        "src/main/java/com/thelongtravail/flourishing/EverlastingFlower.java"
+        "src/main/java/com/thelongtravail/flourishing/EverlastingFlower.java",
+        "src/main/java/com/thelongtravail/combat/DerivedDamage.java"
       ],
       "successors": [
-        "sun",
         "blade",
         "replay"
       ]
@@ -175,14 +180,13 @@
       "stage": "弹射物命中包装后",
       "amount": "命中包装采样生命量乘比例",
       "ownership": "施法者；可向命中部位 hurt",
-      "guard": "施法身份与目标冷却；direct_strike 类型与私有 Strike 身份；不要求主伤害确认",
+      "guard": "施法身份与目标冷却，按 DerivedDamage 的 LORENTZ 来源识别直击追加，无需主伤害确认",
       "sources": [
-        "src/main/java/com/thelongtravail/boundless/LorentzFantasy.java"
+        "src/main/java/com/thelongtravail/boundless/LorentzFantasy.java",
+        "src/main/java/com/thelongtravail/combat/DerivedDamage.java"
       ],
       "successors": [
-        "sun",
-        "blade",
-        "insight"
+        "blade"
       ]
     },
     {
@@ -197,7 +201,8 @@
         "src/main/java/com/thelongtravail/valley/execution/FinalExecution.java",
         "src/main/java/com/thelongtravail/valley/execution/ExecutionData.java",
         "src/main/java/com/thelongtravail/valley/execution/VanillaExecution.java",
-        "src/main/java/com/thelongtravail/mixin/execution/ExecutionDataMixin.java"
+        "src/main/java/com/thelongtravail/mixin/execution/ExecutionDataMixin.java",
+        "src/main/java/com/thelongtravail/combat/DirectDeath.java"
       ],
       "successors": [
         "death"
@@ -220,7 +225,7 @@
       "name": "槲寄生到期结算",
       "stage": "效果到期后遍历结束",
       "amount": "到期最大生命快照乘等级与比例",
-      "ownership": "无责任实体的 magic",
+      "ownership": "无责任实体的花信风伤害",
       "guard": "PENDING.remove 单次取出；SETTLING finally 恢复；掉落抽取独立判定",
       "sources": [
         "src/main/java/com/thelongtravail/flourishing/Mistletoe.java",
@@ -232,19 +237,15 @@
       "id": "phantom",
       "name": "幻翼清除",
       "stage": "旅程奖励",
-      "amount": "Float.MAX_VALUE",
-      "ownership": "playerAttack 的玩家归属",
-      "guard": "普通伤害入口，未设置追加专用排除标记",
+      "amount": "将存储生命写为 0 并调用 die",
+      "ownership": "使用玩家的 playerAttack 作为死亡来源",
+      "guard": "跳过 hurt。死亡取消且实体未移除时，按当前状态恢复生命和近期玩家归属。仅死亡成功时发放奖励",
       "sources": [
-        "src/main/java/com/thelongtravail/runtime/rewards/TravailRewards.java"
+        "src/main/java/com/thelongtravail/runtime/rewards/TravailRewards.java",
+        "src/main/java/com/thelongtravail/combat/DirectDeath.java"
       ],
       "successors": [
-        "sun",
-        "blade",
-        "quixote",
-        "replay",
-        "insight",
-        "feedback"
+        "death"
       ]
     },
     {
@@ -335,13 +336,14 @@
       "stage": "属性修整、女仆法术同步或处决修复",
       "amount": "按各入口当前上限/恢复值写入",
       "ownership": "目标实体",
-      "guard": "不自动确认攻击；FloralEvents 属性上限下降时压回上限",
+      "guard": "不自动确认攻击。FloralEvents 和 PlayerWitnessAttributesMixin 仅在生命超过新上限时压回上限",
       "sources": [
         "src/main/java/com/thelongtravail/common/AttributeModifierSet.java",
         "src/main/java/com/thelongtravail/compat/maidspell/MaidSpellHealth.java",
         "src/main/java/com/thelongtravail/flourishing/FloralEvents.java",
         "src/main/java/com/thelongtravail/valley/execution/AzraelExecution.java",
-        "src/main/java/com/thelongtravail/runtime/effects/OverflowHealing.java"
+        "src/main/java/com/thelongtravail/runtime/effects/OverflowHealing.java",
+        "src/main/java/com/thelongtravail/mixin/attributes/PlayerWitnessAttributesMixin.java"
       ],
       "successors": []
     },
@@ -414,6 +416,50 @@
         "src/main/java/com/thelongtravail/effect/FixedCombatEffect.java"
       ],
       "successors": []
+    },
+    {
+      "id": "witness_absorption",
+      "name": "向死而生的伤害吸收",
+      "stage": "实际生命损失事件、吸收扣减与回收",
+      "amount": "生命损失乘比例后向上取整，受配置上限约束",
+      "ownership": "仅记录玩家实际新增的归属量",
+      "guard": "只消耗吸收不触发授予。扣减后归属量不超过剩余总量，回收仅扣归属部分",
+      "sources": [
+        "src/main/java/com/thelongtravail/farreach/WitnessAbsorption.java",
+        "src/main/java/com/thelongtravail/combat/DamageHealthLossEvent.java",
+        "src/main/java/com/thelongtravail/mixin/combat/PlayerCombatMixin.java",
+        "src/main/java/com/thelongtravail/event/TravailEvents.java",
+        "src/main/java/com/thelongtravail/item/LongTravailItem.java"
+      ],
+      "successors": []
+    },
+    {
+      "id": "effect_rollback",
+      "name": "效果植入回滚",
+      "stage": "植入或完成回调失败",
+      "amount": "恢复原生命值、吸收总量与向死而生的归属量",
+      "ownership": "效果目标，归属记录仅限服务端玩家",
+      "guard": "先恢复属性和总量，即使总量未变也恢复归属。成功路径不回滚",
+      "sources": [
+        "src/main/java/com/thelongtravail/runtime/effects/EffectInsertionState.java",
+        "src/main/java/com/thelongtravail/runtime/effects/EffectInsertion.java",
+        "src/main/java/com/thelongtravail/farreach/WitnessAbsorption.java"
+      ],
+      "successors": []
+    },
+    {
+      "id": "moon_toad",
+      "name": "月蟾酥采集",
+      "stage": "服务端交互",
+      "amount": "1 点 generic 伤害",
+      "ownership": "无责任实体",
+      "guard": "青蛙存活且物品已注册并允许获取。仅 hurt 返回 true 时消耗耐久并发放物品",
+      "sources": [
+        "src/main/java/com/thelongtravail/flourishing/MoonToadHarvest.java"
+      ],
+      "successors": [
+        "scope"
+      ]
     }
   ],
   "entryOwners": {
@@ -428,15 +474,34 @@
     "src/main/java/com/thelongtravail/farreach/DonQuixoteCombat.java": "quixote",
     "src/main/java/com/thelongtravail/farreach/SunChaser.java": "sun",
     "src/main/java/com/thelongtravail/flourishing/FloralCombat.java": "rose",
-    "src/main/java/com/thelongtravail/flourishing/FloralEvents.java": "rose",
+    "src/main/java/com/thelongtravail/flourishing/FloralEvents.java": [
+      "rose",
+      "health_write"
+    ],
     "src/main/java/com/thelongtravail/flourishing/Mistletoe.java": "mistletoe",
     "src/main/java/com/thelongtravail/abyss/FluidErosionDamage.java": "fluid",
     "src/main/java/com/thelongtravail/mixin/execution/ExecutionDataMixin.java": "execution",
     "src/main/java/com/thelongtravail/mixin/combat/LivingCombatMixin.java": "scope",
-    "src/main/java/com/thelongtravail/mixin/combat/PlayerCombatMixin.java": "scope",
+    "src/main/java/com/thelongtravail/mixin/combat/PlayerCombatMixin.java": [
+      "scope",
+      "witness_absorption"
+    ],
     "src/main/java/com/thelongtravail/valley/execution/AzraelExecution.java": "execution",
     "src/main/java/com/thelongtravail/valley/execution/ExecutionData.java": "execution",
     "src/main/java/com/thelongtravail/valley/execution/FinalExecution.java": "execution",
-    "src/main/java/com/thelongtravail/runtime/effects/HealthLoss.java": "nonlethal_effect_loss"
+    "src/main/java/com/thelongtravail/runtime/effects/HealthLoss.java": "nonlethal_effect_loss",
+    "src/main/java/com/thelongtravail/combat/DerivedDamage.java": [
+      "quixote",
+      "lorentz",
+      "replay"
+    ],
+    "src/main/java/com/thelongtravail/combat/DirectDeath.java": [
+      "phantom",
+      "execution"
+    ],
+    "src/main/java/com/thelongtravail/farreach/WitnessAbsorption.java": "witness_absorption",
+    "src/main/java/com/thelongtravail/flourishing/MoonToadHarvest.java": "moon_toad",
+    "src/main/java/com/thelongtravail/mixin/attributes/PlayerWitnessAttributesMixin.java": "health_write",
+    "src/main/java/com/thelongtravail/runtime/effects/EffectInsertionState.java": "effect_rollback"
   }
 }

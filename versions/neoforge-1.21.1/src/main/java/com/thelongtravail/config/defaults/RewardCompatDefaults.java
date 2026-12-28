@@ -4,6 +4,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import com.electronwill.nightconfig.core.CommentedConfig;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.config.TravailConfig;
+import com.thelongtravail.config.PoolFiles;
 import com.thelongtravail.config.storage.ConfigFilesDescription;
 import com.thelongtravail.config.storage.ManagedConfig;
 
@@ -12,15 +13,13 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.fml.event.config.ModConfigEvent;
 
-import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.function.Predicate;
 
 public final class RewardCompatDefaults {
-    public static final String FISH_POOL = "travail.witness.fishing.fishingSpecialItems";
-    public static final String PHANTOM_POOL = "travail.witness.phantom.phantomDrops";
+    public static final String FISH_POOL = "fishing.fishingSpecialItems";
+    public static final String PHANTOM_POOL = "phantom.phantomDrops";
 
     record Preset(
             String namespace, String name, List<String> fishingItems, List<String> phantomDrops) {
@@ -40,12 +39,11 @@ public final class RewardCompatDefaults {
             new Pool(TravailAspect.BOUNDLESS, PHANTOM_POOL, "phantomDropsAdded");
 
     static final Pool AQUATIC =
-            new Pool(TravailAspect.ABYSS, "travail.witness.aquatic.rewards", "aquaticRewardsAdded");
+            new Pool(TravailAspect.ABYSS, "aquatic.rewards", "aquaticRewardsAdded");
     private static final List<Pool> POOLS = List.of(FISHING, AQUATIC, PHANTOM);
     private static final List<Preset> PRESETS =
             com.thelongtravail.compat.CompatPresets.rewards(Preset::new);
-    private static final Map<TravailAspect, ManagedConfig> LOADED =
-            new EnumMap<>(TravailAspect.class);
+    private static ManagedConfig loaded;
 
     private static String marker(Pool pool, Preset preset) {
         return "presets.witness." + preset.namespace() + "." + pool.marker();
@@ -74,14 +72,11 @@ public final class RewardCompatDefaults {
 
     public static void loaded(ModConfigEvent.Loading event) {
         if (!(event.getConfig().getSpec() instanceof ManagedConfig config)) return;
-        for (Pool pool : POOLS) {
-            if (config.definition()
-                    == TravailConfig.SPECS.get("aspects/" + pool.aspect().id() + ".toml"))
-                LOADED.put(pool.aspect(), config);
-        }
+        if (config.definition() == TravailConfig.SPECS.get(PoolFiles.REWARDS)) loaded = config;
     }
 
     public static void starting(ServerStartingEvent event) {
+        if (loaded == null) return;
         var namespaces = new HashSet<String>();
         BuiltInRegistries.ITEM.keySet().forEach(id -> namespaces.add(id.getNamespace()));
         var presets =
@@ -89,17 +84,16 @@ public final class RewardCompatDefaults {
         if (presets.isEmpty()) return;
         Predicate<String> exists =
                 id -> BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(id));
-        for (Pool pool : POOLS) {
-            ManagedConfig file = LOADED.get(pool.aspect());
-            if (file == null) continue;
-            file.update(
-                    config -> {
-                        boolean changed = false;
-                        for (Preset preset : presets)
-                            changed = apply(config, pool, preset, true, exists) || changed;
-                        return changed;
-                    });
-        }
+        loaded.update(
+                config -> {
+                    boolean changed = false;
+                    for (Pool pool : POOLS) {
+                        CommentedConfig section = config.get(pool.aspect().id());
+                        for (var preset : presets)
+                            changed |= apply(section, pool, preset, true, exists);
+                    }
+                    return changed;
+                });
     }
 
     static boolean apply(

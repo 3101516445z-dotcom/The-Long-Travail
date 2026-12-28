@@ -29,6 +29,7 @@
     "farreach.GoldenAgePlayerDropMixin",
     "farreach.GoldenAgeMenuDropMixin",
     "loot.TravailLootTableMixin",
+    "loot.LootAdditionsMixin",
     "loot.ArchaeologyLootMixin",
     "rain.RainFireMixin",
     "rain.RainServerMixin",

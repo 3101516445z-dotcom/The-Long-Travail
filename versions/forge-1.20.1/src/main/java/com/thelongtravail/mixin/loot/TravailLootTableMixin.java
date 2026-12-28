@@ -15,9 +15,8 @@ public abstract class TravailLootTableMixin {
                     @At(
                             value = "INVOKE",
                             target = "Lnet/minecraft/world/level/storage/loot/LootTable;freeze()V"))
-    private static void travail$addSharedPool(LootTable table) {
-        com.thelongtravail.loot.UnifiedLoot.inject(table);
-        com.thelongtravail.loot.MaterialLoot.inject(table);
+    private static void travail$applyStructureSwitches(LootTable table) {
+        com.thelongtravail.loot.StructureLoot.applySwitches(table);
         table.freeze();
     }
 }

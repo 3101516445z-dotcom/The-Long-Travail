@@ -9,7 +9,13 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 
 // 可选标签允许物品未注册。关闭内置获取时保留空项权重，避免提高其他奖励的概率。
-final class StructureLoot {
+@net.neoforged.fml.common.EventBusSubscriber(modid = TheLongTravail.MODID)
+public final class StructureLoot {
+    @net.neoforged.bus.api.SubscribeEvent
+    public static void load(net.neoforged.neoforge.event.LootTableLoadEvent event) {
+        applySwitches(event.getTable(), event.getRegistries());
+    }
+
     private static final String PREFIX = "the_long_travail:acquisition/";
 
     static void applySwitches(LootTable table, HolderLookup.Provider registries) {

@@ -17,7 +17,11 @@ public final class ConfigFileIO {
     }
 
     public static CommentedConfig readForMigration(Path path) throws IOException {
-        byte[] original = Files.exists(path) ? Files.readAllBytes(path) : new byte[0];
+        return readForMigration(path, Files.exists(path) ? Files.readAllBytes(path) : null);
+    }
+
+    public static CommentedConfig readForMigration(Path path, byte[] original) throws IOException {
+        if (original == null) return parse(new byte[0]);
         try {
             return parse(original);
         } catch (com.electronwill.nightconfig.core.io.ParsingException invalid) {
@@ -83,7 +87,7 @@ public final class ConfigFileIO {
 
     // 核对磁盘版本后写入，并返回写入后读取的磁盘字节。
     // 活动配置的发布及失败处理由调用方负责。
-    static byte[] writeChecked(Path path, CommentedConfig config, byte[] expected)
+    public static byte[] writeChecked(Path path, CommentedConfig config, byte[] expected)
             throws IOException {
         ConfigRecovery.checkUnchanged(path, expected);
         write(path, config);

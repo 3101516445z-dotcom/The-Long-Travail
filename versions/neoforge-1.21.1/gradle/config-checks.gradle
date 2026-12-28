@@ -74,3 +74,17 @@ tasks.register('testCompatCombinations', JavaExec) {
     maxHeapSize = '512m'
     args layout.buildDirectory.dir('reports/compat-combinations').get().asFile.absolutePath
 }
+
+tasks.register('testChestAdditions', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.thelongtravail.loot.ChestAdditionsTest'
+}
+tasks.named('test') { dependsOn 'testChestAdditions' }
+
+tasks.register('testSingleRollLoot', JavaExec) {
+    dependsOn tasks.named('testClasses')
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.thelongtravail.loot.SingleRollLootTest'
+}
+tasks.named('test') { dependsOn 'testSingleRollLoot' }

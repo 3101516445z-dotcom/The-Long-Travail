@@ -1,7 +1,5 @@
 package com.thelongtravail.config.storage;
 
-import com.thelongtravail.migration.config.ConfigUpgrade;
-
 import com.electronwill.nightconfig.core.CommentedConfig;
 import com.electronwill.nightconfig.core.io.ParsingException;
 
@@ -29,17 +27,8 @@ final class ConfigRecovery {
                     "文件无法解析，恢复本文件默认值 / File could not be parsed; restored defaults: "
                             + failure.getMessage());
         }
-        boolean upgraded =
-                issues.isEmpty()
-                        && path.getFileName().toString().equals("general.toml")
-                        && ConfigUpgrade.upgradeGeneral(path, config);
         issues.addAll(ConfigValidation.validate(config, spec, null).issues());
         if (original != null && !issues.isEmpty()) archive(root, path, original, issues);
-        else if (original != null && upgraded) {
-            Path backup = path.resolveSibling("general.toml.pre-items-upgrade.bak");
-            if (!Files.exists(backup))
-                Files.write(backup, original, java.nio.file.StandardOpenOption.CREATE_NEW);
-        }
         checkUnchanged(path, original);
         ConfigFileIO.write(path, config);
         for (String issue : issues) ConfigProblems.report(path, issue);

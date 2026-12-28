@@ -52,7 +52,7 @@ public final class CompatCombinationTest {
                                     family,
                                     aspect.id(),
                                     (String) value(p, "namespace"),
-                                    "travail.requirements." + family + "s",
+                                    family + "s",
                                     (String) value(p, "marker"),
                                     raw,
                                     raw.stream()
