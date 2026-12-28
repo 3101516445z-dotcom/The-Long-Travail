@@ -15,6 +15,7 @@
 
 - **Coloring** now digs like a diamond shovel. Left-click to clear sand and gravel, then hold right-click to brush suspicious blocks. Neither action costs durability.
 - Place a brush in the center of the crafting grid, a diamond directly above it, and glowstone dust in the other seven slots.
+- Updated the item name colors for all six aspects, including the matching styles in **Coloring**.
 
 ## New Bow · The Prime Mover
 
