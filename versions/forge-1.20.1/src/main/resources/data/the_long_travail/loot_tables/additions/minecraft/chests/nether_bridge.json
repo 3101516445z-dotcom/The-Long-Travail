@@ -3,22 +3,20 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.1
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "the_long_travail:demon_king_of_the_sixth_heaven",
-          "weight": 1
+          "weight": 500
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:book_of_the_dead",
-          "weight": 1
+          "weight": 500
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 9000
         }
       ]
     }

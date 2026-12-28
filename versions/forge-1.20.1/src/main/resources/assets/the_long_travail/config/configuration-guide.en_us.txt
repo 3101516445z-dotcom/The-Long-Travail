@@ -101,12 +101,14 @@ To toggle an individual diary ability, open travail_abilities.toml and find its 
 
 Theme item registration: item-registration.toml contains 36 switches grouped by theme. true registers an item; false disables registration. All default to true.
 These switches require a full game/server restart; /reload cannot apply them. Clients and servers must use matching values.
-Disabling registration may remove items from existing saves. Back up your world first. Dependent built-in recipes, trades and displays are disabled; external scripts and data packs may need adjustments.
+Disabling registration may remove items from existing saves. Back up your world first. Built-in sources and displays for that item are disabled. Check references in external scripts and data packs.
 Missing switches default to true. Syntax, boolean-type or read errors stop startup until repaired, rather than using ordinary numeric-config recovery.
 
 item-acquisition.toml controls the built-in sources of 36 items across six themes. All switches default to true. Restart after editing.
 Set a switch to false to disable the mod's recipes, brewing, loot, trades and special events that produce that item. Existing items remain usable, including as ingredients.
 For example, keep Immortal Bud registered and set flourishing.immortal_bud to false to grant it through a quest or custom recipe. It still protects equipment.
+If registration or built-in acquisition is disabled for an ingredient, Everlasting Flower uses Flowering Azalea in place of A Corner of Spring. High Frequency Tremor uses a Recovery Compass for Azrael and a Flourishing Stone for Immortal Bud. Both recipe IDs stay the same.
+The fletcher accepts Elytra for Sun Chaser while Icarus is unavailable and switches back when it is enabled. Existing built-in offers retain their use counts.
 External recipes and rewards remain available. Existing villager offers are identified by profession, ingredients, output and trade settings. Identical custom offers may also be removed.
 
 [C04] Basic syntax and units
@@ -179,6 +181,7 @@ A nonempty enabled pool with no valid targets blocks new journey generation.
 
 Override this file to change Ancient City rewards, then run /reload.
 data/the_long_travail/loot_tables/additions/minecraft/chests/ancient_city.json
+Built-in random addition pools have a total weight of 10,000. To raise one item’s chance without changing the others, subtract the same weight from the final minecraft:empty entry.
 After additions/ use the target namespace and loot table path. For example, othermod/chests/ruin.json targets othermod:chests/ruin.
 Use vanilla loot table JSON. Each target gets one independent reference pool. Override with {"pools":[]} to disable this addition.
 Block additions must declare minecraft:block, e.g. additions/minecraft/blocks/budding_amethyst.json. Move custom pools from materials/ into the corresponding additions/ files. An override replaces both accessory and material pools.
@@ -190,8 +193,9 @@ Convert old custom TOML rewards to data packs. Built-in item switches remain in 
 To change Desert Pyramid archaeology rewards, override the following file and run /reload.
 data/the_long_travail/loot_tables/single_roll/minecraft/archaeology/desert_pyramid.json
 After single_roll/ use the target namespace and loot table path. This covers archaeology, fishing treasure, piglin bartering, sniffer digging, cat morning gifts and cartographer hero gifts.
-Use one pool with rolls set to 1. The random_chance condition sets the total chance. Item weights split that chance.
-For example, a chance of 0.4 and weights of 2, 3 and 3 yield 10%, 15% and 15%. A disabled item's share returns to the original table.
+Use one pool with rolls set to 1. Built-in tables use a total weight of 10,000. The original table receives the shares of minecraft:empty and disabled items.
+For example, item weights of 1,000, 1,500 and 1,500 with an empty weight of 6,000 give 10%, 15%, 15% and 60%. Raising the first weight to 1,200 and lowering the empty weight to 5,800 leaves the other two at 15% each.
+Older packs can keep one random_chance pool condition. Its chance multiplies each item's share.
 Override with {"pools":[]} to disable this group. Complex targets are skipped. Archaeology protection still follows compatibility.protectArchaeologyLoot.
 
 ====================================================================

@@ -3,22 +3,20 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.15
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "the_long_travail:book_of_the_dead",
-          "weight": 3
+          "weight": 750
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:icarus",
-          "weight": 3
+          "weight": 750
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8500
         }
       ]
     },
@@ -26,12 +24,6 @@
       "name": "the_long_travail:material_nautilus_shell",
       "rolls": 1,
       "bonus_rolls": 0,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.15
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -45,7 +37,12 @@
                 "max": 2
               }
             }
-          ]
+          ],
+          "weight": 1500
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8500
         }
       ]
     }

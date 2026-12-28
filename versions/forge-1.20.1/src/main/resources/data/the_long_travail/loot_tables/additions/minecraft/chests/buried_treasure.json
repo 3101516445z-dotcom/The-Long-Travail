@@ -3,22 +3,20 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.15
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "the_long_travail:eki",
-          "weight": 1
+          "weight": 750
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:tokaido",
-          "weight": 1
+          "weight": 750
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8500
         }
       ]
     }

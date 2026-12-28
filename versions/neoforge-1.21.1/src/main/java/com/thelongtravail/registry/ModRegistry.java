@@ -387,12 +387,6 @@ public final class ModRegistry {
                                             })
                                     .build());
 
-    public static final DeferredHolder<RecipeSerializer<?>,RecipeSerializer<com.thelongtravail.abyss.SeaBottleRecipe>>
-            SEA_BOTTLE_RECIPE =
-                    RECIPES.register(
-                            "sea_in_a_bottle",
-                            com.thelongtravail.abyss.SeaBottleRecipe.Serializer::new);
-
     private static DeferredHolder<Item, Item> themeItem(
             String id, java.util.function.Supplier<Item> factory) {
         return com.thelongtravail.config.ItemRegistrationConfig.enabled(id)

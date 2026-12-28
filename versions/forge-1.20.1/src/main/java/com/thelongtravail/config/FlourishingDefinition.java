@@ -126,7 +126,8 @@ record FlourishingDefinition(
                         "minecraft:savanna|@biome.minecraft.savanna|1"),
                 List.of(
                         "minecraft:village_plains|@structure.minecraft.village_plains|1",
-                        "minecraft:mansion|@structure.minecraft.mansion|1"));
+                        "minecraft:mansion|@structure.minecraft.mansion|1",
+                        "the_long_travail:celestial_jade_tree|@structure.the_long_travail.celestial_jade_tree|1"));
         return new FlourishingDefinition(
                 maxHealingBonus,
                 flourishingHealingReduction,

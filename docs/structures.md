@@ -8,7 +8,7 @@
 | 间距、分隔与盐值 | `worldgen/structure_set/<结构名>.json` | 同左 |
 | 生成高度和起始池 | `worldgen/structure/<结构名>.json` | 同左 |
 | 拼图池 | `worldgen/template_pool/<模板名>.json` | 同左 |
-| 建筑方块与容器绑定 | `structures/<模板名>.nbt` | `structure/<模板名>.nbt` |
+| 建筑方块、实体与容器绑定 | `structures/<模板名>.nbt` | `structure/<模板名>.nbt` |
 | 蜃气道场柱础处理器 | `worldgen/processor_list/mirage_dojo/footings.json` | 同左 |
 | 柱础可替换的方块 | `tags/blocks/mirage_dojo/footing_replaceable.json` | `tags/block/mirage_dojo/footing_replaceable.json` |
 | 战利品 | `loot_tables/<类别>/<表名>.json` | `loot_table/<类别>/<表名>.json` |
@@ -17,13 +17,15 @@
 
 | 结构 | 结构 ID | `spacing` | `separation` |
 | --- | --- | ---: | ---: |
-| 仙瑶树 | `the_long_travail:celestial_jade_tree` | 48 | 20 |
-| 蜃气道场 | `the_long_travail:mirage_dojo` | 64 | 36 |
+| 仙瑶树 | `the_long_travail:celestial_jade_tree` | 96 | 20 |
+| 蜃气道场 | `the_long_travail:mirage_dojo` | 128 | 36 |
 
 ## 从结构找到模板
 
-- 仙瑶树使用与结构同名的单个模板，生成高度跟随地表。
-- 蜃气道场的 15 份模板与对应的池共用 `mirage_dojo/<列>_<行>`，列号为 0 至 4，行号为 0 至 2。起始池为 `mirage_dojo/2_1`，锚点为 `the_long_travail:mirage_dojo/anchor`，高度为 Y=63。更换模板时保留拼图连接点和柱础处理器使用的标记方块。调整海平面的整合包可一并修改起始高度。
+- 仙瑶树使用与结构同名的单个模板，生成高度跟随地表。狐狸位于该模板的 `entities` 列表中。
+- 蜃气道场的 15 份模板与对应的池共用 `mirage_dojo/<列>_<行>`，列号为 0 至 4，行号为 0 至 2。群系标签默认引用 `#minecraft:is_ocean`，结构集采用三角分布。起始池为 `mirage_dojo/2_1`，锚点为 `the_long_travail:mirage_dojo/anchor`，高度为 Y=63。更换模板时保留拼图连接点和柱础处理器使用的标记方块。调整海平面的整合包可一并修改起始高度。
+
+道场的猫位于 `mirage_dojo/1_1` 模板。保留实体 `Tags` 中的 `the_long_travail.mirage_dojo_cat` 可在原版随机花色后指定三花。该标记在猫首次加入世界时移除。
 
 只想增加生成群系时，向群系标签的 `values` 追加群系 ID，省略 `replace` 或设为 `false`。调整频率时复制完整结构集，保持 `spacing` 大于 `separation`，两者单位都是区块。重启世界后在新区域检查生成结果。
 
@@ -54,14 +56,18 @@
   "type": "minecraft:chest",
   "pools": [{
     "rolls": 1,
-    "conditions": [{"condition": "minecraft:random_chance", "chance": 0.1}],
     "entries": [
-      {"type": "minecraft:item", "name": "the_long_travail:azrael", "weight": 3},
-      {"type": "minecraft:item", "name": "the_long_travail:sword_and_lantern", "weight": 1}
+      {"type": "minecraft:item", "name": "the_long_travail:azrael", "weight": 750},
+      {"type": "minecraft:item", "name": "the_long_travail:sword_and_lantern", "weight": 250},
+      {"type": "minecraft:empty", "weight": 9000}
     ]
   }]
 }
 ```
+
+内置随机池的总权重为 10000，每 1 点代表每次抽取的 0.01%。给一件物品增加 100 点，同时从 `minecraft:empty` 减去 100 点，即可让它的概率提高 1 个百分点，其他物品不变。追加池抽到空项时不额外发放物品。必出奖励的池没有空余份额，提高某项概率时需相应减少其他项。
+
+地下丝绒也会抽取废弃矿井和古城的追加奖励。修改这两张表时，保留 `the_long_travail:velvet_relics` 和 `the_long_travail:material_sponge` 池名，将补足 10000 的空项放在末尾。
 
 每次加载数据包时，苦旅按 `additions/<目标命名空间>/<表路径>.json` 找到目标表，保留原池，追加一个指向上述文件的独立奖励池。目标已有名为 `the_long_travail:shared_items` 的池时跳过追加，请为自定义池使用其他名称。目标表不存在时跳过。方块追加表须声明 `"type": "minecraft:block"`，宝箱使用 `minecraft:chest`。若目标未声明类型或类型为 `minecraft:generic`，分别按 `blocks/` 和 `chests/` 路径匹配。考古、钓鱼等单次抽取表不使用此机制。
 
@@ -92,9 +98,9 @@
 | Forge 1.20.1 | [data/the_long_travail/loot_tables/single_roll/minecraft/archaeology/desert_pyramid.json](../versions/forge-1.20.1/src/main/resources/data/the_long_travail/loot_tables/single_roll/minecraft/archaeology/desert_pyramid.json) |
 | NeoForge 1.21.1 | [data/the_long_travail/loot_table/single_roll/minecraft/archaeology/desert_pyramid.json](../versions/neoforge-1.21.1/src/main/resources/data/the_long_travail/loot_table/single_roll/minecraft/archaeology/desert_pyramid.json) |
 
-`single_roll/<目标命名空间>/<表路径>.json` 在原池内增加一个子表候选。子表使用一个池，`rolls` 为 1，唯一条件 `minecraft:random_chance` 给出整组概率（0 至 1，最多六位小数）。子表省略加载条件、表级函数和池级函数，`bonus_rolls` 与候选的 `quality` 均取 0。子表仅放已注册、无条件、无函数的 `minecraft:item` 条目，用正整数 `weight` 分配概率。加载时总概率换算为父池权重，抽中子表时不再判定一次。
+`single_roll/<目标命名空间>/<表路径>.json` 在原池内增加一个子表候选。子表固定单池单抽，`rolls` 为 1，`bonus_rolls` 和候选的 `quality` 均为 0。使用正整数权重的 `minecraft:item` 和 `minecraft:empty`，物品须已注册。省略加载条件、候选条件和各级函数。旧数据包仍可使用一个 `minecraft:random_chance` 池条件（0 至 1，最多六位小数），它会再乘以各物品的权重占比。
 
-沙漠神殿的总概率为 40%，三项权重分别为 2、3、3。冥府精粹占 10%，其余两项各占 15%。若通过物品开关关闭冥府精粹，原表份额从 60% 恢复到 70%，其余两项仍各占 15%。钓鱼宝藏的概率以已抽中宝藏表为前提。
+空项和被关闭物品的份额回到原表，原候选按原有比例分配。以沙漠神殿考古为例，冥府精粹、堂吉诃德、逐日和空项的权重分别为 1000、1500、1500 和 6000。将精粹调至 1200、空项调至 5800 后，精粹占 12%，其余两件仍各占 15%，原表占 58%。钓鱼宝藏的概率以已抽中宝藏表为前提。
 
 目标表必须固定单池单抽，无额外抽取、池条件及表级或池级函数。原有物品与空条目保留相对权重和条目函数。遇到多池、嵌套、条件候选、幸运值修正或权重溢出时跳过该处注入，保留目标表并记录警告。目标不存在时静默跳过。其他模组若在加载后继续修改权重，最终比例可能发生变化。
 

@@ -34,15 +34,11 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:item_exists",
-      "item": "the_long_travail:azrael"
-    },
-    {
-      "type": "neoforge:item_exists",
-      "item": "the_long_travail:immortal_bud"
-    },
-    {
-      "type": "neoforge:item_exists",
       "item": "the_long_travail:high_frequency_tremor"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "high_frequency_tremor"
     }
   ]
 }

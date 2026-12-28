@@ -19,6 +19,10 @@ public abstract class LootAdditionsMixin {
     @Inject(method = "scanDirectory", at = @At("RETURN"))
     private static void travail$applyLootRules(ResourceManager manager, String directory, Gson gson,
             Map<ResourceLocation, JsonElement> resources, CallbackInfo ci) {
+        if ("recipes".equals(directory)) {
+            com.thelongtravail.registry.RecipeFallbacks.apply(resources);
+            return;
+        }
         if (!"loot_tables".equals(directory)) return;
         LootAdditions.apply(resources);
         SingleRollLootInjector.apply(resources);

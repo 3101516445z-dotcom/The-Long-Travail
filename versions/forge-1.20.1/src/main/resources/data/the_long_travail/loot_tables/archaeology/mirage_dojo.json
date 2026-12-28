@@ -9,67 +9,67 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:gold_nugget",
-          "weight": 12
+          "weight": 1200
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:coal",
-          "weight": 10
+          "weight": 1000
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:prismarine_shard",
-          "weight": 10
+          "weight": 1000
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:prismarine_crystals",
-          "weight": 10
+          "weight": 1000
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:emerald",
-          "weight": 10
+          "weight": 1000
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:wheat",
-          "weight": 8
+          "weight": 800
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:angler_pottery_sherd",
-          "weight": 8
+          "weight": 800
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:mourner_pottery_sherd",
-          "weight": 8
+          "weight": 800
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:explorer_pottery_sherd",
-          "weight": 6
+          "weight": 600
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:plenty_pottery_sherd",
-          "weight": 5
+          "weight": 500
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:shelter_pottery_sherd",
-          "weight": 3
+          "weight": 300
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:nautilus_shell",
-          "weight": 5
+          "weight": 500
         },
         {
           "type": "minecraft:tag",
           "name": "the_long_travail:acquisition/perfect_fluid",
-          "weight": 5,
+          "weight": 500,
           "expand": false
         }
       ]

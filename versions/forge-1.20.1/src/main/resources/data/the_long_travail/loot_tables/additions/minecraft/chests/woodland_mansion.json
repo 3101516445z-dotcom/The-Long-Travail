@@ -3,22 +3,20 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.15
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "the_long_travail:midnight_lafite",
-          "weight": 1
+          "weight": 750
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:a_thousand_years_later",
-          "weight": 1
+          "weight": 750
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8500
         }
       ]
     },
@@ -26,16 +24,15 @@
       "name": "the_long_travail:material_trident",
       "rolls": 1,
       "bonus_rolls": 0,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.18
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "minecraft:trident"
+          "name": "minecraft:trident",
+          "weight": 1800
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8200
         }
       ]
     }

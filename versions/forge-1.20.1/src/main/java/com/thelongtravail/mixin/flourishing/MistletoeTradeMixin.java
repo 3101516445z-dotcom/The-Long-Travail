@@ -14,8 +14,10 @@ public abstract class MistletoeTradeMixin {
     private void travail$registeredOffers(
             net.minecraft.nbt.CompoundTag tag,
             org.spongepowered.asm.mixin.injection.callback.CallbackInfo ci) {
-        if (!com.thelongtravail.config.ItemRegistrationConfig.anyDisabled()
-                || !tag.contains("Offers", 10)) return;
+        if (!tag.contains("Offers", 10)) return;
+        if ((Object) this instanceof Villager)
+            com.thelongtravail.loot.ArchaeologyTrades.migrateSunCost(tag);
+        if (!com.thelongtravail.config.ItemRegistrationConfig.anyDisabled()) return;
         var original = tag.getCompound("Offers");
         var recipes = original.getList("Recipes", 10);
         net.minecraft.nbt.CompoundTag filtered = null;

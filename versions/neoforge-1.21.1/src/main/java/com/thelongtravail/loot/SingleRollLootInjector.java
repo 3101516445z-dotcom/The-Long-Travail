@@ -84,13 +84,7 @@ public final class SingleRollLootInjector {
         require(array(pool, "conditions").isEmpty(), "目标池带条件");
         require(array(rule, "forge:conditions").isEmpty()
                 && array(rule, "neoforge:conditions").isEmpty(), "子表含加载条件");
-        var conditions = array(child, "conditions");
-        require(conditions.size() == 1, "子表需要一个 random_chance");
-        var condition = conditions.get(0).getAsJsonObject();
-        require("minecraft:random_chance".equals(text(condition, "condition")), "不支持的概率条件");
-        var chance = number(condition, "chance", -1);
-        require(chance.signum() >= 0 && chance.compareTo(BigDecimal.ONE) <= 0, "概率超出范围");
-        int millionths = chance.movePointRight(6).intValueExact();
+        int millionths = chanceMillionths(child);
 
         var entries = array(pool, "entries");
         int originalWeight = 0;
@@ -107,12 +101,15 @@ public final class SingleRollLootInjector {
         int total = 0, enabled = 0;
         for (var value : array(child, "entries")) {
             var entry = value.getAsJsonObject();
-            require("minecraft:item".equals(text(entry, "type"))
-                    && array(entry, "functions").isEmpty(), "子表只接受直接物品候选");
-            var item = ResourceLocation.tryParse(text(entry, "name"));
-            require(item != null && !item.toString().equals("minecraft:air"), "无效物品");
             int weight = weight(entry);
             total = Math.addExact(total, weight);
+            require(array(entry, "functions").isEmpty(), "子表候选不能带函数");
+            // 空项只计入分母，份额留给原表，不能在子表中抽出空结果。
+            String type = text(entry, "type");
+            if ("minecraft:empty".equals(type)) continue;
+            require("minecraft:item".equals(type), "子表只接受直接物品和空项");
+            var item = ResourceLocation.tryParse(text(entry, "name"));
+            require(item != null && !item.toString().equals("minecraft:air"), "无效物品");
             if (disabled.test(item)) continue;
             require(registered.test(item), "物品未注册 " + item);
             active.add(entry);
@@ -136,7 +133,11 @@ public final class SingleRollLootInjector {
         ref.addProperty("weight", added);
         child.remove("conditions"); // 总概率已计入父池权重，不再二次判定。
         child.add("entries", active);
-        if (factor != 1) {
+        if (factor == 0) {
+            // 子表占满全部份额时，不向原表写入零权重条目。
+            entries = new JsonArray();
+            pool.add("entries", entries);
+        } else if (factor != 1) {
             for (var value : entries) {
                 var entry = value.getAsJsonObject();
                 entry.addProperty("weight", weight(entry) * factor);
@@ -144,6 +145,18 @@ public final class SingleRollLootInjector {
         }
         entries.add(ref);
         return true;
+    }
+
+    // 新表直接按权重分配，兼容已有数据包的整池概率条件。
+    private static int chanceMillionths(JsonObject child) {
+        var conditions = array(child, "conditions");
+        if (conditions.isEmpty()) return SCALE;
+        require(conditions.size() == 1, "子表需要一个 random_chance");
+        var condition = conditions.get(0).getAsJsonObject();
+        require("minecraft:random_chance".equals(text(condition, "condition")), "不支持的概率条件");
+        var chance = number(condition, "chance", -1);
+        require(chance.signum() >= 0 && chance.compareTo(BigDecimal.ONE) <= 0, "概率超出范围");
+        return chance.movePointRight(6).intValueExact();
     }
 
     private static JsonObject singlePool(JsonObject table) {

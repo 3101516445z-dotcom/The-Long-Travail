@@ -2,23 +2,22 @@
   "type": "minecraft:chest",
   "pools": [
     {
+      "name": "the_long_travail:velvet_relics",
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.15
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "the_long_travail:azrael",
-          "weight": 1
+          "weight": 750
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:sword_and_lantern",
-          "weight": 1
+          "weight": 750
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8500
         }
       ]
     },
@@ -26,12 +25,6 @@
       "name": "the_long_travail:material_sponge",
       "rolls": 1,
       "bonus_rolls": 0,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.12
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
@@ -45,7 +38,12 @@
                 "max": 2
               }
             }
-          ]
+          ],
+          "weight": 1200
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8800
         }
       ]
     }

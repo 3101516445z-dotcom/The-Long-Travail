@@ -23,9 +23,24 @@ public final class WeightedLootSampler {
 
     private record Gate(Object identity, Predicate<LootContext> test) {}
 
+    // 地下丝绒合并不同来源的候选。万分池先按非空份额统一判定，再按原候选数分配抽样权重。
+    // 末项是回填空项；被获取开关替换的空项仍占用自己的份额。
+    record Allocation(int points, int slots) {
+        static Allocation of(String name, int size, int remainder) {
+            if (!"the_long_travail:velvet_relics".equals(name)
+                    && !"the_long_travail:material_sponge".equals(name)) return null;
+            if (size < 2 || remainder <= 0 || remainder >= 10000) return null;
+            return new Allocation(10000 - remainder, size - 1);
+        }
+
+        long scaledWeight(int weight) {
+            return Math.round(10000.0 * slots * weight / points);
+        }
+    }
+
     private record Candidate(
             LootItem item,
-            int weight,
+            long weight,
             List<Gate> gates,
             List<BiFunction<ItemStack, LootContext, ItemStack>> functions) {}
 
@@ -154,7 +169,18 @@ public final class WeightedLootSampler {
                 functions.add(((LootPoolAccess) pool).travail$function());
                 functions.add(((LootTableAccess) table).travail$function());
                 functions.addAll(after);
-                for (var entry : ((ExecutionLootPoolAccessor) pool).travail$entries()) {
+                var entries = ((ExecutionLootPoolAccessor) pool).travail$entries();
+                Allocation allocation = null;
+                if (depth == 1 && !simple && entries.length > 1
+                        && entries[entries.length - 1] instanceof EmptyLootItem empty) {
+                    int remainder = ((LootSingletonAccess) empty).travail$weight();
+                    allocation = Allocation.of(pool.getName(), entries.length, remainder);
+                    if (allocation != null) {
+                        float chance = allocation.points() / 10000F;
+                        gates.add(new Gate(allocation, ctx -> ctx.getRandom().nextFloat() < chance));
+                    }
+                }
+                for (var entry : entries) {
                     if (nodes++ >= 2048) {
                         skipped++;
                         return;
@@ -169,7 +195,9 @@ public final class WeightedLootSampler {
                             candidates.add(
                                     new Candidate(
                                             (LootItem) entry,
-                                            w,
+                                            allocation == null
+                                                    ? 10000L * w
+                                                    : allocation.scaledWeight(w),
                                             List.copyOf(gates),
                                             List.copyOf(functions)));
                     } else if (entry.getClass() == LootTableReference.class) {

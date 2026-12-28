@@ -2,23 +2,22 @@
   "type": "minecraft:chest",
   "pools": [
     {
+      "name": "the_long_travail:velvet_relics",
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.1
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "the_long_travail:a_thousand_years_later",
-          "weight": 1
+          "weight": 500
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:sword_and_lantern",
-          "weight": 1
+          "weight": 500
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 9000
         }
       ]
     }

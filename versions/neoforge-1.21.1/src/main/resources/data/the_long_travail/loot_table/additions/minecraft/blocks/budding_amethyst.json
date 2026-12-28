@@ -18,11 +18,11 @@
         {
           "type": "minecraft:item",
           "name": "the_long_travail:deep_valley_essence",
-          "weight": 1
+          "weight": 50
         },
         {
           "type": "minecraft:empty",
-          "weight": 199
+          "weight": 9950
         }
       ]
     }

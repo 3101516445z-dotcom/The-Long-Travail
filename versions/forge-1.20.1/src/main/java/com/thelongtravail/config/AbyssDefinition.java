@@ -131,7 +131,8 @@ record AbyssDefinition(
                         "minecraft:deep_frozen_ocean|@biome.minecraft.deep_frozen_ocean|1"),
                 List.of(
                         "minecraft:monument|@structure.minecraft.monument|1",
-                        "minecraft:ruined_portal_ocean|@structure.minecraft.ruined_portal_ocean|1"));
+                        "minecraft:ruined_portal_ocean|@structure.minecraft.ruined_portal_ocean|1",
+                        "the_long_travail:mirage_dojo|@structure.the_long_travail.mirage_dojo|1"));
         com.thelongtravail.config.defaults.AquaticEntityCompatDefaults.define(pools);
         com.thelongtravail.config.defaults.RewardCompatDefaults.define(
                 pools, TravailAspect.ABYSS);

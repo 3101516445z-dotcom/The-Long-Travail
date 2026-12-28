@@ -3,22 +3,20 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.15
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "the_long_travail:azrael",
-          "weight": 1
+          "weight": 750
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:star_voice",
-          "weight": 1
+          "weight": 750
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 8500
         }
       ]
     },
@@ -31,11 +29,11 @@
         {
           "type": "minecraft:item",
           "name": "the_long_travail:boundless_essence",
-          "weight": 1
+          "weight": 100
         },
         {
           "type": "minecraft:empty",
-          "weight": 99
+          "weight": 9900
         }
       ]
     }

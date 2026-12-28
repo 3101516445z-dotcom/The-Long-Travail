@@ -8,16 +8,15 @@
 ## Loot and Recipes
 
 - Fixed missing rewards in some chests when first loading a world. Loot data pack changes now take effect after a single `/reload`.
-- After a restart, disabling an item’s registration also disables special recipes and recipe advancements that depend on it. The **High Frequency Tremor** advancement is disabled along with its recipe if either **Azrael** or **Immortal Bud** is disabled.
 
 ## New Structure · Celestial Jade Tree
 
-- Look for the **Celestial Jade Tree** in plains, sunflower plains, forests and other biomes. The barrel at the center of the altar holds **Ancient Offerings**. Each barrel contains at least one pottery sherd and may also hold an armor trim smithing template, a music disc or a sniffer egg.
+- Look for the **Celestial Jade Tree** in plains, sunflower plains, forests and other biomes. A fox spawns beside the altar. The barrel at the center of the altar holds **Ancient Offerings**. Each barrel contains at least one pottery sherd and may also hold an armor trim smithing template, a music disc or a sniffer egg.
 - Each barrel has a separate 1% chance to contain one **Flourishing Essence**.
 
 ## New Structure · Mirage Dojo
 
-- Look for a ring of torii gates around a shrine in the deep ocean. Dive beneath the gates and follow the sunken path into the ruins of the **Mirage Dojo**.
+- Look for a ring of torii gates around a shrine in any ocean biome. A calico cat spawns on the stone steps beside the bell. Dive beneath the gates and follow the sunken path into the ruins of the **Mirage Dojo**.
 - The ritual chamber chest holds **Sunken Offerings**, including a pottery sherd or an armor trim smithing template. It also has a separate 1% chance to contain one **Abyss Essence**. The barrel in the offering hall contains **Buried Treasure**.
 - Brush suspicious sand and gravel to uncover **Sunken Relics**. Each site has a 5% chance to yield **Perfect Fluid**.
 
@@ -42,7 +41,17 @@
 - On the **Impermanence** icon, wisps of teal fire sway on either side of a white crown. Violet eyes glow and fade beneath the brim.
 - Place **Treasure Beneath the Canopy** to see a golden crystal suspended between two layers of drapery. In Survival, you can break it by hand and pick it back up.
 
+## Recipes and trades
+
+- **Sea in a Bottle** uses a vanilla smithing recipe visible in JEI. Place a Glass Bottle, a Heart of the Sea and a Boundless Essence in the template, base and addition slots, respectively.
+- If you disable registration or built-in acquisition for an ingredient, **Everlasting Flower** substitutes Flowering Azalea for A Corner of Spring. **High Frequency Tremor** substitutes a Recovery Compass for Azrael and a Flourishing Stone for Immortal Bud. Recipe IDs stay the same.
+- Fletchers accept Elytra in place of Icarus for **Sun Chaser** while Icarus is unavailable. Existing offers switch back when you enable Icarus and retain their use counts.
+- Recipe advancements for Ancient Strange Tales, Immortal Bud, Liquefied Abundance and High Frequency Tremor follow the built-in acquisition switch for each result.
+
 ## Exploration rewards and configuration
+
+- The default Flourishing structure pool includes the Celestial Jade Tree. The default Abyss pool includes the Mirage Dojo.
+- Built-in random reward pools now use a total weight of 10,000 with unchanged drop rates. Offset an item's weight change against the empty entry to keep other chances intact.
 
 - Desert pyramid and desert well archaeology give a 10% chance of Underworld Essence and Far Reach Essence respectively. Both common and rare trail ruins tables give a 10% chance of Deep Valley Essence.
 - A Corner of Spring no longer appears in exploration loot. Jungle temples no longer offer Flourishing Essence or Holy Fool. Farmers no longer give Flourishing Essence to village heroes. End city and desert pyramid chests no longer contain Holy Fool. Nether fortress chests no longer contain Golden Age.

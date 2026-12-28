@@ -6,6 +6,7 @@ import com.thelongtravail.registry.RegisteredItems;
 import com.thelongtravail.TheLongTravail;
 import com.thelongtravail.registry.ModRegistry;
 
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.npc.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.trading.*;
@@ -18,10 +19,45 @@ import net.minecraftforge.fml.common.Mod;
 public final class ArchaeologyTrades {
     public static final VillagerTrades.ItemListing FLETCHER = (entity, random) -> sunOffer();
 
+    private static boolean useIcarus() {
+        return ItemAcquisitionConfig.enabled("icarus") && ModRegistry.ICARUS.isPresent();
+    }
+
+    private static Item sunCost() {
+        return useIcarus() ? ModRegistry.ICARUS.get() : Items.ELYTRA;
+    }
+
+    // 在未注册物品被过滤、交易被反序列化之前切换原价，保留已用次数、需求和其余交易数据。
+    public static void migrateSunCost(CompoundTag villager) {
+        var data = villager.getCompound("VillagerData");
+        if (data.getInt("level") < 5 || !"minecraft:fletcher".equals(data.getString("profession"))
+                || !ModRegistry.SUN_CHASER.isPresent()) return;
+        boolean icarus = useIcarus();
+        String previous = icarus ? "minecraft:elytra" : "the_long_travail:icarus";
+        var offers = villager.getCompound("Offers").getList("Recipes", 10);
+        for (int i = 0; i < offers.size(); i++) {
+            var offer = offers.getCompound(i);
+            if (offer.getInt("maxUses") != 1 || offer.getInt("xp") != 30
+                    || offer.getFloat("priceMultiplier") != 0F
+                    || !single(offer.getCompound("buy"), previous)
+                    || !single(offer.getCompound("buyB"), "the_long_travail:far_reach_essence")
+                    || !single(offer.getCompound("sell"), "the_long_travail:sun_chaser")) continue;
+            offer.put("buy", new ItemStack(sunCost()).save(new CompoundTag()));
+        }
+    }
+
+    private static boolean single(CompoundTag stack, String id) {
+        return id.equals(stack.getString("id")) && stack.getInt("Count") == 1
+                && (!stack.contains("tag") || ("minecraft:elytra".equals(id)
+                        && stack.getCompound("tag").size() == 1
+                        && stack.getCompound("tag").contains("Damage", 99)
+                        && stack.getCompound("tag").getInt("Damage") == 0));
+    }
+
     private static MerchantOffer sunOffer() {
-        if (!ModRegistry.ICARUS.isPresent() || !ModRegistry.SUN_CHASER.isPresent()) return null;
+        if (!ModRegistry.SUN_CHASER.isPresent()) return null;
         return new MerchantOffer(
-                new ItemStack(ModRegistry.ICARUS.get()),
+                new ItemStack(sunCost()),
                 new ItemStack(
                         ModRegistry.ESSENCES
                                 .get(com.thelongtravail.TravailAspect.FAR_REACH.ordinal())
@@ -61,7 +97,7 @@ public final class ArchaeologyTrades {
         if (profession == VillagerProfession.MASON
                 && !ItemAcquisitionConfig.enabled("phosphophyllite")) return;
         if (profession == VillagerProfession.FLETCHER) {
-            if (!ModRegistry.ICARUS.isPresent() || !ModRegistry.SUN_CHASER.isPresent()) return;
+            if (!ModRegistry.SUN_CHASER.isPresent()) return;
             if (!event.getTrades().get(5).contains(FLETCHER))
                 event.getTrades().get(5).add(FLETCHER);
             return;
@@ -94,7 +130,7 @@ public final class ArchaeologyTrades {
     public static void ensure(Villager villager, MerchantOffers offers) {
         if (villager.level().isClientSide || !eligible(villager)) return;
         if (villager.getVillagerData().getProfession() == VillagerProfession.FLETCHER) {
-            if (!ModRegistry.ICARUS.isPresent() || !ModRegistry.SUN_CHASER.isPresent()) return;
+            if (!ModRegistry.SUN_CHASER.isPresent()) return;
             if (!ItemAcquisitionConfig.enabled("sun_chaser")) {
                 BuiltInTrades.remove(offers, sunOffer());
                 return;
@@ -102,7 +138,9 @@ public final class ArchaeologyTrades {
             boolean found = false;
             for (var iterator = offers.iterator(); iterator.hasNext(); ) {
                 var offer = iterator.next();
-                if (!RegisteredItems.is(offer.getResult(), ModRegistry.SUN_CHASER)) continue;
+                if (!RegisteredItems.is(offer.getResult(), ModRegistry.SUN_CHASER)
+                        || !fixed(offer) || offer.getMaxUses() != 1 || offer.getXp() != 30
+                        || offer.getPriceMultiplier() != 0F) continue;
                 if (found) iterator.remove();
                 else found = true;
             }
@@ -142,7 +180,7 @@ public final class ArchaeologyTrades {
 
     public static boolean fixed(MerchantOffer offer) {
         return (RegisteredItems.is(offer.getResult(), ModRegistry.SUN_CHASER)
-                        && RegisteredItems.is(offer.getBaseCostA(), ModRegistry.ICARUS)
+                        && offer.getBaseCostA().is(sunCost())
                         && offer.getBaseCostA().getCount() == 1
                         && offer.getCostB()
                                 .is(

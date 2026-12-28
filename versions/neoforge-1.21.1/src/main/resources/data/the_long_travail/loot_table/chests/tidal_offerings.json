@@ -13,7 +13,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:gold_nugget",
-          "weight": 20,
+          "weight": 2000,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -28,7 +28,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:prismarine_shard",
-          "weight": 15,
+          "weight": 1500,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -43,7 +43,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:prismarine_crystals",
-          "weight": 15,
+          "weight": 1500,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -58,7 +58,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:lapis_lazuli",
-          "weight": 10,
+          "weight": 1000,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -73,7 +73,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:amethyst_shard",
-          "weight": 10,
+          "weight": 1000,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -88,7 +88,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:paper",
-          "weight": 10,
+          "weight": 1000,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -103,7 +103,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:white_candle",
-          "weight": 10,
+          "weight": 1000,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -118,7 +118,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:wheat",
-          "weight": 10,
+          "weight": 1000,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -144,7 +144,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:gold_ingot",
-          "weight": 20,
+          "weight": 2000,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -159,7 +159,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:emerald",
-          "weight": 20,
+          "weight": 2000,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -174,12 +174,12 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:nautilus_shell",
-          "weight": 20
+          "weight": 2000
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:experience_bottle",
-          "weight": 15,
+          "weight": 1500,
           "functions": [
             {
               "function": "minecraft:set_count",
@@ -194,17 +194,17 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:sponge",
-          "weight": 10
+          "weight": 1000
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:golden_apple",
-          "weight": 10
+          "weight": 1000
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:diamond",
-          "weight": 5
+          "weight": 500
         }
       ]
     },
@@ -216,7 +216,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
-          "weight": 5,
+          "weight": 500,
           "functions": [
             {
               "function": "minecraft:enchant_randomly",
@@ -229,7 +229,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
-          "weight": 5,
+          "weight": 500,
           "functions": [
             {
               "function": "minecraft:enchant_randomly",
@@ -242,7 +242,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:book",
-          "weight": 3,
+          "weight": 300,
           "functions": [
             {
               "function": "minecraft:enchant_randomly",
@@ -255,7 +255,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:potion",
-          "weight": 6,
+          "weight": 600,
           "functions": [
             {
               "function": "minecraft:set_potion",
@@ -266,7 +266,7 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:potion",
-          "weight": 4,
+          "weight": 400,
           "functions": [
             {
               "function": "minecraft:set_potion",
@@ -277,11 +277,11 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:enchanted_golden_apple",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:empty",
-          "weight": 75
+          "weight": 7500
         }
       ]
     },
@@ -293,127 +293,127 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:angler_pottery_sherd",
-          "weight": 10
+          "weight": 1000
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:mourner_pottery_sherd",
-          "weight": 9
+          "weight": 900
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:explorer_pottery_sherd",
-          "weight": 8
+          "weight": 800
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:plenty_pottery_sherd",
-          "weight": 7
+          "weight": 700
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:shelter_pottery_sherd",
-          "weight": 6
+          "weight": 600
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:friend_pottery_sherd",
-          "weight": 4
+          "weight": 400
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:heartbreak_pottery_sherd",
-          "weight": 4
+          "weight": 400
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:heart_pottery_sherd",
-          "weight": 4
+          "weight": 400
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:arms_up_pottery_sherd",
-          "weight": 4
+          "weight": 400
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:prize_pottery_sherd",
-          "weight": 4
+          "weight": 400
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:brewer_pottery_sherd",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:archer_pottery_sherd",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:blade_pottery_sherd",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:burn_pottery_sherd",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:danger_pottery_sherd",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:howl_pottery_sherd",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:miner_pottery_sherd",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:sheaf_pottery_sherd",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:skull_pottery_sherd",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:snort_pottery_sherd",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:coast_armor_trim_smithing_template",
-          "weight": 5
+          "weight": 500
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:tide_armor_trim_smithing_template",
-          "weight": 5
+          "weight": 500
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:wayfinder_armor_trim_smithing_template",
-          "weight": 4
+          "weight": 400
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:shaper_armor_trim_smithing_template",
-          "weight": 3
+          "weight": 300
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:host_armor_trim_smithing_template",
-          "weight": 3
+          "weight": 300
         }
       ]
     },
@@ -425,23 +425,23 @@
         {
           "type": "minecraft:tag",
           "name": "the_long_travail:acquisition/tokaido",
-          "weight": 5,
+          "weight": 500,
           "expand": false
         },
         {
           "type": "minecraft:tag",
           "name": "the_long_travail:acquisition/eki",
-          "weight": 3,
+          "weight": 300,
           "expand": false
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:music_disc_relic",
-          "weight": 2
+          "weight": 200
         },
         {
           "type": "minecraft:empty",
-          "weight": 90
+          "weight": 9000
         }
       ]
     },
@@ -453,11 +453,11 @@
         {
           "type": "minecraft:item",
           "name": "the_long_travail:abyss_essence",
-          "weight": 1
+          "weight": 100
         },
         {
           "type": "minecraft:empty",
-          "weight": 99
+          "weight": 9900
         }
       ]
     }

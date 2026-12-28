@@ -101,12 +101,14 @@ pools/effects.toml 保存增益效果名单。见证参数见 aspects/far_reach.
 
 主题物品注册：item-registration.toml 按六主题列出 36 个开关，true 启用注册，false 关闭注册，默认全部 true。
 这组开关必须重启游戏或服务器才生效，/reload 无效；联机双方的设置必须一致。
-关闭注册可能导致旧存档中的物品丢失，请先备份世界。依赖关闭物品的内置配方、交易和展示会停用，其他模组的脚本或数据包引用需自行调整。
+关闭注册可能导致旧存档中的物品丢失，请先备份世界。该物品的内置获取方式和展示会停用，其他模组的脚本或数据包引用需自行调整。
 此文件缺项补 true；语法、布尔值或读取错误会阻止启动，修复后重启，不套用普通数值配置的自动恢复策略。
 
 item-acquisition.toml 按六个主题列出 36 件物品的内置获取开关，默认全部为 true，修改后重启生效。
 设为 false 后，苦旅停止通过自身的合成、酿造、战利品、交易和特殊事件提供该物品。已有物品仍可使用，也可作为其他配方的材料。
 例如，保留永生芽的注册，将 flourishing.immortal_bud 设为 false，即可通过任务或自定义配方安排获取进度。永生芽仍能为耐久物品赋予「恒久长青」。
+材料的注册或内置获取关闭时，无穷花用盛开的杜鹃花丛替代春日一隅，高频战栗用追溯指针替代死告天使、用繁茂之石替代永生芽。两个配方的 ID 保持不变。
+逐日的制箭师交易在伊卡洛斯不可用时改收鞘翅，重新启用后恢复原价。已有内置交易保留已用次数。
 外部配方和奖励不受限制。旧村民的内置交易按职业、材料、产物与交易参数识别，参数完全相同的自定义交易也可能被移除。
 
 [C04] 基础写法与单位
@@ -184,6 +186,7 @@ example:stronghold|@structure.example.stronghold|3
 
 例如，修改远古城市追加奖励时，覆盖以下文件并执行 /reload。
 data/the_long_travail/loot_tables/additions/minecraft/chests/ancient_city.json
+内置随机追加池总权重为 10000。给物品增加权重时，从末尾的 minecraft:empty 扣除相同权重，其他物品的概率保持不变。
 additions/ 后依次填写目标命名空间和战利品表路径。othermod/chests/ruin.json 对应 othermod:chests/ruin。
 使用原版战利品表格式。每个目标独立追加一个引用池，原有池保持不变。覆盖为 {"pools":[]} 可关闭该处追加奖励。
 方块追加表须声明 minecraft:block，例如 additions/minecraft/blocks/budding_amethyst.json。原 materials/ 奖励已并入 additions/，旧数据包需将材料池合入对应文件。整表覆盖会同时替换饰品池和材料池。
@@ -195,8 +198,9 @@ additions/ 后依次填写目标命名空间和战利品表路径。othermod/che
 例如，修改沙漠神殿考古奖励时，覆盖以下文件并执行 /reload。
 data/the_long_travail/loot_tables/single_roll/minecraft/archaeology/desert_pyramid.json
 single_roll/ 后依次填写目标命名空间和战利品表路径。适用于考古、钓鱼宝藏、猪灵交易、嗅探兽挖掘、猫咪晨礼和制图师英雄赠礼。
-保持单池、rolls 为 1。random_chance 的 chance 是这组奖励的总概率，物品的 weight 决定组内比例。
-例如，总概率 0.4 配合 2、3、3 的权重，三项实际概率分别为 10%、15%、15%。关闭某项后，该份额归还原表。
+保持单池，rolls 为 1。内置表以 10000 为总权重，minecraft:empty 的份额和已关闭物品的份额归还原表。
+例如，三件物品的权重为 1000、1500、1500，空项为 6000，对应 10%、15%、15% 和 60%。把第一项改成 1200，空项改成 5800，其他两项仍各占 15%。
+旧数据包可保留一项 random_chance 池条件，各项概率再乘以该条件的 chance。
 覆盖为 {"pools":[]} 可停用该处奖励。复杂目标表会跳过注入。考古保护仍由 compatibility.protectArchaeologyLoot 控制。
 
 ====================================================================

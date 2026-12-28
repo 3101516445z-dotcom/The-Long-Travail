@@ -374,12 +374,6 @@ public final class ModRegistry {
                                             })
                                     .build());
 
-    public static final RegistryObject<RecipeSerializer<com.thelongtravail.abyss.SeaBottleRecipe>>
-            SEA_BOTTLE_RECIPE =
-                    RECIPES.register(
-                            "sea_in_a_bottle",
-                            com.thelongtravail.abyss.SeaBottleRecipe.Serializer::new);
-
     private static RegistryObject<Item> themeItem(
             String id, java.util.function.Supplier<Item> factory) {
         return com.thelongtravail.config.ItemRegistrationConfig.enabled(id)

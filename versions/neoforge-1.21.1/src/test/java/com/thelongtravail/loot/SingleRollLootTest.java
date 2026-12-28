@@ -33,8 +33,12 @@ public final class SingleRollLootTest {
     }
 
     private static JsonObject rule(String path) throws IOException {
+        return table("single_roll/minecraft/" + path);
+    }
+
+    private static JsonObject table(String path) throws IOException {
         try (var file = SingleRollLootTest.class.getResourceAsStream(
-                "/data/the_long_travail/loot_table/single_roll/minecraft/" + path + ".json")) {
+                "/data/the_long_travail/loot_table/" + path + ".json")) {
             if (file == null) throw new AssertionError(path);
             return JsonParser.parseReader(new InputStreamReader(file, StandardCharsets.UTF_8))
                     .getAsJsonObject();
@@ -57,10 +61,18 @@ public final class SingleRollLootTest {
         if (!ok) throw new AssertionError(label);
     }
 
-    private static void verify(String path, Map<String, Integer> perThousand, Set<String> closed)
+    private static void verify(String path, Map<String, Integer> perTenThousand, Set<String> closed)
             throws IOException {
-        var parent = original();
         var child = rule(path);
+        int total = 0;
+        for (var entry : entries(child)) total += entry.getAsJsonObject().get("weight").getAsInt();
+        check(total == 10000 && !pool(child).has("conditions"), path + " basis points");
+        verify(path, child, perTenThousand, closed);
+    }
+
+    private static void verify(String path, JsonObject child, Map<String, Integer> perTenThousand,
+                               Set<String> closed) {
+        var parent = original();
         Map<ResourceLocation, JsonElement> tables = new HashMap<>();
         tables.put(TARGET, parent);
         tables.put(RULE, child);
@@ -74,12 +86,12 @@ public final class SingleRollLootTest {
         check(a * 3 == b * 4, "relative weights");
         check(!pool(child).has("conditions"), "chance applied once");
         var items = entries(child);
-        check(items.size() == perThousand.size(), "candidate count");
+        check(items.size() == perTenThousand.size(), "candidate count");
         int sum = 0;
         for (int i = 0; i < items.size(); i++) sum += weight(items, i);
         for (int i = 0; i < items.size(); i++) {
             String name = id(items.get(i).getAsJsonObject().get("name").getAsString()).getPath();
-            check(1000L * c * weight(items, i) == (long) perThousand.get(name) * sum * (a+b+c),
+            check(10000L * c * weight(items, i) == (long) perTenThousand.get(name) * sum * (a+b+c),
                     path + " " + name);
         }
         candidates.remove(2);
@@ -97,32 +109,76 @@ public final class SingleRollLootTest {
         check(before.equals(tables.get(TARGET)), "unsupported table changed");
     }
 
+    private static void verifyVelvet(String chest, int index, int expected) throws IOException {
+        var table = table("additions/minecraft/chests/" + chest);
+        var pool = table.getAsJsonArray("pools").get(index).getAsJsonObject();
+        var entries = pool.getAsJsonArray("entries");
+        int last = entries.size() - 1;
+        check("minecraft:empty".equals(entries.get(last).getAsJsonObject().get("type").getAsString()),
+                "velvet remainder");
+        var allocation = WeightedLootSampler.Allocation.of(
+                pool.get("name").getAsString(), entries.size(), weight(entries, last));
+        check(allocation != null && allocation.points() == expected, "velvet chance " + chest);
+        for (int i = 0; i < last; i++)
+            check(allocation.scaledWeight(weight(entries, i)) == 10000L, "velvet unit weight");
+    }
+
     public static void main(String[] args) throws IOException {
+        verifyVelvet("abandoned_mineshaft", 0, 1500);
+        verifyVelvet("abandoned_mineshaft", 1, 1200);
+        verifyVelvet("ancient_city", 0, 1000);
         verify(
                 "archaeology/desert_pyramid",
-                Map.of("underworld_essence", 100, "don_quixote", 150, "sun_chaser", 150),
+                Map.of("underworld_essence", 1000, "don_quixote", 1500, "sun_chaser", 1500),
                 Set.of());
         verify(
                 "archaeology/desert_well",
-                Map.of("far_reach_essence", 100, "don_quixote", 150, "sun_chaser", 150),
+                Map.of("far_reach_essence", 1000, "don_quixote", 1500, "sun_chaser", 1500),
                 Set.of());
-        verify("archaeology/ocean_ruin_cold", Map.of("perfect_fluid", 150), Set.of());
-        verify("archaeology/ocean_ruin_warm", Map.of("perfect_fluid", 150), Set.of());
+        verify("archaeology/ocean_ruin_cold", Map.of("perfect_fluid", 1500), Set.of());
+        verify("archaeology/ocean_ruin_warm", Map.of("perfect_fluid", 1500), Set.of());
         verify(
                 "archaeology/trail_ruins_common",
-                Map.of("deep_valley_essence", 100, "phosphophyllite", 100),
+                Map.of("deep_valley_essence", 1000, "phosphophyllite", 1000),
                 Set.of());
         verify(
                 "archaeology/trail_ruins_rare",
-                Map.of("deep_valley_essence", 100, "phosphophyllite", 200),
+                Map.of("deep_valley_essence", 1000, "phosphophyllite", 2000),
                 Set.of());
-        verify("gameplay/cat_morning_gift", Map.of("boundless_essence", 200), Set.of());
-        verify("gameplay/fishing/treasure", Map.of("abyss_essence", 200), Set.of());
-        verify("gameplay/hero_of_the_village/cartographer_gift", Map.of("far_reach_essence", 150), Set.of());
-        verify("gameplay/piglin_bartering", Map.of("underworld_essence", 5), Set.of());
-        verify("gameplay/sniffer_digging", Map.of("flourishing_essence", 200), Set.of());
+        verify("gameplay/cat_morning_gift", Map.of("boundless_essence", 2000), Set.of());
+        verify("gameplay/fishing/treasure", Map.of("abyss_essence", 2000), Set.of());
+        verify("gameplay/hero_of_the_village/cartographer_gift", Map.of("far_reach_essence", 1500), Set.of());
+        verify("gameplay/piglin_bartering", Map.of("underworld_essence", 50), Set.of());
+        verify("gameplay/sniffer_digging", Map.of("flourishing_essence", 2000), Set.of());
         String desert = "archaeology/desert_pyramid";
-        verify(desert, Map.of("underworld_essence", 100, "sun_chaser", 150), Set.of("don_quixote"));
+        verify(desert, Map.of("underworld_essence", 1000, "sun_chaser", 1500), Set.of("don_quixote"));
+        var edited = rule(desert);
+        entries(edited).get(0).getAsJsonObject().addProperty("weight", 1001);
+        entries(edited).get(3).getAsJsonObject().addProperty("weight", 5999);
+        verify(desert, edited, Map.of("underworld_essence", 1001, "don_quixote", 1500,
+                "sun_chaser", 1500), Set.of());
+
+        var legacy = rule(desert);
+        entries(legacy).remove(3);
+        pool(legacy).add("conditions", JsonParser.parseString(
+                """
+                [{"condition":"minecraft:random_chance","chance":0.4}]
+                """));
+        verify(desert, legacy, Map.of("underworld_essence", 1000, "sun_chaser", 1500),
+                Set.of("don_quixote"));
+
+        var full = rule(desert);
+        entries(full).remove(3);
+        var target = original();
+        Map<ResourceLocation, JsonElement> tables = new HashMap<>();
+        tables.put(TARGET, target);
+        tables.put(RULE, full);
+        SingleRollLootInjector.apply(tables, item -> false, item -> true);
+        check(entries(target).size() == 1 && weight(entries(target), 0) > 0, "full allocation");
+
+        var empty = rule(desert);
+        for (int i = 0; i < 3; i++) entries(empty).remove(0);
+        skip(original(), empty, false);
         skip(original(), rule(desert), true);
         skip(original(), JsonParser.parseString("{\"pools\":[]}").getAsJsonObject(), false);
         var multi = original();

@@ -3,27 +3,25 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.4
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "the_long_travail:underworld_essence",
-          "weight": 2
+          "weight": 1000
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:don_quixote",
-          "weight": 3
+          "weight": 1500
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:sun_chaser",
-          "weight": 3
+          "weight": 1500
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 6000
         }
       ]
     }

@@ -36,10 +36,12 @@ public final class ChestAdditionsTest {
     private static void chance(String chest, int pools, double probability, String item, int max)
             throws IOException {
         var pool = material("chests/" + chest, pools);
-        var condition = pool.getAsJsonArray("conditions").get(0).getAsJsonObject();
-        check(condition.get("chance").getAsDouble() == probability, chest);
         var entries = pool.getAsJsonArray("entries");
-        check(entries.size() == 1, chest);
+        check(!pool.has("conditions") && entries.size() == 2, chest);
+        int points = entries.get(0).getAsJsonObject().get("weight").getAsInt();
+        var empty = entries.get(1).getAsJsonObject();
+        check(points / 10000.0 == probability && empty.get("weight").getAsInt() == 10000 - points
+                && empty.get("type").getAsString().equals("minecraft:empty"), chest);
         checkItem(entries.get(0).getAsJsonObject(), item, max);
     }
 
@@ -61,9 +63,9 @@ public final class ChestAdditionsTest {
         var fisher = material("chests/village/village_fisher", 2).getAsJsonArray("entries");
         checkItem(fisher.get(0).getAsJsonObject(), "minecraft:nautilus_shell", 2);
         checkItem(fisher.get(1).getAsJsonObject(), "minecraft:sponge", 1);
-        check(fisher.size() == 3 && fisher.get(0).getAsJsonObject().get("weight").getAsInt() == 60
-                && fisher.get(1).getAsJsonObject().get("weight").getAsInt() == 45
-                && fisher.get(2).getAsJsonObject().get("weight").getAsInt() == 95
+        check(fisher.size() == 3 && fisher.get(0).getAsJsonObject().get("weight").getAsInt() == 3000
+                && fisher.get(1).getAsJsonObject().get("weight").getAsInt() == 2250
+                && fisher.get(2).getAsJsonObject().get("weight").getAsInt() == 4750
                 && fisher.get(2).getAsJsonObject().get("type").getAsString().equals("minecraft:empty"),
                 "exclusive fisherman draw");
         var amethyst = material("blocks/budding_amethyst", 1);
@@ -71,14 +73,14 @@ public final class ChestAdditionsTest {
         check(condition.get("entity").getAsString().equals("this")
                 && condition.getAsJsonObject("predicate").get("type").getAsString().equals("minecraft:player"),
                 "player-only amethyst");
-        essence(amethyst, "deep_valley_essence", 199);
-        essence(material("chests/stronghold_library", 2), "boundless_essence", 99);
+        essence(amethyst, "deep_valley_essence", 9950);
+        essence(material("chests/stronghold_library", 2), "boundless_essence", 9900);
     }
 
     private static void essence(JsonObject pool, String item, int emptyWeight) {
         var entries = pool.getAsJsonArray("entries");
         checkItem(entries.get(0).getAsJsonObject(), "the_long_travail:" + item, 1);
-        check(entries.size() == 2 && entries.get(0).getAsJsonObject().get("weight").getAsInt() == 1
+        check(entries.size() == 2 && entries.get(0).getAsJsonObject().get("weight").getAsInt() == 10000 - emptyWeight
                 && entries.get(1).getAsJsonObject().get("type").getAsString().equals("minecraft:empty")
                 && entries.get(1).getAsJsonObject().get("weight").getAsInt() == emptyWeight, item);
     }

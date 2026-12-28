@@ -1,5 +1,17 @@
 {
-  "type": "the_long_travail:sea_in_a_bottle",
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:glass_bottle"
+  },
+  "base": {
+    "item": "minecraft:heart_of_the_sea"
+  },
+  "addition": {
+    "item": "the_long_travail:boundless_essence"
+  },
+  "result": {
+    "item": "the_long_travail:sea_in_a_bottle"
+  },
   "conditions": [
     {
       "type": "forge:item_exists",

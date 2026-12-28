@@ -3,32 +3,30 @@
   "pools": [
     {
       "rolls": 1,
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.25
-        }
-      ],
       "entries": [
         {
           "type": "minecraft:item",
           "name": "the_long_travail:affection",
-          "weight": 1
+          "weight": 500
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:free_and_easy_wandering",
-          "weight": 1
+          "weight": 500
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:everlasting_flower",
-          "weight": 1
+          "weight": 500
         },
         {
           "type": "minecraft:item",
           "name": "the_long_travail:holy_fool",
-          "weight": 2
+          "weight": 1000
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 7500
         }
       ]
     }
