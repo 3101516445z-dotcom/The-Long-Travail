@@ -19,6 +19,11 @@ public abstract class BookServerPlayerMixin implements SpawnProtectionAccess {
         spawnInvulnerableTime = ticks;
     }
 
+    @Override
+    public void travail$ensureProtection(int ticks) {
+        travail$protection(Math.max(spawnInvulnerableTime, ticks));
+    }
+
     @WrapMethod(method = "hurt")
     private boolean travail$hit(DamageSource s, float amount, Operation<Boolean> original) {
         try (var h = BookRevival.hit((ServerPlayer) (Object) this, s, amount)) {

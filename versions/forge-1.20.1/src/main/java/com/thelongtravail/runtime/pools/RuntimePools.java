@@ -25,7 +25,8 @@ public final class RuntimePools {
             WeightedTable<RewardEntry> aquaticRewards,
             WeightedTable<RewardEntry> phantom,
             Map<ResourceLocation, Integer> maxLevels,
-            Set<ResourceLocation> levelBonusBlacklist) {}
+            Set<ResourceLocation> levelBonusBlacklist,
+            Set<ResourceLocation> cleanseBlacklist) {}
 
     private static volatile Snapshot snapshot =
             new Snapshot(
@@ -35,6 +36,7 @@ public final class RuntimePools {
                     new WeightedTable<>(List.of(), RewardEntry::weight),
                     new WeightedTable<>(List.of(), RewardEntry::weight),
                     Map.of(),
+                    Set.of(),
                     Set.of());
 
     public static Snapshot current() {
@@ -67,7 +69,10 @@ public final class RuntimePools {
                         new WeightedTable<>(
                                 rewards(TravailConfig.PHANTOM_DROPS.get()), RewardEntry::weight),
                         Map.copyOf(levels),
-                        levelBonusBlacklist());
+                        effectBlacklist(
+                                TravailConfig.FAR_WITNESS_LEVEL_BLACKLIST.get(), "level bonus"),
+                        effectBlacklist(
+                                TravailConfig.FAR_WITNESS_CLEANSE_BLACKLIST.get(), "cleanse"));
         JourneyQueries.clear();
         WayguideSearch.clear();
     }
@@ -83,20 +88,21 @@ public final class RuntimePools {
         return java.util.Collections.unmodifiableSet(result);
     }
 
-    private static Set<ResourceLocation> levelBonusBlacklist() {
+    private static Set<ResourceLocation> effectBlacklist(
+            List<? extends String> entries, String purpose) {
         Set<ResourceLocation> result = new HashSet<>();
-        for (String value : TravailConfig.FAR_WITNESS_LEVEL_BLACKLIST.get()) {
+        for (String value : entries) {
             String text = value.trim();
             ResourceLocation id = text.contains(":") ? ResourceLocation.tryParse(text) : null;
             if (id == null) {
                 TheLongTravail.LOGGER.warn(
-                        "Ignoring invalid Far Reach level bonus blacklist ID: {}", value);
+                        "Ignoring invalid Far Reach {} blacklist ID: {}", purpose, value);
                 continue;
             }
             result.add(id);
             if (!ForgeRegistries.MOB_EFFECTS.containsKey(id)) {
                 TheLongTravail.LOGGER.warn(
-                        "Far Reach level bonus blacklist effect is not installed: {}", id);
+                        "Far Reach {} blacklist effect is not installed: {}", purpose, id);
             }
         }
         return Set.copyOf(result);

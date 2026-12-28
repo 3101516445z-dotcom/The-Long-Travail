@@ -22,6 +22,7 @@ record FarReachDefinition(
         ForgeConfigSpec.DoubleValue farAttackCooldownSeconds,
         ForgeConfigSpec.IntValue farWitnessLevelBonus,
         ForgeConfigSpec.ConfigValue<List<? extends String>> farWitnessLevelBlacklist,
+        ForgeConfigSpec.ConfigValue<List<? extends String>> farWitnessCleanseBlacklist,
         ForgeConfigSpec.IntValue farWitnessFallbackMaxLevel,
         ForgeConfigSpec.DoubleValue farWitnessIntervalSeconds,
         ForgeConfigSpec.DoubleValue armorHealthThreshold,
@@ -105,6 +106,15 @@ record FarReachDefinition(
                         .defineListAllowEmpty(
                                 "travail.witness.beneficialLevelBonusBlacklist",
                                 List.of("minecraft:night_vision", "minecraft:water_breathing"),
+                                value -> value instanceof String);
+        ForgeConfigSpec.ConfigValue<List<? extends String>> farWitnessCleanseBlacklist =
+                builder.comment(
+                                "天衣无缝不会清除的减益效果 ID 列表，例如 minecraft:poison。默认留空，允许清除所有减益效果。",
+                                "Harmful effect IDs excluded from Far Reach Witness cleansing, such as"
+                                        + " minecraft:poison. The default empty list excludes no effects.")
+                        .defineListAllowEmpty(
+                                "travail.witness.cleanseBlacklist",
+                                List.of(),
                                 value -> value instanceof String);
         ForgeConfigSpec.IntValue farWitnessFallbackMaxLevel =
                 integer(
@@ -211,6 +221,7 @@ record FarReachDefinition(
                 farAttackCooldownSeconds,
                 farWitnessLevelBonus,
                 farWitnessLevelBlacklist,
+                farWitnessCleanseBlacklist,
                 farWitnessFallbackMaxLevel,
                 farWitnessIntervalSeconds,
                 armorHealthThreshold,

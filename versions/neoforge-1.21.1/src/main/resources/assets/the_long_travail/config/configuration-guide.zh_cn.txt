@@ -382,6 +382,7 @@ aspects/abyss.toml 的 items.perfect_fluid.itemBlacklist 保存禁止复制的�
 effectLimits.maxAutomaticEffectActionsPerPlayerPerSecond
 每名玩家任意连续20游戏刻内，穷遐之见证与幽谷之见证共用的自动效果尝试次数上限。
 包括穷遐之见证清除减益，以及幽谷之见证在攻击后施加增益。失败或被取消的尝试也计数。
+在 aspects/far_reach.toml 的 [travail.witness] 下，将要保留的减益效果 ID 填入 cleanseBlacklist，例如 ["minecraft:poison"]。默认列表为空。天衣无缝跳过这些效果，且不消耗清除次数或自动效果尝试次数。
 超出上限的尝试直接跳过，不补发。0表示不限次数。
 不影响受击恶意、视觉剥夺，以及幽谷的黑暗和失明免疫。
 

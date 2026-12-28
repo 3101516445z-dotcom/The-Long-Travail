@@ -92,6 +92,8 @@ public final class TravailConfig {
     public static final ModConfigSpec.IntValue FAR_WITNESS_LEVEL_BONUS;
     public static final ModConfigSpec.ConfigValue<List<? extends String>>
             FAR_WITNESS_LEVEL_BLACKLIST;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>>
+            FAR_WITNESS_CLEANSE_BLACKLIST;
     public static final ModConfigSpec.IntValue FAR_WITNESS_FALLBACK_MAX_LEVEL;
     public static final ModConfigSpec.DoubleValue FAR_WITNESS_INTERVAL_SECONDS;
     public static final ModConfigSpec.DoubleValue FAR_WITNESS_ABSORPTION_RATIO;
@@ -237,6 +239,7 @@ public final class TravailConfig {
         FAR_ATTACK_COOLDOWN_SECONDS = farReach.farAttackCooldownSeconds();
         FAR_WITNESS_LEVEL_BONUS = farReach.farWitnessLevelBonus();
         FAR_WITNESS_LEVEL_BLACKLIST = farReach.farWitnessLevelBlacklist();
+        FAR_WITNESS_CLEANSE_BLACKLIST = farReach.farWitnessCleanseBlacklist();
         FAR_WITNESS_FALLBACK_MAX_LEVEL = farReach.farWitnessFallbackMaxLevel();
         FAR_WITNESS_INTERVAL_SECONDS = farReach.farWitnessIntervalSeconds();
         FAR_ARMOR_HEALTH_THRESHOLD = farReach.armorHealthThreshold();

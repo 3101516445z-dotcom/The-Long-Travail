@@ -29,12 +29,19 @@ public final class RewardDelivery extends SavedData {
     private static final class Job {
         final ResourceKey<Level> dimension;
         final Vec3 position;
+        final Vec3 velocity;
         final ItemStack template;
         int count;
 
-        Job(ResourceKey<Level> dimension, Vec3 position, ItemStack template, int count) {
+        Job(
+                ResourceKey<Level> dimension,
+                Vec3 position,
+                Vec3 velocity,
+                ItemStack template,
+                int count) {
             this.dimension = dimension;
             this.position = position;
+            this.velocity = velocity;
             this.template = template.copy();
             this.template.setCount(1);
             this.count = count;
@@ -57,6 +64,11 @@ public final class RewardDelivery extends SavedData {
         private boolean closed;
 
         public void submit(ServerLevel level, Vec3 position, ItemStack item, int count) {
+            submit(level, position, null, item, count);
+        }
+
+        void submit(
+                ServerLevel level, Vec3 position, Vec3 velocity, ItemStack item, int count) {
             if (closed) throw new IllegalStateException("Reward reservation already closed");
             if (!item.isEmpty() && count > 0) {
                 if (TravailConfig.REWARD_OVERFLOW.get() == TravailConfig.RewardOverflow.LIMIT)
@@ -70,9 +82,10 @@ public final class RewardDelivery extends SavedData {
                 if (tail != null
                         && tail.dimension.equals(level.dimension())
                         && tail.position.equals(position)
+                        && java.util.Objects.equals(tail.velocity, velocity)
                         && ItemStack.isSameItemSameComponents(tail.template, item)
                         && (long) tail.count + count <= 4096) tail.count += count;
-                else jobs.addLast(new Job(level.dimension(), position, item, count));
+                else jobs.addLast(new Job(level.dimension(), position, velocity, item, count));
                 setDirty();
             }
             close();
@@ -113,6 +126,7 @@ public final class RewardDelivery extends SavedData {
                     ItemEntity entity =
                             new ItemEntity(
                                     level, job.position.x, job.position.y, job.position.z, stack);
+                    if (job.velocity != null) entity.setDeltaMovement(job.velocity);
                     budget--;
                     if (level.addFreshEntity(entity)) {
                         job.count -= count;
@@ -153,8 +167,15 @@ public final class RewardDelivery extends SavedData {
                         "Ignoring invalid saved reward record {}", i);
                 continue;
             }
+            Vec3 velocity = null;
+            if (tag.contains("VX")) {
+                double x = tag.getDouble("VX"), y = tag.getDouble("VY"), z = tag.getDouble("VZ");
+                if (Double.isFinite(x) && Double.isFinite(y) && Double.isFinite(z))
+                    velocity = new Vec3(x, y, z);
+            }
             queue.jobs.addLast(
-                    new Job(ResourceKey.create(Registries.DIMENSION, id), pos, item, count));
+                    new Job(
+                            ResourceKey.create(Registries.DIMENSION, id), pos, velocity, item, count));
         }
         return queue;
     }
@@ -170,6 +191,11 @@ public final class RewardDelivery extends SavedData {
             tag.putDouble("Z", job.position.z);
             tag.put("Item", job.template.save(registries));
             tag.putInt("Count", job.count);
+            if (job.velocity != null) {
+                tag.putDouble("VX", job.velocity.x);
+                tag.putDouble("VY", job.velocity.y);
+                tag.putDouble("VZ", job.velocity.z);
+            }
             entries.add(tag);
         }
         root.put("Jobs", entries);

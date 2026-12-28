@@ -91,6 +91,15 @@ public final class ThemeItemConfig {
         b = builders.get("aspects/deep_valley.toml");
         number(
                 b,
+                "last_affairs.spawnProtectionSeconds",
+                3,
+                0,
+                600,
+                "身后事传送成功后获得的原版重生保护时长，默认 3 秒，可设为 0 至 600 秒。设为 0 时不额外提供保护。\n"
+                        + "Vanilla spawn protection after a successful Last Affairs teleport, in"
+                        + " seconds (0 to 600, default 3). Set to 0 to grant no additional protection.");
+        number(
+                b,
                 "last_affairs.holdSeconds",
                 1,
                 .05,

@@ -37,6 +37,7 @@ public final class TravailRewards {
             spawnRewardAt(
                     (ServerLevel) victim.level(),
                     victim.position(),
+                    null,
                     pools.aquaticRewards(),
                     player.getRandom());
     }
@@ -78,6 +79,7 @@ public final class TravailRewards {
                             reservation,
                             player.serverLevel(),
                             phantom.position(),
+                            null,
                             RuntimePools.current().phantom(),
                             player.getRandom());
             }
@@ -86,13 +88,21 @@ public final class TravailRewards {
 
     static void spawnFishingReward(ServerPlayer player, ItemFishedEvent event) {
         Vec3 position = event.getHookEntity().position();
+        // 按原版收竿时的位置计算初速度，避免排队期间玩家移动改变投递方向。
+        Vec3 delta = player.position().subtract(position);
+        Vec3 velocity = delta.scale(0.1).add(0, Math.sqrt(delta.length()) * 0.08, 0);
         spawnRewardAt(
-                player.serverLevel(), position, RuntimePools.current().fish(), player.getRandom());
+                player.serverLevel(),
+                position,
+                velocity,
+                RuntimePools.current().fish(),
+                player.getRandom());
     }
 
     static void spawnRewardAt(
             ServerLevel level,
             Vec3 position,
+            Vec3 velocity,
             WeightedTable<RewardEntry> configured,
             RandomSource random) {
         RewardDelivery queue = RewardDelivery.get(level.getServer());
@@ -101,7 +111,7 @@ public final class TravailRewards {
                 queue.warnFull(level.getServer());
                 return;
             }
-            queueReward(reservation, level, position, configured, random);
+            queueReward(reservation, level, position, velocity, configured, random);
         }
     }
 
@@ -109,6 +119,7 @@ public final class TravailRewards {
             RewardDelivery.Reservation reservation,
             ServerLevel level,
             Vec3 position,
+            Vec3 velocity,
             WeightedTable<RewardEntry> configured,
             RandomSource random) {
         RewardEntry selected = configured.choose(random);
@@ -117,7 +128,7 @@ public final class TravailRewards {
         if (item == null) return;
         int count =
                 selected.minCount() + random.nextInt(selected.maxCount() - selected.minCount() + 1);
-        reservation.submit(level, position, new ItemStack(item), count);
+        reservation.submit(level, position, velocity, new ItemStack(item), count);
     }
 
     private TravailRewards() {}

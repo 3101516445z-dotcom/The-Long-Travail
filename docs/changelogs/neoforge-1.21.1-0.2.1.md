@@ -50,6 +50,9 @@
 
 ## Exploration rewards and configuration
 
+- Extra loot from the Abyss Witness now flies from the hook toward you like a regular catch.
+- List harmful effect IDs in `cleanseBlacklist` in `aspects/far_reach.toml` to keep them. **Heaven’s Seamless Robe** skips those effects without counting them toward the removal limit. The list is empty by default.
+
 - The default Flourishing structure pool includes the Celestial Jade Tree. The default Abyss pool includes the Mirage Dojo.
 - Built-in random reward pools now use a total weight of 10,000 with unchanged drop rates. Offset an item's weight change against the empty entry to keep other chances intact.
 

@@ -4,6 +4,7 @@ import com.thelongtravail.AspectTheme;
 import com.thelongtravail.config.ThemeItemConfig;
 import com.thelongtravail.registry.ModRegistry;
 import com.thelongtravail.runtime.effects.EffectInsertion;
+import com.thelongtravail.underworld.SpawnProtectionAccess;
 
 import net.minecraft.core.GlobalPos;
 import net.minecraft.network.chat.Component;
@@ -106,6 +107,8 @@ public final class LastAffairsItem extends Item {
             return stack;
         }
         player.fallDistance = 0;
+        int protection = ThemeItemConfig.ticks("last_affairs.spawnProtectionSeconds");
+        if (protection > 0) ((SpawnProtectionAccess) player).travail$ensureProtection(protection);
         if (!player.getAbilities().instabuild) stack.shrink(1);
         int ticks = ThemeItemConfig.ticks("last_affairs.revivalSeconds");
         if (ticks > 0)

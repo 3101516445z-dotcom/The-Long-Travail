@@ -1,6 +1,9 @@
 package com.thelongtravail.runtime.effects;
 
+import com.thelongtravail.runtime.pools.RuntimePools;
+
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.*;
 
@@ -25,9 +28,16 @@ public final class CleanseRotation {
             return 0;
         }
         Set<Holder<MobEffect>> active = new HashSet<>();
-        for (var instance : player.getActiveEffects())
-            if (instance.getEffect().value().getCategory() == MobEffectCategory.HARMFUL)
-                active.add(instance.getEffect());
+        var blacklist = RuntimePools.current().cleanseBlacklist();
+        for (var instance : player.getActiveEffects()) {
+            var effect = instance.getEffect();
+            if (effect.value().getCategory() != MobEffectCategory.HARMFUL) continue;
+            if (!blacklist.isEmpty()) {
+                var id = BuiltInRegistries.MOB_EFFECT.getKey(effect.value());
+                if (id != null && blacklist.contains(id)) continue;
+            }
+            active.add(effect);
+        }
         var queue = QUEUES.computeIfAbsent(player, p -> new ArrayDeque<>());
         queue.removeIf(e -> !active.contains(e));
         active.removeAll(new HashSet<>(queue));

@@ -377,6 +377,7 @@ Automatic effect attempt limits
 effectLimits.maxAutomaticEffectActionsPerPlayerPerSecond
 Maximum automatic effect attempts shared by Far Reach Witness and Deep Valley Witness per player within any consecutive 20 game ticks.
 Counts attempts by Far Reach Witness to remove harmful effects and by Deep Valley Witness to grant beneficial effects after an attack. Failed or canceled attempts also count.
+In aspects/far_reach.toml, list the harmful effects to keep in cleanseBlacklist under [travail.witness], for example ["minecraft:poison"]. The list is empty by default. Heaven’s Seamless Robe skips these effects without using a removal or an automatic effect attempt.
 Attempts exceeding the limit are skipped and are not retried later. 0 means unlimited attempts.
 Does not affect on-hit Malice, Visual Deprivation, or Deep Valley's Darkness and Blindness immunity.
 
