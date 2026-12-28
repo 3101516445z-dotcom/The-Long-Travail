@@ -32,7 +32,7 @@ record UtilityItemsDefinition(
                 integer(
                         builder,
                         "items.wayguide.search.searchRadius",
-                        5000,
+                        6400,
                         16,
                         30000000,
                         "路引的最大水平搜索半径，单位：格。",
@@ -41,7 +41,7 @@ record UtilityItemsDefinition(
                 integer(
                         builder,
                         "items.wayguide.search.searchTimeoutSeconds",
-                        30,
+                        40,
                         1,
                         300,
                         "单次搜索的最长等待时间，单位：现实秒，包含准备和排队；超时后停止搜索并返还路引。",
@@ -50,7 +50,7 @@ record UtilityItemsDefinition(
                 integer(
                         builder,
                         "items.wayguide.sampling.biomeSampleSpacing",
-                        32,
+                        64,
                         4,
                         256,
                         "群系的水平采样间距，单位：方块；数值越小，搜索越精细，但耗时也越长。",
@@ -60,12 +60,12 @@ record UtilityItemsDefinition(
                 integer(
                         builder,
                         "items.wayguide.sampling.heightSampleSpacing",
-                        32,
+                        64,
                         4,
                         256,
-                        "群系采样的垂直间距，单位：方块；无论间距如何，都会额外检查玩家所在高度。",
-                        "Vertical spacing between biome samples, in blocks. The player's height is"
-                                + " always checked as well.");
+                        "群系采样的垂直间距，单位：方块。从玩家使用路引时的高度向上、向下交替采样。",
+                        "Vertical spacing in blocks. Sampling starts at the player's height"
+                                + " and alternates above and below it.");
         ModConfigSpec.IntValue wayguideSamplesPerTick =
                 integer(
                         builder,
@@ -80,7 +80,7 @@ record UtilityItemsDefinition(
                 integer(
                         builder,
                         "items.wayguide.budget.searchMillisPerTick",
-                        2,
+                        3,
                         1,
                         50,
                         "每游戏刻用于搜索的时间预算，单位：毫秒；单次处理可能使实际耗时超过预算。",

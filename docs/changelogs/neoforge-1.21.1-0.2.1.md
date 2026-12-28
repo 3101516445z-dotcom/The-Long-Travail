@@ -28,9 +28,19 @@
 ## Coloring
 
 - **Coloring** now digs like a diamond shovel. Left-click to clear sand and gravel, then hold right-click to brush suspicious blocks. Neither action costs durability.
+- Right-click the air or an ordinary block to open **Coloring**. You can brush suspicious blocks while standing or sneaking. Keep holding the button to brush the next block. Release it and right-click again to open the menu.
 - Place a brush in the center of the crafting grid, a diamond directly above it, and glowstone dust in the other seven slots.
 - Updated the item name colors for all six aspects, including the matching styles in **Coloring**.
 - Fixed an issue that prevented **Coloring** from brushing Lootr’s suspicious sand and suspicious gravel faster than a regular brush.
+
+## Wayguide
+
+- The **Wayguide** now searches for biomes starting at your height and alternating above and below you. The default spacing is 64 blocks on both axes of the horizontal grid and 64 blocks vertically. The maximum horizontal radius defaults to 6,400 blocks. Searches share 3 milliseconds per server tick and time out after 40 seconds by default. Existing settings in `utility_items.toml` still apply.
+- When a destination is directly above or below you, the Wayguide hovers and tells you which way to look. Otherwise, it flies horizontally toward the destination. It returns automatically if the search times out or finds no target.
+
+## Mod name
+
+- The mod list now shows **The Long Travail** in every language.
 
 ## New Bow · The Prime Mover
 

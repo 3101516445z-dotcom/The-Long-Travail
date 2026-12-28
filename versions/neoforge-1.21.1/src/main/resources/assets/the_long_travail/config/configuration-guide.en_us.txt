@@ -447,23 +447,23 @@ Guidance duration and search range
 ~~~~~~~~~~~~~~~~~~~~~~~~
 items.wayguide.guideDurationSeconds
 Duration of guidance after the Wayguide finds a target, in seconds.
-Measured from launch until becoming a dropped item, including flight and hovering but excluding search time.
+The timer starts when a target is found and lasts 10 seconds by default, whether the Wayguide flies or hovers in place.
 Changes also affect Wayguides already in flight.
 
 items.wayguide.search.searchRadius
-Maximum horizontal Wayguide search radius, in blocks, from 16 to 30000000. Not finding a target does not mean none exists in the entire dimension.
+The maximum horizontal search radius defaults to 6,400 blocks. Set a value from 16 to 30,000,000. A search can time out before reaching this radius.
 
 items.wayguide.search.searchTimeoutSeconds
-Maximum waiting time for a search request, in real-world seconds.
+The maximum wait defaults to 40 seconds of real time.
 Measured from acceptance of the request, including preparation and queueing. When a timeout is detected, the search stops and the Wayguide is returned.
 
 Sampling precision
 ~~~~~~~~~~~~~~~~~~~~~~~~
 items.wayguide.sampling.biomeSampleSpacing
-Horizontal biome sample spacing, in blocks. Smaller values provide finer searches but take longer.
+Horizontal biome sample spacing defaults to 64 blocks. Smaller values provide finer searches but take longer.
 
 items.wayguide.sampling.heightSampleSpacing
-Vertical spacing between biome samples, in blocks. The player's height is always checked as well.
+Vertical spacing defaults to 64 blocks. Sampling starts at the player's height when the search begins and alternates above and below it.
 
 Search budgets
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -471,7 +471,7 @@ items.wayguide.budget.samplesPerTick
 Maximum Wayguide search samples per game tick across the server, shared by all players.
 
 items.wayguide.budget.searchMillisPerTick
-Target time spent on normal search processing per game tick, in milliseconds.
+The server shares a search budget of 3 milliseconds per tick across all players by default.
 Includes preparation, checks, sampling, and completion. Individual operations and necessary state cleanup may exceed this budget.
 
 items.wayguide.budget.maxSamplesPerSearch

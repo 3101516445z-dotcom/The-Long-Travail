@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.Slice;
 
 @Pseudo
 @Mixin(targets = "noobanidus.mods.lootr.common.block.entity.LootrBrushableBlockEntity", remap = false)
-public abstract class ColoringLootrBrushMixin {
+public abstract class ColoringLootrBrushMixin implements ColoringItem.BrushTarget {
     private static final String BRUSH_COUNT =
             "Lnoobanidus/mods/lootr/common/block/entity/LootrBrushableBlockEntity;brushCount:I";
 

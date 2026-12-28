@@ -72,7 +72,7 @@ public final class JourneySpatial {
                 && (long) p.getY() <= (long) b.maxY() + v;
     }
 
-    private static List<BoundingBox> boxes(StructureStart start, ResourceLocation id) {
+    static List<BoundingBox> boxes(StructureStart start, ResourceLocation id) {
         if (JourneyDetectionConfig.PIECE_ONLY.get().contains(id.toString()))
             return start.getPieces().stream().map(p -> p.getBoundingBox()).toList();
         return List.of(start.getBoundingBox());

@@ -41,6 +41,7 @@ public final class CatalogUtilityDetails {
                                     "",
                                     "4",
                                     "5",
+                                    "vertical",
                                     "6",
                                     "",
                                     "knockdown",

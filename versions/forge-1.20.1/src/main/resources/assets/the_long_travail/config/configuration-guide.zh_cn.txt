@@ -452,23 +452,23 @@ items.azrael.targetExecutionAffectsCreativeAndSpectator
 ~~~~~~~~~~~~~~~~~~~~~~~~
 items.wayguide.guideDurationSeconds
 路引找到目标后的引导时长，单位：秒。
-从开始飞出到变成掉落物为止，包含飞行和悬停，不包含搜索等待。
+从找到目标开始计时，默认 10 秒。飞出和原地悬停均计入引导时间。
 修改后也会影响正在指路的路引。
 
 items.wayguide.search.searchRadius
-路引的最大水平搜索半径，单位：方块，可配置范围16至30000000。未找到目标不代表整个维度都没有目标。
+最大水平搜索半径默认 6400 格，可设为 16 至 30000000 格。搜索可能在达到这一半径前超时。
 
 items.wayguide.search.searchTimeoutSeconds
-单次搜索的最长等待时间，按现实时间计秒。
+单次搜索默认最多等待 40 秒，按现实时间计算。
 从请求被接受时开始计时，包含准备和排队。检测到超时后停止搜索并返还路引。
 
 采样精度
 ~~~~~~~~~~~~~~~~~~~~~~~~
 items.wayguide.sampling.biomeSampleSpacing
-群系的水平采样间距，单位：方块；数值越小，搜索越精细，但耗时也越长。
+群系的水平采样间距默认 64 格，数值越小，搜索越精细，但耗时也越长。
 
 items.wayguide.sampling.heightSampleSpacing
-群系采样的垂直间距，单位：方块；无论间距如何，都会额外检查玩家所在高度。
+垂直采样间距默认 64 格。从使用路引时的高度向上、向下交替采样。
 
 搜索预算
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -476,7 +476,7 @@ items.wayguide.budget.samplesPerTick
 全服每游戏刻最多进行的路引搜索采样次数，由所有玩家共用。
 
 items.wayguide.budget.searchMillisPerTick
-每游戏刻的搜索时间预算，单位：毫秒。
+所有玩家每游戏刻共享的搜索时间预算，默认 3 毫秒。
 包含准备、检查、采样和收尾。单次操作及必要清理可能使实际耗时超过预算。
 
 items.wayguide.budget.maxSamplesPerSearch

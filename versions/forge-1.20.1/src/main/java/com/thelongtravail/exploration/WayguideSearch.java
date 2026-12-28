@@ -3,6 +3,7 @@ package com.thelongtravail.exploration;
 import com.thelongtravail.journey.LongTravailData;
 
 import com.thelongtravail.TheLongTravail;
+import com.thelongtravail.config.JourneyDetectionConfig;
 import com.thelongtravail.config.TravailConfig;
 import com.thelongtravail.entity.WayguideEntity;
 import com.thelongtravail.equipment.TravailCurios;
@@ -23,6 +24,7 @@ import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
@@ -30,6 +32,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkStatus;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import java.util.*;
@@ -45,7 +48,37 @@ public final class WayguideSearch {
         }
     }
 
-    private record Target(ResourceLocation id, BlockPos pos) {}
+    private record Target(ResourceLocation id, BlockPos pos, List<BoundingBox> structureBoxes) {
+        void hintIfHovering(ServerPlayer player) {
+            var feet = player.position();
+            var destination = WayguideGeometry.destination(feet, pos);
+            if (destination.x != feet.x || destination.z != feet.z) return;
+
+            var here = player.blockPosition();
+            if (structureBoxes == null) {
+                var level = player.serverLevel();
+                if (here.getY() == pos.getY()
+                        || !JourneySpatial.biomes(
+                                        level, here, JourneySpatial.biomeAt(level, here), Set.of(id))
+                                .isEmpty()) return;
+                message(player, pos.getY() > here.getY() ? "above" : "below");
+                return;
+            }
+
+            // 结构定位点的 Y 可能只是占位值；仅在当前列的有效范围方向一致时提示。
+            int tolerance = JourneyDetectionConfig.VERTICAL.get();
+            boolean above = false, below = false;
+            for (var box : structureBoxes) {
+                if (!JourneySpatial.contains(
+                        box, new BlockPos(here.getX(), box.minY(), here.getZ())))
+                    continue;
+                if (here.getY() < box.minY() - tolerance) above = true;
+                else if (here.getY() > box.maxY() + tolerance) below = true;
+                else return;
+            }
+            if (above != below) message(player, above ? "above" : "below");
+        }
+    }
 
     private record Cached(
             Journey journey,
@@ -355,6 +388,7 @@ public final class WayguideSearch {
                     }
                     if (task.valid()) {
                         task.entity.launch(task.player, task.scanner.target.pos);
+                        task.scanner.target.hintIfHovering(task.player);
                         task.player.getCooldowns().addCooldown(ModRegistry.WAYGUIDE.get(), 60);
                         task.player
                                 .serverLevel()
@@ -561,15 +595,13 @@ public final class WayguideSearch {
             this.biomes = Set.copyOf(biomes);
             spacing = TravailConfig.WAYGUIDE_BIOME_SPACING.get();
             grid = new WayguideGeometry.Spiral((radius + spacing - 1) / spacing);
-            Set<Integer> ys = new LinkedHashSet<>();
             int min = level.getMinBuildHeight(), max = level.getMaxBuildHeight() - 1;
-            ys.add(Math.max(min, Math.min(max, origin.getY())));
-            for (int y = min; y <= max; y += TravailConfig.WAYGUIDE_HEIGHT_SPACING.get()) ys.add(y);
-            ys.add(max);
             heights =
-                    ys.stream()
-                            .sorted(Comparator.comparingInt(y -> Math.abs(y - origin.getY())))
-                            .mapToInt(Integer::intValue)
+                    Mth.outFromOrigin(
+                                    Mth.clamp(origin.getY(), min, max),
+                                    min,
+                                    max,
+                                    TravailConfig.WAYGUIDE_HEIGHT_SPACING.get())
                             .toArray();
         }
 
@@ -588,7 +620,8 @@ public final class WayguideSearch {
                                         QuartPos.fromBlock(z),
                                         level.getChunkSource().randomState().sampler());
                 if (biomes.contains(biome))
-                    target = new Target(biome.unwrapKey().orElseThrow().location(), pos);
+                    target =
+                            new Target(biome.unwrapKey().orElseThrow().location(), pos, null);
             }
             if (++height >= heights.length) {
                 height = 0;
@@ -656,9 +689,8 @@ public final class WayguideSearch {
                     for (Holder<Structure> holder : pending.structures) {
                         var start = access.getStartForStructure(holder.value());
                         if (start != null && start.isValid()) {
-                            target =
-                                    new Target(
-                                            holder.unwrapKey().orElseThrow().location(), locatePos);
+                            var id = holder.unwrapKey().orElseThrow().location();
+                            target = new Target(id, locatePos, JourneySpatial.boxes(start, id));
                             break;
                         }
                     }
