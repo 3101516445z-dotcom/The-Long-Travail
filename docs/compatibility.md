@@ -40,6 +40,7 @@
 | L2 Complements | ✓ | ✓ |
 | L_Ender’s Cataclysm | ✓ | ✓ |
 | Legendary Monsters | ✓ | ✓ |
+| Lootr | 考古方块沿用原版刷扫。 | 「施色」可加速刷扫 Lootr 的可疑沙子和可疑沙砾。 |
 | MmmMmmMmmMmm（试验假人） | ✓ | ✓ |
 | More Potion Effects | ✓ | ✓ |
 | Mowzie’s Mobs | ✓ | ✓ |

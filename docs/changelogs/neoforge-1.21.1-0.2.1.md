@@ -21,6 +21,12 @@
 - The ritual chamber chest holds **Sunken Offerings**, including a pottery sherd or an armor trim smithing template. It also has a separate 1% chance to contain one **Abyss Essence**. The barrel in the offering hall contains **Buried Treasure**.
 - Brush suspicious sand and gravel to uncover **Sunken Relics**. Each site has a 5% chance to yield **Perfect Fluid**.
 
+## Coloring
+
+- **Coloring** now digs like a diamond shovel. Left-click to clear sand and gravel, then hold right-click to brush suspicious blocks. Neither action costs durability.
+- Place a brush in the center of the crafting grid, a diamond directly above it, and glowstone dust in the other seven slots.
+- Fixed an issue that prevented **Coloring** from brushing Lootr’s suspicious sand and suspicious gravel faster than a regular brush.
+
 ## New Bow · The Prime Mover
 
 - Find **The Prime Mover** in The Long Travail’s Creative tab. It has 384 durability and uses the same arrows and enchantments as a vanilla bow. As you draw, pale blue light connects the golden segments of its limbs. A sun disk forms at full draw.

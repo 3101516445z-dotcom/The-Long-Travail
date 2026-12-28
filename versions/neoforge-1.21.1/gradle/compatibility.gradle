@@ -41,7 +41,7 @@ def enabledCompat = [
     'enigmaticaddons', 'enigmaticdelicacy', 'enigmaticlegacy', 'farmersdelight', 'ftbteams',
     'ftbultimine', 'goety', 'goetyawaken', 'gravestone', 'incendium',
     'ironsspellbooks', 'ironsspellsdelight', 'jade', 'jei', 'l2complements',
-    'legendarymonsters', 'maid', 'maidspell', 'morepotioneffects', 'mowziesmobs',
+    'legendarymonsters', 'lootr', 'maid', 'maidspell', 'morepotioneffects', 'mowziesmobs',
     'quark', 'sounds', 'terralith', 'townsandtowers', 'traveloptics',
     'youkaisfeasts', 'youkaishomecoming',
 ]

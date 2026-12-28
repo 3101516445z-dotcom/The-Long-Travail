@@ -25,6 +25,6 @@ abstract class ColoringBrushMixin {
             require = 1,
             allow = 1)
     private int travail$coloringProgress(int increment, long time, Player player, Direction face) {
-        return player.getUseItem().getItem() instanceof ColoringItem ? 4 : increment;
+        return ColoringItem.brushIncrement(player, increment);
     }
 }

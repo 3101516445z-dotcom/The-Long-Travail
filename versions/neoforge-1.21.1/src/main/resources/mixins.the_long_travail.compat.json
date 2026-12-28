@@ -10,6 +10,7 @@
     "gravestone.BookBlockEntityMixin",
     "ftbultimine.TremorDispatchMixin",
     "ftbultimine.TremorPlatformMixin",
+    "lootr.ColoringLootrBrushMixin",
     "quark.DiaryRuneRecipeMixin"
   ],
   "client": [

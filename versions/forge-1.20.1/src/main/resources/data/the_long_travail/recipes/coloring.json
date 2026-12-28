@@ -2,13 +2,16 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    "GGG",
+    "GDG",
     "GBG",
     "GGG"
   ],
   "key": {
     "G": {
       "item": "minecraft:glowstone_dust"
+    },
+    "D": {
+      "item": "minecraft:diamond"
     },
     "B": {
       "item": "minecraft:brush"

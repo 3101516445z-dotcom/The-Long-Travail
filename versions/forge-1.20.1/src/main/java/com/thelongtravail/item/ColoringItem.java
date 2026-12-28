@@ -10,10 +10,12 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BrushItem;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.network.NetworkHooks;
 
 import org.jetbrains.annotations.Nullable;
@@ -23,6 +25,16 @@ import java.util.List;
 public final class ColoringItem extends BrushItem {
     public ColoringItem() {
         super(new Properties().stacksTo(1));
+    }
+
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return Items.DIAMOND_SHOVEL.getDestroySpeed(stack, state);
+    }
+
+    @Override
+    public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
+        return Items.DIAMOND_SHOVEL.isCorrectToolForDrops(stack, state);
     }
 
     @Override
