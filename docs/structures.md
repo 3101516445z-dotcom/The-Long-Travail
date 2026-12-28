@@ -20,6 +20,21 @@
 | 仙瑶树 | `the_long_travail:celestial_jade_tree` | 96 | 20 |
 | 蜃气道场 | `the_long_travail:mirage_dojo` | 128 | 36 |
 
+## 调整探险家地图的目标
+
+两版都在 `data/the_long_travail/tags/worldgen/structure/explorer_maps/` 下读取结构标签。仙瑶树和蜃气道场分别使用 `celestial_jade_tree.json` 和 `mirage_dojo.json`。向 `values` 添加结构 ID 可以扩大候选范围。若要替换全部候选，请设置 `"replace": true`。
+
+例如，用下面的内容覆盖 `celestial_jade_tree.json`，可让新生成的仙瑶树探险家地图指向蜃气道场。
+
+```json
+{
+  "replace": true,
+  "values": ["the_long_travail:mirage_dojo"]
+}
+```
+
+执行 `/reload` 后，商人生成新报价时会使用更新后的目标。地图名称、交易价格和已有报价保持原样。用 `{"replace": true, "values": []}` 清空目标后，商人抽中该候选时不会生成这笔交易。
+
 ## 从结构找到模板
 
 - 仙瑶树使用与结构同名的单个模板，生成高度跟随地表。狐狸位于该模板的 `entities` 列表中。

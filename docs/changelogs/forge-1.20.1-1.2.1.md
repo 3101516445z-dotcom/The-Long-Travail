@@ -11,6 +11,11 @@
 - The ritual chamber chest holds **Sunken Offerings**, including a pottery sherd or an armor trim smithing template. It also has a separate 1% chance to contain one **Abyss Essence**. The barrel in the offering hall contains **Buried Treasure**.
 - Brush suspicious sand and gravel to uncover **Sunken Relics**. Each site has a 5% chance to yield **Perfect Fluid**.
 
+## Explorer Maps
+
+- Cartographers may offer a **Celestial Jade Tree Explorer Map** at level 3 or a **Mirage Dojo Explorer Map** at level 4. The base prices are 14 and 18 emeralds respectively, plus one compass per map.
+- Wandering traders may also sell either map for 8 emeralds and a compass. Follow the X on the map to find the structure.
+
 ## Coloring
 
 - **Coloring** now digs like a diamond shovel. Left-click to clear sand and gravel, then hold right-click to brush suspicious blocks. Neither action costs durability.

@@ -1,4 +1,6 @@
 {
+  "filled_map.the_long_travail.celestial_jade_tree": "Celestial Jade Tree Explorer Map",
+  "filled_map.the_long_travail.mirage_dojo": "Mirage Dojo Explorer Map",
   "effect.the_long_travail.physical_purification": "Physical Purification",
   "effect.the_long_travail.magic_purification": "Magic Purification",
   "effect.the_long_travail.physical_purification.description": "Gain 10% damage reduction against physical-type damage per level, up to 99% from this effect.",

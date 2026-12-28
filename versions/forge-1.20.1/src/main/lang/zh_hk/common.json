@@ -1,4 +1,6 @@
 {
+  "filled_map.the_long_travail.celestial_jade_tree": "仙瑤樹探險家地圖",
+  "filled_map.the_long_travail.mirage_dojo": "蜃氣道場探險家地圖",
   "effect.the_long_travail.physical_purification": "物理肅正",
   "effect.the_long_travail.magic_purification": "魔法肅正",
   "effect.the_long_travail.physical_purification.description": "受到物理類傷害時，每級獲得10%的受傷減免，此效果最多提供99%的受傷減免。",
