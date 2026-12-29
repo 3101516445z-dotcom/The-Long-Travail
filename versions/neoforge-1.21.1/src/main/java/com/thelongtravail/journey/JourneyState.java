@@ -139,6 +139,10 @@ public final class JourneyState {
         return status.equals("READY") || status.equals("DISABLED");
     }
 
+    public static int essenceUses(CompoundTag root, TravailAspect aspect) {
+        return root.getCompound("Requirements").getCompound(aspect.id()).getInt("EssenceUses");
+    }
+
     public static boolean hasWitness(CompoundTag root, TravailAspect aspect) {
         int mask = aspect.mask();
         return (root.getInt("ForcedMalices") & mask) == 0

@@ -1,9 +1,9 @@
 package com.thelongtravail.boundless;
 
+import com.thelongtravail.text.ActionMessages;
 import com.thelongtravail.config.BoundlessItemsConfig;
 import com.thelongtravail.network.TooltipConfigSync;
 import com.thelongtravail.text.DisplayNumbers;
-import com.thelongtravail.text.TooltipStyle;
 
 import net.minecraft.network.chat.Component;
 
@@ -28,10 +28,8 @@ public final class BoundlessRelicText {
     }
 
     public static Component toggleMessage(boolean enabled) {
-        return TooltipStyle.coloredLine(
-                Component.translatable(
-                                "message.the_long_travail.lorentz." + (enabled ? "on" : "off"))
-                        .withStyle(style -> style.withColor(TooltipStyle.BODY_COLOR)));
+        return ActionMessages.text(
+                "message.the_long_travail.lorentz." + (enabled ? "on" : "off"));
     }
 
     private BoundlessRelicText() {}

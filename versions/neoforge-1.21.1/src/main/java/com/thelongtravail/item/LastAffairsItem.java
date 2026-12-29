@@ -1,5 +1,6 @@
 package com.thelongtravail.item;
 
+import com.thelongtravail.text.ActionMessages;
 import com.thelongtravail.common.ItemCustomData;
 import com.thelongtravail.AspectTheme;
 import com.thelongtravail.config.ThemeItemConfig;
@@ -29,7 +30,7 @@ public final class LastAffairsItem extends Item {
     }
 
     public static Component message(String suffix) {
-        return Component.translatable("message.the_long_travail.last_affairs." + suffix);
+        return ActionMessages.text("message.the_long_travail.last_affairs." + suffix);
     }
 
     @Override

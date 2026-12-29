@@ -68,7 +68,7 @@ Editing configuration
 
 [C01] Files
 ------------------------------------------------
-general.toml: shared rules, exploration draw counts, and carrying location switches.
+general.toml: shared rules, exploration draw counts, Essence use limits, and carrying location switches.
 For shared and per-item carrying switches, see [C03].
 utility_items.toml: general-purpose items such as the Wayguide.
 client.toml: local display preferences only.
@@ -82,6 +82,7 @@ Deep Valley: aspects/deep_valley.toml; Underworld: aspects/underworld.toml; Boun
 Common settings (file → full key)
 general.toml → requirements.biomeDrawCount
 general.toml → requirements.structureDrawCount
+general.toml → requirements.essenceUseLimit
 aspects/abyss.toml → travail.witness.fishing.fishingSpecialItemChance
 aspects/abyss.toml → travail.witness.aquatic.killChance
 pools/rewards.toml → abyss.fishing.fishingSpecialItems
@@ -90,6 +91,10 @@ pools/rewards.toml → abyss.aquatic.rewards
 pools/rewards.toml → boundless.phantom.phantomDrops
 pools/effects.toml → far_reach.positiveEffects
 pools/effects.toml → deep_valley.positiveEffects
+
+requirements.essenceUseLimit accepts -1 to 200 and defaults to 2. Each diary tracks uses separately for each theme. Completing one record with an Essence costs one use.
+At 0, Essences can only turn a Witness back into Malice. At -1, uses are unlimited but still counted. Changes to the limit also apply to existing journeys.
+Rerolling Witness requirements with an Essence resets that theme's count. Renewal resets all six counts.
 
 pools/exploration.toml lists biomes and structures by theme. Set draw counts under requirements in general.toml.
 pools/rewards.toml lists Witness rewards and aquatic creatures. See aspects/abyss.toml and aspects/boundless.toml for triggers.

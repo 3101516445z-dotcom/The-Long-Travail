@@ -67,7 +67,7 @@ public final class EnchantmentTransferRecipe extends CustomRecipe {
                     new Cached(
                             List.copyOf(inputs),
                             null,
-                            new EnchantmentTransfer.Failure(null, "recipe"));
+                            new EnchantmentTransfer.Failure(null, null, "recipe"));
         }
         CACHE.put(grid, cached);
         return cached;

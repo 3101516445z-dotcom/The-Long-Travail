@@ -2,7 +2,11 @@ package com.thelongtravail.client;
 
 import com.thelongtravail.common.ItemCustomData;
 import com.thelongtravail.client.catalog.*;
+import com.thelongtravail.TravailAspect;
 import com.thelongtravail.equipment.AccessoryEquipRules;
+import com.thelongtravail.equipment.TravailCurios;
+import com.thelongtravail.journey.JourneyState;
+import com.thelongtravail.network.TooltipConfigSync;
 import com.thelongtravail.farreach.icarus.IcarusFlight;
 import com.thelongtravail.flourishing.*;
 import com.thelongtravail.text.TooltipStyle;
@@ -334,17 +338,29 @@ public final class ThemeTooltips {
         return result;
     }
 
+    private static void essenceSummary(
+            List<Component> out, String theme, String name, Player viewer) {
+        int limit = TooltipConfigSync.essenceUseLimit();
+        if (limit != 0) out.add(text("utility.essence", name));
+        if (limit > 0 && viewer != null) {
+            var root = JourneyState.root(TravailCurios.stack(viewer));
+            var aspect = TravailAspect.valueOf(theme.toUpperCase(Locale.ROOT));
+            if (root.getBoolean("Initialized") && !JourneyState.hasWitness(root, aspect)) {
+                int left = Math.max(0, limit - JourneyState.essenceUses(root, aspect));
+                out.add(text("utility.essence_remaining", (left == 0 ? "§c" : "§6") + left, limit));
+            }
+        }
+        out.add(text("utility.essence_witness", name));
+    }
+
     private static List<Component> summaryParts(String id, ItemStack stack, Player viewer) {
         var out = new ArrayList<Component>();
         if (utility(id)) {
             if (id.endsWith("_stone") || id.endsWith("_essence")) {
                 String theme = id.substring(0, id.lastIndexOf('_'));
-                out.add(
-                        text(
-                                id.endsWith("_stone") ? "utility.stone" : "utility.essence",
-                                com.thelongtravail.client.TooltipTranslations.text(
-                                                "aspect.the_long_travail." + theme)
-                                        .getString()));
+                String name = TooltipTranslations.text("aspect.the_long_travail." + theme).getString();
+                if (id.endsWith("_stone")) out.add(text("utility.stone", name));
+                else essenceSummary(out, theme, name, viewer);
             } else if (id.equals("wayguide")) {
                 out.add(
                         text(

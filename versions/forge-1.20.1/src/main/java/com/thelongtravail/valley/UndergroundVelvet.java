@@ -1,5 +1,6 @@
 package com.thelongtravail.valley;
 
+import com.thelongtravail.text.ActionMessages;
 import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.common.*;
 import com.thelongtravail.config.DeepValleyItemsConfig;
@@ -115,7 +116,7 @@ public final class UndergroundVelvet {
 
     private static boolean failed(ServerPlayer player) {
         player.displayClientMessage(
-                net.minecraft.network.chat.Component.translatable(
+                ActionMessages.text(
                         "message.the_long_travail.underground_velvet.failed"),
                 true);
         return false;

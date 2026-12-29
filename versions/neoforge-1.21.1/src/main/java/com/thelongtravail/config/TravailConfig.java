@@ -57,6 +57,7 @@ public final class TravailConfig {
             STRUCTURE_POOLS = new EnumMap<>(TravailAspect.class);
     public static final ModConfigSpec.IntValue BIOME_DRAW_COUNT;
     public static final ModConfigSpec.IntValue STRUCTURE_DRAW_COUNT;
+    public static final ModConfigSpec.IntValue ESSENCE_USE_LIMIT;
     public static final ModConfigSpec.IntValue WAYGUIDE_RADIUS,
             WAYGUIDE_BIOME_SPACING,
             WAYGUIDE_HEIGHT_SPACING;
@@ -154,6 +155,7 @@ public final class TravailConfig {
         GIVE_STARTER_ITEM = general.giveStarterItem();
         BIOME_DRAW_COUNT = general.biomeDrawCount();
         STRUCTURE_DRAW_COUNT = general.structureDrawCount();
+        ESSENCE_USE_LIMIT = general.essenceUseLimit();
         RECEIVED_TRIGGER = general.receivedTrigger();
         RECEIVED_COOLDOWN = general.receivedCooldown();
         MAX_AUTOMATIC_EFFECT_ACTIONS = general.maxAutomaticEffectActions();

@@ -68,7 +68,7 @@
 
 [C01] 文件分组
 ------------------------------------------------
-general.toml：跨主题公共规则、探索抽取数量及 carrying 携带位置开关。
+general.toml：跨主题公共规则、探索抽取数量、精粹使用上限及 carrying 携带位置开关。
 全局与物品独立携带开关的关系见 [C03]。
 utility_items.toml：路引等通用功能物品。
 client.toml：仅影响本客户端的显示偏好。
@@ -82,6 +82,7 @@ aspects/ 保存六个主题的苦旅和物品参数，包括触发概率与数�
 常用设置（文件 → 完整键名）
 general.toml → requirements.biomeDrawCount
 general.toml → requirements.structureDrawCount
+general.toml → requirements.essenceUseLimit
 aspects/abyss.toml → travail.witness.fishing.fishingSpecialItemChance
 aspects/abyss.toml → travail.witness.aquatic.killChance
 pools/rewards.toml → abyss.fishing.fishingSpecialItems
@@ -90,6 +91,10 @@ pools/rewards.toml → abyss.aquatic.rewards
 pools/rewards.toml → boundless.phantom.phantomDrops
 pools/effects.toml → far_reach.positiveEffects
 pools/effects.toml → deep_valley.positiveEffects
+
+requirements.essenceUseLimit 取值为 -1 至 200，默认 2。每本苦旅按主题分别计数，每用精粹完成一条旅程记录扣一次。
+设为 0 时，精粹只可将见证反转为恶意。设为 -1 时不限次数，仍记录已用次数。修改上限也会影响已有旅程。
+用精粹重抽见证条件会恢复该主题的次数，全修会恢复全部六个主题的次数。
 
 pools/exploration.toml 按主题列出 biomes 和 structures，抽取数量见 general.toml 的 requirements。
 pools/rewards.toml 保存见证奖励和水生生物名单。触发条件见 aspects/abyss.toml 和 aspects/boundless.toml。

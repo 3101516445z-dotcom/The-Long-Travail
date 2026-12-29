@@ -97,10 +97,10 @@ public final class ConfigFilesDescription {
                 section(
                         builder,
                         "requirements",
-                        "六类主题共用探索抽取数量。仅影响新生成的旅程；各自候选池见 pools/exploration.toml。\n"
-                                + "Exploration draw counts shared by all six themes. Only affects newly"
-                                + " generated journeys; each theme's candidate pools are under"
-                                + " pools/exploration.toml.");
+                        "六类主题共用探索抽取数量和精粹使用上限。抽取数量仅影响新生成的旅程；精粹上限也适用于已有旅程。\n"
+                                + "各主题候选池见 pools/exploration.toml。\n"
+                                + "All themes share draw counts and the Essence use limit. Draw counts only affect new journeys; "
+                                + "the limit also applies to existing journeys. See pools/exploration.toml.");
                 section(builder, "malice", "恶意生效的通用条件。\nShared conditions for Malice effects.");
                 section(
                         builder,

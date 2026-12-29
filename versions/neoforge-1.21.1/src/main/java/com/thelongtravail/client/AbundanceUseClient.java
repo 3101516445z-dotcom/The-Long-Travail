@@ -1,5 +1,6 @@
 package com.thelongtravail.client;
 
+import com.thelongtravail.text.ActionMessages;
 import com.thelongtravail.registry.RegisteredItems;
 
 import com.thelongtravail.TheLongTravail;
@@ -144,7 +145,7 @@ public final class AbundanceUseClient {
         }
         if (!noticeStarted) {
             displayed =
-                    Component.translatable(
+                    ActionMessages.text(
                             "message.the_long_travail.abundance.charging",
                             LiquefiedAbundance.modeName(chargingMode));
             mc.gui.setOverlayMessage(displayed, false);

@@ -16,6 +16,7 @@ record GeneralConfigDefinition(
         ModConfigSpec.BooleanValue giveStarterItem,
         ModConfigSpec.IntValue biomeDrawCount,
         ModConfigSpec.IntValue structureDrawCount,
+        ModConfigSpec.IntValue essenceUseLimit,
         ModConfigSpec.EnumValue<ReceivedTrigger> receivedTrigger,
         ModConfigSpec.IntValue receivedCooldown,
         ModConfigSpec.IntValue maxAutomaticEffectActions,
@@ -63,6 +64,19 @@ record GeneralConfigDefinition(
                         100,
                         "为每种恶意抽取的不同结构数量。",
                         "Number of distinct structures drawn for each Malice.");
+        ModConfigSpec.IntValue essenceUseLimit =
+                integer(
+                        builder,
+                        "requirements.essenceUseLimit",
+                        2,
+                        -1,
+                        200,
+                        "每个主题可通过精粹完成的旅程记录数上限，默认 2 次。\n"
+                                + "各主题独立计数，重新抽取见证条件后恢复次数。\n"
+                                + "-1 为不限制，0 为禁止通过精粹完成旅程记录。",
+                        "Maximum records completed with Essences per theme. Default: 2.\n"
+                                + "Each theme has its own count. Rerolling its Witness requirements resets that count.\n"
+                                + "-1 for unlimited uses, 0 to disable record completion.");
         ModConfigSpec.EnumValue<ReceivedTrigger> receivedTrigger =
                 builder.comment(
                                 "受击恶意的触发方式：ATTACK_ATTEMPT 表示受到攻击时触发；\n"
@@ -115,6 +129,7 @@ record GeneralConfigDefinition(
                 giveStarterItem,
                 biomeDrawCount,
                 structureDrawCount,
+                essenceUseLimit,
                 receivedTrigger,
                 receivedCooldown,
                 maxAutomaticEffectActions,

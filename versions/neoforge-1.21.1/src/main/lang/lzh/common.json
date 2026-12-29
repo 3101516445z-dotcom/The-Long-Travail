@@ -50,7 +50,7 @@
   "tooltip.the_long_travail.summary.bound": "§6已締約§r：%s",
   "tooltip.the_long_travail.summary.enabled": "§a啟用§r",
   "tooltip.the_long_travail.summary.disabled": "§c禁用§r",
-  "message.the_long_travail.config_recovery": "苦旅之設定有誤，已沿用可用之值，或停其獎勵。詳見日誌；凡自動校正者，原檔存於 config/the_long_travail/invalid。",
+  "message.the_long_travail.config_recovery": "[TLT] 苦旅察設定有誤，已改用可用之值，或停其獎勵，請查日誌。凡自動校正者，原檔存於 config/the_long_travail/invalid",
   "tooltip.the_long_travail.summary.carrying_active": "攜之生效",
   "tooltip.the_long_travail.summary.carrying_non_stacking": "攜多件時，其效不疊",
   "effect.the_long_travail.mara_transformation": "波旬變生",

@@ -2,11 +2,13 @@ package com.thelongtravail.journey;
 
 import com.thelongtravail.common.ItemCustomData;
 import com.thelongtravail.TravailAspect;
+import com.thelongtravail.config.TravailConfig;
 import com.thelongtravail.journey.runtime.JourneyRuntimeMaintenance;
 import com.thelongtravail.equipment.TravailCurios;
 import com.thelongtravail.registry.ModRegistry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
@@ -251,18 +253,49 @@ public final class JourneyService {
 
     public static OperationResult essence(
             ServerPlayer player, TravailAspect aspect, InteractionHand hand) {
+        return useEssence(player, aspect, hand).operation();
+    }
+
+    public record EssenceResult(
+            OperationResult operation, int completed, int total, int remaining, int limit) {}
+
+    public static EssenceResult useEssence(
+            ServerPlayer player, TravailAspect aspect, InteractionHand hand) {
         boolean reset = LongTravailData.hasWitness(TravailCurios.stack(player), aspect);
-        return mutateRoot(
+        int limit = TravailConfig.ESSENCE_USE_LIMIT.get();
+
+        // 从本次操作的副本读取进度，避免 Curios 同刻查询返回旧物品。
+        class Use {
+            int completed, total, used;
+
+            JourneyOperations.Status apply(CompoundTag root) {
+                var status = reset
+                        ? JourneyOperations.resetAspect(root, aspect, player)
+                        : JourneyOperations.completeWithEssence(
+                                root, aspect, player.getRandom(), limit);
+                if (status == JourneyOperations.Status.SUCCESS
+                        || status == JourneyOperations.Status.ESSENCE_LIMIT) {
+                    var theme = root.getCompound("Requirements").getCompound(aspect.id());
+                    completed = theme.getList("CompletedBiomes", Tag.TAG_STRING).size()
+                            + theme.getList("CompletedStructures", Tag.TAG_STRING).size();
+                    total = completed + theme.getList("Biomes", Tag.TAG_STRING).size()
+                            + theme.getList("Structures", Tag.TAG_STRING).size();
+                    used = JourneyState.essenceUses(root, aspect);
+                }
+                return status;
+            }
+        }
+        var use = new Use();
+        var operation = mutateRoot(
                 player,
                 Set.of(aspect),
                 reset ? Set.of(aspect) : Set.of(),
                 false,
                 QueryPolicy.INVALIDATE,
                 hand,
-                root ->
-                        reset
-                                ? JourneyOperations.resetAspect(root, aspect, player)
-                                : JourneyOperations.completeRandom(root, aspect, player.getRandom()));
+                use::apply);
+        return new EssenceResult(
+                operation, use.completed, use.total, Math.max(0, limit - use.used), limit);
     }
 
     private JourneyService() {}

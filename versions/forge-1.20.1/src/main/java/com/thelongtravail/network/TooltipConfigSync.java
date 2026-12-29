@@ -38,6 +38,10 @@ public final class TooltipConfigSync {
         return clientPools.containsKey(key) ? clientPools.get(key) : fallback;
     }
 
+    public static int essenceUseLimit() {
+        return integer("requirements.essenceUseLimit", TravailConfig.ESSENCE_USE_LIMIT.get());
+    }
+
     public static int integer(String key, int fallback) {
         return clientValues.containsKey(key) ? clientValues.get(key).intValue() : fallback;
     }
@@ -124,6 +128,7 @@ public final class TooltipConfigSync {
         values.put(
                 "underworldItem.protection",
                 (double) com.thelongtravail.config.UnderworldItemsConfig.PROTECTION.get());
+        values.put("requirements.essenceUseLimit", (double) TravailConfig.ESSENCE_USE_LIMIT.get());
         values.put(
                 "wayguide.radius",
                 (double) com.thelongtravail.config.TravailConfig.WAYGUIDE_RADIUS.get());

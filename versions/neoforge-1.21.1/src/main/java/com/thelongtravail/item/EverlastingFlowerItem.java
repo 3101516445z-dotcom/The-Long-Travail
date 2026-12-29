@@ -1,5 +1,6 @@
 package com.thelongtravail.item;
 
+import com.thelongtravail.text.ActionMessages;
 import com.thelongtravail.common.ItemCustomData;
 import com.thelongtravail.AspectTheme;
 import com.thelongtravail.equipment.AccessoryEquipRules;
@@ -51,7 +52,7 @@ public final class EverlastingFlowerItem extends Item implements UniversalAccess
             boolean enabled = !EverlastingFlower.growthEnabled(stack);
             ItemCustomData.update(stack, tag -> tag.putBoolean("TravailGrowth", enabled));
             player.displayClientMessage(
-                    Component.translatable(
+                    ActionMessages.text(
                             "message.the_long_travail.growth."
                                     + (enabled ? "enabled" : "disabled")),
                     true);

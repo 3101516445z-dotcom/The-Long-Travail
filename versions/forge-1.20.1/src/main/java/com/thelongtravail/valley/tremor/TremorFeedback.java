@@ -1,6 +1,6 @@
 package com.thelongtravail.valley.tremor;
 
-import net.minecraft.network.chat.Component;
+import com.thelongtravail.text.ActionMessages;
 import net.minecraft.server.level.ServerPlayer;
 import java.util.EnumMap;
 import java.util.Map;
@@ -24,6 +24,6 @@ public enum TremorFeedback {
         Integer previous = times.get(this);
         if (previous != null && now >= previous && (long) now - previous < 40) return;
         times.put(this, now);
-        player.displayClientMessage(Component.translatable(key), true);
+        player.displayClientMessage(ActionMessages.text(key), true);
     }
 }

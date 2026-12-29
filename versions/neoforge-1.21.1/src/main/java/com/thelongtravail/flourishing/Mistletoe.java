@@ -1,5 +1,6 @@
 package com.thelongtravail.flourishing;
 
+import com.thelongtravail.text.ActionMessages;
 import net.minecraft.resources.ResourceLocation;
 import com.thelongtravail.TheLongTravail;
 import com.thelongtravail.config.*;
@@ -11,7 +12,6 @@ import com.thelongtravail.runtime.attributes.GroundSpeed;
 import com.thelongtravail.runtime.effects.EffectInsertion;
 
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.*;
 import net.minecraft.world.damagesource.DamageSource;
@@ -72,7 +72,7 @@ public final class Mistletoe {
         if (target instanceof Player) {
             if (!player.level().isClientSide)
                 player.displayClientMessage(
-                        Component.translatable("message.the_long_travail.mistletoe.player_target"),
+                        ActionMessages.text("message.the_long_travail.mistletoe.player_target"),
                         true);
             return InteractionResult.FAIL;
         }
@@ -108,7 +108,7 @@ public final class Mistletoe {
                         });
         if (actual == null) {
             player.displayClientMessage(
-                    Component.translatable("message.the_long_travail.mistletoe.rejected"), true);
+                    ActionMessages.text("message.the_long_travail.mistletoe.rejected"), true);
             return InteractionResult.FAIL;
         }
         if (!player.getAbilities().instabuild) stack.shrink(1);

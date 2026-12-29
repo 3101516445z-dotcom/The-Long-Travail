@@ -33,6 +33,13 @@
 - Updated the item name colors for all six aspects, including the matching styles in **Coloring**.
 - Fixed an issue that prevented **Coloring** from brushing Lootr’s suspicious sand and suspicious gravel faster than a regular brush.
 
+## Essences and journey messages
+
+- Each diary tracks the six themes separately. By default, Essences can complete two records per theme. Explore the remaining destinations to finish the journey. Using an Essence to reroll Witness requirements restores that theme’s uses. Renewal restores uses for all six themes.
+- Set `requirements.essenceUseLimit` in `general.toml` to change the limit for new and existing journeys. At `0`, Essences can only turn a Witness back into Malice. Set it to `-1` for unlimited uses.
+- Using an Essence shows reversal progress. With a positive limit, the action bar and item tooltip show remaining uses. The catalog entries for Essences and Renewal reflect this setting.
+- Action bar messages use bright red for disabled features, restrictions and errors. Failed enchantment transfer checks now show enchantment names in your language.
+
 ## Wayguide
 
 - The **Wayguide** now searches for biomes starting at your height and alternating above and below you. The default spacing is 64 blocks on both axes of the horizontal grid and 64 blocks vertically. The maximum horizontal radius defaults to 6,400 blocks. Searches share 3 milliseconds per server tick and time out after 40 seconds by default. Existing settings in `utility_items.toml` still apply.

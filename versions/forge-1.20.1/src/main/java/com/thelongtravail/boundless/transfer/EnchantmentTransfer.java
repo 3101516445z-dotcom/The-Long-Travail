@@ -1,9 +1,11 @@
 package com.thelongtravail.boundless.transfer;
 
+import com.thelongtravail.text.ActionMessages;
 import com.thelongtravail.common.RuntimeFailures;
 import com.thelongtravail.item.AncientStrangeTalesItem;
 
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -43,12 +45,24 @@ public final class EnchantmentTransfer {
         }
     }
 
-    public record Failure(String enchantment, String stage) {
+    public record Failure(Enchantment enchantment, Enchantment other, String stage) {
         public Component message() {
-            return enchantment == null
-                    ? Component.translatable("message.the_long_travail.transfer.failed")
-                    : Component.translatable(
-                            "message.the_long_travail.transfer.enchantment_failed", enchantment);
+            if (enchantment == null)
+                return ActionMessages.text("message.the_long_travail.transfer.failed");
+            var names = name(enchantment);
+            if (other != null) names.append(" / ").append(name(other));
+            return ActionMessages.text("message.the_long_travail.transfer.enchantment_failed", names);
+        }
+
+        private static MutableComponent name(Enchantment enchantment) {
+            return Component.translatable(enchantment.getDescriptionId());
+        }
+
+        @Override
+        public String toString() {
+            String ids = enchantment == null ? null : id(enchantment);
+            if (other != null) ids += " / " + id(other);
+            return "Failure[enchantment=" + ids + ", stage=" + stage + "]";
         }
     }
 
@@ -57,9 +71,9 @@ public final class EnchantmentTransfer {
     private static final class CallbackFailure extends RuntimeException {
         final Failure detail;
 
-        CallbackFailure(String enchantment, String stage, RuntimeException cause) {
+        CallbackFailure(Failure detail, RuntimeException cause) {
             super(cause);
-            detail = new Failure(enchantment, stage);
+            this.detail = detail;
         }
     }
 
@@ -72,8 +86,7 @@ public final class EnchantmentTransfer {
         try {
             return action.getAsBoolean();
         } catch (RuntimeException failure) {
-            throw new CallbackFailure(
-                    id(enchantment) + (other == null ? "" : " / " + id(other)), stage, failure);
+            throw new CallbackFailure(new Failure(enchantment, other, stage), failure);
         }
     }
 
@@ -89,7 +102,7 @@ public final class EnchantmentTransfer {
             Failure detail =
                     failure instanceof CallbackFailure callback
                             ? callback.detail
-                            : new Failure(null, "transfer");
+                            : new Failure(null, null, "transfer");
             RuntimeFailures.report(
                     "enchantment transfer "
                             + detail

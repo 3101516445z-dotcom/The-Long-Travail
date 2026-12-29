@@ -20,6 +20,8 @@ public final class JourneyOperations {
         INVALID_POOL,
         NO_CONDITIONS,
         NO_RECORDS,
+        ESSENCE_LIMIT,
+        ESSENCE_DISABLED,
         STALE,
         BUSY
     }
@@ -98,6 +100,20 @@ public final class JourneyOperations {
         updateCompletion(root, aspect);
         requirementsChanged(root);
         return Status.SUCCESS;
+    }
+
+    public static Status completeWithEssence(
+            CompoundTag root, TravailAspect aspect, RandomSource random, int limit) {
+        if (!root.getBoolean("Initialized")) return Status.UNINITIALIZED;
+        if (limit == 0) return Status.ESSENCE_DISABLED;
+        int used = JourneyState.essenceUses(root, aspect);
+        if (limit > 0 && used >= limit) return Status.ESSENCE_LIMIT;
+
+        Status status = completeRandom(root, aspect, random);
+        // 不限次时仍记录本轮用量，重抽条件时随主题数据一同重置。
+        if (status == Status.SUCCESS)
+            root.getCompound("Requirements").getCompound(aspect.id()).putInt("EssenceUses", used + 1);
+        return status;
     }
 
     public static Status completeRandom(

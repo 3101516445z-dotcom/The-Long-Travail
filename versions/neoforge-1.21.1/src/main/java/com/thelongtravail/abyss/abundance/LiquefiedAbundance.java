@@ -1,5 +1,6 @@
 package com.thelongtravail.abyss.abundance;
 
+import com.thelongtravail.text.ActionMessages;
 import com.thelongtravail.common.ItemCustomData;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.thelongtravail.common.RuntimeFailures;
@@ -120,7 +121,7 @@ public final class LiquefiedAbundance {
             effect = AbundanceEffectPool.sample(player.getRandom());
             if (effect == null) {
                 player.displayClientMessage(
-                        Component.translatable(AbundanceEffectPool.emptyMessage()), true);
+                        ActionMessages.text(AbundanceEffectPool.emptyMessage()), true);
                 return stack;
             }
             Item item =
@@ -138,7 +139,7 @@ public final class LiquefiedAbundance {
                                     : BuiltInRegistries.MOB_EFFECT.getKey(effect.getEffect().value())),
                     failure);
             player.displayClientMessage(
-                    Component.translatable("message.the_long_travail.abundance.failed"), true);
+                    ActionMessages.text("message.the_long_travail.abundance.failed"), true);
             return stack;
         }
         ItemStack result;

@@ -27,7 +27,7 @@
   "tooltip.the_long_travail.maid_compat.banner.souls": "女侍戮生，魂數止入其所佩萬魂幡",
   "tooltip.the_long_travail.maid_compat.banner.diary": "主人未佩苦旅，仍可聚魂，惟冥府狀態之屬性加成不生",
   "message.the_long_travail.configscreens.failed": "設定未存",
-  "message.the_long_travail.configscreens.reopen": "設定之檔已易、不可寫，或所填有誤。請返設定之列，重啟此頁而再試。",
+  "message.the_long_travail.configscreens.reopen": "[TLT] 設定之檔已易、不可寫，或所填有誤，請返設定之列，重啟此頁而再試",
   "jei.the_long_travail.ancient_strange_tales.details.0": "以「古今語怪」、一件物品與1個下界石英無序合成，可將物品附魔移入本書。",
   "jei.the_long_travail.ancient_strange_tales.details.1": "以下界石英易為1個青金石，則將本書附魔移入目標物品。",
   "jei.the_long_travail.ancient_strange_tales.details.2": "目標未有同種附魔，依原等級轉移。\n目標已有同種附魔，取兩者較高等級再增1級，至多255級。",

@@ -1,5 +1,6 @@
 package com.thelongtravail.boundless;
 
+import com.thelongtravail.text.ActionMessages;
 import com.thelongtravail.config.ThemeItemConfig;
 import com.thelongtravail.equipment.AccessoryEquipRules;
 import com.thelongtravail.network.TravailNetwork;
@@ -44,7 +45,7 @@ public final class HolyFool {
         PlayerCooldowns.startDeadline(
                 p, UNTIL, now, ThemeItemConfig.ticks("holy_fool.cooldownSeconds"));
         p.displayClientMessage(
-                net.minecraft.network.chat.Component.translatable(
+                ActionMessages.text(
                         "message.the_long_travail.holy_fool.success"),
                 true);
     }

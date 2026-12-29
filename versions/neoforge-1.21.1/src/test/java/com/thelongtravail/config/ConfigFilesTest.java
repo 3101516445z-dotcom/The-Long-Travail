@@ -56,7 +56,8 @@ public final class ConfigFilesTest {
                 require(ConfigFileIO.read(root.resolve(keys.group(1))).contains(keys.group(2)), keys.group());
                 checked++;
             }
-            require(checked == 10, "Common settings index");
+            require(checked == 11, "Common settings index");
+            require(guide.contains("general.toml → requirements.essenceUseLimit"), "Essence limit index");
         }
 
         var exploration = pool(root, "exploration", THEMES);
@@ -100,6 +101,8 @@ public final class ConfigFilesTest {
         require(ConfigFileIO.read(root.resolve("aspects/far_reach.toml"))
                 .contains("presets.golden_age.enigmaticlegacyplus.foodBlacklistAdded") != FORGE,
                 "Enigmatic Legacy Plus");
+        var general = ConfigFileIO.read(root.resolve("general.toml"));
+        require(Integer.valueOf(2).equals(general.get("requirements.essenceUseLimit")), "Default Essence limit");
         checkLinks(root, "general.toml", "pools/exploration.toml");
     }
 

@@ -27,7 +27,7 @@
   "tooltip.the_long_travail.maid_compat.banner.souls": "女僕擊殺生物時，魂數僅計入女僕佩戴的萬魂幡",
   "tooltip.the_long_travail.maid_compat.banner.diary": "主人未佩戴苦旅時，仍可積累魂數，但不提供依賴冥府狀態的屬性加成",
   "message.the_long_travail.configscreens.failed": "設定未儲存",
-  "message.the_long_travail.configscreens.reopen": "設定檔已變更、無法寫入或輸入無效。請返回設定清單並重新開啟後再試。",
+  "message.the_long_travail.configscreens.reopen": "[TLT] 設定檔已變更、無法寫入或輸入無效，請返回設定清單並重新開啟後再試",
   "jei.the_long_travail.ancient_strange_tales.details.0": "將「古今語怪」與一件物品、1個下界石英無序合成，可將物品上的附魔轉移至本書。",
   "jei.the_long_travail.ancient_strange_tales.details.1": "將下界石英替換為1個青金石，則將本書上的附魔轉移至目標物品。",
   "jei.the_long_travail.ancient_strange_tales.details.2": "目標沒有同種附魔時，按原等級轉移。\n目標已有同種附魔時，取雙方較高等級並提高1級，上限為255級。",
