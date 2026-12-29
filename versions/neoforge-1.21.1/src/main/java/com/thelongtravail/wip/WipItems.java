@@ -1,9 +1,13 @@
 package com.thelongtravail.wip;
 
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BowItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -25,7 +29,7 @@ public final class WipItems {
         primeMover =
                 items.register(
                         "prime_mover", () -> new BowItem(new Item.Properties().durability(384)));
-        lordsDelay = items.register("lords_delay", WipItems::placeholder);
+        lordsDelay = items.register("lords_delay", WipItems::createLordsDelay);
         fromTheNewWorld = items.register("from_the_new_world", WipItems::placeholder);
         seaSaltHoliday = items.register("sea_salt_holiday", WipItems::placeholder);
         wuchang = items.register("wuchang", WipItems::placeholder);
@@ -38,6 +42,21 @@ public final class WipItems {
                 items.register(
                         CANOPY_ID,
                         () -> new BlockItem(canopy.get(), new Item.Properties().stacksTo(1)));
+    }
+
+    // 主手攻速由默认的 4.0 降至 1.0，切换法杖时随攻击蓄力抬手。
+    private static Item createLordsDelay() {
+        ItemAttributeModifiers modifiers =
+                ItemAttributeModifiers.builder()
+                        .add(
+                                Attributes.ATTACK_SPEED,
+                                new AttributeModifier(
+                                        Item.BASE_ATTACK_SPEED_ID,
+                                        -3.0D,
+                                        AttributeModifier.Operation.ADD_VALUE),
+                                EquipmentSlotGroup.MAINHAND)
+                        .build();
+        return new Item(new Item.Properties().stacksTo(1).attributes(modifiers));
     }
 
     private static Item placeholder() {

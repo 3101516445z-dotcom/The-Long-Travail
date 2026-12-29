@@ -38,7 +38,7 @@
 
 ## New Staff · The Lord's Delay
 
-- Find **The Lord's Delay** in The Long Travail’s Creative tab. Its inventory icon shows the staff in miniature. Hold it to see the stars and dawn light in the purple crystal.
+- Find **The Lord's Delay** in The Long Travail’s Creative tab. Its inventory icon shows the staff in miniature. In first person, gold and blue arms cradle a violet crystal lit by starlight and dawn. The staff has a base attack speed of 1.0 in the main hand.
 
 ## New Items · From the New World, Sea Salt Holiday, Impermanence and Treasure Beneath the Canopy
 
