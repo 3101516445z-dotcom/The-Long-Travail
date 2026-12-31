@@ -52,7 +52,7 @@ public class LordsDelayItem extends Item {
         return GOETY ? FocusStaff.newWand() : new LordsDelayItem();
     }
 
-    // 模式只决定本次使用交给谁，聚晶始终由 Goety 自身的物品槽保管。
+    // 模式只决定本次使用交给谁，聚晶的存放和选择始终由 Goety 管理。
     // 前三个序号是已保存的模式。禁用或缺失时只回退使用，不改写原选择。
     public enum Mode {
         TIME, SPELL, FOCUS, DISABLED;

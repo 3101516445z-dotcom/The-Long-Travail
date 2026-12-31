@@ -72,7 +72,7 @@
   "gui.the_long_travail.catalog.valley.canopy.spawner": "Place directly above a spawner to spawn its mob type regardless of the current spawn mode",
   "gui.the_long_travail.catalog.valley.canopy.ignore": "Ignores the local spawn list and works even with an inactive spawner",
   "gui.the_long_travail.catalog.valley.canopy.resume": "Removing the spawner restores the previous mode",
-  "gui.the_long_travail.catalog.valley.canopy.type": "Targeted spawning uses only the mob type. Names, equipment and other traits are omitted.",
+  "gui.the_long_travail.catalog.valley.canopy.type": "Targeted spawning uses only the mob type. It ignores individual traits such as names and equipment, as well as spawner upgrades.",
   "gui.the_long_travail.catalog.valley.canopy.limits": "Spawning Limits:",
   "gui.the_long_travail.catalog.valley.canopy.conditions": "Spawn attempts can fail due to location, light level or other conditions",
   "gui.the_long_travail.catalog.valley.canopy.exempt": "Mobs with a spawn exemption cannot be spawned by %s",

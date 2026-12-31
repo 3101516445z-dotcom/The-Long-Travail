@@ -17,13 +17,12 @@ public final class GoldenAgeCompatDefaultsTest {
     private static final List<String> FOODS =
             List.of(
                     "enigmaticlegacy:astral_fruit",
-                    "enigmaticdelicacy:abyssal_stew",
-                    "enigmaticlegacyplus:astral_fruit");
+                    "enigmaticdelicacy:abyssal_stew");
     private static final List<String> ENCHANTMENTS =
             List.of(
-                    "l2complements:projectile_reject", "l2complements:fire_reject",
-                    "l2complements:environment_reject", "l2complements:explosion_reject",
-                    "l2complements:magic_reject", "l2complements:invincible",
+                    "l2complements:projectile_immunity", "l2complements:fire_immunity",
+                    "l2complements:environment_immunity", "l2complements:explosion_immunity",
+                    "l2complements:magic_immunity", "l2complements:invincible",
                     "celestial_enchantments:death_blade",
                             "celestial_enchantments:celestial_shelter");
     private static int checks;
@@ -73,7 +72,6 @@ public final class GoldenAgeCompatDefaultsTest {
                 GoldenAgeCompatDefaults.apply(
                         config, mod -> true, FOODS::contains, ENCHANTMENTS::contains),
                 "Initialize with matching registries");
-        food.add(FOODS.get(2));
         food.add(FOODS.get(1));
         enchantments.addAll(ENCHANTMENTS.subList(1, 8));
         expect(food.equals(config.get(FOOD.path())), "Manual food values and order preserved");
@@ -100,7 +98,7 @@ public final class GoldenAgeCompatDefaultsTest {
         expect(
                 !GoldenAgeCompatDefaults.apply(config, mod -> true, id -> true, id -> true),
                 "Repeated load is idempotent");
-        for (String mod : List.of("enigmaticlegacy", "enigmaticdelicacy", "enigmaticlegacyplus")) {
+        for (String mod : List.of("enigmaticlegacy", "enigmaticdelicacy")) {
             expect(Boolean.TRUE.equals(config.get(FOOD.marker(mod))), "Food marker set");
             expect(!config.contains(ENCHANTMENT.marker(mod)), "No unused enchantment marker");
         }
@@ -155,6 +153,10 @@ public final class GoldenAgeCompatDefaultsTest {
         expect(
                 config.<List<String>>get(ENCHANTMENT.path()).size() == 2,
                 "Item presence cannot satisfy enchantment registry");
+        config = fresh();
+        expect(!GoldenAgeCompatDefaults.apply(
+                        config, "enigmaticlegacyplus"::equals, id -> true, id -> true),
+                "No Plus-only preset");
         independentCategory();
         System.out.println("GOLDEN_AGE_COMPAT_DEFAULTS_PASS checks=" + checks);
     }

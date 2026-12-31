@@ -14,7 +14,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityTypeTest;
@@ -79,21 +78,20 @@ public final class CanopyBlockEntity extends BlockEntity {
     }
 
     Component status(Level level, CanopyBlock.Mode mode) {
-        var below = worldPosition.below();
-        boolean cage = level.getBlockState(below).is(Blocks.SPAWNER);
-        var type = cage ? CanopySpawning.target(level, below) : null;
+        var cage = CanopySpawning.cageBelow(level, worldPosition);
+        var type = CanopySpawning.target(level, cage);
         int limit = setting("maxNearbyMobs");
         boolean dark = dark(level);
         String state;
         if (DeepValleyItemsConfig.get("canopy.tickBudgetMillis") <= 0 || attempts(dark) == 0) state = "disabled";
         else if (level.hasNeighborSignal(worldPosition)) state = "paused";
-        else if (cage && type == null) state = "invalid";
+        else if (cage != null && type == null) state = "invalid";
         else if (!active(level)) state = "inactive";
         else if (nearby >= limit) state = "full";
         else if (throttled) state = "throttled";
         else state = dark ? "dark" : "normal";
-        return ActionMessages.canopy(mode.available().label(), cage, type == null ? null : type.getDescription(),
-                nearby, limit, state);
+        return ActionMessages.canopy(mode.available().label(), cage != null,
+                type == null ? null : type.getDescription(), nearby, limit, state);
     }
 
     void tick(ServerLevel level, BlockState state) {
@@ -159,10 +157,9 @@ public final class CanopyBlockEntity extends BlockEntity {
 
     private void generate(ServerLevel level, BlockState state, TickBudget.Share share, long start,
             int radius, int height, int limit, int step) {
-        var below = worldPosition.below();
-        boolean cage = level.getBlockState(below).is(Blocks.SPAWNER);
-        var type = cage ? CanopySpawning.target(level, below) : null;
-        if (cage && type == null) return;
+        var cage = CanopySpawning.cageBelow(level, worldPosition);
+        var type = CanopySpawning.target(level, cage);
+        if (cage != null && type == null) return;
         if (step == 0) {
             boolean dark = dark(level);
             attempts = attempts(dark);

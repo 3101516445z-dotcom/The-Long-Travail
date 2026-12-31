@@ -60,7 +60,8 @@ For multiplayer, update both the client and server to this release and use match
 
 - The inventory icon shows **The Lord's Delay** in miniature. In first person, gold and blue arms cradle a violet crystal lit by starlight and dawn. The staff has a base attack speed of 1.0 in the main hand.
 - In the Overworld, hold right-click with the staff in your main hand. The daylight cycle gradually accelerates, reaching 120 times normal speed after 8 seconds by default. Nearby crops, working blocks, mobs, projectiles and natural spawning also speed up. Local acceleration eases under heavy server load.
-- Use scrolls from Iron’s Spells ’n Spellbooks or cast spells from Goety foci with the corresponding mod installed. When multiple modes are available, right-click the staff in your inventory to switch. The equipped focus stays in place.
+- Use scrolls from Iron’s Spells ’n Spellbooks or cast the spell of your selected Goety focus with the corresponding mod installed. When multiple modes are available, right-click the staff in your inventory to switch. Switching modes keeps your focus selection.
+- Holding right-click to speed up time raises the staff. Focus mode uses Goety’s wand and casting animations, fixing an issue where the staff blocked your view while casting.
 
 ## New Items · From the New World, Sea Salt Holiday, Impermanence and Treasure Beneath the Canopy
 
@@ -69,7 +70,7 @@ For multiplayer, update both the client and server to this release and use match
 - With Abyss Malice, collect enough harmful effects to inflict **Sea Salt Erosion** on nearby enemies. With Abyss Witness, collect enough beneficial effects to trigger **Holiday Carnival** when dealing damage. Each draws a random effect from the corresponding part of your collection.
 - Wisps of teal fire sway on either side of **Impermanence**, and violet eyes glow beneath its white brim. Soul Gathering brings drops and experience orbs from your kills to your feet. Sneak-right-click while holding it to toggle. With Underworld Malice, Looting increases damage and the chance of finding treasure on your first hit against each target. With Underworld Witness, dealing damage briefly suppresses healing.
 - The Looting bonus and healing suppression have moved from **Sun Chaser** to **Impermanence**. Sun Chaser retains fire and lava immunity, healing in lava, projectile and Raging Environment bonuses, invulnerability frame suppression and extra Direct Strike damage.
-- A golden crystal hangs between two layers of drapery on **Treasure Beneath the Canopy**. It spawns mobs nearby, faster in darkness. Right-click with an empty hand to check its status or sneak-right-click to switch categories. Place it directly above a spawner to use that spawner’s mob type. Redstone power pauses it. A comparator shows how close nearby mobs are to the limit. Break it by hand to recover it with its mode intact.
+- A golden crystal hangs between two layers of drapery on **Treasure Beneath the Canopy**. It spawns mobs nearby, faster in darkness. Right-click with an empty hand to check its status or sneak-right-click to switch categories. Place it directly above a spawner to use that spawner’s mob type. This also works with Apothic Spawners spawners. Spawner upgrades do not carry over. Redstone power pauses it. A comparator shows how close nearby mobs are to the limit. Break it by hand to recover it with its mode intact.
 - Each item appears under its own theme in the Creative tab and has separate registration and acquisition switches. Maids can equip Impermanence and Sea Salt Holiday in their own bauble slots. Tooltips and catalog entries reflect your settings and installed integrations.
 
 ## Recipes and trades
@@ -105,3 +106,10 @@ For multiplayer, update both the client and server to this release and use match
 
 - Fixed an issue where **To Live Toward Death** could leave extra absorption hearts behind if applying a status effect failed.
 - Fixed an issue where a failed status effect application could reduce the absorption cap twice.
+
+## Mod integrations
+
+- The [compatibility list](../compatibility.md) shows optional integrations by platform. The configuration guide lists preset sources and candidate counts.
+- Scroll casting with **The Lord's Delay** and summon ownership checks support Iron’s Spells ’n Spellbooks 3.16.4, 3.16.5 and 4.0.0.
+- Fixed a loss of health when releasing a stored maid before her accessories restored her maximum health. The default **Perfect Fluid** blacklist now includes the Monster Battle Device from Touhou Little Maid Personality.
+- Updated the Youkai’s Homecoming effect presets and the L2 Complements enchantment blacklist. Golden Age no longer adds the Astral Fruit from Enigmatic Legacy Plus automatically. Existing entries are preserved.

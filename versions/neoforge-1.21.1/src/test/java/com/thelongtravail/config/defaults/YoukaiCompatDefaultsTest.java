@@ -23,7 +23,11 @@ public final class YoukaiCompatDefaultsTest {
                         YoukaisHomecomingEffectDefaults.deepValley());
         for (TravailAspect aspect : List.of(TravailAspect.FAR_REACH, TravailAspect.DEEP_VALLEY)) {
             var effects = CommentedConfig.inMemory();
-            var existing = List.of("youkaisfeasts:craby|8|6", "youkaishomecoming:craby|7|9");
+            var existing = List.of("youkaisfeasts:caffeinated|8|6", "youkaishomecoming:caffeinated|7|9");
+            expect(home.entries(aspect).equals(List.of(
+                    "youkaishomecoming:caffeinated|2|1", "youkaishomecoming:tea_polyphenols|2|1",
+                    "youkaishomecoming:refreshing|1|1", "youkaishomecoming:smoothing|1|1",
+                    "youkaishomecoming:thick|1|1")), "Homecoming effects and levels");
             effects.set(EffectCompatDefaults.POOL, existing);
             effects.set("presets.witness.youkaisfeasts.positiveEffectsAdded", true);
             expect(

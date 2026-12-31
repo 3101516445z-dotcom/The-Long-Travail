@@ -54,9 +54,9 @@ final class MaidPeriodicEffects {
     }
 
     public static void tick(EntityMaid m) {
-        float phosphophylliteMaxBefore = m.getMaxHealth();
+        float previousMax = m.getMaxHealth();
         com.thelongtravail.valley.Phosphophyllite.tick(m);
-        if (m.getMaxHealth() < phosphophylliteMaxBefore)
+        if (m.getMaxHealth() < previousMax)
             com.thelongtravail.compat.maidspell.MaidSpellHealth.clampAfterModifierRemoval(m);
         com.thelongtravail.abyss.MidnightLafite.clear(m);
         var s = state(m);
@@ -65,6 +65,12 @@ final class MaidPeriodicEffects {
         var crown = crown(m);
         com.thelongtravail.flourishing.FloralPassives.tick(m, crown);
         attribute(m, Attributes.MAX_HEALTH, HEALTH, FloralCombat.value(crown, Flower.PEONY));
+        // 放出时先读生命值，再恢复临时饰品属性。只补回被旧上限截断的部分。
+        if (s.storedHealth > previousMax
+                && m.getHealth() == previousMax
+                && m.getMaxHealth() > previousMax)
+            m.setHealth(Math.min(s.storedHealth, m.getMaxHealth()));
+        s.storedHealth = 0;
         attribute(
                 m, Attributes.ATTACK_SPEED, ATTACK, FloralCombat.value(crown, Flower.ORANGE_TULIP));
         attribute(m, NeoForgeMod.SWIM_SPEED, SWIM, FloralCombat.value(crown, Flower.BLUE_ORCHID));

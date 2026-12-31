@@ -3,12 +3,15 @@ package com.thelongtravail.config.defaults;
 import com.electronwill.nightconfig.core.CommentedConfig;
 import com.google.gson.GsonBuilder;
 import com.thelongtravail.TravailAspect;
+import com.thelongtravail.compat.CompatPresets;
+import com.thelongtravail.config.storage.ConfigFilesDescription;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.*;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.regex.Pattern;
 
 public final class CompatCombinationTest {
     public record Descriptor(
@@ -117,6 +120,52 @@ public final class CompatCombinationTest {
                             raw));
         }
         return all;
+    }
+
+    private static void checkGuide(String guide, List<Descriptor> presets) {
+        var aquatic = new TreeMap<String, Integer>();
+        CompatPresets.aquaticEntities((mod, name, ids) -> Map.entry(mod, ids.size()))
+                .forEach(entry -> aquatic.put(entry.getKey(), entry.getValue()));
+        checkCounts(guide, "P05", aquatic);
+
+        var sections = Map.of("biome", "P02", "structure", "P03", "reward", "P04", "effect", "P06");
+        for (var family : sections.keySet()) {
+            var counts = new TreeMap<String, Integer>();
+            for (var d : presets) {
+                if (!d.family().equals(family)) continue;
+                if (family.equals("reward") || family.equals("effect")) {
+                    // 指南按单池列出候选数量，两个池的同一来源应有相同的条目数。
+                    var previous = counts.put(d.namespace(), d.raw().size());
+                    expect(previous == null || previous == d.raw().size(), "Pool counts " + d);
+                } else counts.merge(d.namespace(), d.raw().size(), Integer::sum);
+            }
+            checkCounts(guide, sections.get(family), counts);
+        }
+
+        var golden = guide.substring(guide.indexOf("\n[P07] "), guide.indexOf("\n[P08] "));
+        var ids = new TreeSet<String>();
+        Pattern.compile("[a-z0-9_]+:[a-z0-9_/-]+").matcher(golden).results()
+                .forEach(match -> ids.add(match.group()));
+        for (var d : presets)
+            if (d.family().equals("food") || d.family().equals("enchantment"))
+                for (String entry : d.raw()) expect(ids.remove(entry), "P07 missing " + entry);
+        expect(ids.isEmpty(), "P07 unexpected " + ids);
+    }
+
+    private static void checkCounts(String guide, String section, Map<String, Integer> expected) {
+        int start = guide.indexOf("\n[" + section + "] ");
+        String text = guide.substring(start, guide.indexOf("\n[P", start + 1));
+        var actual = new TreeMap<String, Integer>();
+        var source = Pattern.compile("([a-z0-9_]+) \\((\\d+)\\)").matcher(text);
+        while (source.find())
+            expect(actual.put(source.group(1), Integer.valueOf(source.group(2))) == null,
+                    section + " duplicate " + source.group(1));
+        expect(expected.equals(actual), section + " expected " + expected + ", found " + actual);
+        int total = expected.values().stream().mapToInt(Integer::intValue).sum();
+        var summary = Pattern.compile("(?m)^(\\d+) (?:个来源|sources provide)\\D*?(\\d+)").matcher(text);
+        expect(summary.find() && Integer.parseInt(summary.group(1)) == expected.size()
+                        && Integer.parseInt(summary.group(2)) == total,
+                section + " expected " + expected.size() + " sources and " + total + " candidates");
     }
 
     private static String id(String entry) {
@@ -257,9 +306,31 @@ public final class CompatCombinationTest {
         return target;
     }
 
+    private static void perfectFluid() {
+        var config = CommentedConfig.inMemory();
+        String pool = "items.perfect_fluid.itemBlacklist";
+        String device = "touhou_little_maid_personality:monster_battle_device";
+        String maid = "touhou_little_maid";
+        String first = maid + ":smart_slab_init";
+        String second = maid + ":smart_slab_has_maid";
+        config.set(pool, List.of("minecraft:apple", first));
+        expect(PerfectFluidCompatDefaults.apply(config, maid::equals, id -> true), "Maid alone");
+        expect(List.of("minecraft:apple", first, second).equals(config.get(pool)), "Keep order");
+        expect(!PerfectFluidCompatDefaults.apply(config, mod -> true, id -> !device.equals(id)),
+                "Missing device stays pending");
+        expect(PerfectFluidCompatDefaults.apply(config, mod -> true, id -> true), "Add device later");
+        expect(List.of("minecraft:apple", first, second, device).equals(config.get(pool)), "Device");
+        config.set(pool, List.of());
+        expect(!PerfectFluidCompatDefaults.apply(config, mod -> true, id -> true),
+                "Respect manual removals");
+    }
+
     public static void main(String[] args) throws Exception {
+        perfectFluid();
         long start = System.nanoTime();
         var ds = descriptors();
+        checkGuide(ConfigFilesDescription.GUIDE, ds);
+        checkGuide(ConfigFilesDescription.GUIDE_EN, ds);
         var stats = new LinkedHashMap<String, Integer>();
         for (String family : List.of("biome", "structure", "reward", "effect", "golden")) {
             var subset =

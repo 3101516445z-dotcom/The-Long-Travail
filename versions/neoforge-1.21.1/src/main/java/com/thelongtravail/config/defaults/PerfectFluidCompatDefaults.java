@@ -1,66 +1,52 @@
 package com.thelongtravail.config.defaults;
 
-import net.minecraft.core.registries.BuiltInRegistries;
-import com.thelongtravail.config.TravailConfig;
-
 import com.electronwill.nightconfig.core.CommentedConfig;
 import com.thelongtravail.compat.CompatPresets;
+import com.thelongtravail.config.TravailConfig;
+import com.thelongtravail.config.storage.ManagedConfig;
 
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.ModList;
-import net.minecraftforge.fml.config.ModConfig;
+import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.event.server.ServerStartingEvent;
 
-
-import java.util.List;
 import java.util.function.Predicate;
 
-// 按处理标记补入联动黑名单，复制限制以当前黑名单为准。
 public final class PerfectFluidCompatDefaults {
-    private static final String BASE = "items.perfect_fluid.";
-    private static ModConfig loaded;
+    private static ManagedConfig loaded;
 
-    public static void loaded(net.minecraftforge.fml.event.config.ModConfigEvent.Loading event) {
-        if (event.getConfig().getSpec() == TravailConfig.SPECS.get("aspects/abyss.toml"))
-            loaded = event.getConfig();
+    public static void loaded(ModConfigEvent.Loading event) {
+        if (event.getConfig().getSpec() instanceof ManagedConfig config
+                && config.definition() == TravailConfig.SPECS.get("aspects/abyss.toml"))
+            loaded = config;
     }
 
-    public static void initialize() {
-        if (loaded == null) throw new IllegalStateException("Abyss config was not loaded");
-        ConfigDefaultEdits.applyLive(
-                loaded,
-                TravailConfig.SPECS.get("aspects/abyss.toml"),
+    public static void starting(ServerStartingEvent event) {
+        if (loaded == null) return;
+        loaded.update(
                 config ->
                         apply(
                                 config,
                                 ModList.get()::isLoaded,
-                                id -> BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(id))));
+                                id ->
+                                        BuiltInRegistries.ITEM.containsKey(
+                                                ResourceLocation.parse(id))));
     }
 
     public static boolean apply(
             CommentedConfig config, Predicate<String> modPresent, Predicate<String> itemPresent) {
         boolean changed = false;
         for (var rule : CompatPresets.fluid()) {
-            changed =
-                    add(config, modPresent, itemPresent, rule.mod(), rule.items(), rule.flag())
-                            || changed;
+            changed |= WeightedPresetEntries.apply(
+                    config,
+                    "items.perfect_fluid.itemBlacklist",
+                    rule.items(),
+                    "presets.perfect_fluid." + rule.flag(),
+                    modPresent.test(rule.mod()) && rule.items().stream().allMatch(itemPresent),
+                    id -> true);
         }
         return changed;
-    }
-
-    private static boolean add(
-            CommentedConfig config,
-            Predicate<String> modPresent,
-            Predicate<String> itemPresent,
-            String mod,
-            List<String> items,
-            String flag) {
-        String marker = "presets.perfect_fluid." + flag;
-        return ConfigDefaultEdits.appendOnce(
-                config,
-                BASE + "itemBlacklist",
-                marker,
-                items,
-                () -> modPresent.test(mod) && items.stream().allMatch(itemPresent));
     }
 
     private PerfectFluidCompatDefaults() {}

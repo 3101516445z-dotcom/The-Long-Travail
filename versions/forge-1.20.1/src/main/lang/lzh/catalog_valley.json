@@ -72,7 +72,7 @@
   "gui.the_long_travail.catalog.valley.canopy.spawner": "置「帳下秘寶」於孳衍籠正上方，則可定向生成，捨當前生成模式，惟生籠中之類",
   "gui.the_long_travail.catalog.valley.canopy.ignore": "不拘於其地所列之生物，亦無須啟動其下之籠",
   "gui.the_long_travail.catalog.valley.canopy.resume": "去籠則復其舊",
-  "gui.the_long_travail.catalog.valley.canopy.type": "定向生成惟取其類，不承籠中生物之名號、裝備諸事。",
+  "gui.the_long_travail.catalog.valley.canopy.type": "定向生成惟取其類，不承生物之名號、裝備，亦不承籠之強化。",
   "gui.the_long_travail.catalog.valley.canopy.limits": "生成之限：",
   "gui.the_long_travail.catalog.valley.canopy.conditions": "試生未必成，所處之地、四周明暗皆有所繫",
   "gui.the_long_travail.catalog.valley.canopy.exempt": "凡有生成豁免者，「%s」不得生之",

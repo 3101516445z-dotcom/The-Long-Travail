@@ -34,6 +34,13 @@ versionRange="[9.6.1,10)"
 ordering="AFTER"
 side="BOTH"
 
+# 两个右击监听器的优先级均为 HIGHEST，须在 Skillcasting 读取前同步法杖模式。
+[[dependencies.the_long_travail]]
+modId="skillcasting"
+type="optional"
+ordering="BEFORE"
+side="BOTH"
+
 [[mixins]]
 config="mixins.the_long_travail.compat.json"
 

@@ -226,8 +226,8 @@ single_roll/ 后依次填写目标命名空间和战利品表路径。适用于�
 
 原版默认配置池另行维护：默认值用于新建或缺失的配置项；联动预设补充可选模组的内容。重置联动记录不会把已有完整配置池恢复成默认值。
 
-预设只包含事先选定且当前可用的候选，安装模组不会把该模组的全部内容都加入。群系和结构预设使用权重 1 与 @ 名称；其他类型有各自的权重、数量或等级上限，见 [P02] 至 [P08]。
-归家与飨宴使用不同命名空间，生物与效果预设按完整 ID 分别处理，初始化标记独立；不互相替换或迁移已有配置。
+下文列出苦旅内置的候选数量。实际补入数量取决于当前环境中已注册的内容和池中已有的条目。群系和结构预设使用权重 1 与 @ 名称，其他类型的权重、数量和等级上限见 [P02] 至 [P08]。
+妖怪们的归家与幻想乡乐事使用不同的命名空间。增益效果按完整 ID 匹配，分别记录初始化状态，保留已有配置。
 
 [P01] 联动预设记录与操作
 ------------------------------------------------
@@ -236,7 +236,7 @@ single_roll/ 后依次填写目标命名空间和战利品表路径。适用于�
 记录值
 true：停止自动补入。完成一次处理后自动设为 true，即使没有新增条目；也可手动设为 true，提前跳过补入。
 false：等待一次处理机会，不表示联动被禁用。来源缺席或不满足该预设的处理条件时，保留 false。
-这些值不是模组安装状态，也不表示当前池中包含全部预设条目。删除条目、清空池、更换存档或更新预设均不会重置 true。
+记录只表示是否处理过预设，不能据此判断模组是否已安装或候选是否齐全。删除条目、清空池、更换存档或更新预设均不会重置 true。更新后如需补入新候选，请按下方步骤重新处理对应来源。
 记录保存在配置文件中，使用同一份配置的存档共用；不同主题、模组和配置池分别记录。
 
 操作步骤
@@ -254,7 +254,10 @@ false：等待一次处理机会，不表示联动被禁用。来源缺席或不
 仅补入预设中已注册且本池尚未配置的群系，使用 @翻译键，权重为 1；已有同 ID 条目的名称、权重和顺序保留。
 
 来源与数量
-Terralith：繁茂 16、归墟 10、穷遐 19、幽谷 9、冥府 4、无垠 7；Incendium：冥府 8；Alex 的洞穴：幽谷 2。
+3 个来源，共 79 个群系候选。
+- terralith (65)　繁茂 16、归墟 10、穷遐 19、幽谷 9、冥府 4、无垠 7
+- incendium (8)　冥府 8
+- alexscaves (6)　繁茂 2、归墟 1、幽谷 2、冥府 1
 
 记录与生效范围
 对应主题的 pools/exploration.toml → <主题>.presets.exploration 下，分别用 terralithBiomesAdded、incendiumBiomesAdded、alexsCavesBiomesAdded 记录处理状态。
@@ -269,7 +272,8 @@ Terralith：繁茂 16、归墟 10、穷遐 19、幽谷 9、冥府 4、无垠 7�
 世界加载时按实际注册的结构识别来源；只补入已注册且对应池中没有的预设 ID，使用 @structure.<命名空间>.<路径>，权重为 1。
 
 来源与数量
-已接入 Terralith 18、诡厄巫法：觉醒 9、Towns and Towers 8、诡厄巫法 8、Incendium 6、Iron 的法术与魔法书 4、万法皆通 4、新生魔艺 3、海灵物语 2、Alex 的洞穴 1、Mowzie 的生物 1、T.O Magic 'n Extras 1，共 65 个结构。
+14 个来源，共 82 个结构候选。
+terralith (18)、goety (9)、goetyawaken (9)、cataclysm (8)、towns_and_towers (8)、irons_spellbooks (7)、incendium (6)、ars_nouveau (3)、legendary_monsters (3)、mowziesmobs (3)、touhou_little_maid_spell (3)、aquamirae (2)、eeeabsmobs (2)、traveloptics (1)。
 
 记录与生效范围
 各主题的 pools/exploration.toml → <主题>.presets.exploration 下以 *StructuresAdded 独立记录，不受群系的 *BiomesAdded 标记影响。无对应预设的主题不生成该标记。
@@ -290,16 +294,18 @@ pools/rewards.toml 中的归墟钓鱼（abyss.fishing.fishingSpecialItems）、�
 新默认值用于新建或缺失的配置项，已有完整列表不会自动替换。
 
 联动候选
-世界启动时，按物品注册表补入 8 个模组的 49 项候选：l2complements 17、curseofpandora 16、celestial_core 8、irons_spellbooks 3、apprenticecodex 2、enigmaticlegacy 1、enigmaticaddons 1、enigmaticdelicacy 1。
-莱特兰、潘多拉与学徒法典奖励权重为 2，其他为 3，Iron 的传说墨水为 2；数量均为 1～3。全部存在时，新配置每池共 61 项。
-仅补入已注册且本池没有的 ID；已有同 ID 权重、数量和顺序优先。ROR 不加入预设，手动配置保留。
+8 个来源，每池共 49 项奖励候选。
+l2complements (17)、curseofpandora (16)、celestial_core (8)、irons_spellbooks (3)、apprenticecodex (2)、enigmaticaddons (1)、enigmaticdelicacy (1)、enigmaticlegacy (1)。
+莱特兰、潘多拉、学徒法典的奖励和 Iron 的传说墨水权重为 2，其余为 3。数量均为 1～3。
+世界启动时，仅补入已注册且本池没有的 ID；已有同 ID 权重、数量和顺序优先。ROR 不加入预设，手动配置保留。
 
 记录与生效范围
 <主题>.presets.witness.<模组ID> 下的 fishingItemsAdded、aquaticRewardsAdded、phantomDropsAdded 分别记录三个池的初始化状态。
 物品加入奖励池后，按各自的权重参与抽取。
 
 [P05] 水生生物联动预设
-本版水生生物预设支持 cataclysm、aquamirae、alexsmobs、alexscaves。
+4 个来源，共 55 个水生生物候选。
+cataclysm (17)、aquamirae (7)、alexsmobs (19)、alexscaves (12)。
 服务端启动时，检测已加载的联动模组，将预设中已注册的实体 ID 追加到 pools/rewards.toml 的 abyss.aquatic.entityTypes。每个模组的处理标记为 abyss.presets.witness.<模组 ID>.aquaticEntityTypesAdded。处理后可直接编辑实体名单。
 
 [P06] 增益效果联动预设
@@ -313,8 +319,8 @@ pools/rewards.toml 中的归墟钓鱼（abyss.fishing.fishingSpecialItems）、�
 原版默认值保留：跳跃提升 5|5、生命恢复 5|3、抗性提升 4|2、急迫 3|2、力量 3|2；后两列为最高等级和权重。已有合法配置不覆盖。
 
 联动候选
-每池提供 12 个来源的 36 项联动候选，权重均为 1，最高等级按各效果预设；其他来源齐全、归家与飨宴只安装其一时，新配置每池共 36 项，两个命名空间候选全部可用时共 41 项。
-来源：goety（9）、more_potion_effects（5）、youkaisfeasts（5）、youkaishomecoming（5）、irons_spells_delight（3）、goetyawaken（2）、cataclysm（2），以及 enigmaticaddons、irons_spellbooks、alexsmobs、attributeslib、ars_nouveau 各 1 项。
+12 个来源，穷遐与幽谷每池各有 36 项增益效果候选。权重均为 1，最高等级由各效果的预设决定。
+goety (9)、more_potion_effects (5)、youkaisfeasts (5)、youkaishomecoming (5)、irons_spells_delight (3)、cataclysm (2)、goetyawaken (2)、alexsmobs (1)、ars_nouveau (1)、attributeslib (1)、enigmaticaddons (1)、irons_spellbooks (1)。
 AD（astral_dimension）、esoteric_spell、projectile_damage、gtbcs_geomancy_plus 不自动加入；已有手动条目保留。
 
 检测与处理规则
@@ -334,7 +340,9 @@ aspects/far_reach.toml 的 items.golden_age.foodBlacklist 与 enchantmentBlackli
 
 联动候选
 食物：Enigmatic Legacy 的天体果实 enigmaticlegacy:astral_fruit；Enigmatic Delicacy 的深渊乱炖 enigmaticdelicacy:abyssal_stew。
-附魔：L2 Complements 的 projectile_reject、fire_reject、environment_reject、explosion_reject、magic_reject、invincible，均使用 l2complements: 前缀；Celestial Enchantments 的 celestial_enchantments:death_blade、celestial_enchantments:celestial_shelter。
+附魔
+- L2 Complements — l2complements:projectile_reject、l2complements:fire_reject、l2complements:environment_reject、l2complements:explosion_reject、l2complements:magic_reject、l2complements:invincible
+- Celestial Enchantments — celestial_enchantments:death_blade、celestial_enchantments:celestial_shelter
 
 检测与处理规则
 加载世界时检查模组安装状态，只补入对应注册表中存在且列表内缺少的 ID，保留手动条目与顺序。
@@ -536,8 +544,8 @@ timeStop.boundaryLevel
 
 [M01] 女仆兼容
 ------------------------------------------------
-仅已接入的饰品支持女仆，且只能放入女仆原生饰品栏。
-女仆普通背包、主副手和 Curios 槽位均不作为生效位置。
+支持女仆佩戴的饰品须放入女仆原生饰品栏。
+普通背包、主副手和 Curios 槽位不作为饰品的生效位置。
 需要苦旅状态的效果读取在线主人所佩戴的苦旅，不消耗见证成果。
 主人未在线或未佩戴苦旅时，需要苦旅状态的效果不生效。
 一位主人的苦旅可以支持多名女仆；每名女仆仍须装备对应饰品。
@@ -578,13 +586,16 @@ timeStop.boundaryLevel
 - 每种已收集效果只计一次。damagePerEffect 与 speedPerEffect 按总数计算，默认每种分别提高 1% 伤害与移动速度。
 - erosionThreshold 默认需要 8 种减益，carnivalThreshold 默认需要 10 种增益。两组名单分别筛选已收集效果，白名单为空时不限，黑名单优先。筛选同时影响门槛计数和随机抽取，未入选的记录仍计入属性加成。
 - 默认每 5 秒施加一次海盐侵蚀，持续 6 秒，随机减益持续 5 秒。假日狂欢默认冷却 20 秒，持续 6 秒，随机增益持续 10 秒，狂欢每升一级额外延长 5 秒。
+- 安装诡厄巫法后，女巫精酿也可用于收集和移除效果。精酿独有的效果归入「其他」。
 
 主之耽延：aspects/boundless.toml → items.boundless.delay
 - enabled 只控制时间模式。默认用 8 秒达到 120 倍昼夜流速。radius 控制随机刻、方块实体、生物与弹射物的范围，spawnRadius 单独控制自然生成尝试的水平范围，设为 0 可分别关闭。
+- 卷轴模式需要 Iron 的法术与魔法书，聚晶模式需要诡厄巫法。关闭时间模式不影响可用的施法模式。
 - 各项倍率含正常更新，1 表示不加速。tickBudgetMillis 是每刻局部加速的软耗时上限，默认 3 毫秒，0 仅加快昼夜交替。高负载时实际倍率可能降低。
 
 帐下秘宝：aspects/deep_valley.toml → items.canopy
 - attempts 和 darkAttempts 分别指定普通和黑暗环境下每半秒的尝试次数。maxNearbyMobs 默认限制附近生物为 32 只。所有维度的秘宝共用 tickBudgetMillis，默认每刻 1 毫秒，0 暂停运作。
+- 定向生成仅使用刷怪笼的生物类型，生成频率和数量上限仍由帐下秘宝自身的配置决定。
 
 第一推动力：aspects/far_reach.toml → items.prime_mover
 - 满弓默认推动 6 格，每点箭矢击退强度增加 2 格。maxDistance 默认为 16 格，可设为 0～64 格，0 关闭强制击退。

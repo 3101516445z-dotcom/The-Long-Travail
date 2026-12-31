@@ -72,12 +72,8 @@ public final class CompatPresets {
         T create(String mod, String name, P pool, List<String> entries);
     }
 
-    public record FluidRule(String mod, List<String> items, String flag) {}
-
-    public static List<FluidRule> fluid() {
-        return com.thelongtravail.compat.maid.MaidFluidDefaults.rules().stream()
-                .map(rule -> new FluidRule(rule.mod(), rule.items(), rule.flag()))
-                .toList();
+    public static List<com.thelongtravail.compat.maid.MaidFluidDefaults.Rule> fluid() {
+        return com.thelongtravail.compat.maid.MaidFluidDefaults.rules();
     }
 
     public static <T> List<T> biomes(SpatialFactory<T> factory) {
@@ -288,11 +284,6 @@ public final class CompatPresets {
                         "Enigmatic Legacy",
                         food,
                         EnigmaticLegacyGoldenAgeDefaults.foodBlacklist()),
-                factory.create(
-                        "enigmaticlegacyplus",
-                        "Enigmatic Legacy Plus",
-                        food,
-                        List.of("enigmaticlegacyplus:astral_fruit")),
                 factory.create(
                         "enigmaticdelicacy",
                         "Enigmatic Delicacy",

@@ -32,6 +32,7 @@ final class MaidRuntimeState {
 
     static final class State {
         int heal, rainHeal;
+        float storedHealth;
         long rose = Long.MIN_VALUE, kill = Long.MIN_VALUE;
         boolean armed;
         Phase azrael = Phase.INACTIVE;
@@ -141,6 +142,8 @@ final class MaidRuntimeState {
     public static void transformIn(MaidAndItemTransformEvent.ToMaid e) {
         if (e.getMaid().level().isClientSide || !e.getData().hasUUID(ID)) return;
         var id = e.getData().getUUID(ID);
+        watch(e.getMaid());
+        STATES.get(e.getMaid()).storedHealth = e.getData().getFloat("Health");
         e.getMaid().getPersistentData().putUUID(ID, id);
         var forge = e.getData().getCompound("ForgeData");
         forge.putUUID(ID, id);

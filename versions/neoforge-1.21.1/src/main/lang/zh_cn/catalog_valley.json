@@ -72,7 +72,7 @@
   "gui.the_long_travail.catalog.valley.canopy.spawner": "置于刷怪笼正上方时，忽略当前生成模式，生成刷怪笼对应的生物",
   "gui.the_long_travail.catalog.valley.canopy.ignore": "不受当地生物生成列表限制，无需激活刷怪笼",
   "gui.the_long_travail.catalog.valley.canopy.resume": "移除刷怪笼后，恢复原生成模式",
-  "gui.the_long_travail.catalog.valley.canopy.type": "定向生成仅取生物类型，不继承名称、装备等个体信息。",
+  "gui.the_long_travail.catalog.valley.canopy.type": "定向生成仅取生物类型，不继承生物的名称、装备等个体信息，也不继承刷怪笼的强化效果。",
   "gui.the_long_travail.catalog.valley.canopy.limits": "生成限制：",
   "gui.the_long_travail.catalog.valley.canopy.conditions": "生成可能因位置、亮度等条件不符而失败",
   "gui.the_long_travail.catalog.valley.canopy.exempt": "具有生成豁免的生物无法通过「%s」生成",

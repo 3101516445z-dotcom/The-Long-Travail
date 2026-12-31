@@ -23,9 +23,13 @@ public final class CanopySpawning {
             new ResourceLocation(TheLongTravail.MODID, "canopy_spawn_exclude"));
     private static long nextWarning;
 
+    static SpawnerBlockEntity cageBelow(Level level, BlockPos origin) {
+        return level.getBlockEntity(origin.below()) instanceof SpawnerBlockEntity cage ? cage : null;
+    }
+
     // 只读当前类型。不要调用会创建展示实体、重抽候选或写回笼子的方法。
-    static EntityType<?> target(Level level, BlockPos pos) {
-        if (!(level.getBlockEntity(pos) instanceof SpawnerBlockEntity cage)) return null;
+    static EntityType<?> target(Level level, SpawnerBlockEntity cage) {
+        if (cage == null) return null;
         var data = ((BaseSpawnerAccessor) cage.getSpawner()).travail$nextSpawnData();
         return data == null ? null : EntityType.by(data.getEntityToSpawn())
                 .filter(type -> allowed(level, type)).orElse(null);

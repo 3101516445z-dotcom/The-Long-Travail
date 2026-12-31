@@ -49,7 +49,8 @@ public final class ConfigFilesTest {
                     "Aquatic guide sources");
             require(guide.contains("attributeslib") == FORGE
                     && guide.contains("apothic_attributes") != FORGE
-                    && guide.contains("enigmaticlegacyplus:astral_fruit") != FORGE,
+                    && !guide.contains("enigmaticlegacyplus:astral_fruit")
+                    && guide.contains("RSI") == FORGE,
                     "Platform-specific guide sources");
             int checked = 0;
             while (keys.find()) {
@@ -98,8 +99,8 @@ public final class ConfigFilesTest {
         for (String mod : List.of("alexsmobs", "alexscaves"))
             require(rewards.contains("abyss.presets.witness." + mod + ".aquaticEntityTypesAdded")
                     == FORGE, mod);
-        require(ConfigFileIO.read(root.resolve("aspects/far_reach.toml"))
-                .contains("presets.golden_age.enigmaticlegacyplus.foodBlacklistAdded") != FORGE,
+        require(!ConfigFileIO.read(root.resolve("aspects/far_reach.toml"))
+                .contains("presets.golden_age.enigmaticlegacyplus.foodBlacklistAdded"),
                 "Enigmatic Legacy Plus");
         var general = ConfigFileIO.read(root.resolve("general.toml"));
         require(Integer.valueOf(2).equals(general.get("requirements.essenceUseLimit")), "Default Essence limit");

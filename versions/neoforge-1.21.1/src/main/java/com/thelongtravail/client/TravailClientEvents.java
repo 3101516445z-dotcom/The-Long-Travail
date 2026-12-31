@@ -3,6 +3,7 @@ package com.thelongtravail.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.datafixers.util.Either;
 import com.thelongtravail.TheLongTravail;
+import com.thelongtravail.boundless.delay.DelayPose;
 import com.thelongtravail.client.diary.DiaryActionSounds;
 import com.thelongtravail.client.diary.DiaryDialogue;
 import com.thelongtravail.client.diary.DiaryInputRouter;
@@ -19,6 +20,7 @@ import net.neoforged.neoforge.client.event.RegisterClientTooltipComponentFactori
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RenderTooltipEvent;
 import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.settings.KeyConflictContext;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.neoforged.bus.api.EventPriority;
@@ -58,6 +60,12 @@ public final class TravailClientEvents {
         @SubscribeEvent
         public static void setup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
             ClientSetup.setup(event);
+        }
+
+        @SubscribeEvent
+        public static void registerExtensions(RegisterClientExtensionsEvent event) {
+            var delay = com.thelongtravail.registry.ModRegistry.LORDS_DELAY;
+            if (delay.isBound()) event.registerItem(new DelayPose(), delay.get());
         }
 
         @SubscribeEvent

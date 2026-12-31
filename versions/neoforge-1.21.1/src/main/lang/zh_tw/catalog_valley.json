@@ -72,7 +72,7 @@
   "gui.the_long_travail.catalog.valley.canopy.spawner": "將「帳下秘寶」放置於生怪磚正上方，可使其進入定向生成狀態，忽略目前生成模式，改為生成生怪磚對應的生物",
   "gui.the_long_travail.catalog.valley.canopy.ignore": "不受當地生物生成清單的限制，也無需啟動下方的生怪磚",
   "gui.the_long_travail.catalog.valley.canopy.resume": "移除生怪磚後，恢復原有的生成模式",
-  "gui.the_long_travail.catalog.valley.canopy.type": "定向生成僅取決於生物類型，不會繼承生怪磚中生物的名稱、裝備等個體資訊。",
+  "gui.the_long_travail.catalog.valley.canopy.type": "定向生成僅取生物類型，不會繼承生物的名稱、裝備等個體資訊，也不會繼承生怪磚的強化效果。",
   "gui.the_long_travail.catalog.valley.canopy.limits": "生成限制：",
   "gui.the_long_travail.catalog.valley.canopy.conditions": "每次生成嘗試不一定成功。生物的生成位置、周圍亮度等條件仍會影響生成結果",
   "gui.the_long_travail.catalog.valley.canopy.exempt": "具有生成豁免的生物無法透過「%s」生成",

@@ -30,8 +30,9 @@ public class TheLongTravail {
             com.thelongtravail.integration.MaidIntegration.install(
                     new com.thelongtravail.compat.maid.MaidIntegrationProvider());
             com.thelongtravail.compat.maid.MaidAccessories.init();
+            modBus.addListener(com.thelongtravail.config.defaults.PerfectFluidCompatDefaults::loaded);
             NeoForge.EVENT_BUS.addListener(
-                    com.thelongtravail.compat.maid.MaidFluidDefaults::starting);
+                    com.thelongtravail.config.defaults.PerfectFluidCompatDefaults::starting);
         }
         com.thelongtravail.compat.fluid.FluidStorageAdapters.initialize();
         ModRegistry.register(modBus);

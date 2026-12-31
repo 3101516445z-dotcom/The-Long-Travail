@@ -20,9 +20,11 @@ import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.fml.ModList;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 public class LordsDelayItem extends Item {
     static final java.util.UUID DAMAGE_ID = BASE_ATTACK_DAMAGE_UUID, SPEED_ID = BASE_ATTACK_SPEED_UUID;
@@ -49,7 +51,12 @@ public class LordsDelayItem extends Item {
         return GOETY ? FocusStaff.newWand() : new LordsDelayItem();
     }
 
-    // 模式只决定本次使用交给谁，聚晶始终由 Goety 自身的物品槽保管。
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        consumer.accept(new DelayPose());
+    }
+
+    // 模式只决定本次使用交给谁，聚晶的存放和选择始终由 Goety 管理。
     // 前三个序号是已保存的模式。禁用或缺失时只回退使用，不改写原选择。
     public enum Mode {
         TIME, SPELL, FOCUS, DISABLED;

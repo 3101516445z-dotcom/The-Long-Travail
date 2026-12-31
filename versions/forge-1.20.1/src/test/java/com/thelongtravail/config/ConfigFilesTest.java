@@ -49,7 +49,8 @@ public final class ConfigFilesTest {
                     "Aquatic guide sources");
             require(guide.contains("attributeslib") == FORGE
                     && guide.contains("apothic_attributes") != FORGE
-                    && guide.contains("enigmaticlegacyplus:astral_fruit") != FORGE,
+                    && !guide.contains("enigmaticlegacyplus:astral_fruit")
+                    && guide.contains("RSI") == FORGE,
                     "Platform-specific guide sources");
             int checked = 0;
             while (keys.find()) {
