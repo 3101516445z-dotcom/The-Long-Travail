@@ -205,8 +205,7 @@
         "src/main/java/com/thelongtravail/mixin/farreach/PrimeMoverArrowMixin.java",
         "src/main/java/com/thelongtravail/combat/CombatContext.java",
         "src/main/java/com/thelongtravail/combat/DamagePolicy.java",
-        "src/main/java/com/thelongtravail/combat/DerivedDamage.java",
-        "src/main/java/com/thelongtravail/compat/mixin/happyarcher/HappyArcherMixin.java"
+        "src/main/java/com/thelongtravail/combat/DerivedDamage.java"
       ],
       "successors": [
         "blade"

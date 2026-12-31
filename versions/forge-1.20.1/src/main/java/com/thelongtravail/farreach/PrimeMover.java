@@ -55,7 +55,7 @@ public final class PrimeMover {
         arrow.getPersistentData().putFloat(POWER, power);
     }
 
-    public static boolean marked(AbstractArrow arrow) {
+    private static boolean marked(AbstractArrow arrow) {
         return arrow.getPersistentData().getFloat(POWER) > 0;
     }
 

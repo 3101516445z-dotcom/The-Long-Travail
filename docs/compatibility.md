@@ -31,7 +31,6 @@
 | Goety | ✓ | ✓ |
 | Goety: Awaken | ✓ | 按 `goetyawaken` 的结构与效果 ID 匹配。 |
 | GraveStone Mod | ✓ | ✓ |
-| HappyArcher | ✓ | — |
 | Incendium | ✓ | ✓ |
 | Iron’s Spells Delight | ✓ | 按 `irons_spells_delight` 的效果 ID 匹配。 |
 | Iron’s Spells ’n Spellbooks | ✓ | ✓ |

@@ -44,7 +44,7 @@
     "src/main/java/com/thelongtravail/boundless/HolyFool.java": "c8b880add1b61b6001ae9bd22f2f9423a5893d5a50c2e7af08d4c683962685ab",
     "src/main/java/com/thelongtravail/boundless/LittlePrince.java": "a4af8f789f388683cd7af660b663e1712f713012a04ff14e6ca1ee5b40d86ad5",
     "src/main/java/com/thelongtravail/boundless/LittlePrinceFlight.java": "223a362e6227327d1aacc2ab03363c68cd4f4797c9a33cc080f9ab8b9a783d61",
-    "src/main/java/com/thelongtravail/boundless/LorentzFantasy.java": "8fb6dc87ccbbac1417e628f5e66e927af35ac209f5c3b0eb501818a9270ae771",
+    "src/main/java/com/thelongtravail/boundless/LorentzFantasy.java": "0672ce56b4c5cbda6c38ef02129e832cb0c7788c44c945e198093cbb36993c11",
     "src/main/java/com/thelongtravail/boundless/ProjectileWard.java": "f248b2cb6706bb407b6cbd14dff6349380d002028877d399cde724f0a603a4a0",
     "src/main/java/com/thelongtravail/boundless/timestop/FrozenBlockEvents.java": "6aeef649a8b6c233d2ae3af067baa6f509c5d88f032c6f5e99b52b0753dc09ae",
     "src/main/java/com/thelongtravail/boundless/timestop/FrozenBlockTasks.java": "a061fc5f6d30fccecf2409dcedbb1f1974a3215b7c7a69ae737a82487f0c6d77",
@@ -278,7 +278,6 @@
     "src/main/java/com/thelongtravail/compat/mixin/ftbultimine/TremorPlatformMixin.java": "5be61daf68c8bb5d6e980249549a1c0db59f96c454549883d6532914299200b5",
     "src/main/java/com/thelongtravail/compat/mixin/gravestone/BookBlockEntityMixin.java": "f9d0224b86817ccd55b2499dbfcb1169776c9acfe5ecee1607076bf517dcaab5",
     "src/main/java/com/thelongtravail/compat/mixin/gravestone/BookGravestoneMixin.java": "fb764239d2280248bf8e799bb75772b26e483674fb58891658e78e23dd4bf0ed",
-    "src/main/java/com/thelongtravail/compat/mixin/happyarcher/HappyArcherMixin.java": "34aca6a3237fcedbe393827f22585833cec874f954220a9afa06dd7e0f35691e",
     "src/main/java/com/thelongtravail/compat/mixin/jei/JeiReadingOverlayMixin.java": "809d5604b2742b6701fee755cf2600df5bb28ac174320e55dc523b0a4780d0be",
     "src/main/java/com/thelongtravail/compat/mixin/maid/MaidPersonalityStorageMixin.java": "752c8afc9b85a3a4ae0d25ec05ba5fc02c1574b8963069457d44c38611f7c8bb",
     "src/main/java/com/thelongtravail/compat/mixin/maid/MaidRelicSlotMixin.java": "76822f345708911a371ae4594b794ab9494db59fab429d4bfb12b130aeebc459",
@@ -402,7 +401,7 @@
     "src/main/java/com/thelongtravail/farreach/icarus/IcarusCombat.java": "81dc051c581c5188e0af084d2178afb83d69c3a134ec16a5e5ce153ebba603bd",
     "src/main/java/com/thelongtravail/farreach/icarus/IcarusEnvironment.java": "78076a2df8265d719cc4297294138e903811d8812aebc1c6894b21eaf891be17",
     "src/main/java/com/thelongtravail/farreach/icarus/IcarusFlight.java": "de5cad56c93831ee56615b3bea1e931ef4a8dd30a928fb70c564755c80b3aebd",
-    "src/main/java/com/thelongtravail/farreach/PrimeMover.java": "2987b75d13f74e71b8d6f2ee385875c36a25f7841ab2b96e329ef692b85cdf56",
+    "src/main/java/com/thelongtravail/farreach/PrimeMover.java": "c2fa37c6ed8d8cc6b9d905ac6d71ee21240677efc3ba433690adfeb2d7e26bd3",
     "src/main/java/com/thelongtravail/farreach/PrimeMoverItem.java": "6c80a3c03479c9af7559e39d2cd46eea5f620c01af0ecaa88b156c0cfa99cb52",
     "src/main/java/com/thelongtravail/farreach/SunChaser.java": "f2c16347ac7cb2c9af26c52b3b4dc2c178b09146325c18ee9fe5eb1dcb4b59c0",
     "src/main/java/com/thelongtravail/farreach/WitnessAbsorption.java": "c21ad01b37ca22223e330f9f10d24b2e8a35243956e494602aed5c3b295c55a6",
@@ -810,7 +809,7 @@
     "src/main/resources/data/the_long_travail/tags/damage_type/magic_damage.json": "0a8db2eb7b79d78129efa1eb1ec9b49f50a2a8296b7f049520a947dfbd25f633",
     "src/main/resources/data/the_long_travail/tags/damage_type/physical_damage.json": "8f5da4d65cfb3be1394c1c0ba7e3a3496ebfffcecf3cbe02c7c86ae344f12428",
     "src/main/resources/data/the_long_travail/tags/damage_type/retaliation.json": "2022b40e3f0b8984916bffac478424b44821e9fd4ea0a458608a83b2872d8028",
-    "src/main/resources/mixins.the_long_travail.compat.json": "19704dca6852289ceffd9fa0bb5c89cc898638965fb8384708aac23f8a343e0d",
+    "src/main/resources/mixins.the_long_travail.compat.json": "3274bc40db67f15971e6a8a7fe979cfc442b1cf18090dfe74ba3cd3e24785dd2",
     "src/main/resources/mixins.the_long_travail.json": "95009c72df547ee5dab1da6fcfee23cbb9ddbef9cd239e5827d9fac4549a9642"
   }
 }

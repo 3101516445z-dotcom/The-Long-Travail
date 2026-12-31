@@ -88,7 +88,7 @@ public final class LorentzFantasy {
                             AttributeModifier.Operation.ADDITION));
     }
 
-    public static boolean marked(AbstractArrow arrow) {
+    private static boolean marked(AbstractArrow arrow) {
         return arrow.getPersistentData().getBoolean(MARK);
     }
 

@@ -61,7 +61,6 @@ For multiplayer, update both the client and server to this release and use match
 - The Looting bonus and healing suppression have moved from **Sun Chaser** to **Impermanence**. Sun Chaser retains fire and lava immunity, healing in lava, projectile and Raging Environment bonuses, invulnerability frame suppression and extra Direct Strike damage.
 - A golden crystal hangs between two layers of drapery on **Treasure Beneath the Canopy**. It spawns mobs nearby, faster in darkness. Right-click with an empty hand to check its status or sneak-right-click to switch categories. Place it directly above a spawner to use that spawner’s mob type. Redstone power pauses it. A comparator shows how close nearby mobs are to the limit. Break it by hand to recover it with its mode intact.
 - Each item appears under its own theme in the Creative tab and has separate registration and acquisition switches. Maids can equip Impermanence and Sea Salt Holiday in their own bauble slots. Tooltips and catalog entries reflect your settings and installed integrations.
-- With HappyArcher installed, arrows marked by The Prime Mover or Lorentz Fantasy follow the vanilla hit sequence.
 
 ## Recipes and trades
 
