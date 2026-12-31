@@ -22,6 +22,7 @@
     "fluid.UnifiedEntryInvoker"
   ],
   "client": [
+    "ironsspellbooks.ManaBarMixin",
     "configscreens.ConfigScreenMixin",
     "configscreens.ConfigScreenSaveMixin",
     "apotheosis.AffixNameMixin",

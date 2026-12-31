@@ -89,6 +89,10 @@ public class LordsDelayItem extends Item {
         return modes().get(0);
     }
 
+    public static boolean castsScrolls(ItemStack stack) {
+        return stack.getItem() instanceof LordsDelayItem && mode(stack) == Mode.SPELL;
+    }
+
     public static boolean controlsTime(ItemStack stack) {
         return stack.getItem() instanceof LordsDelayItem && mode(stack) == Mode.TIME;
     }
@@ -101,6 +105,10 @@ public class LordsDelayItem extends Item {
                 || player.containerMenu != player.inventoryMenu || player.isUsingItem()) return false;
         var available = modes();
         if (available.size() < 2) return false;
+        // 铁魔法施法时不一定进入原版使用状态，拦下本次右击以免拿起正在施法的法杖。
+        if (castsScrolls(stack)
+                && (player.getMainHandItem() == stack || player.getOffhandItem() == stack)
+                && DelayCasting.isCasting(player)) return true;
         var next = available.get((available.indexOf(mode(stack)) + 1) % available.size());
         stack.getOrCreateTag().putByte(MODE, (byte) next.ordinal());
         slot.setChanged();
@@ -152,6 +160,14 @@ public class LordsDelayItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity user) {
         Item caster = caster(stack);
         return caster == null ? stack : caster.finishUsingItem(stack, level, user);
+    }
+
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        if (oldStack.is(this) && newStack.is(this)
+                && mode(oldStack) == Mode.SPELL && mode(newStack) == Mode.SPELL)
+            return slotChanged;
+        return super.shouldCauseReequipAnimation(oldStack, newStack, slotChanged);
     }
 
     @Override

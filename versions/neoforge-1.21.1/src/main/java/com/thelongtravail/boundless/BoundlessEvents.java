@@ -10,10 +10,12 @@ import com.thelongtravail.boundless.timestop.FrozenContainers;
 import com.thelongtravail.boundless.timestop.FrozenEntityClock;
 import com.thelongtravail.boundless.timestop.StarVoiceState;
 import com.thelongtravail.boundless.timestop.TimeStopManager;
+import com.thelongtravail.compat.ironsspellbooks.DelayCasting;
 import com.thelongtravail.runtime.player.PlayerCooldowns;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.neoforged.neoforge.event.entity.player.*;
 import net.neoforged.neoforge.event.server.*;
 import net.neoforged.bus.api.*;
@@ -21,6 +23,14 @@ import net.neoforged.fml.common.EventBusSubscriber;
 
 @EventBusSubscriber(modid = TheLongTravail.MODID)
 public final class BoundlessEvents {
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void changeStaff(LivingEquipmentChangeEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player
+                && (LordsDelayItem.castsScrolls(event.getFrom())
+                        || LordsDelayItem.castsScrolls(event.getTo())))
+            DelayCasting.equipmentChanged(player);
+    }
+
     @SubscribeEvent
     public static void tickPre(ServerTickEvent.Pre e) {
         tick(e, false);

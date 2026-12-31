@@ -2,6 +2,7 @@ package com.thelongtravail.boundless;
 
 import com.thelongtravail.TheLongTravail;
 import com.thelongtravail.boundless.delay.Daylight;
+import com.thelongtravail.boundless.delay.LordsDelayItem;
 import com.thelongtravail.boundless.dream.DreamLandingSearch;
 import com.thelongtravail.boundless.dream.DreamState;
 import com.thelongtravail.boundless.timestop.FrozenBlockEvents;
@@ -9,10 +10,12 @@ import com.thelongtravail.boundless.timestop.FrozenContainers;
 import com.thelongtravail.boundless.timestop.FrozenEntityClock;
 import com.thelongtravail.boundless.timestop.StarVoiceState;
 import com.thelongtravail.boundless.timestop.TimeStopManager;
+import com.thelongtravail.compat.ironsspellbooks.DelayCasting;
 import com.thelongtravail.runtime.player.PlayerCooldowns;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent;
 import net.minecraftforge.event.entity.player.*;
 import net.minecraftforge.event.server.*;
 import net.minecraftforge.eventbus.api.*;
@@ -20,6 +23,14 @@ import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = TheLongTravail.MODID)
 public final class BoundlessEvents {
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void changeStaff(LivingEquipmentChangeEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player
+                && (LordsDelayItem.castsScrolls(event.getFrom())
+                        || LordsDelayItem.castsScrolls(event.getTo())))
+            DelayCasting.equipmentChanged(player);
+    }
+
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
         if (e.phase == TickEvent.Phase.END) {

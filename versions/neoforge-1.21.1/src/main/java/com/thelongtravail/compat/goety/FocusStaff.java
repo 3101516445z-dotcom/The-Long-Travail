@@ -10,6 +10,7 @@ import com.thelongtravail.config.BoundlessItemsConfig;
 import com.thelongtravail.registry.ModRegistry;
 
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -19,11 +20,14 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
+
+import java.util.List;
 
 public final class FocusStaff extends LordsDelayItem implements IWand {
     // 让公共物品工厂在未安装 Goety 时无需加载 IWand。
@@ -45,6 +49,14 @@ public final class FocusStaff extends LordsDelayItem implements IWand {
     @Override
     protected Item caster(ItemStack stack) {
         return mode(stack) == Mode.FOCUS ? ModItems.DARK_WAND.get() : super.caster(stack);
+    }
+
+    @Override
+    public void appendHoverText(
+            ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        super.appendHoverText(stack, context, lines, flag);
+        if (mode(stack) == Mode.FOCUS)
+            ModItems.DARK_WAND.get().appendHoverText(stack, context, lines, flag);
     }
 
     @Override

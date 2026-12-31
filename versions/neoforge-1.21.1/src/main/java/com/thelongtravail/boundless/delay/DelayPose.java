@@ -13,16 +13,17 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
 public final class DelayPose implements IClientItemExtensions {
-    // 复用实际施法媒介的客户端扩展，聚晶姿势由对应法术决定。
-    private static IClientItemExtensions wand(ItemStack stack) {
+    // 卷轴模式沿用铁魔法常态持杖姿势，聚晶模式仅在施法时接管。
+    private static IClientItemExtensions casterExtensions(ItemStack stack) {
         return IClientItemExtensions.of(((LordsDelayItem) stack.getItem()).caster(stack));
     }
 
     @Override
     public ArmPose getArmPose(LivingEntity user, InteractionHand hand, ItemStack stack) {
-        if (!user.isUsingItem() || user.getUsedItemHand() != hand) return null;
-        return switch (LordsDelayItem.mode(stack)) {
-            case FOCUS -> wand(stack).getArmPose(user, hand, stack);
+        Mode mode = LordsDelayItem.mode(stack);
+        if (mode != Mode.SPELL && (!user.isUsingItem() || user.getUsedItemHand() != hand)) return null;
+        return switch (mode) {
+            case SPELL, FOCUS -> casterExtensions(stack).getArmPose(user, hand, stack);
             case TIME -> ArmPose.BRUSH;
             default -> null;
         };
@@ -35,7 +36,8 @@ public final class DelayPose implements IClientItemExtensions {
         if (!player.isUsingItem() || player.getUsedItemHand() != hand) return false;
         Mode mode = LordsDelayItem.mode(stack);
         if (mode == Mode.FOCUS)
-            return wand(stack).applyForgeHandTransform(pose, player, arm, stack, partialTick, equip, swing);
+            return casterExtensions(stack).applyForgeHandTransform(
+                    pose, player, arm, stack, partialTick, equip, swing);
         if (mode != Mode.TIME) return false;
 
         float lift = Math.min(1.0F, (player.getTicksUsingItem() + partialTick) / 5.0F);

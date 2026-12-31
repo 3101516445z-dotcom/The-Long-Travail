@@ -14,6 +14,8 @@
     "quark.DiaryRuneRecipeMixin"
   ],
   "client": [
+    "ironsspellbooks.ManaBarMixin",
+    "ironsspellbooks.ActiveSpellMixin",
     "jei.JeiReadingOverlayMixin",
     "apotheosis.AffixNameMixin",
     "sounds.ConfiguredSoundInvoker",

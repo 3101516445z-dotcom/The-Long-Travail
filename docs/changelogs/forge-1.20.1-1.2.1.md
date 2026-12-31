@@ -50,7 +50,9 @@ For multiplayer, update both the client and server to this release and use match
 
 - The inventory icon shows **The Lord's Delay** in miniature. In first person, gold and blue arms cradle a violet crystal lit by starlight and dawn. The staff has a base attack speed of 1.0 in the main hand.
 - In the Overworld, hold right-click with the staff in your main hand. The daylight cycle gradually accelerates, reaching 120 times normal speed after 8 seconds by default. Nearby crops, working blocks, mobs, projectiles and natural spawning also speed up. Local acceleration eases under heavy server load.
-- Use scrolls from Iron’s Spells ’n Spellbooks or cast the spell of your selected Goety focus with the corresponding mod installed. When multiple modes are available, right-click the staff in your inventory to switch. Switching modes keeps your focus selection.
+- When multiple modes are available, right-click the staff in your inventory to switch without losing upgrades or changing your selected focus. You cannot switch modes while casting.
+- With Iron’s Spells ’n Spellbooks, use Scroll mode to cast scrolls. You can apply Upgrade Orbs at the Arcane Anvil in any mode. Scroll mode uses the same stance, casting interruption rules and mana bar settings as the mod’s own staves.
+- With Goety, switch to Focus mode to cast the spell of your selected focus and see its name, soul cost and other casting details in the staff tooltip.
 - Holding right-click to speed up time raises the staff. Focus mode uses Goety’s wand and casting animations, fixing an issue where the staff blocked your view while casting.
 
 ## New Items · From the New World, Sea Salt Holiday, Impermanence and Treasure Beneath the Canopy
