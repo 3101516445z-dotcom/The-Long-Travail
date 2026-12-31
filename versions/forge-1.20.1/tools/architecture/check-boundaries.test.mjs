@@ -15,6 +15,21 @@ try {
     assert(check(root).some(error => error.includes('missing compatibility bridge')));
     write(java+'compat/ironsspellbooks/SummonOwner.java', 'class SummonOwner {}');
     assert.deepEqual(check(root), []);
+    const focus = 'import com.thelongtravail.compat.goety.FocusStaff;';
+    const spell = 'import com.thelongtravail.compat.ironsspellbooks.DelayCasting;';
+    const brew = 'import com.thelongtravail.compat.goety.GoetyBrewCompat;';
+    for (const bridge of ['goety/FocusStaff', 'ironsspellbooks/DelayCasting', 'goety/GoetyBrewCompat'])
+        write(java+'compat/'+bridge+'.java', '');
+    for (const [caller, allowed, forbidden] of [
+        ['boundless/delay/LordsDelayItem.java', focus+'\n'+spell, brew],
+        ['boundless/BoundlessEvents.java', spell, focus],
+        ['client/HolidayBook.java', brew, spell],
+    ]) {
+        write(java+caller, forbidden);
+        assert(check(root).some(error => error.includes('unlisted compatibility')));
+        write(java+caller, allowed);
+        assert.deepEqual(check(root), []);
+    }
     write(java+'core/Leak.java', summonLookup);
     assert(check(root).some(error => error.includes('unlisted compatibility implementation')));
     write(java+'core/Leak.java','import com.thelongtravail.compat.maid.MaidAccessories;');assert(check(root).some(x=>x.includes('direct maid')));
