@@ -1,5 +1,6 @@
 package com.thelongtravail.farreach;
 
+import com.thelongtravail.combat.DamageActors;
 import com.thelongtravail.api.CarryingApi;
 import com.thelongtravail.api.EntityHeightApi;
 import com.thelongtravail.api.TravailStateApi;
@@ -72,11 +73,7 @@ public final class HorizonTheory {
     }
 
     private static boolean phase(LivingEntity entity, boolean witness) {
-        var state =
-                entity instanceof ServerPlayer p
-                        ? TravailStateApi.state(p, com.thelongtravail.TravailAspect.FAR_REACH)
-                        : com.thelongtravail.integration.MaidIntegration.phase(
-                                entity, com.thelongtravail.TravailAspect.FAR_REACH);
+        var state = DamageActors.phase(entity, com.thelongtravail.TravailAspect.FAR_REACH);
         return state
                 == (witness
                         ? TravailStateApi.AspectState.WITNESS

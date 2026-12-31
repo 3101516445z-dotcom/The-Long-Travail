@@ -26,6 +26,26 @@ public final class CatalogTextStyle {
             WARNING = 0xFF5555,
             MUTED = 0x555555;
 
+    private static final String EMPHASIS = "gui.the_long_travail.catalog.emphasis.";
+
+    // 仅保护调用方显式标注的翻译参数，正文仍使用原有的自动染色规则。
+    private static Component highlight(String key, int color) {
+        return com.thelongtravail.client.TooltipTranslations.text(key).withStyle(style ->
+                style.withColor(color).withInsertion("the_long_travail:catalog_highlight"));
+    }
+
+    static Component action(String key) {
+        return highlight(EMPHASIS + key, VALUE);
+    }
+
+    static Component gold(String key) {
+        return highlight(EMPHASIS + key, GOLD);
+    }
+
+    static Component goldName(String translationKey) {
+        return highlight(translationKey, GOLD);
+    }
+
     static Component heading(Component title) {
         return title.copy().withStyle(style -> style.withColor(CONDITION));
     }
@@ -154,13 +174,13 @@ public final class CatalogTextStyle {
                 || color(s) == 0xDC143C;
     }
 
-    private static boolean sunConditionRow(Component source) {
+    private static boolean conditionRow(Component source) {
         // 拾遗的项目符号包在外层，实际条目的翻译键在参数中。
         return source.getContents() instanceof TranslatableContents wrapper
                 && wrapper.getArgs().length == 1
                 && wrapper.getArgs()[0] instanceof Component row
                 && row.getContents() instanceof TranslatableContents translation
-                && CatalogHighlightRules.SUN_CONDITION_ROWS.contains(translation.getKey());
+                && CatalogHighlightRules.CONDITION_ROWS.contains(translation.getKey());
     }
 
     // 这些条目让机制入口承担强调；保留数值、条件和专名各自的颜色。
@@ -180,6 +200,12 @@ public final class CatalogTextStyle {
         List<Component> out = new ArrayList<>();
         HighlightState highlights = new HighlightState();
         for (Component source : paragraphs) {
+            // 整行灰字说明保留原色，避免正文关键词再次染色。
+            if (color(source.getStyle()) == MUTED) {
+                highlights.reset();
+                out.add(source);
+                continue;
+            }
             boolean abyss =
                     source.getContents()
                                     instanceof
@@ -216,7 +242,7 @@ public final class CatalogTextStyle {
                             && utilityTranslation
                                     .getKey()
                                     .startsWith("gui.the_long_travail.catalog.details.");
-            boolean sunCondition = sunConditionRow(source);
+            boolean hasCondition = conditionRow(source);
             Flat f = flatten(source);
             String text = f.text;
             // 高频战栗的基础能力列表逐项重置句内强调额度。
@@ -249,7 +275,7 @@ public final class CatalogTextStyle {
                         protectedName(old)
                                 ? old
                                 : Style.EMPTY.withColor(
-                                        c == WARNING ? WARNING : c == 0x555555 ? MUTED : BODY);
+                                        c == WARNING ? WARNING : c == MUTED ? MUTED : BODY);
             }
             boolean heading =
                     (text.endsWith("：") || text.endsWith(":")) && !VALUES.matcher(text).find();
@@ -316,8 +342,8 @@ public final class CatalogTextStyle {
                                                 .toList()
                                         : utility
                                                 ? UTILITY_TERMS
-                                                : sunCondition
-                                                        ? CatalogHighlightRules.SUN_ROW_TERMS
+                                                : hasCondition
+                                                        ? CatalogHighlightRules.CONDITION_ROW_TERMS
                                                         : TERMS);
             } else if (heading) highlights.sentenceCount = 0;
             else highlights.advance(text, 0, text.length());
@@ -329,8 +355,8 @@ public final class CatalogTextStyle {
                 var scope = STACK_SCOPE.matcher(text);
                 while (scope.find()) paint(result, f.styles, scope.start(), scope.end(), VALUE);
             }
-            if (sunCondition) {
-                var conditions = CatalogHighlightRules.SUN_CONDITIONS.matcher(text);
+            if (hasCondition) {
+                var conditions = CatalogHighlightRules.ROW_CONDITIONS.matcher(text);
                 while (conditions.find())
                     paint(result, f.styles, conditions.start(), conditions.end(), VALUE);
             }

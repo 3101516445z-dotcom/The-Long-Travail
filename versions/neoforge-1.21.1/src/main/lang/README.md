@@ -13,7 +13,7 @@
 | catalog_floral / catalog_abyss / catalog_far_reach / catalog_valley / catalog_underworld / catalog_boundless | 六主题拾遗正文及相关术语卡片 |
 | catalog_theme_items | 月蟾酥、瓶中海、地平论、身后事、活血肉、圣愚的拾遗正文及食物效果行 |
 | utility_items | 归乡、全修、路引等通用物品 |
-| wip | 开发中的物品 |
+| wip | 开发中物品的预留分组。已归入主题的物品名称与提示由相应 aspects 文件维护 |
 | compatibility | 女仆、JEI、Jade、Curios 等专用兼容文本 |
 | aspects/flourishing | 繁茂及关联物品、花朵、生长效果 |
 | aspects/abyss | 归墟及关联物品、降雨、流体效果 |

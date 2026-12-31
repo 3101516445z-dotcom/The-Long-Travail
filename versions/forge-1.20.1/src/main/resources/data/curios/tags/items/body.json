@@ -4,6 +4,10 @@
     {
       "id": "the_long_travail:affection",
       "required": false
+    },
+    {
+      "id": "the_long_travail:sea_salt_holiday",
+      "required": false
     }
   ]
 }

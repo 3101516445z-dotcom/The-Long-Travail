@@ -21,7 +21,7 @@ import java.util.function.Supplier;
 
 public final class TravailNetwork {
     private static final String PROTOCOL =
-            "27-items-" + com.thelongtravail.config.ItemRegistrationConfig.signature();
+            "28-items-" + com.thelongtravail.config.ItemRegistrationConfig.signature();
     private static final SimpleChannel CHANNEL =
             NetworkRegistry.newSimpleChannel(
                     new ResourceLocation(TheLongTravail.MODID, "main"),

@@ -15,6 +15,7 @@ public final class ConfigFilesDescription {
             case "affection" -> "喜欢的心情\nAffection";
             case "mistletoe" -> "槲寄生\nMistletoe";
             case "everlasting_flower" -> "无穷花\nEverlasting Flower";
+            case "from_the_new_world" -> "自新世界\nFrom the New World";
             case "immortal_bud" -> "永生芽\nImmortal Bud";
             case "moon_toad_pastry" -> "月蟾酥\nMoon Toad Pastry";
             case "eki" -> "駅\nEki";
@@ -23,15 +24,18 @@ public final class ConfigFilesDescription {
             case "midnight_lafite" -> "午夜拉菲\nMidnight Lafite";
             case "liquefied_abundance" -> "液化丰饶\nLiquefied Abundance";
             case "sea_in_a_bottle" -> "瓶中海\nSea in a Bottle";
+            case "sea_salt_holiday" -> "海盐假日\nSea Salt Holiday";
             case "golden_age" -> "黄金时代\nGolden Age";
             case "icarus" -> "伊卡洛斯\nIcarus";
             case "don_quixote" -> "堂吉诃德\nDon Quixote";
             case "tower_of_babel" -> "巴别塔\nTower of Babel";
+            case "prime_mover" -> "第一推动力\nThe Prime Mover";
             case "sun_chaser" -> "逐日\nSun Chaser";
             case "horizon_theory" -> "地平论\nHorizon Theory";
             case "azrael" -> "死告天使\nAzrael";
             case "sword_and_lantern" -> "剑与灯\nSword and Lantern";
             case "phosphophyllite" -> "磷叶石\nPhosphophyllite";
+            case "treasure_beneath_the_canopy" -> "帐下秘宝\nTreasure Beneath the Canopy";
             case "underground_velvet" -> "地下丝绒\nUnderground Velvet";
             case "high_frequency_tremor" -> "高频战栗\nHigh Frequency Tremor";
             case "last_affairs" -> "身后事\nLast Affairs";
@@ -39,12 +43,14 @@ public final class ConfigFilesDescription {
             case "book_of_the_dead" -> "死者之书\nBook of the Dead";
             case "demon_king_of_the_sixth_heaven" -> "第六天魔王\nDemon King of the Sixth Heaven";
             case "myriad_souls_banner" -> "万魂幡\nMyriad Souls Banner";
+            case "wuchang" -> "无常\nImpermanence";
             case "kagotsurube" -> "籠釣瓶\nKagotsurube";
             case "living_flesh" -> "活血肉\nLiving Flesh";
             case "free_and_easy_wandering" -> "逍遥游\nFree and Easy Wandering";
             case "star_voice" -> "星之声\nVoice of the Stars";
             case "little_prince" -> "小王子\nThe Little Prince";
             case "lorentz_fantasy" -> "洛伦兹幻想\nLorentz Fantasy";
+            case "lords_delay" -> "主之耽延\nThe Lord's Delay";
             case "ancient_strange_tales" -> "古今语怪\nAncient Strange Tales";
             case "holy_fool" -> "圣愚\nHoly Fool";
             default -> throw new IllegalArgumentException("Unknown theme item: " + id);
@@ -262,6 +268,7 @@ public final class ConfigFilesDescription {
                 section(builder, "items.high_frequency_tremor", itemLabel("high_frequency_tremor"));
                 section(builder, "items.azrael", itemLabel("azrael"));
                 section(builder, "items.phosphophyllite", itemLabel("phosphophyllite"));
+                section(builder, "items.canopy", itemLabel("treasure_beneath_the_canopy"));
                 section(builder, "items.underground_velvet", itemLabel("underground_velvet"));
             }
             case "aspects/far_reach.toml" -> {
@@ -328,11 +335,13 @@ public final class ConfigFilesDescription {
             }
             case "aspects/abyss.toml" -> {
                 section(builder, "items.sea_in_a_bottle", itemLabel("sea_in_a_bottle"));
+                section(builder, "items.sea_salt_holiday", itemLabel("sea_salt_holiday"));
             }
             case "aspects/far_reach.toml" -> {
                 section(builder, "items.don_quixote", itemLabel("don_quixote"));
                 section(builder, "items.babel", itemLabel("tower_of_babel"));
                 section(builder, "items.sun_chaser", itemLabel("sun_chaser"));
+                section(builder, "items.prime_mover", itemLabel("prime_mover"));
                 section(builder, "items.horizon_theory", itemLabel("horizon_theory"));
             }
             case "aspects/deep_valley.toml" -> {
@@ -343,6 +352,7 @@ public final class ConfigFilesDescription {
                 section(builder, "items.thousandYears", itemLabel("a_thousand_years_later"));
                 section(builder, "items.book", itemLabel("book_of_the_dead"));
                 section(builder, "items.kagotsurube", itemLabel("kagotsurube"));
+                section(builder, "items.wuchang", itemLabel("wuchang"));
                 section(builder, "items.living_flesh", itemLabel("living_flesh"));
             }
             case "aspects/boundless.toml" -> {
@@ -350,6 +360,7 @@ public final class ConfigFilesDescription {
                 section(builder, "items.boundless.star", itemLabel("star_voice"));
                 section(builder, "items.boundless.prince", itemLabel("little_prince"));
                 section(builder, "items.boundless.lorentz", itemLabel("lorentz_fantasy"));
+                section(builder, "items.boundless.delay", itemLabel("lords_delay"));
                 section(builder, "items.holy_fool", itemLabel("holy_fool"));
             }
             default -> {}

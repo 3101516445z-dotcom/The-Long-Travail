@@ -2,17 +2,20 @@ package com.thelongtravail.combat;
 
 import com.thelongtravail.config.Ability;
 import com.thelongtravail.TravailAspect;
+import com.thelongtravail.abyss.holiday.SeaSaltHoliday;
 import com.thelongtravail.abyss.FluidErosionDamage;
 import com.thelongtravail.config.ModeEffectRules;
 import com.thelongtravail.config.TravailConfig;
 import com.thelongtravail.equipment.TravailCurios;
 import com.thelongtravail.event.TravailEvents;
+import com.thelongtravail.farreach.PrimeMover;
 import com.thelongtravail.journey.LongTravailData;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 
 // 每次服务端 hurt 调用独占上下文，嵌套伤害即使来源相同也使用独立上下文。
@@ -25,6 +28,8 @@ public final class CombatContext implements AutoCloseable {
     private final boolean sunStrike;
     private final com.thelongtravail.combat.DamagePolicy policy;
     private final com.thelongtravail.farreach.SunChaser.Hit sun;
+    private final com.thelongtravail.underworld.Wuchang.Hit wuchang;
+    private final SeaSaltHoliday.Hit holiday;
     private boolean sunFinished;
     private final ServerPlayer attacker;
     private final boolean penetrating;
@@ -56,9 +61,10 @@ public final class CombatContext implements AutoCloseable {
     private boolean hurtEvaluated;
     private float protectedDamage;
     private final boolean execution;
+    private PrimeMover primeMover;
     private boolean damageConfirmed;
     private boolean provocationRecorded;
-    private final boolean quixoteStrike;
+    private final boolean settledStrike;
     private final com.thelongtravail.farreach.DonQuixoteCombat.Snapshot quixote;
     private final double relicBonus;
     private final ItemStack relicHealing;
@@ -102,16 +108,20 @@ public final class CombatContext implements AutoCloseable {
         this.execution =
                 com.thelongtravail.valley.execution.AzraelExecution.matches(target, source);
         this.allowsDerived = DerivedDamage.allowsTriggers(source, replay != null);
-        this.quixoteStrike = com.thelongtravail.farreach.DonQuixoteCombat.secondary(source);
+        this.settledStrike = com.thelongtravail.farreach.DonQuixoteCombat.secondary(source)
+                || DerivedDamage.matches(source, DerivedDamage.Origin.PRIME_MOVER);
         this.insightRetaliation = com.thelongtravail.combat.InsightRetaliation.isInsight(source);
         this.policy =
                 new com.thelongtravail.combat.DamagePolicy(
                         sunStrike,
-                        quixoteStrike,
+                        settledStrike,
                         replay != null,
                         insightRetaliation,
                         lorentzStrike,
                         execution);
+        this.holiday = policy.commonFinish() ? SeaSaltHoliday.snapshot(target, source) : null;
+        this.wuchang = policy.commonFinish()
+                ? com.thelongtravail.underworld.Wuchang.snapshot(target, source) : null;
         com.thelongtravail.diagnostics.DamageTrace.policy(policy);
         this.attributeDamage =
                 new com.thelongtravail.combat.AttributeDamage(
@@ -230,6 +240,12 @@ public final class CombatContext implements AutoCloseable {
                 : null;
     }
 
+    public static boolean replacesKnockback(LivingEntity target, DamageSource source) {
+        CombatContext context = current(target, source);
+        return context != null && (context.primeMover != null
+                || DerivedDamage.matches(source, DerivedDamage.Origin.PRIME_MOVER));
+    }
+
     public static boolean blockedByOverlord(LivingEntity target, DamageSource source) {
         CombatContext context = current(target, source);
         return context != null && context.attributeDamage.blockedByOverlord();
@@ -297,12 +313,16 @@ public final class CombatContext implements AutoCloseable {
         com.thelongtravail.underworld.Kagotsurube.confirmed(target, source);
         com.thelongtravail.farreach.SunChaser.confirmed(target, source, sun);
         if (sunStrike) return;
-        if (quixoteStrike) return;
+        if (settledStrike) return;
         if (replay != null) {
             replay.confirmed = true;
             return;
         }
         if (!policy.commonConfirmation()) return;
+        if (allowsDerived && source.getDirectEntity() instanceof AbstractArrow arrow)
+            primeMover = PrimeMover.prepare(arrow, target, source);
+        if (wuchang != null) wuchang.confirmed(target, source);
+        if (holiday != null) holiday.confirmed();
         CombatConsequences.confirmedLoss(target, source, attacker, roseDamage);
         com.thelongtravail.integration.MaidIntegration.confirmed(target, source, roseDamage);
     }
@@ -324,6 +344,7 @@ public final class CombatContext implements AutoCloseable {
             if (policy.finishAttributes()) attributeDamage.finish(allowsDerived);
             return;
         }
+        if (primeMover != null) primeMover.start(target, damageRecord.total());
         if (damageConfirmed)
             com.thelongtravail.farreach.DonQuixoteCombat.finish(
                     target, source, quixote, damageRecord.total());
@@ -368,7 +389,7 @@ public final class CombatContext implements AutoCloseable {
     private boolean attackAttemptObserved;
 
     public boolean prepareAttack(float amount) {
-        if (quixoteStrike || sunStrike) return true;
+        if (settledStrike || sunStrike) return true;
         if (!attackAttemptObserved
                 && policy.attackAttempt(roseDamage)
                 && !com.thelongtravail.valley.execution.AzraelExecution.active()
@@ -425,9 +446,8 @@ public final class CombatContext implements AutoCloseable {
                                     || (Ability.fluidImmunity.enabled()
                                             && amount > 0
                                             && !source.is(DamageTypes.GENERIC_KILL)
-                                            && (player.isInFluidType()
-                                                    || player.isInWaterOrBubble()
-                                                    || player.isInLava())
+                                            && (TravailEvents.touchesFluid(player)
+                                                    || SeaSaltHoliday.celebrating(player))
                                             && player.getRandom().nextDouble()
                                                     < TravailConfig.ABYSS_CANCEL_CHANCE.get());
                 }
@@ -485,6 +505,8 @@ public final class CombatContext implements AutoCloseable {
                         + com.thelongtravail.underworld.Kagotsurube.physicalBonus(
                                 target, effectiveSource)
                         + sun.bonus()
+                        + (wuchang == null ? 0 : wuchang.bonus())
+                        + (holiday == null ? 0 : holiday.bonus())
                         + EffectCombatRules.bonus(source);
         return 1 + bonus + endDamageBonus;
     }
@@ -516,7 +538,7 @@ public final class CombatContext implements AutoCloseable {
         if (execution) return external;
         external = safeDamage(external);
         if (blocked() || externallyCancelled) return 0;
-        if (sunStrike || quixoteStrike || replay != null) {
+        if (sunStrike || settledStrike || replay != null) {
             attributeDamage.begin();
             return external;
         }
@@ -542,7 +564,7 @@ public final class CombatContext implements AutoCloseable {
             if (roseDamage) return protectedDamage;
             return penetrating && !attributeDamage.settled() ? protect(external) : external;
         }
-        if (sunStrike || quixoteStrike) return external;
+        if (sunStrike || settledStrike) return external;
         if (replay != null) return blocked() || externallyCancelled ? 0 : external;
         if (execution) return external;
         if (roseDamage) return multiply(protectedDamage, 1 + witherBonus);
@@ -562,7 +584,7 @@ public final class CombatContext implements AutoCloseable {
     public float beforeAbsorption(float amount) {
         if (EffectCombatRules.blocked(target, source)) return 0;
         if (execution) return effectOutput(amount, false);
-        if (replay == null && !quixoteStrike && !outputApplied) {
+        if (replay == null && !settledStrike && !outputApplied) {
             amount =
                     multiply(
                             amount,
@@ -580,8 +602,8 @@ public final class CombatContext implements AutoCloseable {
                             source,
                             effectiveSource,
                             amount,
-                            !roseDamage && !penetrating && !quixoteStrike,
-                            !penetrating && !quixoteStrike,
+                            !roseDamage && !penetrating && !settledStrike,
+                            !penetrating && !settledStrike,
                             floralPoison);
         if (!attributeDamage.begin()) return safeDamage(amount);
         if (penetrating && !attributeDamage.settled()) {

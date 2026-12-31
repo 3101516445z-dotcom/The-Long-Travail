@@ -5,10 +5,18 @@ import com.thelongtravail.TravailAspect;
 import com.thelongtravail.equipment.AccessoryEquipRules;
 import com.thelongtravail.equipment.TravailCurios;
 import com.thelongtravail.journey.JourneyState;
+import com.thelongtravail.abyss.holiday.HolidayCollection;
+import com.thelongtravail.boundless.delay.LordsDelayItem;
+import com.thelongtravail.compat.goety.GoetyBrewCompat;
+import com.thelongtravail.config.HolidayConfig;
 import com.thelongtravail.network.TooltipConfigSync;
 import com.thelongtravail.farreach.icarus.IcarusFlight;
 import com.thelongtravail.flourishing.*;
+import com.thelongtravail.flourishing.newworld.NewWorldItem;
+import com.thelongtravail.flourishing.newworld.NewWorldRecipe;
 import com.thelongtravail.text.TooltipStyle;
+import com.thelongtravail.valley.canopy.CanopyBlock;
+import com.thelongtravail.valley.canopy.CanopyItem;
 import com.thelongtravail.valley.lantern.LanternSources;
 
 import net.minecraft.client.KeyMapping;
@@ -23,13 +31,15 @@ import java.util.function.Predicate;
 public final class ThemeTooltips {
     private static final String PREFIX = "tooltip.the_long_travail.summary.";
     private static final Set<String> FLOURISHING_SUMMARIES =
-            Set.of("spring_corner", "affection", "mistletoe", "everlasting_flower", "immortal_bud");
+            Set.of("spring_corner", "affection", "mistletoe", "everlasting_flower", "immortal_bud",
+                    "from_the_new_world");
     private static final Set<String> BOUNDLESS_SUMMARIES =
             Set.of(
                     "free_and_easy_wandering",
                     "star_voice",
                     "little_prince",
                     "lorentz_fantasy",
+                    "lords_delay",
                     "ancient_strange_tales");
     private static final Set<String> UNDERWORLD_SUMMARIES =
             Set.of(
@@ -37,18 +47,21 @@ public final class ThemeTooltips {
                     "book_of_the_dead",
                     "demon_king_of_the_sixth_heaven",
                     "myriad_souls_banner",
-                    "kagotsurube");
+                    "kagotsurube",
+                    "wuchang");
     private static final Set<String> VALLEY_SUMMARIES =
             Set.of(
                     "azrael",
                     "sword_and_lantern",
                     "phosphophyllite",
                     "underground_velvet",
+                    CanopyBlock.ID,
                     "high_frequency_tremor");
     private static final Set<String> FAR_REACH_SUMMARIES =
-            Set.of("golden_age", "icarus", "don_quixote", "tower_of_babel", "sun_chaser");
+            Set.of("golden_age", "icarus", "don_quixote", "tower_of_babel", "sun_chaser", "prime_mover");
     private static final Set<String> ABYSS_SUMMARIES =
-            Set.of("eki", "tokaido", "perfect_fluid", "midnight_lafite", "liquefied_abundance");
+            Set.of("eki", "tokaido", "perfect_fluid", "midnight_lafite", "liquefied_abundance",
+                    "sea_salt_holiday");
 
     private static boolean utility(String id) {
         return Set.of("homecoming", "renewal", "wayguide", "coloring").contains(id)
@@ -245,6 +258,11 @@ public final class ThemeTooltips {
                 : item.getDescription();
     }
 
+    public static Component incubationMaterial() {
+        return NewWorldRecipe.incubationMaterial(TooltipConfigSync.acquisitionEnabled("mistletoe"))
+                .getDescription();
+    }
+
     public static Component text(String suffix, Object... args) {
         String value =
                 com.thelongtravail.client.TooltipTranslations.text(PREFIX + suffix, args)
@@ -393,6 +411,17 @@ public final class ThemeTooltips {
                 out.add(text("eki.0"));
                 out.add(text("eki.1"));
             }
+            case "prime_mover" -> {
+                var push = CatalogFarReachDetails.knockback();
+                if (push.disabled()) {
+                    out.add(text(id + ".disabled"));
+                    break;
+                }
+                out.add(text(id + ".0"));
+                if (push.scales()) out.add(text(id + ".punch"));
+                out.add(text(id + ".1"));
+                out.add(text(id + ".2"));
+            }
             case "sun_chaser", "kagotsurube" -> out.add(text(id + ".0"));
             case "demon_king_of_the_sixth_heaven", "myriad_souls_banner" -> {
                 out.add(text(id + ".0"));
@@ -456,9 +485,51 @@ public final class ThemeTooltips {
                                                     ? ".health_loss"
                                                     : "")));
             }
+            case CanopyBlock.ID -> {
+                out.add(text(id + ".0"));
+                out.add(text(id + ".state", CanopyItem.mode(stack).label()));
+            }
+            case "from_the_new_world" -> {
+                var description = NewWorldItem.describe(stack);
+                String key = id + "." + description.state();
+                boolean blank = description.state().equals("blank");
+                out.add(blank ? text(key, incubationMaterial()) : text(key));
+                if (!blank) out.add(text(id + ".clear"));
+                if (description.state().equals("entity")) out.add(text(id + ".warning"));
+                out.add(description.name() == null
+                        ? text(key + ".state") : text(key + ".state", description.name()));
+            }
+            case "lords_delay" -> {
+                var mode = LordsDelayItem.mode(stack);
+                String key = mode.key();
+                boolean switchable = LordsDelayItem.modes().size() > 1;
+                if (mode == LordsDelayItem.Mode.SPELL || mode == LordsDelayItem.Mode.FOCUS)
+                    out.add(text(id + ".casting"));
+                if (mode == LordsDelayItem.Mode.TIME) {
+                    var rates = CatalogBoundlessDetails.delayRates();
+                    out.add(text(id + (rates.day() > 1 ? ".time" : ".normal")));
+                    if (rates.random() > 1) out.add(text(id + (rates.blocks() > 1 ? ".blocks" : ".growth")));
+                    if (rates.entities() > 1) out.add(text(id + ".entities"));
+                    if (rates.spawn() > 1) out.add(text(id + ".spawn"));
+                } else out.add(text(id + "." + key));
+                if (switchable) {
+                    if (mode == LordsDelayItem.Mode.FOCUS) out.add(text(id + ".keep"));
+                    out.add(text(id + ".state", text(id + ".mode." + key)));
+                }
+            }
             case "ancient_strange_tales" -> {
                 out.add(text(id + ".0"));
                 out.add(text(id + ".1"));
+            }
+            case "sea_salt_holiday" -> {
+                int harmful = TooltipConfigSync.integer("holiday.harmful", HolidayConfig.HARMFUL.get());
+                int beneficial = TooltipConfigSync.integer("holiday.beneficial", HolidayConfig.BENEFICIAL.get());
+                out.add(text(id + ".craft"));
+                out.add(text(id + (GoetyBrewCompat.loaded() ? ".brew" : ".0")));
+                out.add(text(id + ".wash"));
+                out.add(text(id + ".equipped"));
+                out.add(text(id + ".1", harmful, beneficial));
+                out.add(text(id + ".state", HolidayCollection.total(stack)));
             }
             case "liquefied_abundance" ->
                     out.addAll(
@@ -504,14 +575,23 @@ public final class ThemeTooltips {
                 out.add(text(id + ".0"));
                 out.add(text(id + ".1", keyName(RainClient.CAST)));
             }
-            case "icarus", "sword_and_lantern" -> {
+            case "icarus", "sword_and_lantern", "wuchang" -> {
                 out.add(text(id + ".0"));
                 out.add(text(id + ".1"));
-                if (id.equals("icarus")) out.add(text(id + ".witness"));
+                if (id.equals("wuchang")) {
+                    var treasure = CatalogUnderworldDetails.treasure();
+                    if (treasure.enabled()) out.add(text(id + ".treasure"));
+                    if (treasure.scales()) out.add(text(id + ".looting"));
+                }
+                if (id.equals("icarus") || id.equals("wuchang")) out.add(text(id + ".witness"));
                 boolean enabled =
-                        id.equals("icarus")
-                                ? IcarusFlight.enabled(stack)
-                                : LanternSources.enabled(stack);
+                        switch (id) {
+                            case "icarus" -> IcarusFlight.enabled(stack);
+                            case "wuchang" ->
+                                    com.thelongtravail.item.WuchangItem.collecting(
+                                            stack, TooltipConfigSync.integer("wuchang.collection", 1) != 0);
+                            default -> LanternSources.enabled(stack);
+                        };
                 out.add(
                         text(
                                 id + ".state",

@@ -61,6 +61,7 @@ final class MaidPeriodicEffects {
         com.thelongtravail.abyss.MidnightLafite.clear(m);
         var s = state(m);
         com.thelongtravail.farreach.DonQuixoteState.tick(m);
+        com.thelongtravail.abyss.holiday.SeaSaltHoliday.tick(m);
         var crown = crown(m);
         com.thelongtravail.flourishing.FloralPassives.tick(m, crown);
         attribute(m, Attributes.MAX_HEALTH, HEALTH, FloralCombat.value(crown, Flower.PEONY));

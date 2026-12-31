@@ -1,0 +1,43 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "NHN",
+    "BSW",
+    " U "
+  ],
+  "key": {
+    "N": {
+      "item": "minecraft:netherite_scrap"
+    },
+    "H": {
+      "item": "minecraft:leather_helmet"
+    },
+    "B": {
+      "item": "minecraft:black_dye"
+    },
+    "S": {
+      "item": "minecraft:soul_lantern"
+    },
+    "W": {
+      "item": "minecraft:white_dye"
+    },
+    "U": {
+      "item": "the_long_travail:underworld_stone"
+    }
+  },
+  "result": {
+    "item": "the_long_travail:wuchang",
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "the_long_travail:wuchang"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "wuchang"
+    }
+  ]
+}

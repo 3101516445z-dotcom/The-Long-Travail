@@ -67,6 +67,13 @@ public abstract class LivingCombatMixin {
                 target, source, amount, (effective, value) -> original.call(effective, value));
     }
 
+    @WrapWithCondition(method = "hurt", at = @At(value = "INVOKE",
+            target = "Lnet/minecraft/world/entity/LivingEntity;knockback(DDD)V"))
+    private boolean travail$knockback(LivingEntity target, double strength, double x, double z,
+            DamageSource source, float amount) {
+        return !CombatContext.replacesKnockback(target, source);
+    }
+
     @WrapWithCondition(
             method = "hurt",
             at =

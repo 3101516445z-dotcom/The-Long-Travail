@@ -8,6 +8,7 @@ public final class DerivedDamage extends DamageSource {
     public enum Origin {
         SUN,
         QUIXOTE,
+        PRIME_MOVER,
         LORENTZ,
         ROSE,
         INSIGHT

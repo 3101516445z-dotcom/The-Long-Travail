@@ -1,6 +1,7 @@
 package com.thelongtravail.client.catalog;
 
 import com.thelongtravail.boundless.BoundlessTooltips;
+import com.thelongtravail.boundless.delay.LordsDelayItem;
 import com.thelongtravail.config.BoundlessItemsConfig;
 import com.thelongtravail.network.TooltipConfigSync;
 
@@ -22,7 +23,11 @@ public final class CatalogBoundlessDetails {
     }
 
     private static String n(String key, int multiplier) {
-        return BigDecimal.valueOf(value(key))
+        return number(value(key), multiplier);
+    }
+
+    private static String number(double value, int multiplier) {
+        return BigDecimal.valueOf(value)
                 .multiply(BigDecimal.valueOf(multiplier))
                 .stripTrailingZeros()
                 .toPlainString();
@@ -79,6 +84,95 @@ public final class CatalogBoundlessDetails {
                 out, java.util.Arrays.asList(lines), CatalogBoundlessDetails::line);
     }
 
+    public record DelayRates(double day, double random, double blocks, double entities, double spawn) {
+        boolean local() {
+            return random > 1 || spawn > 1;
+        }
+    }
+
+    // 昼夜不占局部预算，随机刻与自然生成使用不同的半径。1 倍表示不额外更新。
+    public static DelayRates delayRates() {
+        double day = value("delay.maxTimeMultiplier");
+        boolean local = day > 1 && value("delay.tickBudgetMillis") > 0;
+        double random = local && value("delay.radius") > 0 ? day : 1;
+        double spawn = local && value("delay.spawnRadius") > 0 ? day : 1;
+        return new DelayRates(day, random,
+                Math.min(random, value("delay.blockEntityMultiplier")),
+                Math.min(random, value("delay.entityMultiplier")),
+                Math.min(spawn, value("delay.spawnMultiplier")));
+    }
+
+    private static void delayAcceleration(List<Component> out, DelayRates rates) {
+        out.add(line("delay.intro", n("delay.accelerationSeconds", 1)));
+        section(out, "delay.speed");
+        var speeds = new ArrayList<Component>();
+        speeds.add(line("delay.day", number(rates.day(), 1)));
+        if (rates.random() > 1) {
+            String radius = n("delay.radius", 1);
+            speeds.add(line("delay.random", radius, number(rates.random(), 1)));
+            if (rates.blocks() > 1) speeds.add(line("delay.blocks", radius, number(rates.blocks(), 1)));
+            if (rates.entities() > 1) speeds.add(line("delay.entities", radius, number(rates.entities(), 1)));
+        }
+        if (rates.spawn() > 1)
+            speeds.add(line("delay.spawn", n("delay.spawnRadius", 1), number(rates.spawn(), 1)));
+        CatalogTextStyle.bullets(out, speeds, CatalogBoundlessDetails::line);
+        if (rates.local()) {
+            section(out, "delay.rules");
+            var rules = new ArrayList<Component>();
+            rules.add(line("delay.range"));
+            if (rates.random() > 1) rules.add(line("delay.exempt"));
+            if (rates.spawn() > 1) rules.add(line("delay.cap"));
+            if (rates.random() > 1) {
+                rules.add(line("delay.redstone"));
+                rules.add(line("delay.stop"));
+            }
+            CatalogTextStyle.bullets(out, rules, CatalogBoundlessDetails::line);
+        }
+        section(out, "delay.limits");
+        bullets(out, line("delay.cycle"), line("delay.owner"), line("delay.end"));
+        if (rates.local()) {
+            out.add(Component.empty());
+            out.add(line("delay.load").copy().withStyle(s -> s.withColor(CatalogTextStyle.MUTED)));
+        }
+    }
+
+    private static Component delayMode(LordsDelayItem.Mode mode, DelayRates rates) {
+        var label = CatalogTextStyle.goldName("tooltip.the_long_travail.summary.lords_delay.mode." + mode.key())
+                .copy().append(line("delay.colon"));
+        if (mode != LordsDelayItem.Mode.TIME) return line("delay." + mode.key(), label);
+        return rates.day() > 1 ? line("delay.time", label, CatalogTextStyle.action("hold_use"))
+                : line("delay.normal", label);
+    }
+
+    private static void delayDetails(List<Component> out) {
+        var modes = LordsDelayItem.modes();
+        var rates = delayRates();
+        if (modes.contains(LordsDelayItem.Mode.TIME) && rates.day() > 1)
+            delayAcceleration(out, rates);
+        if (modes.size() == 1) {
+            var only = modes.get(0);
+            if (only == LordsDelayItem.Mode.TIME) {
+                if (rates.day() <= 1) out.add(delayMode(only, rates));
+                return;
+            }
+            if (only == LordsDelayItem.Mode.DISABLED) {
+                out.add(line("delay.disabled"));
+                return;
+            }
+            out.add(line("delay." + only.key() + "_single"));
+        } else {
+            if (!out.isEmpty()) out.add(Component.empty());
+            heading(out, "delay.modes");
+            out.add(line("delay.switch", CatalogTextStyle.action("use"),
+                    CatalogTextStyle.goldName("item.the_long_travail.lords_delay")));
+            var rows = modes.stream().map(mode -> delayMode(mode, rates)).toList();
+            CatalogTextStyle.bullets(out, rows, CatalogBoundlessDetails::line);
+            if (LordsDelayItem.GOETY) out.add(line("delay.keep"));
+        }
+        out.add(line(modes.size() == 1 ? "delay.bonus_single" : "delay.bonus",
+                n("delay.castTimeReduction", 100), n("delay.cooldownReduction", 100)));
+    }
+
     public static List<Component> details(String id) {
         if (id.equals("holy_fool"))
             return CatalogThemeItemDetails.details(id, CatalogEntries.byId(id).stack());
@@ -133,6 +227,7 @@ public final class CatalogBoundlessDetails {
                 out.add(line("lorentz.5", n("lorentz.voidRatio", 100)));
                 out.add(line("lorentz.6", n("lorentz.interval", 1)));
             }
+            case "lords_delay" -> delayDetails(out);
             case "ancient_strange_tales" -> {
                 out.add(line("tales.0"));
                 out.add(line("tales.1"));

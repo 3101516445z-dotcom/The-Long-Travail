@@ -12,6 +12,10 @@
     {
       "id": "the_long_travail:holy_fool",
       "required": false
+    },
+    {
+      "id": "the_long_travail:wuchang",
+      "required": false
     }
   ]
 }

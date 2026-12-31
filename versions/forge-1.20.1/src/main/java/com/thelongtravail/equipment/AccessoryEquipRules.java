@@ -1,6 +1,9 @@
 package com.thelongtravail.equipment;
 
 import net.minecraftforge.registries.RegistryObject;
+import com.thelongtravail.integration.MaidIntegration;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import com.thelongtravail.registry.ModRegistry;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -8,6 +11,15 @@ import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.SlotContext;
 
 public final class AccessoryEquipRules {
+    public static ItemStack equippedStack(LivingEntity actor, RegistryObject<Item> item, String slot) {
+        if (!item.isPresent()) return ItemStack.EMPTY;
+        if (actor instanceof Player player)
+            return CurioLookup.findFunctional(player, item.get(),
+                            result -> matchesSlot(result.slotContext(), slot))
+                    .map(result -> result.stack()).orElse(ItemStack.EMPTY);
+        return MaidIntegration.equippedStack(actor, item.get());
+    }
+
     public static boolean hasEquipped(
             Player player,
             RegistryObject<Item> item) {

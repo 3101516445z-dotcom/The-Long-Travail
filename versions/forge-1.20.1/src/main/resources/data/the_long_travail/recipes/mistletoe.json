@@ -2,21 +2,27 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "pattern": [
-    " F ",
-    "FCF",
-    " F "
+    "FWF",
+    "VAV",
+    "FWF"
   ],
   "key": {
     "F": {
       "tag": "minecraft:flowers"
     },
-    "C": {
-      "item": "minecraft:experience_bottle"
+    "V": {
+      "item": "minecraft:vine"
+    },
+    "W": {
+      "item": "minecraft:cobweb"
+    },
+    "A": {
+      "item": "minecraft:golden_apple"
     }
   },
   "result": {
     "item": "the_long_travail:mistletoe",
-    "count": 1
+    "count": 4
   },
   "conditions": [
     {

@@ -1,7 +1,7 @@
 package com.thelongtravail.runtime.effects;
 
 import com.thelongtravail.config.Ability;
-import com.thelongtravail.farreach.SunChaser;
+import com.thelongtravail.underworld.Wuchang;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
@@ -14,7 +14,7 @@ public final class HealingRules {
     // 汇总业务禁疗条件；仅控制正常治疗事件，不拦截直接 setHealth 增加生命值。
     public static boolean blocked(LivingEntity target) {
         return !target.level().isClientSide
-                && (SunChaser.suppressed(target)
+                && (Wuchang.suppressed(target)
                         || Ability.heatHealing.enabled()
                                 && com.thelongtravail.underworld.UnderworldMalice.active(target));
     }

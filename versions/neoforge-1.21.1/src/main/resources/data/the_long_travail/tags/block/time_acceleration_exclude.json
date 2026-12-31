@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "the_long_travail:treasure_beneath_the_canopy", "required": false },
+    "minecraft:hopper",
+    "minecraft:jukebox",
+    "minecraft:moving_piston",
+    "minecraft:command_block",
+    "minecraft:chain_command_block",
+    "minecraft:repeating_command_block"
+  ]
+}

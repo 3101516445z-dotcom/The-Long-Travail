@@ -5,6 +5,8 @@ import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.common.weighted.WeightedEntry;
 import com.thelongtravail.config.TravailConfig;
+import com.thelongtravail.config.HolidayConfig;
+import com.thelongtravail.config.WuchangConfig;
 
 import net.minecraft.resources.ResourceLocation;
 
@@ -36,6 +38,10 @@ public final class TooltipConfigSync {
 
     public static List<? extends String> pool(String key, List<? extends String> fallback) {
         return clientPools.containsKey(key) ? clientPools.get(key) : fallback;
+    }
+
+    public static boolean acquisitionEnabled(String id) {
+        return decimal("acquisition." + id, ItemAcquisitionConfig.enabled(id) ? 1 : 0) != 0;
     }
 
     public static int essenceUseLimit() {
@@ -82,6 +88,10 @@ public final class TooltipConfigSync {
         return com.thelongtravail.journey.RequirementNames.resolve(structures, id, configuredName);
     }
 
+    public static boolean delayEnabled() {
+        return integer("boundlessItem.delay.enabled", BoundlessItemsConfig.TIME_ACCELERATION.get() ? 1 : 0) != 0;
+    }
+
     public static boolean receivedMaliceRequiresHealthLoss() {
         return decimal(
                         "receivedMalice.requiresHealthLoss",
@@ -113,6 +123,17 @@ public final class TooltipConfigSync {
         values.put(
                 "underworldRelic.banner.capacity",
                 (double) com.thelongtravail.config.UnderworldItemsConfig.SOUL_CAPACITY.get());
+        values.put("wuchang.collection", WuchangConfig.COLLECTION.get() ? 1D : 0D);
+        put(values, "wuchang.damage", WuchangConfig.DAMAGE.get());
+        put(values, "wuchang.chance", WuchangConfig.CHANCE.get());
+        put(values, "wuchang.perLevel", WuchangConfig.PER_LEVEL.get());
+        put(values, "wuchang.cap", WuchangConfig.CAP.get());
+        put(values, "wuchang.seconds", WuchangConfig.SECONDS.get());
+        put(values, "wuchang.nugget", WuchangConfig.NUGGET.get());
+        put(values, "wuchang.emerald", WuchangConfig.EMERALD.get());
+        put(values, "wuchang.ingot", WuchangConfig.INGOT.get());
+        put(values, "wuchang.diamond", WuchangConfig.DIAMOND.get());
+        put(values, "wuchang.loot", WuchangConfig.LOOT.get());
         com.thelongtravail.config.UnderworldItemsConfig.RELICS.forEach(
                 (k, v) -> values.put("underworldRelic." + k, v.get()));
         com.thelongtravail.config.DeepValleyItemsConfig.VALUES.forEach(
@@ -166,9 +187,8 @@ public final class TooltipConfigSync {
                 (double) com.thelongtravail.config.FarReachItemsConfig.EROSION_SECONDS.get());
         com.thelongtravail.config.FarReachItemsConfig.NUMBERS.forEach(
                 (k, v) -> values.put("farItem." + k, v.get()));
-        values.put(
-                "acquisition.spring_corner",
-                ItemAcquisitionConfig.enabled("spring_corner") ? 1D : 0D);
+        for (String id : List.of("spring_corner", "mistletoe"))
+            values.put("acquisition." + id, ItemAcquisitionConfig.enabled(id) ? 1D : 0D);
         values.put(
                 "boundlessItem.prince.breakAcquisitionEnabled",
                 ItemAcquisitionConfig.enabled("little_prince")
@@ -187,6 +207,7 @@ public final class TooltipConfigSync {
                 values,
                 "boundlessItem.dream.preventLava",
                 BoundlessItemsConfig.PREVENT_LAVA.get() ? 1 : 0);
+        put(values, "boundlessItem.delay.enabled", BoundlessItemsConfig.TIME_ACCELERATION.get() ? 1 : 0);
         BoundlessItemsConfig.NUMBERS.forEach(
                 (k, v) -> values.put("boundlessItem." + k, v.get()));
         put(
@@ -383,6 +404,19 @@ public final class TooltipConfigSync {
                 values,
                 "abundance.fallback",
                 com.thelongtravail.config.AbyssItemsConfig.ABUNDANCE_DURATION.get());
+        put(values, "holiday.damage", HolidayConfig.DAMAGE.get());
+        put(values, "holiday.speed", HolidayConfig.SPEED.get());
+        put(values, "holiday.harmful", HolidayConfig.HARMFUL.get());
+        put(values, "holiday.beneficial", HolidayConfig.BENEFICIAL.get());
+        put(values, "holiday.pulse", HolidayConfig.PULSE.get());
+        put(values, "holiday.radius", HolidayConfig.RADIUS.get());
+        put(values, "holiday.erosion", HolidayConfig.EROSION.get());
+        put(values, "holiday.slow", HolidayConfig.SLOWNESS.get());
+        put(values, "holiday.debuff", HolidayConfig.DEBUFF.get());
+        put(values, "holiday.carnival", HolidayConfig.CARNIVAL.get());
+        put(values, "holiday.cooldown", HolidayConfig.COOLDOWN.get());
+        put(values, "holiday.buff", HolidayConfig.BUFF.get());
+        put(values, "holiday.extra", HolidayConfig.EXTRA.get());
         put(values, "catalogRain.damage", com.thelongtravail.config.RainConfig.DAMAGE.get());
         put(values, "catalogRain.speed", com.thelongtravail.config.RainConfig.SPEED.get());
         put(values, "catalogRain.immunity", com.thelongtravail.config.RainConfig.IMMUNITY.get());
@@ -465,6 +499,10 @@ public final class TooltipConfigSync {
                 "deepValley.tremorBlacklist",
                 List.copyOf(
                         com.thelongtravail.config.DeepValleyItemsConfig.TREMOR_BLACKLIST.get()));
+        pools.put("holiday.erosionAllow", List.copyOf(HolidayConfig.EROSION_ALLOW.get()));
+        pools.put("holiday.erosionDeny", List.copyOf(HolidayConfig.EROSION_DENY.get()));
+        pools.put("holiday.carnivalAllow", List.copyOf(HolidayConfig.CARNIVAL_ALLOW.get()));
+        pools.put("holiday.carnivalDeny", List.copyOf(HolidayConfig.CARNIVAL_DENY.get()));
         return pools;
     }
 

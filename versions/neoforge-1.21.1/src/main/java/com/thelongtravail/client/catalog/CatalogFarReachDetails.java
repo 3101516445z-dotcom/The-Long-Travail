@@ -20,7 +20,7 @@ public final class CatalogFarReachDetails {
         out.add(CatalogTextStyle.heading(line(key)));
     }
 
-    private static String n(String key, int scale) {
+    private static double value(String key) {
         double fallback =
                 key.startsWith("sun_chaser.")
                         ? SunBladeConfig.value(key)
@@ -29,13 +29,34 @@ public final class CatalogFarReachDetails {
                                 : key.equals("icarus.erosionSeconds")
                                         ? FarReachItemsConfig.EROSION_SECONDS.get()
                                         : FarReachItemsConfig.get(key);
-        double value =
-                TooltipConfigSync.decimal(
-                        (key.startsWith("sun_chaser.") ? "sunBlade." : "farItem.") + key, fallback);
+        return TooltipConfigSync.decimal(
+                (key.startsWith("sun_chaser.") ? "sunBlade." : "farItem.") + key, fallback);
+    }
+
+    private static String n(String key, int scale) {
+        return number(value(key), scale);
+    }
+
+    private static String number(double value, int scale) {
         return BigDecimal.valueOf(value)
                 .multiply(BigDecimal.valueOf(scale))
                 .stripTrailingZeros()
                 .toPlainString();
+    }
+
+    public record Knockback(double base, double perLevel, double cap) {
+        public boolean disabled() {
+            return cap <= 0 || (base <= 0 && perLevel <= 0);
+        }
+
+        public boolean scales() {
+            return perLevel > 0 && base < cap;
+        }
+    }
+
+    public static Knockback knockback() {
+        return new Knockback(value("prime_mover.baseDistance"),
+                value("prime_mover.distancePerKnockback"), value("prime_mover.maxDistance"));
     }
 
     private static void bullets(List<Component> out, Component... rows) {
@@ -115,14 +136,32 @@ public final class CatalogFarReachDetails {
                 out.add(line("babel.4"));
                 out.add(line("babel.5"));
             }
+            case "prime_mover" -> {
+                var push = knockback();
+                out.add(CatalogTextStyle.heading(line("prime.0")));
+                if (push.disabled()) {
+                    out.add(line("prime.disabled"));
+                    break;
+                }
+                Component distance = push.scales()
+                        ? line("prime.distance", number(push.base(), 1),
+                                number(push.perLevel(), 1), number(push.cap(), 1))
+                        : line("prime.fixed", number(Math.min(push.base(), push.cap()), 1));
+                bullets(out, line("prime.1"), distance, line("prime.draw"), line("prime.exempt"));
+                section(out, "malice");
+                bullets(out, line("prime.malice"), line("prime.double", n("prime_mover.doublingDistance", 1)));
+                section(out, "witness");
+                bullets(out, line("prime.witness"), line("prime.impact", n("prime_mover.impactFraction", 100)),
+                        line("prime.vertical"));
+            }
             case "sun_chaser" -> {
                 out.add(CatalogTextStyle.heading(line("sun.0")));
-                bullets(out, line("sun.1"), line("sun.2", n("sun_chaser.healing", 1)));
+                bullets(out, line("sun.1", CatalogTextStyle.gold("fire_lava")),
+                        line("sun.2", n("sun_chaser.healing", 1), CatalogTextStyle.gold("health")));
                 section(out, "malice");
                 bullets(
                         out,
                         line("sun.4", n("sun_chaser.projectileBonus", 100)),
-                        line("sun.3", n("sun_chaser.lootingBonusPerLevel", 100)),
                         line("sun.5", n("sun_chaser.ragingEnvironmentBonus", 100)));
                 section(out, "witness");
                 bullets(

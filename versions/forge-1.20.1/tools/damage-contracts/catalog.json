@@ -27,7 +27,10 @@
         "insight",
         "rose",
         "feedback",
-        "witness_absorption"
+        "witness_absorption",
+        "prime_mover",
+        "wuchang",
+        "holiday"
       ]
     },
     {
@@ -73,7 +76,7 @@
         "src/main/java/com/thelongtravail/combat/DamageIdentity.java",
         "src/main/java/com/thelongtravail/combat/DirectStrikeDamage.java",
         "src/main/java/com/thelongtravail/underworld/Kagotsurube.java",
-        "src/main/java/com/thelongtravail/combat/SunBladeActors.java"
+        "src/main/java/com/thelongtravail/combat/DamageActors.java"
       ],
       "successors": []
     },
@@ -81,7 +84,7 @@
       "id": "sun",
       "name": "逐日见证追加",
       "stage": "确认后 finish",
-      "amount": "开始时最大生命快照乘比例；不获普通饰品增伤或必杀，仍受独立效果规则处理",
+      "amount": "仅对狂烈环境中的目标按开始时最大生命快照乘比例追加，排除普通饰品增伤与必杀",
       "ownership": "玩家或女仆自身",
       "guard": "派生来源、重放和反击不触发逐日追加，同步范围每攻击者 UUID 一次",
       "sources": [
@@ -190,6 +193,59 @@
       ]
     },
     {
+      "id": "prime_mover",
+      "name": "第一推动力击退与直击",
+      "stage": "确认时接管箭矢击退，收尾记录金额，服务端刻末推进位移",
+      "amount": "恶意按已确认金额乘以 2 的（实移距离 / 翻倍距离）次方减去原金额。见证撞击方块时按目标最大生命值、剩余距离和每格比例乘算",
+      "ownership": "标记箭矢的射手，玩家或女仆",
+      "guard": "检查目标资格、豁免标签和实际方块碰撞。PRIME_MOVER 按已结算来源处理，保留原受伤冷却，阻止派生与重放再次触发",
+      "sources": [
+        "src/main/java/com/thelongtravail/farreach/PrimeMover.java",
+        "src/main/java/com/thelongtravail/farreach/PrimeMoverItem.java",
+        "src/main/java/com/thelongtravail/mixin/farreach/PrimeMoverArrowMixin.java",
+        "src/main/java/com/thelongtravail/combat/CombatContext.java",
+        "src/main/java/com/thelongtravail/combat/DamagePolicy.java",
+        "src/main/java/com/thelongtravail/combat/DerivedDamage.java",
+        "src/main/java/com/thelongtravail/compat/mixin/happyarcher/HappyArcherMixin.java"
+      ],
+      "successors": [
+        "blade"
+      ]
+    },
+    {
+      "id": "wuchang",
+      "name": "无常抢夺增伤、财宝与禁疗",
+      "stage": "普通伤害开始时取快照，确认后按冥府阶段分派",
+      "amount": "恶意按有效抢夺等级加算通用增伤，财宝独立判定，见证写入治疗抑制期限",
+      "ownership": "按伤害来源追溯的佩戴者",
+      "guard": "普通收尾资格，财宝按目标和主体记录首次命中，抽取战利品不进入死亡流程",
+      "sources": [
+        "src/main/java/com/thelongtravail/combat/CombatContext.java",
+        "src/main/java/com/thelongtravail/combat/DamageActors.java",
+        "src/main/java/com/thelongtravail/underworld/Wuchang.java",
+        "src/main/java/com/thelongtravail/underworld/WuchangTreasure.java",
+        "src/main/java/com/thelongtravail/runtime/effects/HealingRules.java"
+      ],
+      "successors": []
+    },
+    {
+      "id": "holiday",
+      "name": "海盐假日收集增伤与假日狂欢",
+      "stage": "普通伤害开始时取快照，确认后检查归墟见证",
+      "amount": "收集总数乘每种效果的伤害加成，门槛按过滤后的收藏计算",
+      "ownership": "按伤害来源追溯的佩戴者",
+      "guard": "普通收尾资格，狂欢检查冷却与实际施加结果，随机增益按常规效果流程施加",
+      "sources": [
+        "src/main/java/com/thelongtravail/combat/CombatContext.java",
+        "src/main/java/com/thelongtravail/abyss/holiday/SeaSaltHoliday.java",
+        "src/main/java/com/thelongtravail/abyss/holiday/HolidayEffects.java",
+        "src/main/java/com/thelongtravail/abyss/holiday/HolidayCollection.java"
+      ],
+      "successors": [
+        "status"
+      ]
+    },
+    {
       "id": "execution",
       "name": "死告天使处决",
       "stage": "状态触发后执行",
@@ -214,7 +270,7 @@
       "stage": "周期惩罚",
       "amount": "配置周期金额与保护模式",
       "ownership": "无责任实体",
-      "guard": "专用 FLUID 排除战斗属性；逐日在岩浆中豁免",
+      "guard": "专用 FLUID 排除战斗属性；逐日在熔岩中豁免",
       "sources": [
         "src/main/java/com/thelongtravail/abyss/FluidErosionDamage.java"
       ],
@@ -289,11 +345,13 @@
       "stage": "收尾或治疗事件",
       "amount": "吸血只用 healthLoss；溢出治疗单独记录",
       "ownership": "同一装备 ItemStack 与当前阶段复查",
-      "guard": "派生早退；heal 经事件，逐日禁疗可取消；溢出请求有作用域",
+      "guard": "派生早退，治疗事件受无常和冥府环境禁疗约束，溢出请求有独立作用域",
       "sources": [
         "src/main/java/com/thelongtravail/underworld/DemonKingCombat.java",
         "src/main/java/com/thelongtravail/runtime/effects/OverflowHealing.java",
-        "src/main/java/com/thelongtravail/mixin/effects/OverflowHealingMixin.java"
+        "src/main/java/com/thelongtravail/mixin/effects/OverflowHealingMixin.java",
+        "src/main/java/com/thelongtravail/runtime/effects/HealingRules.java",
+        "src/main/java/com/thelongtravail/underworld/Wuchang.java"
       ],
       "successors": []
     },
@@ -472,6 +530,7 @@
     "src/main/java/com/thelongtravail/compat/maidspell/MaidSpellHealth.java": "health_write",
     "src/main/java/com/thelongtravail/runtime/rewards/TravailRewards.java": "phantom",
     "src/main/java/com/thelongtravail/farreach/DonQuixoteCombat.java": "quixote",
+    "src/main/java/com/thelongtravail/farreach/PrimeMover.java": "prime_mover",
     "src/main/java/com/thelongtravail/farreach/SunChaser.java": "sun",
     "src/main/java/com/thelongtravail/flourishing/FloralCombat.java": "rose",
     "src/main/java/com/thelongtravail/flourishing/FloralEvents.java": [
@@ -493,6 +552,7 @@
     "src/main/java/com/thelongtravail/combat/DerivedDamage.java": [
       "quixote",
       "lorentz",
+      "prime_mover",
       "replay"
     ],
     "src/main/java/com/thelongtravail/combat/DirectDeath.java": [

@@ -9,6 +9,9 @@ import static com.thelongtravail.compat.maid.MaidAccessoryRules.tokaido;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.compat.maid.MaidAccessoryRuntime.Phase;
+import com.thelongtravail.abyss.holiday.SeaSaltHoliday;
+import com.thelongtravail.config.Ability;
+import com.thelongtravail.config.TravailConfig;
 import com.thelongtravail.config.RainConfig;
 import com.thelongtravail.config.UnderworldItemsConfig;
 import com.thelongtravail.farreach.icarus.IcarusCombat;
@@ -89,6 +92,10 @@ public final class MaidCombatCalculations {
         }
 
         if (source.is(DamageTypeTags.IS_FIRE) && RainConfig.FIRE.get() && tokaido(m)) return true;
+        if (amount > 0 && !source.is(DamageTypes.GENERIC_KILL)
+                && SeaSaltHoliday.celebrating(m) && Ability.fluidImmunity.enabled()
+                && phase(m, TravailAspect.ABYSS) == Phase.WITNESS
+                && m.getRandom().nextDouble() < TravailConfig.ABYSS_CANCEL_CHANCE.get()) return true;
         return amount > 0
                 && !source.is(DamageTypes.GENERIC_KILL)
                 && eki(m) == Phase.WITNESS

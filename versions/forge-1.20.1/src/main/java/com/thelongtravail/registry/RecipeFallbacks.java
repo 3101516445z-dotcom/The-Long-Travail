@@ -12,6 +12,8 @@ public final class RecipeFallbacks {
     public static void apply(Map<ResourceLocation, JsonElement> recipes) {
         var flower = recipe(recipes, "everlasting_flower", "minecraft:crafting_shaped");
         replace(flower, "C", "spring_corner", "minecraft:flowering_azalea");
+        var canopy = recipe(recipes, "treasure_beneath_the_canopy", "minecraft:crafting_shaped");
+        replace(canopy, "V", "underground_velvet", "minecraft:sculk");
         var tremor = recipe(recipes, "high_frequency_tremor", "the_long_travail:nbt_inheriting_shaped");
         replace(tremor, "A", "azrael", "minecraft:recovery_compass");
         replace(tremor, "B", "immortal_bud", "the_long_travail:flourishing_stone");

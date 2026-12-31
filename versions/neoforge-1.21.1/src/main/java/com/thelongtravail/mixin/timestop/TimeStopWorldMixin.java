@@ -1,5 +1,7 @@
 package com.thelongtravail.mixin.timestop;
 
+import com.thelongtravail.boundless.delay.TimeAcceleration;
+import net.minecraft.world.level.chunk.LevelChunk;
 import com.thelongtravail.boundless.timestop.TimeStopManager;
 import com.thelongtravail.boundless.timestop.FrozenBlockEvents;
 import com.thelongtravail.boundless.timestop.FrozenEntityClock;
@@ -36,6 +38,18 @@ public abstract class TimeStopWorldMixin {
             for (Entity child : e.getPassengers()) tickPassenger(e, child);
             ci.cancel();
         } else FrozenEntityClock.normal(e);
+    }
+
+    @Inject(method = "tickNonPassenger", at = @At("TAIL"))
+    private void travail$extraEntity(Entity e, CallbackInfo ci) {
+        var acceleration = TimeAcceleration.in((ServerLevel) (Object) this);
+        if (acceleration != null) acceleration.entity(e);
+    }
+
+    @Inject(method = "tickChunk", at = @At("TAIL"))
+    private void travail$extraRandom(LevelChunk chunk, int speed, CallbackInfo ci) {
+        var acceleration = TimeAcceleration.in((ServerLevel) (Object) this);
+        if (acceleration != null) acceleration.randomTicks(chunk, speed);
     }
 
     @Inject(method = "tickPassenger", at = @At("HEAD"), cancellable = true)

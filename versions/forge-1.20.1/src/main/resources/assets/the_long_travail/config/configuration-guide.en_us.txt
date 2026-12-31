@@ -104,15 +104,15 @@ Upgrades move lists and preset records automatically and back up affected theme 
 
 To toggle an individual diary ability, open travail_abilities.toml and find its theme and malice or witness section. All 49 abilities default to true. Set an ability to false to disable it; the diary updates its description accordingly.
 
-Theme item registration: item-registration.toml contains 36 switches grouped by theme. true registers an item; false disables registration. All default to true.
+Theme item registration: item-registration.toml contains 42 switches grouped by theme. true registers an item; false disables registration. All default to true.
 These switches require a full game/server restart; /reload cannot apply them. Clients and servers must use matching values.
 Disabling registration may remove items from existing saves. Back up your world first. Built-in sources and displays for that item are disabled. Check references in external scripts and data packs.
 Missing switches default to true. Syntax, boolean-type or read errors stop startup until repaired, rather than using ordinary numeric-config recovery.
 
-item-acquisition.toml controls the built-in sources of 36 items across six themes. All switches default to true. Restart after editing.
+item-acquisition.toml controls the built-in sources of 42 items across six themes. All switches default to true. Restart after editing.
 Set a switch to false to disable the mod's recipes, brewing, loot, trades and special events that produce that item. Existing items remain usable, including as ingredients.
 For example, keep Immortal Bud registered and set flourishing.immortal_bud to false to grant it through a quest or custom recipe. It still protects equipment.
-If registration or built-in acquisition is disabled for an ingredient, Everlasting Flower uses Flowering Azalea in place of A Corner of Spring. High Frequency Tremor uses a Recovery Compass for Azrael and a Flourishing Stone for Immortal Bud. Both recipe IDs stay the same.
+If registration or built-in acquisition is disabled for an ingredient, Everlasting Flower uses Flowering Azalea in place of A Corner of Spring. High Frequency Tremor uses a Recovery Compass for Azrael and a Flourishing Stone for Immortal Bud. Treasure Beneath the Canopy uses three Sculk blocks in place of three pieces of Underground Velvet. Craft a blank From the New World with a Golden Apple instead of Mistletoe to begin incubation. Recipe IDs stay the same.
 The fletcher accepts Elytra for Sun Chaser while Icarus is unavailable and switches back when it is enabled. Existing built-in offers retain their use counts.
 External recipes and rewards remain available. Existing villager offers are identified by profession, ingredients, output and trade settings. Identical custom offers may also be removed.
 
@@ -563,6 +563,27 @@ High Frequency Tremor: aspects/deep_valley.toml → items.high_frequency_tremor
 
 Icarus and Midnight Lafite: aspects/far_reach.toml, aspects/abyss.toml
 - Icarus sunnyExtraPeak and Midnight Lafite shelteredNonClearExtraPeak are added to malicePeak, default 0.25. malicePeak defaults to 0.5 and witnessBonus to 0.2; all have a minimum of 0.01. Legacy total peaks migrate to max(0.01, old peak - ordinary peak), with the original configuration archived by the recovery flow.
+
+Impermanence: aspects/underworld.toml → items.wuchang
+- soulCollectionDefault sets the initial state of Soul Gathering. Configure the Looting damage bonus and treasure chance separately. Each wearer has one chance per target.
+- The five treasure weights determine the reward after a successful roll. Set a weight to 0 to exclude that reward. entityLootWeight gives an extra roll on the target's loot table.
+- suppressionSeconds sets the duration of healing suppression. The setting of the same name for Sun Chaser applies only to invulnerability frames. Both use seconds.
+
+Sea Salt Holiday: aspects/abyss.toml → items.sea_salt_holiday
+- Each distinct effect counts once. damagePerEffect and speedPerEffect each grant 1% per collected effect by default.
+- By default, erosionThreshold requires 8 harmful effects and carnivalThreshold requires 10 beneficial effects. Each pair of lists filters the collection for both counting and random selection. An empty whitelist allows all. The blacklist takes priority. Excluded records still contribute to both stat bonuses.
+- By default, Sea Salt Erosion lasts 6 seconds and pulses every 5 seconds with a 5-second random debuff. Holiday Carnival lasts 6 seconds with a 20-second cooldown. Its random buff lasts 10 seconds plus 5 seconds per Carnival level above I.
+
+The Lord's Delay: aspects/boundless.toml → items.boundless.delay
+- enabled controls Time mode only. Daylight reaches 120 times normal speed in 8 seconds by default. radius covers random ticks, block entities, mobs and projectiles. spawnRadius controls the horizontal range of natural spawn attempts. Set either radius to 0 to disable its updates.
+- Multipliers include normal updates. Set a multiplier to 1 for normal speed. tickBudgetMillis is a soft limit for local updates, defaulting to 3 ms per tick. At 0 only daylight accelerates. Local rates may fall under load.
+
+Treasure Beneath the Canopy: aspects/deep_valley.toml → items.canopy
+- attempts and darkAttempts set spawn attempts per half second under normal conditions and in darkness. maxNearbyMobs defaults to 32. All dimensions share tickBudgetMillis, which defaults to 1 ms per tick. Set it to 0 to pause operation.
+
+The Prime Mover: aspects/far_reach.toml → items.prime_mover
+- At full draw, the default distance is 6 blocks plus 2 per point of arrow knockback. maxDistance defaults to 16 blocks and accepts 0 to 64. Set it to 0 to disable forced knockback.
+- With Malice, the calculated sum of the original and extra damage doubles for every doublingDistance blocks traveled. With Witness, hitting a block adds a fraction of the target's maximum health per remaining block. impactFraction defaults to 0.0075 (0.75%).
 
 [M07] Among All Things and standard kill protection
 ------------------------------------------------

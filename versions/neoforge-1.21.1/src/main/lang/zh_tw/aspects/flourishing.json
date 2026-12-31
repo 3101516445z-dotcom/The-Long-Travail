@@ -39,7 +39,7 @@
   "tooltip.the_long_travail.summary.everlasting_flower.0": "§6佩戴效果：§r\n- 加快周圍植物的§6自然生長§r",
   "tooltip.the_long_travail.summary.everlasting_flower.1": "§d佩戴苦旅且繁茂尚有惡意時：§r\n- §a造成傷害§r時有概率獲得§6抗性提升§r\n- 身處§a特定群系§r時，§6移動速度§r提高，並獲得§6受傷減免§r",
   "tooltip.the_long_travail.summary.everlasting_flower.2": "§d佩戴苦旅且繁茂已然見證時：§r\n- §a造成傷害§r時有概率追加§6等量連擊§r\n- 身處§a特定群系§r時，獲得§6傷害加成§r",
-  "tooltip.the_long_travail.summary.everlasting_flower.state": "§6植物催生§r：§a%s§r（手持時§a潛行右擊§r切換）",
+  "tooltip.the_long_travail.summary.everlasting_flower.state": "§6植物催生：§r§a%s§r（手持時§a潛行右擊§r切換）",
   "item.the_long_travail.immortal_bud": "永生芽",
   "tooltip.the_long_travail.immortal_bud.mark": "恆久長青",
   "tooltip.the_long_travail.flavor.immortal_bud": "被歲月所忘卻的枝椏，今時往日，新綠依然。",
@@ -61,5 +61,17 @@
   "tooltip.the_long_travail.flourishing.witness.effect.lingeringTaste.sprint": "• 饑餓值過低時仍可疾跑；",
   "tooltip.the_long_travail.flourishing.witness.effect.lingeringTaste.starvation": "• 免疫饑餓傷害。",
   "tooltip.the_long_travail.flourishing.progress.health": "當前已探索%1$s種生態域，最大生命值增加%3$s點。",
-  "tooltip.the_long_travail.flourishing.progress.healing": "當前已探索%1$s種生態域，受到的治療量提高%2$s。"
+  "tooltip.the_long_travail.flourishing.progress.healing": "當前已探索%1$s種生態域，受到的治療量提高%2$s。",
+  "item.the_long_travail.from_the_new_world": "自新世界",
+  "tooltip.the_long_travail.flavor.from_the_new_world": "你即是造物主，尊大、萬有、榮耀、勝利。",
+  "tooltip.the_long_travail.summary.from_the_new_world.blank": "§6右擊投擲：§r\n- 命中§a生物§r或§a特定方塊§r時，§6記錄§r其類型\n§6合成效果：§r\n- 與§a%s§r合成：進入§6孕育§r狀態\n- 與§a生怪蛋§r合成：§6記錄§r對應的生物類型",
+  "tooltip.the_long_travail.summary.from_the_new_world.blank.state": "§6目前狀態：§r§a空白§r",
+  "tooltip.the_long_travail.summary.from_the_new_world.gestation": "§6右擊投擲：§r\n- 命中§a生物§r時，轉變為對應的§6生怪蛋§r\n- 若該生物沒有對應的生怪蛋，則維持原狀",
+  "tooltip.the_long_travail.summary.from_the_new_world.gestation.state": "§6目前狀態：§r§a孕育§r",
+  "tooltip.the_long_travail.summary.from_the_new_world.entity": "§6右擊投擲：§r\n- 將命中的§a生物§r轉變為§6已記錄的生物§r\n- 同時§6記錄§r目標原有的生物類型",
+  "tooltip.the_long_travail.summary.from_the_new_world.entity.state": "§6已記錄生物：§r§a%s§r",
+  "tooltip.the_long_travail.summary.from_the_new_world.clear": "與§a水桶§r合成可恢復§6空白§r狀態",
+  "tooltip.the_long_travail.summary.from_the_new_world.warning": "§c交換後，目標原有的個體資訊將會遺失§r",
+  "tooltip.the_long_travail.summary.from_the_new_world.block": "§6右擊投擲：§r\n- 將命中的§a特定方塊§r轉變為§6已記錄的方塊§r\n- 同時§6記錄§r目標原有的方塊類型",
+  "tooltip.the_long_travail.summary.from_the_new_world.block.state": "§6已記錄方塊：§r§a%s§r"
 }

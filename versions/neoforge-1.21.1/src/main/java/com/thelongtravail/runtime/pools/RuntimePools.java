@@ -46,6 +46,7 @@ public final class RuntimePools {
 
     public static void reload() {
         AutomaticEffectBudget.diagnoseConfiguration();
+        com.thelongtravail.abyss.holiday.HolidayEffects.reload();
         AltitudePenalty.configReloaded();
         RequirementPools.invalidate();
         var far = effects(TravailConfig.FAR_REACH_POSITIVE_EFFECTS.get());

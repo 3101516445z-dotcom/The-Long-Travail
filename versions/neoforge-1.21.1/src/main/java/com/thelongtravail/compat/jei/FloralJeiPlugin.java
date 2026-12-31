@@ -1,6 +1,5 @@
 package com.thelongtravail.compat.jei;
 
-import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.compat.jei.FloralRecipeDisplays.*;
 import com.thelongtravail.config.FlourishingItemsConfig;
 import com.thelongtravail.flourishing.*;
@@ -120,11 +119,7 @@ public final class FloralJeiPlugin implements IModPlugin {
                 || revision == TooltipConfigSync.revision()) return;
         revision = TooltipConfigSync.revision();
         var manager = runtime.getRecipeManager();
-        boolean showCrown =
-                TooltipConfigSync.decimal(
-                                "acquisition.spring_corner",
-                                ItemAcquisitionConfig.enabled("spring_corner") ? 1 : 0)
-                        != 0;
+        boolean showCrown = TooltipConfigSync.acquisitionEnabled("spring_corner");
         var originals =
                 manager.createRecipeLookup(RecipeTypes.CRAFTING)
                         .includeHidden()

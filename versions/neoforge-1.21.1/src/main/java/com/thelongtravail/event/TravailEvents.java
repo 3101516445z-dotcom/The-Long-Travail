@@ -176,6 +176,7 @@ public class TravailEvents {
         com.thelongtravail.underworld.UnderworldMalice.tick(player);
         VisualDeprivation.tick(player);
         StiffState.tick(player);
+        com.thelongtravail.abyss.holiday.SeaSaltHoliday.tick(player);
         com.thelongtravail.valley.UndergroundWitness.update(player);
         ItemStack fastTravail = TravailCurios.stack(player);
         if (player.tickCount % 20 == 0) JourneyQueries.update(player, fastTravail);
@@ -303,7 +304,7 @@ public class TravailEvents {
         TravailEffectActions.processSuccessfulAttack(player);
     }
 
-    private static boolean touchesFluid(ServerPlayer player) {
+    public static boolean touchesFluid(ServerPlayer player) {
         return player.isInFluidType() || player.isInWaterOrBubble() || player.isInLava();
     }
 

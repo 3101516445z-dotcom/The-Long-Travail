@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "the_long_travail:prime_mover"
+    {
+      "id": "the_long_travail:prime_mover",
+      "required": false
+    }
   ]
 }

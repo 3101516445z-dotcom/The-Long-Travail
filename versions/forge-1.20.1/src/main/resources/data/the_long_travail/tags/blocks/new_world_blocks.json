@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ores",
+    {
+      "id": "#c:ores",
+      "required": false
+    },
+    "#minecraft:logs",
+    "#minecraft:leaves",
+    "#minecraft:saplings",
+    "#minecraft:small_flowers"
+  ]
+}

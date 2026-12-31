@@ -45,6 +45,9 @@ public final class ActionMessages {
             case "message.the_long_travail.sword_lantern.light_on",
                     "message.the_long_travail.sword_lantern.light_off" ->
                     toggle(key, "item.the_long_travail.sword_and_lantern");
+            case "message.the_long_travail.wuchang.collection_on",
+                    "message.the_long_travail.wuchang.collection_off" ->
+                    toggle(key, "item.the_long_travail.wuchang");
             case "message.the_long_travail.icarus.flight_on",
                     "message.the_long_travail.icarus.flight_off" ->
                     toggle(key, "item.the_long_travail.icarus");
@@ -70,6 +73,27 @@ public final class ActionMessages {
                 yield body(key, args);
             }
         };
+    }
+
+    public static Component canopy(Component mode, boolean cage, Component target,
+            int nearby, int limit, String state) {
+        String key = "message.the_long_travail.canopy.";
+        var selection = mode.copy().withStyle(s -> s.withColor(TooltipStyle.ACCENT_COLOR));
+        if (cage) selection.append(Component.literal(" → ").withStyle(net.minecraft.ChatFormatting.WHITE))
+                .append(target == null ? Component.literal("×").withStyle(s -> s.withColor(RED))
+                        : target.copy().withStyle(net.minecraft.ChatFormatting.YELLOW));
+        var count = Component.literal(nearby + "/" + limit);
+        if (nearby >= limit) count.withStyle(s -> s.withColor(RED));
+        int color = switch (state) {
+            case "disabled", "inactive" -> 0xAAAAAA;
+            case "throttled" -> 0xFFFF55;
+            case "dark" -> TooltipStyle.TITLE_COLOR;
+            case "normal" -> TooltipStyle.ACCENT_COLOR;
+            default -> RED;
+        };
+        var status = Component.translatable(key + state).withStyle(s -> s.withColor(color));
+        return Component.translatable(key + "status", title("block.the_long_travail.treasure_beneath_the_canopy"),
+                selection, count, status);
     }
 
     private static MutableComponent toggle(String key, String name) {

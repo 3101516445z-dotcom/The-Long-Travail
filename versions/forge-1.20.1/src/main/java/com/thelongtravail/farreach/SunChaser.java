@@ -6,7 +6,7 @@ import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.combat.DamageScope;
 import com.thelongtravail.combat.DerivedDamage;
 import com.thelongtravail.combat.HurtCooldown;
-import com.thelongtravail.combat.SunBladeActors;
+import com.thelongtravail.combat.DamageActors;
 import com.thelongtravail.common.EntityEnvironment;
 import com.thelongtravail.config.SunBladeConfig;
 import com.thelongtravail.integration.MaidIntegration;
@@ -55,23 +55,18 @@ public final class SunChaser {
     }
 
     public static Hit snapshot(LivingEntity target, DamageSource source) {
-        LivingEntity actor = SunBladeActors.attacker(source);
+        LivingEntity actor = DamageActors.attacker(source);
         if (actor == null || actor == target || !carrying(actor))
             return new Hit(false, false, 0, 0);
         boolean heatHazard = EntityEnvironment.isInHeatHazard(target);
-        var phase = SunBladeActors.phase(actor, TravailAspect.FAR_REACH);
+        var phase = DamageActors.phase(actor, TravailAspect.FAR_REACH);
         boolean malice = phase == TravailStateApi.AspectState.MALICE;
         boolean projectile = malice && source.is(DamageTypeTags.IS_PROJECTILE);
         double bonus =
                 malice && heatHazard
                         ? SunBladeConfig.value("sun_chaser.ragingEnvironmentBonus")
                         : 0;
-        if (projectile) {
-            bonus += SunBladeConfig.value("sun_chaser.projectileBonus");
-            int looting =
-                    net.minecraftforge.common.ForgeHooks.getLootingLevel(target, actor, source);
-            bonus += Math.max(0, looting) * SunBladeConfig.value("sun_chaser.lootingBonusPerLevel");
-        }
+        if (projectile) bonus += SunBladeConfig.value("sun_chaser.projectileBonus");
         return new Hit(
                 phase == TravailStateApi.AspectState.WITNESS,
                 heatHazard,
@@ -92,7 +87,7 @@ public final class SunChaser {
     }
 
     public static void finish(LivingEntity target, DamageSource source, Hit hit) {
-        LivingEntity actor = SunBladeActors.attacker(source);
+        LivingEntity actor = DamageActors.attacker(source);
         if (!hit.witness
                 || !hit.heatHazard
                 || strike(source)
@@ -105,7 +100,7 @@ public final class SunChaser {
                         && target instanceof net.minecraft.world.entity.player.Player other
                         && !MaidIntegration.canHarm(actor, other)
                 || !carrying(actor)
-                || !(SunBladeActors.phase(actor, TravailAspect.FAR_REACH)
+                || !(DamageActors.phase(actor, TravailAspect.FAR_REACH)
                         == TravailStateApi.AspectState.WITNESS)) return;
         double amount = hit.maximum * SunBladeConfig.value("sun_chaser.strikeFraction");
         if (!(amount > 0) || !Double.isFinite(amount)) return;

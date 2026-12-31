@@ -65,6 +65,15 @@
       }
     ]
   },
+  "goety": {
+    "sha256": "154ae1f767f893fd1ca9c1ed32b51deff8dca50498378f5bb5c2d228db94d3d6",
+    "mods": [
+      {
+        "id": "goety",
+        "version": "2.5.60.6"
+      }
+    ]
+  },
   "gravestone": {
     "sha256": "af6de8692229f07d203e118241f31c1dc4d03f8e3b44cacd155d76b449896387",
     "mods": [

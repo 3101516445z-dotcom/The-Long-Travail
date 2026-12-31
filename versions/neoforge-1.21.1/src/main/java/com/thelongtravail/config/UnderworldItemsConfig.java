@@ -64,6 +64,7 @@ public final class UnderworldItemsConfig {
 
     public static void define(ModConfigSpec.Builder b) {
         SunBladeConfig.blade(b);
+        WuchangConfig.define(b);
         relic(b, "king.ragingEnvironmentBonus", .30, 1000);
         relic(b, "king.lifesteal", .05, 1);
         relic(b, "king.undeadReduction", .25, 1);

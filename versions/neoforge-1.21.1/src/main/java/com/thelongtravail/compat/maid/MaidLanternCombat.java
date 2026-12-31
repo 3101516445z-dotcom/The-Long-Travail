@@ -1,5 +1,6 @@
 package com.thelongtravail.compat.maid;
 
+import com.thelongtravail.common.EntityOwners;
 import com.thelongtravail.valley.lantern.SwordLanternState;
 
 import com.thelongtravail.config.SwordLanternConfig;
@@ -8,7 +9,6 @@ import com.thelongtravail.valley.*;
 import com.github.tartaricacid.touhoulittlemaid.entity.passive.EntityMaid;
 
 import com.thelongtravail.registry.ModRegistry;
-import com.thelongtravail.boundless.timestop.TimeStopExemptions;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.damagesource.DamageSource;
@@ -33,7 +33,7 @@ public final class MaidLanternCombat {
         var master = MaidAccess.owner(p);
         if (master == null) return false;
         if (e instanceof Player other && SwordLanternState.teammates(master, other)) return true;
-        var id = TimeStopExemptions.owner(e);
+        var id = EntityOwners.owner(e);
         if (master.getUUID().equals(id)) return true;
         var other = id == null ? null : p.getServer().getPlayerList().getPlayer(id);
         return other != null && SwordLanternState.teammates(master, other);
@@ -118,7 +118,7 @@ public final class MaidLanternCombat {
             }
             if (e instanceof Player && !hostile
                     || !(e instanceof Player)
-                            && Objects.equals(p.getOwnerUUID(), TimeStopExemptions.owner(e))
+                            && Objects.equals(p.getOwnerUUID(), EntityOwners.owner(e))
                             && p.getOwnerUUID() != null) alone = false;
         }
         return SwordLanternConfig.damageBonus(

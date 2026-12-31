@@ -1,11 +1,11 @@
 package com.thelongtravail.valley.lantern;
 
+import com.thelongtravail.common.EntityOwners;
 import com.thelongtravail.registry.RegisteredItems;
 
 import com.thelongtravail.config.SwordLanternConfig;
 
 import com.thelongtravail.registry.ModRegistry;
-import com.thelongtravail.boundless.timestop.TimeStopExemptions;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.player.Player;
@@ -38,7 +38,7 @@ public final class SwordLanternState {
                 || e instanceof Player other && teammates(p, other)
                 || p.isAlliedTo(e)
                 || e.isAlliedTo(p)) return true;
-        UUID owner = TimeStopExemptions.owner(e);
+        UUID owner = EntityOwners.owner(e);
         if (p.getUUID().equals(owner)) return true;
         ServerPlayer master = owner == null ? null : p.server.getPlayerList().getPlayer(owner);
         return master != null && teammates(p, master);
@@ -54,8 +54,11 @@ public final class SwordLanternState {
     }
 
     private static boolean eligible(ServerPlayer p, LivingEntity e) {
-        return nearby(p, e)
-                && e.isAttackable()
+        return nearby(p, e) && canHarm(p, e);
+    }
+
+    public static boolean canHarm(ServerPlayer p, LivingEntity e) {
+        return e.isAttackable()
                 && !friendly(p, e)
                 && (!(e instanceof Player other)
                         || !other.isCreative()
@@ -133,7 +136,7 @@ public final class SwordLanternState {
                                 == MobType.UNDEAD;
             }
             if (e instanceof Player && !hostile
-                    || !(e instanceof Player) && p.getUUID().equals(TimeStopExemptions.owner(e)))
+                    || !(e instanceof Player) && p.getUUID().equals(EntityOwners.owner(e)))
                 alone = false;
         }
         return SwordLanternConfig.damageBonus(

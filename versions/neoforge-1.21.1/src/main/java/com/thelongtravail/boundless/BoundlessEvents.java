@@ -1,6 +1,8 @@
 package com.thelongtravail.boundless;
 
 import com.thelongtravail.TheLongTravail;
+import com.thelongtravail.boundless.delay.Daylight;
+import com.thelongtravail.boundless.delay.LordsDelayItem;
 import com.thelongtravail.boundless.dream.DreamLandingSearch;
 import com.thelongtravail.boundless.dream.DreamState;
 import com.thelongtravail.boundless.timestop.FrozenBlockEvents;
@@ -30,7 +32,10 @@ public final class BoundlessEvents {
     }
 
     private static void tick(ServerTickEvent e, boolean end) {
-        if (end) DreamLandingSearch.tick(e.getServer());
+        if (end) {
+            DreamLandingSearch.tick(e.getServer());
+            Daylight.tick();
+        } else Daylight.prepare();
         for (var l : e.getServer().getAllLevels()) {
             TimeStopManager.get(l).tick(end);
             FrozenBlockEvents.get(l).tick(l);
@@ -67,6 +72,8 @@ public final class BoundlessEvents {
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onRightClickItem(PlayerInteractEvent.RightClickItem event) {
         interact(event);
+        // 新物品和配置变更后的第一次右击可能早于物品栏更新。
+        if (!event.isCanceled()) LordsDelayItem.syncCasting(event.getItemStack());
     }
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
@@ -149,6 +156,7 @@ public final class BoundlessEvents {
 
     @SubscribeEvent
     public static void stopping(ServerStoppingEvent e) {
+        Daylight.stop();
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) DreamState.finish(p);
         DreamLandingSearch.clear();
         TimeStopManager.stopping(e.getServer());

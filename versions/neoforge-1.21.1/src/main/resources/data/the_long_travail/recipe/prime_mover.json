@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:archer_pottery_sherd"
+  },
+  "base": {
+    "item": "minecraft:bow"
+  },
+  "addition": {
+    "item": "the_long_travail:far_reach_stone"
+  },
+  "result": {
+    "id": "the_long_travail:prime_mover",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "the_long_travail:prime_mover"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "prime_mover"
+    }
+  ]
+}

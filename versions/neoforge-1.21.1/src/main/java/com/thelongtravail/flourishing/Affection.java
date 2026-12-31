@@ -41,18 +41,7 @@ public final class Affection {
     }
 
     public static ServerPlayer attacker(Entity e) {
-        if (e instanceof ServerPlayer p) return p;
-        if (!(e instanceof net.minecraft.world.entity.projectile.Projectile)
-                && !(e instanceof OwnableEntity)) return null;
-        Set<UUID> visited = new HashSet<>();
-        for (int i = 0; i < 16 && e != null && visited.add(e.getUUID()); i++) {
-            if (e instanceof ServerPlayer p) return p;
-            if (e instanceof net.minecraft.world.entity.projectile.Projectile projectile)
-                e = projectile.getOwner();
-            else if (e instanceof OwnableEntity owned) e = owned.getOwner();
-            else return null;
-        }
-        return null;
+        return com.thelongtravail.combat.DamageActors.player(e);
     }
 
     public static String declaredSlot(boolean spring) {

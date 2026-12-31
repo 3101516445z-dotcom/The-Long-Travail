@@ -15,6 +15,7 @@ public final class AbyssItemsConfig {
     public static final Map<String, ForgeConfigSpec.DoubleValue> NUMBERS = new LinkedHashMap<>();
 
     public static void define(ForgeConfigSpec.Builder b) {
+        HolidayConfig.define(b);
         ABUNDANCE_HOLD =
                 b.comment(
                                 "液化丰饶：长按转换为所选类型药水所需的时间，单位：秒；按游戏刻计时。\n"

@@ -6,7 +6,9 @@ import static com.thelongtravail.text.DisplayNumbers.percent;
 import com.thelongtravail.abyss.AbyssItemText;
 import com.thelongtravail.client.RainClient;
 import com.thelongtravail.client.ThemeTooltips;
+import com.thelongtravail.compat.goety.GoetyBrewCompat;
 import com.thelongtravail.config.AbyssItemsConfig;
+import com.thelongtravail.config.HolidayConfig;
 import com.thelongtravail.config.RainConfig;
 import com.thelongtravail.network.TooltipConfigSync;
 
@@ -49,6 +51,60 @@ public final class CatalogAbyssDetails {
 
     private static void bullets(List<Component> out, List<Component> rows) {
         CatalogTextStyle.bullets(out, rows, CatalogAbyssDetails::line);
+    }
+
+    private static String holiday(String key, double fallback) {
+        return number(TooltipConfigSync.decimal("holiday." + key, fallback));
+    }
+
+    static Component holidayCard(String id) {
+        String key = "gui.the_long_travail.catalog.glossary." + id + ".body";
+        if (id.equals("sea_salt_erosion"))
+            return com.thelongtravail.client.TooltipTranslations.text(
+                    key,
+                    percent(TooltipConfigSync.decimal("holiday.slow", HolidayConfig.SLOWNESS.get())),
+                    holiday("debuff", HolidayConfig.DEBUFF.get()));
+        return com.thelongtravail.client.TooltipTranslations.text(
+                key, holiday("buff", HolidayConfig.BUFF.get()), holiday("extra", HolidayConfig.EXTRA.get()));
+    }
+
+    private static void holidayDetails(List<Component> out) {
+        out.add(line("holiday.intro", CatalogTextStyle.gold("potions")));
+        out.add(Component.empty());
+        out.add(heading("holiday.collection"));
+        var rows = new ArrayList<>(List.of(
+                line("holiday.types"), line("holiday.multi"), line("holiday.unique"),
+                line("holiday.repeat"), line("holiday.pool")));
+        if (GoetyBrewCompat.loaded())
+            rows.add(line("holiday.brew", CatalogTextStyle.gold("witch_brew")));
+        bullets(out, rows);
+        out.add(Component.empty());
+        out.add(heading("holiday.records"));
+        bullets(out, List.of(
+                line("holiday.view", CatalogTextStyle.action("sneak_use")),
+                line("holiday.remove", CatalogTextStyle.gold("water_bucket")),
+                line("holiday.clear", CatalogTextStyle.gold("milk_bucket")),
+                line("holiday.bucket")));
+        out.add(Component.empty());
+        out.add(heading("holiday.equipped"));
+        bullets(out, List.of(
+                line("holiday.water"),
+                line("holiday.bonuses",
+                        percent(TooltipConfigSync.decimal("holiday.damage", HolidayConfig.DAMAGE.get())),
+                        percent(TooltipConfigSync.decimal("holiday.speed", HolidayConfig.SPEED.get())))));
+        out.add(Component.empty());
+        out.add(heading("lafite.malice"));
+        out.add(line("holiday.erosion",
+                holiday("harmful", HolidayConfig.HARMFUL.get()),
+                holiday("pulse", HolidayConfig.PULSE.get()),
+                holiday("radius", HolidayConfig.RADIUS.get()),
+                holiday("erosion", HolidayConfig.EROSION.get())));
+        out.add(Component.empty());
+        out.add(heading("lafite.witness"));
+        out.add(line("holiday.carnival",
+                holiday("beneficial", HolidayConfig.BENEFICIAL.get()),
+                holiday("carnival", HolidayConfig.CARNIVAL.get()),
+                holiday("cooldown", HolidayConfig.COOLDOWN.get())));
     }
 
     public static List<Component> details(String id) {
@@ -180,6 +236,7 @@ public final class CatalogAbyssDetails {
                                         "lafite.bonus",
                                         percent(AbyssItemText.value("witnessBonus")))));
             }
+            case "sea_salt_holiday" -> holidayDetails(out);
             case "liquefied_abundance" -> {
                 out.add(line("abundance.switch"));
                 out.add(

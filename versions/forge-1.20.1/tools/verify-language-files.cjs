@@ -85,12 +85,12 @@ function verifyThemeItemNames(merged) {
     const labels = fs.readFileSync(path.join(dir, 'storage/ConfigFilesDescription.java'), 'utf8');
     const ids = [...groups.matchAll(/groups\.put\(\s*"\w+",\s*List\.of\(([^)]+)\)/g)]
         .flatMap(match => [...match[1].matchAll(/"(\w+)"/g)].map(entry => entry[1]));
-    assert.equal(ids.length, 36, 'Expected 36 theme item switches');
+    assert.equal(ids.length, 42, 'Expected 42 theme item switches');
     assert.equal(new Set(ids).size, ids.length, 'Duplicate theme item switch');
     const names = new Map([...labels.matchAll(/case "(\w+)" -> "([^"]+)";/g)]
         .map(match => [match[1], match[2]]));
     for (const id of ids) {
-        const key = 'item.the_long_travail.' + id;
+        const key = (merged.zh_cn['block.the_long_travail.' + id] ? 'block' : 'item') + '.the_long_travail.' + id;
         assert.ok(merged.zh_cn[key] && merged.en_us[key], 'Missing item name for ' + id);
         assert.equal(names.get(id), merged.zh_cn[key] + '\\n' + merged.en_us[key], key);
     }

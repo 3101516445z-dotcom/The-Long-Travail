@@ -5,7 +5,7 @@
       "rolls": 1,
       "entries": [
         {
-          "type": "minecraft:item",
+          "type": "minecraft:dynamic",
           "name": "the_long_travail:treasure_beneath_the_canopy"
         }
       ],

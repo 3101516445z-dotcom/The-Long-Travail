@@ -1,0 +1,10 @@
+{
+  "type": "the_long_travail:sea_salt_infusion",
+  "category": "equipment",
+  "conditions": [
+    {
+      "type": "forge:item_exists",
+      "item": "the_long_travail:sea_salt_holiday"
+    }
+  ]
+}

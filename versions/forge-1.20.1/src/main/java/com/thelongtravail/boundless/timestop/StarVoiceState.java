@@ -1,5 +1,6 @@
 package com.thelongtravail.boundless.timestop;
 
+import com.thelongtravail.common.EntityOwners;
 import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.boundless.BoundlessEquipment;
 import com.thelongtravail.config.BoundlessItemsConfig;
@@ -21,7 +22,7 @@ public final class StarVoiceState {
                     cause == p
                             || source.getEntity() == null
                                     && cause != null
-                                    && p.getUUID().equals(TimeStopExemptions.owner(cause));
+                                    && p.getUUID().equals(EntityOwners.owner(cause));
             if (cause != null && !self) roll(p, false);
         }
     }

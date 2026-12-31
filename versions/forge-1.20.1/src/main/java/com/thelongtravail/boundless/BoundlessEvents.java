@@ -1,6 +1,7 @@
 package com.thelongtravail.boundless;
 
 import com.thelongtravail.TheLongTravail;
+import com.thelongtravail.boundless.delay.Daylight;
 import com.thelongtravail.boundless.dream.DreamLandingSearch;
 import com.thelongtravail.boundless.dream.DreamState;
 import com.thelongtravail.boundless.timestop.FrozenBlockEvents;
@@ -21,7 +22,10 @@ import net.minecraftforge.fml.common.Mod;
 public final class BoundlessEvents {
     @SubscribeEvent
     public static void tick(TickEvent.ServerTickEvent e) {
-        if (e.phase == TickEvent.Phase.END) DreamLandingSearch.tick(e.getServer());
+        if (e.phase == TickEvent.Phase.END) {
+            DreamLandingSearch.tick(e.getServer());
+            Daylight.tick();
+        } else Daylight.prepare();
         for (var l : e.getServer().getAllLevels()) {
             TimeStopManager.get(l).tick(e.phase == TickEvent.Phase.END);
             FrozenBlockEvents.get(l).tick(l);
@@ -116,6 +120,7 @@ public final class BoundlessEvents {
 
     @SubscribeEvent
     public static void stopping(ServerStoppingEvent e) {
+        Daylight.stop();
         for (ServerPlayer p : e.getServer().getPlayerList().getPlayers()) DreamState.finish(p);
         DreamLandingSearch.clear();
         TimeStopManager.stopping(e.getServer());

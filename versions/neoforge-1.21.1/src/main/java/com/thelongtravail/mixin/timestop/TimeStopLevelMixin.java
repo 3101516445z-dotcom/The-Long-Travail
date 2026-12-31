@@ -1,5 +1,6 @@
 package com.thelongtravail.mixin.timestop;
 
+import com.thelongtravail.boundless.delay.TimeAcceleration;
 import com.thelongtravail.boundless.timestop.TimeStopManager;
 
 import com.thelongtravail.boundless.*;
@@ -22,7 +23,11 @@ public abstract class TimeStopLevelMixin {
                             target =
                                     "Lnet/minecraft/world/level/block/entity/TickingBlockEntity;tick()V"))
     private void travail$blockEntity(TickingBlockEntity t, Operation<Void> original) {
-        if (!TimeStopManager.frozen((Level) (Object) this, t.getPos())) original.call(t);
+        Level level = (Level) (Object) this;
+        if (TimeStopManager.frozen(level, t.getPos())) return;
+        original.call(t);
+        var acceleration = TimeAcceleration.in(level);
+        if (acceleration != null) acceleration.blockEntity(t);
     }
 
     @Inject(

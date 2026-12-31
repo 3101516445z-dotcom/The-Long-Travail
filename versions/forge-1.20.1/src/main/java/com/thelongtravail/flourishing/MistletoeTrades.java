@@ -1,10 +1,9 @@
 package com.thelongtravail.flourishing;
 
-import com.thelongtravail.loot.BuiltInTrades;
 import com.thelongtravail.config.ItemAcquisitionConfig;
-import com.thelongtravail.registry.RegisteredItems;
-
+import com.thelongtravail.loot.BuiltInTrades;
 import com.thelongtravail.registry.ModRegistry;
+
 import net.minecraft.world.entity.npc.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.trading.*;
@@ -12,17 +11,13 @@ import net.minecraft.world.item.trading.*;
 @net.minecraftforge.fml.common.Mod.EventBusSubscriber(
         modid = com.thelongtravail.TheLongTravail.MODID)
 public final class MistletoeTrades {
-    public static final VillagerTrades.ItemListing LISTING = (entity, random) -> createOffer();
+    private static final VillagerTrades.ItemListing LISTING = (entity, random) -> offer(0);
 
-    private static MerchantOffer createOffer() {
-        if (!ModRegistry.MISTLETOE.isPresent()) return null;
+    private static MerchantOffer offer(int uses) {
         return new MerchantOffer(
-                new ItemStack(Items.BONE_MEAL, 64),
-                new ItemStack(Items.GOLDEN_APPLE),
-                new ItemStack(ModRegistry.MISTLETOE.get()),
-                1,
-                30,
-                0F);
+                new ItemStack(Items.EMERALD, 16),
+                new ItemStack(Items.LEAD),
+                new ItemStack(ModRegistry.MISTLETOE.get()), uses, 4, 30, 0.05F);
     }
 
     @net.minecraftforge.eventbus.api.SubscribeEvent
@@ -36,50 +31,38 @@ public final class MistletoeTrades {
 
     @net.minecraftforge.eventbus.api.SubscribeEvent
     public static void loaded(net.minecraftforge.event.entity.EntityJoinLevelEvent event) {
-        if (!event.getLevel().isClientSide
-                && event.getEntity() instanceof Villager villager
-                && villager.getVillagerData().getProfession() == VillagerProfession.FARMER
-                && villager.getVillagerData().getLevel() >= 5) villager.getOffers();
-    }
-
-    public static void ensure(Villager villager, MerchantOffers offers) {
-        if (!ModRegistry.MISTLETOE.isPresent()) return;
-        if (villager.level().isClientSide
+        if (event.getLevel().isClientSide
+                || !(event.getEntity() instanceof Villager villager)
                 || villager.getVillagerData().getProfession() != VillagerProfession.FARMER
-                || villager.getVillagerData().getLevel() < 5) return;
-        if (!ItemAcquisitionConfig.enabled("mistletoe")) {
-            BuiltInTrades.remove(offers, createOffer());
-            return;
-        }
-        boolean found = false;
-        for (var iterator = offers.listIterator(); iterator.hasNext(); ) {
-            var offer = iterator.next();
-            if (!RegisteredItems.is(offer.getResult(), ModRegistry.MISTLETOE)) continue;
-            if (found) iterator.remove();
+                || villager.getVillagerData().getLevel() < 5
+                || !ModRegistry.MISTLETOE.isPresent()) return;
+
+        // 只迁移两版固定兑换，未抽中普通交易的农民不再补齐。
+        var offers = villager.getOffers();
+        var current = offer(0);
+        boolean enabled = ItemAcquisitionConfig.enabled("mistletoe");
+        if (!enabled) BuiltInTrades.remove(offers, current);
+        boolean found = offers.stream().anyMatch(o -> BuiltInTrades.matches(o, current));
+        for (var it = offers.listIterator(); it.hasNext(); ) {
+            var old = it.next();
+            if (!legacy(old)) continue;
+            if (!enabled || found) it.remove();
             else {
+                it.set(offer(old.getUses()));
                 found = true;
-                if (offer.getBaseCostA().is(Items.BONE_MEAL)
-                        && offer.getBaseCostA().getCount() == 64
-                        && offer.getCostB().is(Items.BONE_MEAL)
-                        && offer.getCostB().getCount() == 64) {
-                    var tag = offer.createTag();
-                    tag.put(
-                            "buyB",
-                            new ItemStack(Items.GOLDEN_APPLE)
-                                    .save(new net.minecraft.nbt.CompoundTag()));
-                    iterator.set(new MerchantOffer(tag));
-                }
             }
         }
-        if (!found) offers.add(createOffer());
     }
 
-    public static boolean fixed(MerchantOffer offer) {
-        return RegisteredItems.is(offer.getResult(), ModRegistry.MISTLETOE)
-                && offer.getBaseCostA().is(Items.BONE_MEAL)
-                && offer.getBaseCostA().getCount() == 64
-                && offer.getCostB().is(Items.GOLDEN_APPLE)
-                && offer.getCostB().getCount() == 1;
+    private static boolean legacy(MerchantOffer offer) {
+        var second = offer.getCostB();
+        if (!second.is(Items.BONE_MEAL) && !second.is(Items.GOLDEN_APPLE)) return false;
+        var template =
+                new MerchantOffer(
+                        new ItemStack(Items.BONE_MEAL, 64),
+                        new ItemStack(second.getItem(), second.is(Items.BONE_MEAL) ? 64 : 1),
+                        new ItemStack(ModRegistry.MISTLETOE.get()), 1, 30, 0F);
+        return BuiltInTrades.matches(offer, template);
     }
 
     private MistletoeTrades() {}

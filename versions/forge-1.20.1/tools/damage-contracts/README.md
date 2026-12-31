@@ -7,7 +7,7 @@ node tools/damage-contracts/check.mjs
 node --test tools/damage-contracts/check.test.mjs
 ```
 
-`catalog.json` 记录效果阶段、金额、归属、保护、源码与可能后继；`entryOwners` 分类显式伤害、生命写入及死亡入口文件。共享入口用数组列出各项职责，每个效果都须在 `sources` 中引用该文件。调用 `hurtPreservingCooldown`、`tryPlayerKill` 或 `roseHit` 的业务入口也要登记。入口移除后同步清理登记，详细关系见 `effects` 与[源码索引](../../docs/source-index.md)。
+`catalog.json` 记录效果阶段、金额、归属、保护、源码与可能后继；`entryOwners` 分类显式伤害、生命写入及死亡入口文件。共享入口用数组列出各项职责，每个效果都须在 `sources` 中引用该文件。调用 `hurtPreservingCooldown`、`tryPlayerKill` 或 `roseHit` 的业务入口也要登记。入口移除后同步清理登记，各效果的来源与后继关系见 [catalog.json](catalog.json) 的 `effects`。
 
 检查器验证目录引用与入口分类，并比较 `baseline.json`：覆盖全部生产 Java、伤害类型/标签和 Mixin 注册文件，统一 CRLF/LF 后计算 SHA-256。任一文件新增、删除或变化均要求复查，所以修改非战斗 Java 也会报告。入口扫描按文本匹配调用，源码指纹还覆盖辅助类和回调的变化。
 

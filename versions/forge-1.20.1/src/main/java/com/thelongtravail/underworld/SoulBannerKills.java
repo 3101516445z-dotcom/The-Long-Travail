@@ -24,12 +24,16 @@ public final class SoulBannerKills {
     private static final Map<LivingEntity, Pending> PENDING = new IdentityHashMap<>();
     private static final Set<LivingEntity> COUNTED = Collections.newSetFromMap(new WeakHashMap<>());
 
-    public static Claim capture(LivingEntity victim, Entity source) {
+    static boolean eligible(LivingEntity victim) {
         if (victim instanceof Player || victim instanceof ArmorStand || victim.level().isClientSide)
-            return null;
+            return false;
         var id =
                 net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(victim.getType());
-        if (DummySoulRules.excludesSoulCapture(id)) return null;
+        return !DummySoulRules.excludesSoulCapture(id);
+    }
+
+    public static Claim capture(LivingEntity victim, Entity source) {
+        if (!eligible(victim)) return null;
         Set<Entity> seen = Collections.newSetFromMap(new IdentityHashMap<>());
         while (source instanceof Projectile p && seen.add(source)) source = p.getOwner();
         if (!(source instanceof LivingEntity actor)

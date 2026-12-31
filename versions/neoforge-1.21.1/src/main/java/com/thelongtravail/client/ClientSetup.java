@@ -19,6 +19,9 @@ final class ClientSetup {
     static void registerEntityRenderers(
             net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(
+                ModRegistry.NEW_WORLD_PROJECTILE.get(),
+                net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
+        event.registerEntityRenderer(
                 ModRegistry.WAYGUIDE_ENTITY.get(),
                 context ->
                         new net.minecraft.client.renderer.entity.ThrownItemRenderer<>(
@@ -27,7 +30,8 @@ final class ClientSetup {
 
     private static void registerPrimeMoverProperties() {
         // 按物品栈实例判断，双持时只有正在使用的弓切换模型。
-        var bow = ModRegistry.WIP.primeMover();
+        if (!ModRegistry.PRIME_MOVER.isBound()) return;
+        var bow = ModRegistry.PRIME_MOVER.get();
         ItemProperties.register(
                 bow,
                 ResourceLocation.withDefaultNamespace("pulling"),

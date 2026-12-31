@@ -20,22 +20,22 @@ public final class ChestAdditionsTest {
         if (!value) throw new AssertionError(message);
     }
 
-    private static JsonObject material(String path, int poolCount) throws IOException {
+    private static JsonObject material(String path, int poolCount, int index) throws IOException {
         String resource = "/data/the_long_travail/loot_table/additions/minecraft/" + path + ".json";
         try (var stream = ChestAdditionsTest.class.getResourceAsStream(resource)) {
             check(stream != null, resource);
             var pools = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8))
                     .getAsJsonObject().getAsJsonArray("pools");
             check(pools.size() == poolCount, path);
-            var pool = pools.get(poolCount - 1).getAsJsonObject();
+            var pool = pools.get(index).getAsJsonObject();
             check(pool.get("rolls").getAsInt() == 1 && pool.get("bonus_rolls").getAsInt() == 0, path);
             return pool;
         }
     }
 
-    private static void chance(String chest, int pools, double probability, String item, int max)
+    private static void chance(String chest, int pools, int index, double probability, String item, int max)
             throws IOException {
-        var pool = material("chests/" + chest, pools);
+        var pool = material("chests/" + chest, pools, index);
         var entries = pool.getAsJsonArray("entries");
         check(!pool.has("conditions") && entries.size() == 2, chest);
         int points = entries.get(0).getAsJsonObject().get("weight").getAsInt();
@@ -56,11 +56,18 @@ public final class ChestAdditionsTest {
     }
 
     private static void materials() throws IOException {
-        chance("pillager_outpost", 1, 0.12, "minecraft:trident", 1);
-        chance("woodland_mansion", 2, 0.18, "minecraft:trident", 1);
-        chance("desert_pyramid", 2, 0.15, "minecraft:nautilus_shell", 2);
-        chance("abandoned_mineshaft", 2, 0.12, "minecraft:sponge", 2);
-        var fisher = material("chests/village/village_fisher", 2).getAsJsonArray("entries");
+        chance("pillager_outpost", 1, 0, 0.12, "minecraft:trident", 1);
+        chance("woodland_mansion", 3, 1, 0.18, "minecraft:trident", 1);
+        chance("desert_pyramid", 2, 1, 0.15, "minecraft:nautilus_shell", 2);
+        chance("abandoned_mineshaft", 3, 1, 0.12, "minecraft:sponge", 2);
+        String world = "the_long_travail:from_the_new_world";
+        chance("jungle_temple", 2, 1, 0.25, world, 3);
+        chance("woodland_mansion", 3, 2, 0.15, world, 3);
+        chance("ancient_city", 2, 1, 0.10, world, 2);
+        chance("stronghold_library", 3, 2, 0.20, world, 2);
+        chance("abandoned_mineshaft", 3, 2, 0.05, world, 1);
+        chance("shipwreck_supply", 2, 1, 0.08, world, 2);
+        var fisher = material("chests/village/village_fisher", 2, 1).getAsJsonArray("entries");
         checkItem(fisher.get(0).getAsJsonObject(), "minecraft:nautilus_shell", 2);
         checkItem(fisher.get(1).getAsJsonObject(), "minecraft:sponge", 1);
         check(fisher.size() == 3 && fisher.get(0).getAsJsonObject().get("weight").getAsInt() == 3000
@@ -68,13 +75,13 @@ public final class ChestAdditionsTest {
                 && fisher.get(2).getAsJsonObject().get("weight").getAsInt() == 4750
                 && fisher.get(2).getAsJsonObject().get("type").getAsString().equals("minecraft:empty"),
                 "exclusive fisherman draw");
-        var amethyst = material("blocks/budding_amethyst", 1);
+        var amethyst = material("blocks/budding_amethyst", 1, 0);
         var condition = amethyst.getAsJsonArray("conditions").get(0).getAsJsonObject();
         check(condition.get("entity").getAsString().equals("this")
                 && condition.getAsJsonObject("predicate").get("type").getAsString().equals("minecraft:player"),
                 "player-only amethyst");
         essence(amethyst, "deep_valley_essence", 9950);
-        essence(material("chests/stronghold_library", 2), "boundless_essence", 9900);
+        essence(material("chests/stronghold_library", 3, 1), "boundless_essence", 9900);
     }
 
     private static void essence(JsonObject pool, String item, int emptyWeight) {

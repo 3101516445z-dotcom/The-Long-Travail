@@ -19,7 +19,7 @@ import java.util.Map;
 
 public final class TravailNetwork {
     private static final String PROTOCOL =
-            "27-items-" + com.thelongtravail.config.ItemRegistrationConfig.signature();
+            "28-items-" + com.thelongtravail.config.ItemRegistrationConfig.signature();
 
 
     public static void cancelAbundance() {

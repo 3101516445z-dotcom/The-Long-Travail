@@ -1,10 +1,9 @@
 package com.thelongtravail.abyss.abundance;
 
 import com.thelongtravail.common.RuntimeFailures;
-import com.thelongtravail.TheLongTravail;
+import com.thelongtravail.runtime.pools.EffectSelection;
 import com.thelongtravail.config.AbyssItemsConfig;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -154,37 +153,13 @@ public final class AbundanceEffectPool {
     }
 
     private static void reloadPool() {
-        Set<MobEffect> excluded = new HashSet<>();
-        for (String text : AbyssItemsConfig.ABUNDANCE_BLACKLIST.get()) {
-            ResourceLocation id = ResourceLocation.tryParse(text);
-            if (id != null && ForgeRegistries.MOB_EFFECTS.containsKey(id))
-                excluded.add(ForgeRegistries.MOB_EFFECTS.getValue(id));
-            else
-                TheLongTravail.LOGGER.warn(
-                        "Unknown liquefied abundance effect blacklist ID: {}", text);
-        }
-        var whitelist = AbyssItemsConfig.ABUNDANCE_WHITELIST.get();
-        Set<MobEffect> allowed = new HashSet<>();
-        for (String text : new LinkedHashSet<>(whitelist)) {
-            ResourceLocation id = ResourceLocation.tryParse(text);
-            if (id != null && text.contains(":") && ForgeRegistries.MOB_EFFECTS.containsKey(id))
-                allowed.add(ForgeRegistries.MOB_EFFECTS.getValue(id));
-            else
-                TheLongTravail.LOGGER.warn(
-                        "Unknown liquefied abundance effect whitelist ID: {}", text);
-        }
-        var effects =
-                ForgeRegistries.MOB_EFFECTS.getValues().stream()
-                        .filter(effect -> whitelist.isEmpty() || allowed.contains(effect))
-                        .sorted(
-                                Comparator.comparing(
-                                        e -> ForgeRegistries.MOB_EFFECTS.getKey(e).toString()))
-                        .toList();
+        var effects = EffectSelection.select("liquefied abundance",
+                AbyssItemsConfig.ABUNDANCE_WHITELIST.get(), AbyssItemsConfig.ABUNDANCE_BLACKLIST.get());
         snapshot =
                 buildSnapshot(
                         effects,
                         ForgeRegistries.POTIONS.getValues(),
-                        excluded,
+                        Set.of(),
                         ticks(AbyssItemsConfig.ABUNDANCE_DURATION.get()));
     }
 

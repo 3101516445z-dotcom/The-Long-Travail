@@ -8,6 +8,7 @@
   "mixins": [
     "quark.DiaryRuneRecipeMixin",
     "dummmmmmy.DummyDamageMixin",
+    "happyarcher.HappyArcherMixin",
     "caelus.IcarusCaelusApiMixin",
     "gravestone.BookGravestoneMixin",
     "gravestone.BookBlockEntityMixin",

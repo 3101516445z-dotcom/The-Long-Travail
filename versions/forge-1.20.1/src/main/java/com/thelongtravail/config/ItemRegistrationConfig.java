@@ -20,6 +20,7 @@ public final class ItemRegistrationConfig {
                         "mistletoe",
                         "everlasting_flower",
                         "immortal_bud",
+                        "from_the_new_world",
                         "moon_toad_pastry"));
         groups.put(
                 "abyss",
@@ -29,7 +30,8 @@ public final class ItemRegistrationConfig {
                         "perfect_fluid",
                         "midnight_lafite",
                         "liquefied_abundance",
-                        "sea_in_a_bottle"));
+                        "sea_in_a_bottle",
+                        "sea_salt_holiday"));
         groups.put(
                 "far_reach",
                 List.of(
@@ -38,6 +40,7 @@ public final class ItemRegistrationConfig {
                         "don_quixote",
                         "tower_of_babel",
                         "sun_chaser",
+                        "prime_mover",
                         "horizon_theory"));
         groups.put(
                 "deep_valley",
@@ -46,6 +49,7 @@ public final class ItemRegistrationConfig {
                         "sword_and_lantern",
                         "phosphophyllite",
                         "underground_velvet",
+                        "treasure_beneath_the_canopy",
                         "high_frequency_tremor",
                         "last_affairs"));
         groups.put(
@@ -56,6 +60,7 @@ public final class ItemRegistrationConfig {
                         "demon_king_of_the_sixth_heaven",
                         "myriad_souls_banner",
                         "kagotsurube",
+                        "wuchang",
                         "living_flesh"));
         groups.put(
                 "boundless",
@@ -64,6 +69,7 @@ public final class ItemRegistrationConfig {
                         "star_voice",
                         "little_prince",
                         "lorentz_fantasy",
+                        "lords_delay",
                         "ancient_strange_tales",
                         "holy_fool"));
         GROUPS = Collections.unmodifiableMap(groups);

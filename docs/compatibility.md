@@ -31,12 +31,13 @@
 | Goety | ✓ | ✓ |
 | Goety: Awaken | ✓ | 按 `goetyawaken` 的结构与效果 ID 匹配。 |
 | GraveStone Mod | ✓ | ✓ |
+| HappyArcher | ✓ | — |
 | Incendium | ✓ | ✓ |
 | Iron’s Spells Delight | ✓ | 按 `irons_spells_delight` 的效果 ID 匹配。 |
 | Iron’s Spells ’n Spellbooks | ✓ | ✓ |
 | Jade | ✓ | ✓ |
 | Just Enough Items（JEI） | ✓ | ✓ |
-| Just Enough Effect Descriptions（JEED） | 可在 JEI 效果页查看苦旅全部十种状态效果的说明。 | 同左。 |
+| Just Enough Effect Descriptions（JEED） | 可在 JEI 效果页查看苦旅注册的各项状态效果说明。 | 同左。 |
 | L2 Complements | ✓ | ✓ |
 | L_Ender’s Cataclysm | ✓ | ✓ |
 | Legendary Monsters | ✓ | ✓ |

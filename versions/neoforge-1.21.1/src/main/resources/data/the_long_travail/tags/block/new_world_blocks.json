@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ores",
+    "#minecraft:logs",
+    "#minecraft:leaves",
+    "#minecraft:saplings",
+    "#minecraft:small_flowers"
+  ]
+}

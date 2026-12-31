@@ -35,6 +35,7 @@ public class TheLongTravail {
         }
         com.thelongtravail.compat.fluid.FluidStorageAdapters.initialize();
         ModRegistry.register(modBus);
+        if (mods.isLoaded("goety")) modBus.addListener(com.thelongtravail.compat.goety.FocusStaff::register);
         modBus.addListener(TravailNetwork::register);
         modBus.addListener(com.thelongtravail.config.defaults.BiomeCompatDefaults::loaded);
         NeoForge.EVENT_BUS.addListener(

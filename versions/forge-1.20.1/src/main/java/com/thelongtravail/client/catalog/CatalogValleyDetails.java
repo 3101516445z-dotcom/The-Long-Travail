@@ -3,6 +3,8 @@ package com.thelongtravail.client.catalog;
 import com.thelongtravail.config.*;
 import com.thelongtravail.config.SwordLanternConfig;
 import com.thelongtravail.network.TooltipConfigSync;
+import com.thelongtravail.valley.canopy.CanopyBlock;
+import com.thelongtravail.valley.canopy.CanopyBlockEntity;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -76,6 +78,41 @@ public final class CatalogValleyDetails {
         CatalogTextStyle.bullets(out, java.util.Arrays.asList(rows), CatalogValleyDetails::line);
     }
 
+    private static int canopy(String key) {
+        return (int) value("canopy." + key);
+    }
+
+    private static String area(int radius, int height) {
+        int width = 2 * radius + 1;
+        return width + "×" + (2 * height + 1) + "×" + width;
+    }
+
+    private static void canopyDetails(List<Component> out) {
+        int radius = canopy("radius"), height = canopy("verticalRadius");
+        int margin = CanopyBlockEntity.COUNT_MARGIN;
+        var name = CatalogTextStyle.goldName("block.the_long_travail." + CanopyBlock.ID);
+        out.add(line("canopy.intro", canopy("activationRange"), name));
+        out.add(line("canopy.use", CatalogTextStyle.action("empty_use"),
+                CatalogTextStyle.action("empty_sneak_use")));
+        section(out, "canopy.spawn");
+        bullets(out, line("canopy.area", area(radius, height)),
+                line("canopy.attempts", 2 * canopy("attempts"), 2 * canopy("darkAttempts")),
+                line("canopy.pool"), line("canopy.attract", name));
+        out.add(line("canopy.dark", canopy("darknessThreshold")));
+        section(out, "canopy.fixed");
+        bullets(out, line("canopy.spawner"), line("canopy.ignore"), line("canopy.resume"));
+        out.add(line("canopy.type"));
+        section(out, "canopy.limits");
+        bullets(out, line("canopy.conditions"), line("canopy.exempt", name), line("canopy.invalid"),
+                line("canopy.cap", area(radius + margin, height + margin), canopy("maxNearbyMobs")),
+                line(CatalogGlossary.maidType() == null ? "canopy.count" : "canopy.count_maid"));
+        out.add(line("canopy.overlap", name));
+        section(out, "canopy.redstone");
+        bullets(out, line("canopy.pause"), line("canopy.comparator"));
+        out.add(Component.empty());
+        out.add(line("canopy.load").copy().withStyle(s -> s.withColor(CatalogTextStyle.MUTED)));
+    }
+
     public static List<Component> details(String id) {
         if (id.equals("last_affairs"))
             return CatalogThemeItemDetails.details(id, CatalogEntries.byId(id).stack());
@@ -144,6 +181,7 @@ public final class CatalogValleyDetails {
                                 stat("healFraction")));
                 out.add(line("phos.end"));
             }
+            case CanopyBlock.ID -> canopyDetails(out);
             case "underground_velvet" -> {
                 double ore = value("underground_velvet.oreChance"),
                         mine = value("underground_velvet.mineshaftChance"),

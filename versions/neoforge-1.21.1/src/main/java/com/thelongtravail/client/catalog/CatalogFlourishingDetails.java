@@ -1,6 +1,7 @@
 package com.thelongtravail.client.catalog;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import com.thelongtravail.client.ThemeTooltips;
 import com.thelongtravail.config.FlourishingGrowthConfig;
 import com.thelongtravail.config.FlourishingItemsConfig;
 import com.thelongtravail.flourishing.Flower;
@@ -156,6 +157,17 @@ public final class CatalogFlourishingDetails {
                 out.add(line("everlasting.4", p("everlasting_flower.witness.repeatChance")));
                 out.add(line("everlasting.5", p("everlasting_flower.witness.damageBonus")));
             }
+            case "from_the_new_world" -> {
+                out.add(line("world.intro", CatalogTextStyle.action("use")));
+                out.add(line("world.clear", CatalogTextStyle.gold("water_bucket")));
+                worldSection(out, "record", "hit", "egg", "eggless");
+                worldSection(out, "gestation", "mistletoe", "hatch", "missing");
+                worldSection(out, "exchange", "entity", "block", "result", "separate");
+                out.add(line("world.example"));
+                worldSection(out, "limits", "blank", "protected", "placement", "failure");
+                out.add(Component.empty());
+                out.add(line("world.warning").copy().withStyle(s -> s.withColor(CatalogTextStyle.WARNING)));
+            }
             case "immortal_bud" -> {
                 out.add(line("bud.0"));
                 out.add(line("bud.1"));
@@ -193,8 +205,21 @@ public final class CatalogFlourishingDetails {
         return out;
     }
 
+    private static void worldSection(List<Component> out, String heading, String... keys) {
+        out.add(Component.empty());
+        out.add(condition("world." + heading));
+        var rows = Arrays.stream(keys)
+                .map(k -> switch (k) {
+                    case "egg" -> line("world.egg", CatalogTextStyle.gold("spawn_egg"));
+                    case "mistletoe", "blank" -> line("world." + k, ThemeTooltips.incubationMaterial());
+                    default -> line("world." + k);
+                })
+                .toList();
+        CatalogTextStyle.bullets(out, rows, CatalogFlourishingDetails::line);
+    }
+
     private static Component condition(String key) {
-        return line(key).copy().withStyle(s -> s.withColor(CatalogTextStyle.CONDITION));
+        return CatalogTextStyle.heading(line(key));
     }
 
     private CatalogFlourishingDetails() {}

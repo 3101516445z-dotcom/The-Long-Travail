@@ -107,7 +107,6 @@ public final class BabelTrades {
             Map<MerchantOffer, Integer> applied = new IdentityHashMap<>();
             for (var o : v.getOffers()) {
                 if (fixed(o)
-                        || com.thelongtravail.flourishing.MistletoeTrades.fixed(o)
                         || com.thelongtravail.loot.ArchaeologyTrades.fixed(o)) continue;
                 int price = o.getCostA().getCount(),
                         desired =

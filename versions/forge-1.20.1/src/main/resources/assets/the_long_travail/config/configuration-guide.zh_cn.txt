@@ -104,15 +104,15 @@ pools/effects.toml 保存增益效果名单。见证参数见 aspects/far_reach.
 
 独立开启或关闭苦旅能力：打开 travail_abilities.toml，在对应主题的 malice（恶意）或 witness（见证）下修改单项开关。49 项默认全部启用；设为 false 后，旅行日记同步调整该项说明。
 
-主题物品注册：item-registration.toml 按六主题列出 36 个开关，true 启用注册，false 关闭注册，默认全部 true。
+主题物品注册：item-registration.toml 按六主题列出 42 个开关，true 启用注册，false 关闭注册，默认全部 true。
 这组开关必须重启游戏或服务器才生效，/reload 无效；联机双方的设置必须一致。
 关闭注册可能导致旧存档中的物品丢失，请先备份世界。该物品的内置获取方式和展示会停用，其他模组的脚本或数据包引用需自行调整。
 此文件缺项补 true；语法、布尔值或读取错误会阻止启动，修复后重启，不套用普通数值配置的自动恢复策略。
 
-item-acquisition.toml 按六个主题列出 36 件物品的内置获取开关，默认全部为 true，修改后重启生效。
+item-acquisition.toml 按六个主题列出 42 件物品的内置获取开关，默认全部为 true，修改后重启生效。
 设为 false 后，苦旅停止通过自身的合成、酿造、战利品、交易和特殊事件提供该物品。已有物品仍可使用，也可作为其他配方的材料。
 例如，保留永生芽的注册，将 flourishing.immortal_bud 设为 false，即可通过任务或自定义配方安排获取进度。永生芽仍能为耐久物品赋予「恒久长青」。
-材料的注册或内置获取关闭时，无穷花用盛开的杜鹃花丛替代春日一隅，高频战栗用追溯指针替代死告天使、用繁茂之石替代永生芽。两个配方的 ID 保持不变。
+材料的注册或内置获取关闭时，无穷花用盛开的杜鹃花丛替代春日一隅，高频战栗用追溯指针替代死告天使、用繁茂之石替代永生芽。帐下秘宝用 3 个幽匿块替代 3 个地下丝绒，空白的自新世界用金苹果替代槲寄生进入孕育状态。配方 ID 保持不变。
 逐日的制箭师交易在伊卡洛斯不可用时改收鞘翅，重新启用后恢复原价。已有内置交易保留已用次数。
 外部配方和奖励不受限制。旧村民的内置交易按职业、材料、产物与交易参数识别，参数完全相同的自定义交易也可能被移除。
 
@@ -568,6 +568,27 @@ timeStop.boundaryLevel
 
 伊卡洛斯与午夜拉菲：aspects/far_reach.toml、aspects/abyss.toml
 - 伊卡洛斯 sunnyExtraPeak 与午夜拉菲 shelteredNonClearExtraPeak 为普通 malicePeak 之上的额外增量，默认0.25。malicePeak 默认0.5，witnessBonus 默认0.2；三项下限均为0.01。旧环境总峰值迁移为 max(0.01, 旧峰值 - 普通峰值)，迁移前配置按现有恢复流程归档。
+
+无常：aspects/underworld.toml → items.wuchang
+- soulCollectionDefault 决定未切换过的无常是否开启勾魂。抢夺增伤与财宝概率分别设置。每名佩戴者对同一目标只有一次获取财宝的机会。
+- treasure 下的五项权重只决定抽中财宝后获得什么。权重设为 0 可排除对应奖励。entityLootWeight 代表额外抽取一次目标的战利品表。
+- suppressionSeconds 控制禁疗时间。逐日的同名参数仅控制受伤冷却抑制时间，两者单位均为秒。
+
+海盐假日：aspects/abyss.toml → items.sea_salt_holiday
+- 每种已收集效果只计一次。damagePerEffect 与 speedPerEffect 按总数计算，默认每种分别提高 1% 伤害与移动速度。
+- erosionThreshold 默认需要 8 种减益，carnivalThreshold 默认需要 10 种增益。两组名单分别筛选已收集效果，白名单为空时不限，黑名单优先。筛选同时影响门槛计数和随机抽取，未入选的记录仍计入属性加成。
+- 默认每 5 秒施加一次海盐侵蚀，持续 6 秒，随机减益持续 5 秒。假日狂欢默认冷却 20 秒，持续 6 秒，随机增益持续 10 秒，狂欢每升一级额外延长 5 秒。
+
+主之耽延：aspects/boundless.toml → items.boundless.delay
+- enabled 只控制时间模式。默认用 8 秒达到 120 倍昼夜流速。radius 控制随机刻、方块实体、生物与弹射物的范围，spawnRadius 单独控制自然生成尝试的水平范围，设为 0 可分别关闭。
+- 各项倍率含正常更新，1 表示不加速。tickBudgetMillis 是每刻局部加速的软耗时上限，默认 3 毫秒，0 仅加快昼夜交替。高负载时实际倍率可能降低。
+
+帐下秘宝：aspects/deep_valley.toml → items.canopy
+- attempts 和 darkAttempts 分别指定普通和黑暗环境下每半秒的尝试次数。maxNearbyMobs 默认限制附近生物为 32 只。所有维度的秘宝共用 tickBudgetMillis，默认每刻 1 毫秒，0 暂停运作。
+
+第一推动力：aspects/far_reach.toml → items.prime_mover
+- 满弓默认推动 6 格，每点箭矢击退强度增加 2 格。maxDistance 默认为 16 格，可设为 0～64 格，0 关闭强制击退。
+- 恶意下，实际推动距离每增加 doublingDistance 格，原伤害与追加伤害的计算总额翻倍。见证下，撞击方块时每剩余一格按目标最大生命值的 impactFraction 追加伤害，默认 0.0075 即 0.75%。
 
 [M07] 我于万物之中的标准 kill 保护
 ------------------------------------------------

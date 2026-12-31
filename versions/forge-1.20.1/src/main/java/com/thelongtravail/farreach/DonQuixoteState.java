@@ -45,7 +45,7 @@ public final class DonQuixoteState {
                         p.level().getGameTime()
                                 + FarReachRelicsConfig.ticks("don_quixote.duration"),
                         p.level().dimension(),
-                        MaidIntegration.quixoteOwner(p)));
+                        MaidIntegration.ownerId(p)));
     }
 
     public static double remainingMultiplier(LivingEntity target, DamageSource source) {
@@ -56,7 +56,7 @@ public final class DonQuixoteState {
                 || DonQuixoteCombat.phase(p) != 2
                 || p.level().getGameTime() >= guard.until
                 || p.level().dimension() != guard.dimension
-                || !Objects.equals(guard.owner, MaidIntegration.quixoteOwner(p))) {
+                || !Objects.equals(guard.owner, MaidIntegration.ownerId(p))) {
             GUARDS.remove(p);
             return 1;
         }
@@ -77,7 +77,7 @@ public final class DonQuixoteState {
         Guard guard = GUARDS.get(p);
         if (!DonQuixoteCombat.equipped(p)
                 || DonQuixoteCombat.phase(p) != 2
-                || guard != null && !Objects.equals(guard.owner, MaidIntegration.quixoteOwner(p)))
+                || guard != null && !Objects.equals(guard.owner, MaidIntegration.ownerId(p)))
             GUARDS.remove(p);
     }
 

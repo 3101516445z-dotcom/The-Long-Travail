@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "GNG",
+    "ECE",
+    " S "
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "C": {
+      "item": "minecraft:clock"
+    },
+    "S": {
+      "item": "the_long_travail:boundless_stone"
+    }
+  },
+  "result": {
+    "id": "the_long_travail:lords_delay",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "the_long_travail:lords_delay"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "lords_delay"
+    }
+  ]
+}

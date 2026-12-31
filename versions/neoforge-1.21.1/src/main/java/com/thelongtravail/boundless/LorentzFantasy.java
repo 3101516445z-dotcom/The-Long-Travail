@@ -1,5 +1,6 @@
 package com.thelongtravail.boundless;
 
+import com.thelongtravail.combat.DamageActors;
 import com.thelongtravail.common.ItemCustomData;
 import net.minecraft.core.registries.BuiltInRegistries;
 import com.thelongtravail.combat.DerivedDamage;
@@ -22,7 +23,6 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.*;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.*;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.*;
 import net.minecraft.world.item.*;
 import net.minecraft.world.phys.*;
@@ -176,7 +176,7 @@ public final class LorentzFantasy {
         if (secondary(source)
                 || !source.is(DamageTypeTags.IS_PROJECTILE)
                 || !(source.getEntity() instanceof LivingEntity shooter)
-                || !enemy(shooter, target)
+                || !DamageActors.arrowTarget(shooter, target)
                 || phase(shooter) != 1) return 0;
         double bonus = BoundlessItemsConfig.get("lorentz.damage");
         Impact i = IMPACT.get();
@@ -187,39 +187,6 @@ public final class LorentzFantasy {
                 && i.arrow.getPersistentData().getInt(PHASE) == 1)
             bonus += BoundlessItemsConfig.get("lorentz.headshot");
         return bonus;
-    }
-
-    public static boolean enemy(LivingEntity shooter, LivingEntity target) {
-        if (shooter == target
-                || !target.isAlive()
-                || target.isRemoved()
-                || shooter.isAlliedTo(target)
-                || target.isAlliedTo(shooter)) return false;
-        UUID ownerId =
-                shooter instanceof ServerPlayer p
-                        ? p.getUUID()
-                        : MaidIntegration.lorentzOwner(shooter);
-        ServerPlayer owner =
-                shooter instanceof ServerPlayer p
-                        ? p
-                        : shooter.getServer() == null || ownerId == null
-                                ? null
-                                : shooter.getServer().getPlayerList().getPlayer(ownerId);
-        if (target instanceof Player p)
-            return !p.isSpectator()
-                    && MaidIntegration.canHarm(shooter, p)
-                    && (owner == null
-                            || !com.thelongtravail.compat.ftbteams.FtbTeamsCompat.lanternTeammates(
-                                    owner, p));
-        if (target instanceof net.minecraft.world.entity.TamableAnimal pet
-                && pet.getOwnerUUID() != null) {
-            UUID petOwner =
-                    shooter instanceof ServerPlayer p
-                            ? p.getUUID()
-                            : MaidIntegration.lorentzOwner(shooter);
-            if (pet.getOwnerUUID().equals(petOwner)) return false;
-        }
-        return true;
     }
 
     public static boolean headshot(AbstractArrow arrow, LivingEntity target) {
@@ -261,7 +228,7 @@ public final class LorentzFantasy {
         if (target == null
                 || !arrow.getPersistentData().getBoolean(MARK)
                 || !(arrow.getOwner() instanceof LivingEntity shooter)
-                || !enemy(shooter, target)) return original.getAsBoolean();
+                || !DamageActors.arrowTarget(shooter, target)) return original.getAsBoolean();
         var tag = arrow.getPersistentData();
         var hits = tag.getList(HITS, net.minecraft.nbt.Tag.TAG_STRING);
         String id = target.getStringUUID();
@@ -290,7 +257,7 @@ public final class LorentzFantasy {
                 && DerivedDamage.allowsTriggers(source, false)
                 && !blocked
                 && phase(shooter) == 2
-                && enemy(shooter, target)
+                && DamageActors.arrowTarget(shooter, target)
                 && Double.isFinite(health)
                 && health > 0) {
             long now = shooter.getServer().overworld().getGameTime();
@@ -320,7 +287,7 @@ public final class LorentzFantasy {
             LivingEntity shooter, LivingEntity target, Entity hitEntity, double amount) {
         if (!(amount > 0)
                 || !Double.isFinite(amount)
-                || !enemy(shooter, target)
+                || !DamageActors.arrowTarget(shooter, target)
                 || shooter.level() != target.level()
                 || hitEntity.isRemoved()
                 || hitEntity.level() != target.level()

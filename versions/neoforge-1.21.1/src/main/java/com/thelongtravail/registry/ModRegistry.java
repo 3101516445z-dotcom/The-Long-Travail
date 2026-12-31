@@ -6,6 +6,7 @@ import com.thelongtravail.abyss.abundance.LiquefiedAbundanceRecipe;
 import com.thelongtravail.effect.StiffEffect;
 import com.thelongtravail.effect.VisualDeprivationEffect;
 import com.thelongtravail.entity.WayguideEntity;
+import com.thelongtravail.flourishing.newworld.NewWorldProjectile;
 import com.thelongtravail.item.ColoringItem;
 import com.thelongtravail.item.HolyFoolItem;
 import com.thelongtravail.item.HomecomingItem;
@@ -18,7 +19,11 @@ import com.thelongtravail.item.SeaBottleItem;
 import com.thelongtravail.item.ThemedFoodItem;
 import com.thelongtravail.item.WayguideItem;
 import com.thelongtravail.menu.ColoringMenu;
-import com.thelongtravail.wip.WipItems;
+import com.thelongtravail.valley.canopy.CanopyBlock;
+import com.thelongtravail.valley.canopy.CanopyBlockEntity;
+import com.thelongtravail.valley.canopy.CanopyItem;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import java.util.function.Supplier;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -58,6 +63,8 @@ public final class ModRegistry {
             themeItem("moon_toad_pastry", () -> new ThemedFoodItem(false));
     public static final DeferredHolder<Item, Item> SEA_IN_A_BOTTLE =
             themeItem("sea_in_a_bottle", () -> new SeaBottleItem());
+    public static final DeferredHolder<Item, Item> SEA_SALT_HOLIDAY =
+            themeItem("sea_salt_holiday", com.thelongtravail.item.SeaSaltHolidayItem::new);
     public static final DeferredHolder<Item, Item> HORIZON_THEORY =
             themeItem("horizon_theory", () -> new HorizonTheoryItem());
     public static final DeferredHolder<Item, Item> LAST_AFFAIRS =
@@ -67,6 +74,8 @@ public final class ModRegistry {
     public static final DeferredHolder<Item, Item> HOLY_FOOL =
             themeItem("holy_fool", () -> new HolyFoolItem());
 
+    public static final DeferredHolder<Item, Item> LORDS_DELAY =
+            themeItem("lords_delay", com.thelongtravail.boundless.delay.LordsDelayItem::create);
     public static final DeferredHolder<Item, Item> ANCIENT_STRANGE_TALES =
             themeItem(
                     "ancient_strange_tales", com.thelongtravail.item.AncientStrangeTalesItem::new);
@@ -81,7 +90,21 @@ public final class ModRegistry {
             ITEMS.register("homecoming", HomecomingItem::new);
     public static final DeferredHolder<Item, Item> WAYGUIDE =
             ITEMS.register("wayguide", WayguideItem::new);
-    public static final WipItems WIP = new WipItems(BLOCKS, ITEMS);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
+            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, TheLongTravail.MODID);
+    public static final Supplier<CanopyBlock> CANOPY;
+    public static final Supplier<BlockEntityType<CanopyBlockEntity>> CANOPY_ENTITY;
+
+    static {
+        if (com.thelongtravail.config.ItemRegistrationConfig.enabled(CanopyBlock.ID)) {
+            CANOPY = BLOCKS.register(CanopyBlock.ID, CanopyBlock::new);
+            CANOPY_ENTITY = BLOCK_ENTITIES.register(CanopyBlock.ID, () ->
+                    BlockEntityType.Builder.of(CanopyBlockEntity::new, CANOPY.get()).build(null));
+        } else {
+            CANOPY = null;
+            CANOPY_ENTITY = null;
+        }
+    }
 
     public static final DeferredHolder<Item, Item> SPRING_CORNER =
             themeItem(
@@ -93,6 +116,15 @@ public final class ModRegistry {
             themeItem("everlasting_flower", com.thelongtravail.item.EverlastingFlowerItem::new);
     public static final DeferredHolder<Item, Item> IMMORTAL_BUD =
             themeItem("immortal_bud", com.thelongtravail.item.ImmortalBudItem::new);
+    public static final DeferredHolder<Item, Item> FROM_THE_NEW_WORLD =
+            themeItem("from_the_new_world", com.thelongtravail.flourishing.newworld.NewWorldItem::new);
+    public static final DeferredHolder<MobEffect, MobEffect> SEA_SALT_EROSION =
+            EFFECTS.register("sea_salt_erosion", com.thelongtravail.abyss.holiday.HolidayEffects::erosion);
+    public static final DeferredHolder<MobEffect, MobEffect> HOLIDAY_CARNIVAL =
+            EFFECTS.register(
+                    "holiday_carnival",
+                    () -> new com.thelongtravail.effect.FixedCombatEffect(
+                            net.minecraft.world.effect.MobEffectCategory.BENEFICIAL, 0x55D6B0));
     public static final DeferredHolder<MobEffect, MobEffect> SOLAR_FLAME =
             EFFECTS.register(
                     "solar_flame",
@@ -183,6 +215,26 @@ public final class ModRegistry {
                                     new net.minecraft.world.item.crafting
                                             .SimpleCraftingRecipeSerializer<>(
                                             com.thelongtravail.flourishing.ImmortalBudRecipe::new));
+    public static final DeferredHolder<RecipeSerializer<?>,
+                    net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<
+                            com.thelongtravail.abyss.holiday.HolidayRecipe>>
+            SEA_SALT_INFUSION =
+                    RECIPES.register(
+                            "sea_salt_infusion",
+                            () ->
+                                    new net.minecraft.world.item.crafting
+                                            .SimpleCraftingRecipeSerializer<>(
+                                            com.thelongtravail.abyss.holiday.HolidayRecipe::new));
+    public static final DeferredHolder<RecipeSerializer<?>,
+                    net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer<
+                            com.thelongtravail.flourishing.newworld.NewWorldRecipe>>
+            NEW_WORLD_IMPRINT =
+                    RECIPES.register(
+                            "new_world_imprint",
+                            () ->
+                                    new net.minecraft.world.item.crafting
+                                            .SimpleCraftingRecipeSerializer<>(
+                                            com.thelongtravail.flourishing.newworld.NewWorldRecipe::new));
     public static final DeferredHolder<Item, Item> LIQUEFIED_ABUNDANCE =
             themeItem("liquefied_abundance", com.thelongtravail.item.LiquefiedAbundanceItem::new);
     public static final DeferredHolder<Item, Item> PERFECT_FLUID =
@@ -249,6 +301,8 @@ public final class ModRegistry {
             themeItem("phosphophyllite", com.thelongtravail.item.PhosphophylliteItem::new);
     public static final DeferredHolder<Item, Item> UNDERGROUND_VELVET =
             themeItem("underground_velvet", com.thelongtravail.item.UndergroundVelvetItem::new);
+    public static final DeferredHolder<Item, Item> TREASURE_BENEATH_THE_CANOPY =
+            themeItem(CanopyBlock.ID, () -> new CanopyItem(CANOPY.get()));
     public static final DeferredHolder<Item, Item> HIGH_FREQUENCY_TREMOR =
             themeItem(
                     "high_frequency_tremor", com.thelongtravail.item.HighFrequencyTremorItem::new);
@@ -268,8 +322,12 @@ public final class ModRegistry {
             themeItem("golden_age", () -> new com.thelongtravail.item.FarReachAccessoryItem(true));
     public static final DeferredHolder<Item, Item> SUN_CHASER =
             themeItem("sun_chaser", com.thelongtravail.item.SunChaserItem::new);
+    public static final DeferredHolder<Item, Item> PRIME_MOVER =
+            themeItem("prime_mover", com.thelongtravail.farreach.PrimeMoverItem::new);
     public static final DeferredHolder<Item, Item> KAGOTSURUBE =
             themeItem("kagotsurube", com.thelongtravail.item.KagotsurubeItem::new);
+    public static final DeferredHolder<Item, Item> WUCHANG =
+            themeItem("wuchang", com.thelongtravail.item.WuchangItem::new);
     public static final DeferredHolder<Item, Item> ICARUS =
             themeItem("icarus", () -> new com.thelongtravail.item.FarReachAccessoryItem(false));
     public static final DeferredHolder<EntityType<?>, EntityType<WayguideEntity>> WAYGUIDE_ENTITY =
@@ -282,6 +340,16 @@ public final class ModRegistry {
                                     .clientTrackingRange(8)
                                     .updateInterval(5)
                                     .build(TheLongTravail.MODID + ":wayguide"));
+    public static final DeferredHolder<EntityType<?>, EntityType<NewWorldProjectile>> NEW_WORLD_PROJECTILE =
+            ENTITIES.register(
+                    "new_world_projectile",
+                    () ->
+                            EntityType.Builder.<NewWorldProjectile>of(
+                                            NewWorldProjectile::new, MobCategory.MISC)
+                                    .sized(0.25F, 0.25F)
+                                    .clientTrackingRange(8)
+                                    .updateInterval(10)
+                                    .build(TheLongTravail.MODID + ":new_world_projectile"));
     public static final java.util.List<DeferredHolder<Item, Item>> REVELATION_STONES =
             java.util.Arrays.stream(TravailAspect.values())
                     .map(
@@ -317,7 +385,6 @@ public final class ModRegistry {
                                                 output.accept(RENEWAL.get());
                                                 output.accept(HOMECOMING.get());
                                                 output.accept(WAYGUIDE.get());
-                                                WIP.addToTab(output);
                                                 output.accept(COLORING.get());
                                                 for (TravailAspect aspect :
                                                         TravailAspect.values()) {
@@ -336,6 +403,7 @@ public final class ModRegistry {
                                                                                 MISTLETOE,
                                                                                 EVERLASTING_FLOWER,
                                                                                 IMMORTAL_BUD,
+                                                                                FROM_THE_NEW_WORLD,
                                                                                 MOON_TOAD_PASTRY);
                                                                 case ABYSS ->
                                                                         java.util.List.of(
@@ -344,7 +412,8 @@ public final class ModRegistry {
                                                                                 PERFECT_FLUID,
                                                                                 MIDNIGHT_LAFITE,
                                                                                 LIQUEFIED_ABUNDANCE,
-                                                                                SEA_IN_A_BOTTLE);
+                                                                                SEA_IN_A_BOTTLE,
+                                                                                SEA_SALT_HOLIDAY);
                                                                 case FAR_REACH ->
                                                                         java.util.List.of(
                                                                                 GOLDEN_AGE,
@@ -352,6 +421,7 @@ public final class ModRegistry {
                                                                                 DON_QUIXOTE,
                                                                                 TOWER_OF_BABEL,
                                                                                 SUN_CHASER,
+                                                                                PRIME_MOVER,
                                                                                 HORIZON_THEORY);
                                                                 case DEEP_VALLEY ->
                                                                         java.util.List.of(
@@ -359,6 +429,7 @@ public final class ModRegistry {
                                                                                 SWORD_AND_LANTERN,
                                                                                 PHOSPHOPHYLLITE,
                                                                                 UNDERGROUND_VELVET,
+                                                                                TREASURE_BENEATH_THE_CANOPY,
                                                                                 HIGH_FREQUENCY_TREMOR,
                                                                                 LAST_AFFAIRS);
                                                                 case UNDERWORLD ->
@@ -368,6 +439,7 @@ public final class ModRegistry {
                                                                                 DEMON_KING,
                                                                                 SOUL_BANNER,
                                                                                 KAGOTSURUBE,
+                                                                                WUCHANG,
                                                                                 LIVING_FLESH);
                                                                 case BOUNDLESS ->
                                                                         java.util.List.of(
@@ -375,6 +447,7 @@ public final class ModRegistry {
                                                                                 STAR_VOICE,
                                                                                 LITTLE_PRINCE,
                                                                                 LORENTZ_FANTASY,
+                                                                                LORDS_DELAY,
                                                                                 ANCIENT_STRANGE_TALES,
                                                                                 HOLY_FOOL);
                                                             };
@@ -398,6 +471,7 @@ public final class ModRegistry {
         ModAttributes.register(bus);
         com.thelongtravail.valley.lantern.LanternLight.register(bus);
         BLOCKS.register(bus);
+        BLOCK_ENTITIES.register(bus);
         ITEMS.register(bus);
         MENUS.register(bus);
         RECIPES.register(bus);

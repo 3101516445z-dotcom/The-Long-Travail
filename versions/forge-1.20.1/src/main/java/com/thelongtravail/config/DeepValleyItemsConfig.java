@@ -135,6 +135,15 @@ public final class DeepValleyItemsConfig {
                                                         != null);
         EXTRA_ORES = extraItems(b, "extraOres", "额外矿石物品ID\nAdditional ore item IDs");
         EXTRA_INGOTS = extraItems(b, "extraIngots", "额外锭物品ID\nAdditional ingot item IDs");
+        number(b, "canopy.radius", 8, 1, 32, "水平生成半径（格） / Horizontal spawn radius in blocks");
+        number(b, "canopy.verticalRadius", 4, 0, 16, "垂直生成半径（格） / Vertical spawn radius in blocks");
+        number(b, "canopy.activationRange", 32, 1, 128, "玩家激活距离（格） / Player activation range in blocks");
+        number(b, "canopy.attempts", 2, 0, 32, "每半秒生成尝试次数 / Attempts per half second");
+        number(b, "canopy.darkAttempts", 4, 0, 32, "黑暗中每半秒生成尝试次数 / Attempts per half second in darkness");
+        number(b, "canopy.darknessThreshold", 7, 0, 15, "相邻六面最大亮度不超过此值时视为黑暗 / Maximum neighboring light for darkness");
+        number(b, "canopy.maxNearbyMobs", 32, 1, 512, "附近生物数量上限 / Nearby mob limit");
+        number(b, "canopy.tickBudgetMillis", 1, 0, 20,
+                "所有维度每刻共享的额外耗时预算（毫秒），0 暂停运行 / Shared budget per server tick in milliseconds, 0 pauses operation");
         number(
                 b,
                 "underground_velvet.oreChance",

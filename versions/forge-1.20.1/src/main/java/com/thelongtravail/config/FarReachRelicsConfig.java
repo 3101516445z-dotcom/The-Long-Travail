@@ -11,6 +11,17 @@ public final class FarReachRelicsConfig {
     public static ForgeConfigSpec.ConfigValue<List<? extends String>> SIZES;
 
     public static void define(ForgeConfigSpec.Builder b) {
+        n(b, "prime_mover.baseDistance", 6, 0, 64,
+                "满弓基础推动距离（格） / Base distance at full draw in blocks");
+        n(b, "prime_mover.distancePerKnockback", 2, 0, 64,
+                "每点箭矢击退强度增加的距离（格） / Blocks per point of arrow knockback");
+        n(b, "prime_mover.maxDistance", 16, 0, 64,
+                "满弓最大推动距离（格），0 关闭强制击退 / "
+                        + "Maximum distance at full draw in blocks. Set to 0 to disable forced knockback.");
+        n(b, "prime_mover.doublingDistance", 8, 1, 128,
+                "恶意：伤害翻倍所需的推动距离（格） / Malice: blocks per damage doubling");
+        n(b, "prime_mover.impactFraction", .0075, 0, 1,
+                "见证：撞击时每剩余一格追加的最大生命值比例 / Witness: fraction of maximum health per remaining block on impact");
         n(
                 b,
                 "don_quixote.sizeFactor",

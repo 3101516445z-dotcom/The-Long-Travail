@@ -19,6 +19,10 @@ public final class MaidIntegration {
     }
 
     public interface Equipment {
+        default ItemStack equippedStack(LivingEntity entity, Item item) {
+            return ItemStack.EMPTY;
+        }
+
         default boolean equipped(LivingEntity entity, Item item) {
             return false;
         }
@@ -35,7 +39,7 @@ public final class MaidIntegration {
             return 0;
         }
 
-        default UUID quixoteOwner(LivingEntity e) {
+        default UUID ownerId(LivingEntity e) {
             return null;
         }
 
@@ -49,10 +53,6 @@ public final class MaidIntegration {
 
         default int lorentzPhase(LivingEntity e) {
             return 0;
-        }
-
-        default UUID lorentzOwner(LivingEntity e) {
-            return null;
         }
 
         default boolean lafite(LivingEntity entity) {
@@ -174,6 +174,10 @@ public final class MaidIntegration {
         provider = java.util.Objects.requireNonNull(value);
     }
 
+    public static ItemStack equippedStack(LivingEntity entity, Item item) {
+        return provider.equippedStack(entity, item);
+    }
+
     public static boolean equipped(LivingEntity entity, Item item) {
         return provider.equipped(entity, item);
     }
@@ -198,8 +202,8 @@ public final class MaidIntegration {
         return provider.quixotePhase(e);
     }
 
-    public static UUID quixoteOwner(LivingEntity e) {
-        return provider.quixoteOwner(e);
+    public static UUID ownerId(LivingEntity e) {
+        return provider.ownerId(e);
     }
 
     public static int quixoteCooldown(LivingEntity e, String key) {
@@ -220,10 +224,6 @@ public final class MaidIntegration {
 
     public static int lorentzPhase(LivingEntity e) {
         return provider.lorentzPhase(e);
-    }
-
-    public static UUID lorentzOwner(LivingEntity e) {
-        return provider.lorentzOwner(e);
     }
 
     public static boolean lafite(LivingEntity entity) {

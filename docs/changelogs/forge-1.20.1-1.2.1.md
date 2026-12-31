@@ -1,5 +1,7 @@
 # The Long Travail 1.2.1 (Forge 1.20.1)
 
+For multiplayer, update both the client and server to this release and use matching item registration settings in `item-registration.toml`. The network protocol is now version 28.
+
 ## New Structure · Celestial Jade Tree
 
 - Look for the **Celestial Jade Tree** in plains, sunflower plains, forests and other biomes. A fox spawns beside the altar. The barrel at the center of the altar holds **Ancient Offerings**. Each barrel contains at least one pottery sherd and may also hold an armor trim smithing template, a music disc or a sniffer egg.
@@ -41,22 +43,38 @@
 
 ## New Bow · The Prime Mover
 
-- Find **The Prime Mover** in The Long Travail’s Creative tab. It has 384 durability and uses the same arrows and enchantments as a vanilla bow. As you draw, pale blue light connects the golden segments of its limbs. A sun disk forms at full draw.
+- **The Prime Mover** uses vanilla bow ammunition and enchantments, has 1,536 durability and can be repaired with gold ingots. As you draw, pale blue light connects the golden segments of its limbs. A sun disk forms at full draw.
+- Arrows force targets back when they deal damage. Punch increases the distance. With Far Reach Malice, the farther the target travels, the more Direct Strike damage it takes. With Far Reach Witness, hitting a block deals Direct Strike damage based on the remaining distance.
 
 ## New Staff · The Lord's Delay
 
-- Find **The Lord's Delay** in The Long Travail’s Creative tab. Its inventory icon shows the staff in miniature. In first person, gold and blue arms cradle a violet crystal lit by starlight and dawn. The staff has a base attack speed of 1.0 in the main hand.
+- The inventory icon shows **The Lord's Delay** in miniature. In first person, gold and blue arms cradle a violet crystal lit by starlight and dawn. The staff has a base attack speed of 1.0 in the main hand.
+- In the Overworld, hold right-click with the staff in your main hand. The daylight cycle gradually accelerates, reaching 120 times normal speed after 8 seconds by default. Nearby crops, working blocks, mobs, projectiles and natural spawning also speed up. Local acceleration eases under heavy server load.
+- Use scrolls from Iron’s Spells ’n Spellbooks or cast spells from Goety foci with the corresponding mod installed. When multiple modes are available, right-click the staff in your inventory to switch. The equipped focus stays in place.
 
 ## New Items · From the New World, Sea Salt Holiday, Impermanence and Treasure Beneath the Canopy
 
-- **From the New World**, **Sea Salt Holiday**, **Impermanence** and **Treasure Beneath the Canopy** appear in that order after **The Lord's Delay** in The Long Travail’s Creative tab. Each occupies its own slot.
-- On the **Impermanence** icon, wisps of teal fire sway on either side of a white crown. Violet eyes glow and fade beneath the brim.
-- Place **Treasure Beneath the Canopy** to see a golden crystal suspended between two layers of drapery. In Survival, you can break it by hand and pick it back up.
+- **From the New World** stacks to 16. Look for it in select chests or buy it from expert clerics and wandering traders. Throw it to record a mob or eligible block type. Swap a recorded mob type with another mob, or a recorded block type with another eligible block. Individual mob data is lost in the exchange. Craft it with a spawn egg to record the mob directly, or with Mistletoe to begin incubation. An incubating item turns into the spawn egg of a mob it hits if one exists. Craft it with a water bucket to reset it.
+- **Sea Salt Holiday** lets you walk on water and sneak to sink. Craft it with potions or Goety’s Witch’s Brew to collect distinct effects that increase damage and movement speed. Sneak-right-click while holding it to browse your collection. Add a water bucket to the recipe to remove matching effects, or craft it with a milk bucket to clear the collection.
+- With Abyss Malice, collect enough harmful effects to inflict **Sea Salt Erosion** on nearby enemies. With Abyss Witness, collect enough beneficial effects to trigger **Holiday Carnival** when dealing damage. Each draws a random effect from the corresponding part of your collection.
+- Wisps of teal fire sway on either side of **Impermanence**, and violet eyes glow beneath its white brim. Soul Gathering brings drops and experience orbs from your kills to your feet. Sneak-right-click while holding it to toggle. With Underworld Malice, Looting increases damage and the chance of finding treasure on your first hit against each target. With Underworld Witness, dealing damage briefly suppresses healing.
+- The Looting bonus and healing suppression have moved from **Sun Chaser** to **Impermanence**. Sun Chaser retains fire and lava immunity, healing in lava, projectile and Raging Environment bonuses, invulnerability frame suppression and extra Direct Strike damage.
+- A golden crystal hangs between two layers of drapery on **Treasure Beneath the Canopy**. It spawns mobs nearby, faster in darkness. Right-click with an empty hand to check its status or sneak-right-click to switch categories. Place it directly above a spawner to use that spawner’s mob type. Redstone power pauses it. A comparator shows how close nearby mobs are to the limit. Break it by hand to recover it with its mode intact.
+- Each item appears under its own theme in the Creative tab and has separate registration and acquisition switches. Maids can equip Impermanence and Sea Salt Holiday in their own bauble slots. Tooltips and catalog entries reflect your settings and installed integrations.
+- With HappyArcher installed, arrows marked by The Prime Mover or Lorentz Fantasy follow the vanilla hit sequence.
 
 ## Recipes and trades
 
+- Place an Archer Pottery Sherd, a Bow and a Far Reach Stone in the smithing table, in that order, to make **The Prime Mover**. It keeps the bow’s custom name, enchantments and durability damage.
+- For **The Lord's Delay**, place a Nether Star between two Gold Ingots in the top row and a Clock between two Echo Shards in the middle row. Put a Boundless Stone in the bottom center.
+- To craft **Sea Salt Holiday**, place a Nautilus Shell above an Abyss Stone and Prismarine Crystals on each side of the stone. Place a Brewing Stand between two Glass Bottles in the bottom row.
+- For **Impermanence**, place a Leather Cap between two Netherite Scraps in the top row. Put Black Dye, a Soul Lantern and White Dye across the middle row, with an Underworld Stone below the lantern.
+- Craft four pieces of **Mistletoe** at a time. Place a Golden Apple in the center, Cobwebs above and below, Vines on either side and a flower in each corner. You can mix flower types.
+- Master farmers may sell **Mistletoe** for a base price of 16 emeralds and a lead each, with four available per restock. Existing fixed offers convert to the new trade and retain their use counts.
+- Journeyman fishermen may sell **Sea Pickles** for a base price of 2 emeralds each, with eight available per restock.
 - **Sea in a Bottle** uses a vanilla smithing recipe visible in JEI. Place a Glass Bottle, a Heart of the Sea and a Boundless Essence in the template, base and addition slots, respectively.
 - If you disable registration or built-in acquisition for an ingredient, **Everlasting Flower** substitutes Flowering Azalea for A Corner of Spring. **High Frequency Tremor** substitutes a Recovery Compass for Azrael and a Flourishing Stone for Immortal Bud. Recipe IDs stay the same.
+- If you disable registration or built-in acquisition for Underground Velvet, use three Sculk blocks in the top row for **Treasure Beneath the Canopy**. If you disable either setting for Mistletoe, craft a blank **From the New World** with a Golden Apple to begin incubation.
 - Fletchers accept Elytra in place of Icarus for **Sun Chaser** while Icarus is unavailable. Existing offers switch back when you enable Icarus and retain their use counts.
 - Recipe advancements for Ancient Strange Tales, Immortal Bud, Liquefied Abundance and High Frequency Tremor follow the built-in acquisition switch for each result.
 

@@ -24,9 +24,11 @@ public final class MaidAccessories {
     private static List<Item> buildItems() {
         return java.util.stream.Stream.of(
                         ModRegistry.SEA_IN_A_BOTTLE,
+                        ModRegistry.SEA_SALT_HOLIDAY,
                         ModRegistry.HORIZON_THEORY,
                         ModRegistry.SUN_CHASER,
                         ModRegistry.KAGOTSURUBE,
+                        ModRegistry.WUCHANG,
                         ModRegistry.DEMON_KING,
                         ModRegistry.SOUL_BANNER,
                         ModRegistry.SPRING_CORNER,
@@ -74,8 +76,8 @@ public final class MaidAccessories {
         return loaded() ? MaidAccessoryRules.quixotePhase(e) : 0;
     }
 
-    public static UUID quixoteOwner(LivingEntity e) {
-        return loaded() ? MaidAccessoryRuntime.quixoteOwner(e) : null;
+    public static UUID ownerId(LivingEntity e) {
+        return loaded() ? MaidAccessoryRuntime.ownerId(e) : null;
     }
 
     public static int quixoteCooldown(LivingEntity e, String key) {
@@ -96,10 +98,6 @@ public final class MaidAccessories {
 
     public static int lorentzPhase(LivingEntity e) {
         return loaded() ? MaidAccessoryRules.lorentzPhase(e) : 0;
-    }
-
-    public static UUID lorentzOwner(LivingEntity e) {
-        return loaded() ? MaidAccessoryRuntime.lorentzOwner(e) : null;
     }
 
     public static boolean lafite(LivingEntity entity) {

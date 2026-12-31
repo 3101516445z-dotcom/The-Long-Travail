@@ -9,13 +9,38 @@ public final class BoundlessItemsConfig {
     public static final Map<String, ModConfigSpec.DoubleValue> NUMBERS = new LinkedHashMap<>();
     public static ModConfigSpec.IntValue PER_CHUNK;
 
-    public static ModConfigSpec.BooleanValue PRINCE_BREAK_ACQUISITION;
+    public static ModConfigSpec.BooleanValue PRINCE_BREAK_ACQUISITION, TIME_ACCELERATION;
 
     public static ModConfigSpec.BooleanValue PREVENT_BELOW_WORLD,
             PREVENT_SUFFOCATION, PREVENT_LAVA;
 
     public static void define(ModConfigSpec.Builder b) {
         LorentzGeometryConfig.define(b);
+        TIME_ACCELERATION = b.comment("允许主之耽延加速时间。\nAllow The Lord's Delay to accelerate time.")
+                .define("items.boundless.delay.enabled", true);
+        n(b, "delay.maxTimeMultiplier", 120, 1, 1200,
+                "最大昼夜和随机刻倍率，也是其他加速的上限。\nMaximum daylight and random tick speed. Caps all other multipliers.");
+        n(b, "delay.accelerationSeconds", 8, 0, 600,
+                "达到最大流速所需秒数。\nSeconds to reach maximum daylight speed.");
+        n(b, "delay.radius", 24, 0, 64,
+                "局部加速球形半径，设为0关闭。\nLocal acceleration radius in blocks. Set to 0 to disable.");
+        n(b, "delay.blockEntityMultiplier", 16, 1, 120,
+                "方块实体最高倍率，包含正常更新。\nMaximum block entity speed including normal updates.");
+        n(b, "delay.entityMultiplier", 4, 1, 20,
+                "生物和弹射物最高倍率。\nMaximum mob and projectile speed.");
+        n(b, "delay.spawnRadius", 64, 0, 128,
+                "自然生成加速的水平半径，按区块中心计算，设为0关闭。\n"
+                        + "Horizontal radius to chunk centers for natural spawning. Set to 0 to disable.");
+        n(b, "delay.spawnMultiplier", 2, 1, 20,
+                "自然生成尝试最高倍率。\nMaximum multiplier for natural spawn attempts.");
+        n(b, "delay.tickBudgetMillis", 3, 0, 20,
+                "每刻额外更新的软耗时上限（毫秒），设为0仅加速昼夜。\n"
+                        + "Soft time budget for extra updates per tick in milliseconds. "
+                        + "At 0 only daylight advances faster.");
+        n(b, "delay.castTimeReduction", .20, 0, 1,
+                "吟唱缩减比例。\nCast time reduction fraction.");
+        n(b, "delay.cooldownReduction", .20, 0, 1,
+                "冷却缩减比例。\nCooldown reduction fraction.");
         PRINCE_BREAK_ACQUISITION =
                 b.comment(
                                 "是否允许玩家通过破坏虞美人或玫瑰丛获得小王子。",

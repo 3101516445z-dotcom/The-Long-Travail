@@ -1,9 +1,9 @@
 package com.thelongtravail.boundless.timestop;
 
+import com.thelongtravail.common.EntityOwners;
 import com.thelongtravail.network.TravailNetwork;
 import com.thelongtravail.network.TimeStopPacket;
 import com.thelongtravail.boundless.timestop.ProjectileIndex;
-import com.thelongtravail.boundless.timestop.TimeStopExemptions;
 import com.thelongtravail.boundless.timestop.TimeStopManager;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -76,7 +76,7 @@ public final class TimeStopSync {
         if (allies.size() >= TimeStopPacket.MAX_ALLIES || allies.contains(entity.getUUID())) return;
         if (!owners.containsKey(entity)) {
             com.thelongtravail.diagnostics.HotPathMetrics.Counter.OWNER_LOOKUPS.add(1);
-            owners.put(entity, TimeStopExemptions.owner(entity));
+            owners.put(entity, EntityOwners.owner(entity));
         }
         UUID owner = owners.get(entity);
         if (owner != null && field.allies.contains(owner)) allies.add(entity.getUUID());

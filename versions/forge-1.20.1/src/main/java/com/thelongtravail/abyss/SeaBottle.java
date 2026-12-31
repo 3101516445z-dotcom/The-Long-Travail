@@ -1,5 +1,6 @@
 package com.thelongtravail.abyss;
 
+import com.thelongtravail.combat.DamageActors;
 import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.combat.DamageClassTags;
 import com.thelongtravail.combat.EffectCombatRules;
@@ -35,11 +36,7 @@ public final class SeaBottle {
     }
 
     private static boolean phase(LivingEntity entity, boolean witness) {
-        var state =
-                entity instanceof Player p
-                        ? TravailStateApi.state(p, com.thelongtravail.TravailAspect.ABYSS)
-                        : com.thelongtravail.integration.MaidIntegration.phase(
-                                entity, com.thelongtravail.TravailAspect.ABYSS);
+        var state = DamageActors.phase(entity, com.thelongtravail.TravailAspect.ABYSS);
         return state
                 == (witness
                         ? TravailStateApi.AspectState.WITNESS

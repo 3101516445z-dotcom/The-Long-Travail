@@ -12,12 +12,6 @@ public final class SunBladeConfig {
     public static void sun(ModConfigSpec.Builder b) {
         define(
                 b,
-                "sun_chaser.lootingBonusPerLevel",
-                .025,
-                100,
-                "每级有效抢夺额外提高的弹射物伤害比例；0.025 表示每级提高 2.5%。\nAdditional projectile damage per effective Looting level; 0.025 means 2.5% per level.");
-        define(
-                b,
                 "sun_chaser.projectileBonus",
                 .50,
                 100,
@@ -41,8 +35,8 @@ public final class SunBladeConfig {
                 "sun_chaser.suppressionSeconds",
                 10,
                 3600,
-                "禁止目标治疗并抑制其受伤冷却的持续时间，单位：秒。\n"
-                        + "Duration of healing and hurt cooldown suppression, in seconds.");
+                "抑制目标受伤冷却的持续时间，单位：秒。\n"
+                        + "Duration of hurt cooldown suppression, in seconds.");
         define(
                 b,
                 "sun_chaser.strikeFraction",

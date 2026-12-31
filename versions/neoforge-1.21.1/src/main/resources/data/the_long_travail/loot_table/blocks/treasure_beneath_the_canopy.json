@@ -1,12 +1,25 @@
 {
   "type": "minecraft:block",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "the_long_travail:treasure_beneath_the_canopy"
+    }
+  ],
   "pools": [
     {
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "the_long_travail:treasure_beneath_the_canopy"
+          "name": "the_long_travail:treasure_beneath_the_canopy",
+          "functions": [
+            {
+              "function": "minecraft:copy_state",
+              "block": "the_long_travail:treasure_beneath_the_canopy",
+              "properties": ["mode"]
+            }
+          ]
         }
       ],
       "conditions": [

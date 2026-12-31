@@ -19,6 +19,11 @@ public final class MaidIntegrationProvider implements MaidIntegration.Provider {
     }
 
     @Override
+    public ItemStack equippedStack(LivingEntity entity, Item item) {
+        return MaidAccessoryRules.equippedStack(entity, item);
+    }
+
+    @Override
     public boolean equipped(LivingEntity entity, Item item) {
         return MaidAccessories.equipped(entity, item);
     }
@@ -49,8 +54,8 @@ public final class MaidIntegrationProvider implements MaidIntegration.Provider {
     }
 
     @Override
-    public UUID quixoteOwner(LivingEntity e) {
-        return MaidAccessories.quixoteOwner(e);
+    public UUID ownerId(LivingEntity e) {
+        return MaidAccessories.ownerId(e);
     }
 
     @Override
@@ -76,11 +81,6 @@ public final class MaidIntegrationProvider implements MaidIntegration.Provider {
     @Override
     public int lorentzPhase(LivingEntity e) {
         return MaidAccessories.lorentzPhase(e);
-    }
-
-    @Override
-    public UUID lorentzOwner(LivingEntity e) {
-        return MaidAccessories.lorentzOwner(e);
     }
 
     @Override

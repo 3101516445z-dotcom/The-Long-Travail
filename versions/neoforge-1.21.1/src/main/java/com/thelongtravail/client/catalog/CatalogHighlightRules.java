@@ -232,17 +232,18 @@ final class CatalogHighlightRules {
                     "elytra flight",
                     "rainstorm",
                     "Wither");
-    static final Set<String> SUN_CONDITION_ROWS =
+    static final Set<String> CONDITION_ROWS =
             Set.of(
-                    "gui.the_long_travail.catalog.far.sun.3",
+                    "gui.the_long_travail.catalog.underworld.wuchang.damage",
+                    "gui.the_long_travail.catalog.underworld.wuchang.looting",
                     "gui.the_long_travail.catalog.far.sun.5",
                     "gui.the_long_travail.catalog.far.sun.7");
-    static final Pattern SUN_CONDITIONS =
+    static final Pattern ROW_CONDITIONS =
             Pattern.compile(
                     "1级有效抢夺|1級有效掠奪|有效掠奪每一級|Each effective level of Looting"
                             + "|狂烈环境|狂烈環境|狂烈之境|Raging Environment",
                     Pattern.CASE_INSENSITIVE);
-    static final List<String> SUN_ROW_TERMS =
+    static final List<String> CONDITION_ROW_TERMS =
             java.util.stream.Stream.concat(
                             TERMS.stream(),
                             java.util.stream.Stream.of("直击伤害", "直擊傷害", "Direct Strike damage"))

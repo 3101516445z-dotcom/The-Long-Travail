@@ -55,7 +55,7 @@ test('仅 CRLF 与 LF 转换不导致源码变化', () => {
 
 test('共享入口逐项核对归属，禁止空分类、重复及错误关联', () => {
     const file = 'src/main/java/com/thelongtravail/combat/DerivedDamage.java';
-    assert.deepEqual(new Set(catalog.entryOwners[file]), new Set(['quixote', 'lorentz', 'replay']));
+    assert.deepEqual(new Set(catalog.entryOwners[file]), new Set(['quixote', 'lorentz', 'prime_mover', 'replay']));
     for (const owners of [[], ['replay', 'replay'], ['replay', 'missing'], ['replay', 'phantom']]) {
         const copy = structuredClone(catalog);
         copy.entryOwners[file] = owners;
@@ -76,8 +76,9 @@ test('公共结算调用方也须登记，入口迁移后旧登记失效', () =>
 test('区分直接死亡、派生阻断与重放自身续接', () => {
     const edges = id => catalog.effects.find(effect => effect.id === id).successors;
     assert.deepEqual(edges('phantom'), ['death']);
-    for (const id of ['sun', 'quixote', 'insight', 'rose', 'lorentz', 'replay']) {
+    for (const id of ['sun', 'quixote', 'insight', 'rose', 'lorentz', 'prime_mover', 'replay']) {
         assert.ok(!edges(id).includes('sun') && !edges(id).includes('insight'));
     }
+    assert.deepEqual(edges('prime_mover'), ['blade']);
     assert.ok(edges('replay').includes('replay'));
 });

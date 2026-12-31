@@ -30,8 +30,12 @@ public final class MaidAccessoryRules {
         return item.isBound() && has(maid, item.get());
     }
 
+    static ItemStack equippedStack(LivingEntity entity, Item item) {
+        return entity instanceof EntityMaid maid ? equipped(maid, item) : ItemStack.EMPTY;
+    }
+
     public static boolean hasEquipped(LivingEntity entity, Item item) {
-        return entity instanceof EntityMaid maid && has(maid, item);
+        return !equippedStack(entity, item).isEmpty();
     }
 
     public static AspectState aspectState(LivingEntity entity, TravailAspect aspect) {

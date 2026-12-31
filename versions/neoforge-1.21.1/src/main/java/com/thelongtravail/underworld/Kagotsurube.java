@@ -3,7 +3,7 @@ package com.thelongtravail.underworld;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.api.TravailStateApi;
 import com.thelongtravail.combat.DamageIdentity;
-import com.thelongtravail.combat.SunBladeActors;
+import com.thelongtravail.combat.DamageActors;
 import com.thelongtravail.common.AttributeModifierSet;
 import com.thelongtravail.config.SunBladeConfig;
 import com.thelongtravail.equipment.AccessoryEquipRules;
@@ -44,7 +44,7 @@ public final class Kagotsurube {
     }
 
     public static void confirmed(LivingEntity target, DamageSource source) {
-        LivingEntity actor = SunBladeActors.attacker(source);
+        LivingEntity actor = DamageActors.attacker(source);
         if (actor == null
                 || actor == target
                 || !equipped(actor)
@@ -62,10 +62,10 @@ public final class Kagotsurube {
     }
 
     public static DamageSource convert(LivingEntity target, DamageSource source) {
-        LivingEntity actor = SunBladeActors.attacker(source);
+        LivingEntity actor = DamageActors.attacker(source);
         if (actor != null
                 && equipped(actor)
-                && SunBladeActors.phase(actor, TravailAspect.UNDERWORLD)
+                && DamageActors.phase(actor, TravailAspect.UNDERWORLD)
                         == TravailStateApi.AspectState.MALICE)
             return DamageIdentity.convert(target, source);
         return source;
@@ -73,11 +73,11 @@ public final class Kagotsurube {
 
     public static double physicalBonus(LivingEntity target, DamageSource source) {
         if (!source.is(com.thelongtravail.combat.DamageClassTags.PHYSICAL)) return 0;
-        LivingEntity actor = SunBladeActors.attacker(source);
+        LivingEntity actor = DamageActors.attacker(source);
         return actor != null
                         && actor != target
                         && equipped(actor)
-                        && SunBladeActors.phase(actor, TravailAspect.UNDERWORLD)
+                        && DamageActors.phase(actor, TravailAspect.UNDERWORLD)
                                 == TravailStateApi.AspectState.WITNESS
                 ? SunBladeConfig.value("kagotsurube.physicalBonus")
                 : 0;
@@ -87,7 +87,7 @@ public final class Kagotsurube {
         if (entity.level().isClientSide) return;
         Map<Attribute, AttributeModifierSet.Modifier> wanted = new HashMap<>();
         if (equipped(entity)
-                && SunBladeActors.phase(entity, TravailAspect.UNDERWORLD)
+                && DamageActors.phase(entity, TravailAspect.UNDERWORLD)
                         == TravailStateApi.AspectState.WITNESS) {
             wanted.put(
                     ModAttributes.INSIGHT.get(),

@@ -63,10 +63,6 @@ public final class MaidAccessoryRuntime {
         return MaidAccess.equipped(m, item);
     }
 
-    public static UUID lorentzOwner(LivingEntity e) {
-        return e instanceof EntityMaid m ? m.getOwnerUUID() : null;
-    }
-
     public static ServerPlayer owner(EntityMaid m) {
         return MaidAccess.owner(m);
     }
@@ -75,7 +71,7 @@ public final class MaidAccessoryRuntime {
         return attacker(source);
     }
 
-    public static UUID quixoteOwner(LivingEntity e) {
+    public static UUID ownerId(LivingEntity e) {
         return e instanceof EntityMaid m ? m.getOwnerUUID() : null;
     }
 

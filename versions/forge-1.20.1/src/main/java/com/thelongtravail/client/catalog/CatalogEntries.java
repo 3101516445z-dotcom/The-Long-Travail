@@ -223,6 +223,14 @@ public final class CatalogEntries {
                 s -> CatalogFlourishingDetails.details("immortal_bud"));
         add(
                 entries,
+                "from_the_new_world",
+                FROM_THE_NEW_WORLD,
+                Category.THEME,
+                TravailAspect.FLOURISHING,
+                "zixinshijie|zxsj|fromthenewworld",
+                s -> CatalogFlourishingDetails.details("from_the_new_world"));
+        add(
+                entries,
                 "eki",
                 EKI,
                 Category.THEME,
@@ -261,6 +269,14 @@ public final class CatalogEntries {
                 TravailAspect.ABYSS,
                 "yehuafengrao|yhfr|liquefiedabundance",
                 s -> CatalogAbyssDetails.details("liquefied_abundance"));
+        add(
+                entries,
+                "sea_salt_holiday",
+                SEA_SALT_HOLIDAY,
+                Category.THEME,
+                TravailAspect.ABYSS,
+                "haiyanjiari|hyjr|seasaltholiday",
+                s -> CatalogAbyssDetails.details("sea_salt_holiday"));
         add(
                 entries,
                 "golden_age",
@@ -303,6 +319,14 @@ public final class CatalogEntries {
                 s -> CatalogFarReachDetails.details("sun_chaser"));
         add(
                 entries,
+                "prime_mover",
+                PRIME_MOVER,
+                Category.THEME,
+                TravailAspect.FAR_REACH,
+                "diyituidongli|dytdl|primemover",
+                s -> CatalogFarReachDetails.details("prime_mover"));
+        add(
+                entries,
                 "azrael",
                 AZRAEL,
                 Category.THEME,
@@ -333,6 +357,14 @@ public final class CatalogEntries {
                 TravailAspect.DEEP_VALLEY,
                 "dixiasirong|dxsr|undergroundvelvet",
                 s -> CatalogValleyDetails.details("underground_velvet"));
+        add(
+                entries,
+                "treasure_beneath_the_canopy",
+                TREASURE_BENEATH_THE_CANOPY,
+                Category.THEME,
+                TravailAspect.DEEP_VALLEY,
+                "zhangxiamibao|zxmb|treasurebeneaththecanopy",
+                s -> CatalogValleyDetails.details("treasure_beneath_the_canopy"));
         add(
                 entries,
                 "high_frequency_tremor",
@@ -383,6 +415,14 @@ public final class CatalogEntries {
                 s -> CatalogUnderworldDetails.details("kagotsurube"));
         add(
                 entries,
+                "wuchang",
+                WUCHANG,
+                Category.THEME,
+                TravailAspect.UNDERWORLD,
+                "wuchang|wc|impermanence",
+                s -> CatalogUnderworldDetails.details("wuchang"));
+        add(
+                entries,
                 "free_and_easy_wandering",
                 FREE_AND_EASY_WANDERING,
                 Category.THEME,
@@ -413,6 +453,14 @@ public final class CatalogEntries {
                 TravailAspect.BOUNDLESS,
                 "luolunzihuanxiang|llzhx|lorentzfantasy",
                 s -> CatalogBoundlessDetails.details("lorentz_fantasy"));
+        add(
+                entries,
+                "lords_delay",
+                LORDS_DELAY,
+                Category.THEME,
+                TravailAspect.BOUNDLESS,
+                "zhuzhidanyan|zzdy|lordsdelay|thelordsdelay",
+                s -> CatalogBoundlessDetails.details("lords_delay"));
         add(
                 entries,
                 "ancient_strange_tales",

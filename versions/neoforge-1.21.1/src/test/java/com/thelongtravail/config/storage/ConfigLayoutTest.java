@@ -126,7 +126,14 @@ public final class ConfigLayoutTest {
                 items++;
             }
         }
-        expect(items == 36, "All six theme groups have six items");
+        expect(items == 42
+                        && ItemRegistrationConfig.GROUPS.get("far_reach").contains("prime_mover")
+                        && ItemRegistrationConfig.GROUPS.get("deep_valley").contains("treasure_beneath_the_canopy")
+                        && ItemRegistrationConfig.GROUPS.get("flourishing").contains("from_the_new_world")
+                        && ItemRegistrationConfig.GROUPS.get("boundless").contains("lords_delay")
+                        && ItemRegistrationConfig.GROUPS.get("abyss").contains("sea_salt_holiday")
+                        && ItemRegistrationConfig.GROUPS.get("underworld").contains("wuchang"),
+                "Newly implemented items belong to their respective themes");
         config.set("deep_valley.last_affairs", false);
         config.setComment("deep_valley.last_affairs", "old description");
         config.set("deep_valley.extra", "custom");
@@ -253,6 +260,12 @@ public final class ConfigLayoutTest {
             var config = parse("");
             entry.getValue().correct(config);
             config = parse(new TomlWriter().writeToString(config));
+            if (entry.getKey().equals("aspects/abyss.toml")) {
+                expect(config.contains("items.sea_salt_holiday.erosionThreshold")
+                                && config.contains("items.sea_salt_holiday.carnivalThreshold")
+                                && config.contains("items.liquefied_abundance.effectWhitelist"),
+                        "Holiday and Abundance keep separate item sections");
+            }
             roundTrip(directory.resolve(entry.getKey()), config);
             String text = Files.readString(directory.resolve(entry.getKey()));
             expect(

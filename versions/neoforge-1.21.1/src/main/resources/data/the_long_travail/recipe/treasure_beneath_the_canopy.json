@@ -1,0 +1,44 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "VVV",
+    "EGE",
+    "SDS"
+  ],
+  "key": {
+    "V": {
+      "item": "the_long_travail:underground_velvet"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "S": {
+      "item": "minecraft:polished_deepslate"
+    },
+    "D": {
+      "item": "the_long_travail:deep_valley_stone"
+    }
+  },
+  "result": {
+    "id": "the_long_travail:treasure_beneath_the_canopy",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "the_long_travail:treasure_beneath_the_canopy"
+    },
+    {
+      "type": "neoforge:item_exists",
+      "item": "the_long_travail:underground_velvet"
+    },
+    {
+      "type": "the_long_travail:acquisition",
+      "item": "treasure_beneath_the_canopy"
+    }
+  ]
+}
