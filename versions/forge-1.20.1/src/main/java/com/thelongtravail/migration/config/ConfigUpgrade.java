@@ -6,17 +6,45 @@ import com.thelongtravail.config.storage.ConfigValidation;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 
+import java.io.IOException;
 import java.math.BigDecimal;
 import java.nio.file.*;
 import java.util.*;
 
 public final class ConfigUpgrade {
-    public static void beforeRegistration(Path root) throws java.io.IOException {
-        witnessRewards(root.resolve("aspects"));
-        PoolMigration.migrate(root);
+    record FileState(Path path, byte[] original, CommentedConfig values) {
+        static FileState read(Path path) throws IOException {
+            byte[] original = Files.exists(path) ? Files.readAllBytes(path) : null;
+            return new FileState(path, original, ConfigFileIO.readForMigration(path, original));
+        }
+
+        void save() throws IOException {
+            ConfigFileIO.writeChecked(path, values, original);
+        }
     }
 
-    public static void witnessRewards(Path aspects) throws java.io.IOException {
+    public static void beforeRegistration(Path root) throws IOException {
+        witnessRewards(root.resolve("aspects"));
+        PoolMigration.migrate(root);
+        migrateLooting(root.resolve("aspects"));
+    }
+
+    private static void migrateLooting(Path aspects) throws IOException {
+        String oldKey = "items.sun_chaser.lootingBonusPerLevel";
+        String newKey = "items.wuchang.lootingBonusPerLevel";
+        var source = FileState.read(aspects.resolve("far_reach.toml"));
+        if (!source.values().contains(oldKey)) return;
+        var target = FileState.read(aspects.resolve("underworld.toml"));
+        if (!target.values().contains(newKey)) {
+            migrate107Default(source.values(), "items.sun_chaser.strikeCooldownSeconds", oldKey, .05, .025);
+            target.values().set(newKey, source.values().getRaw(oldKey));
+            target.save();
+        }
+        removeKey(source.values(), oldKey);
+        source.save();
+    }
+
+    public static void witnessRewards(Path aspects) throws IOException {
         Path underworldFile = aspects.resolve("underworld.toml");
         Path boundlessFile = aspects.resolve("boundless.toml");
         if (!Files.exists(underworldFile) && !Files.exists(boundlessFile)) return;
@@ -88,20 +116,8 @@ public final class ConfigUpgrade {
         for (String group : List.of("items.spring_corner", "items.affection", "items.tokaido")) {
             if (spec.getSpec().contains(group)) removeKey(config, group + ".slots");
         }
-        migrate107Default(
-                config,
-                spec,
-                "items.sun_chaser.strikeCooldownSeconds",
-                "items.sun_chaser.lootingBonusPerLevel",
-                .05,
-                .025);
-        migrate107Default(
-                config,
-                spec,
-                "items.kagotsurube.physicalBonus",
-                "items.kagotsurube.insight",
-                15,
-                12);
+        if (spec.getSpec().contains("items.kagotsurube.physicalBonus"))
+            migrate107Default(config, "items.kagotsurube.physicalBonus", "items.kagotsurube.insight", 15, 12);
         migrateFireSettings(config, spec, issues);
         ConfigPresetMigration.migrate(config, spec);
         migrateEnvironmentPeak(
@@ -118,13 +134,11 @@ public final class ConfigUpgrade {
     // 同组的 1.0.8 新键由后续校验补齐；已有新键时保留用户选择的旧数值。
     private static void migrate107Default(
             CommentedConfig config,
-            ForgeConfigSpec spec,
             String newKey,
             String key,
             double oldDefault,
             double newDefault) {
-        if (spec.getSpec().contains(newKey)
-                && !config.contains(newKey)
+        if (!config.contains(newKey)
                 && config.getRaw(key) instanceof Number value
                 && value.doubleValue() == oldDefault) config.set(key, newDefault);
     }

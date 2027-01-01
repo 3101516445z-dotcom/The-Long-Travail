@@ -101,6 +101,8 @@ pools/rewards.toml 保存见证奖励和水生生物名单。触发条件见 asp
 pools/effects.toml 保存增益效果名单。见证参数见 aspects/far_reach.toml 和 aspects/deep_valley.toml。
 每份候选池文件末尾的 presets 分组记录联动状态，重试和跳过方法见 [P01]。
 升级时自动迁移名单和对应的预设记录，原主题文件备份在 before-pool-split- 开头的目录中。新文件已有的值优先，包括空列表和 false。
+拆分旧主题文件时，若繁茂或归墟的结构名单与旧版默认值完全一致（含顺序、名称和权重），对应名单会补入仙瑶树或蜃气道场。自定义名单和已有旅程保持不变。
+逐日的每级抢夺增伤从 aspects/far_reach.toml 的 items.sun_chaser.lootingBonusPerLevel 迁至 aspects/underworld.toml 的 items.wuchang.lootingBonusPerLevel。若无常已有设置，则保留该值，包括 0。
 
 独立开启或关闭苦旅能力：打开 travail_abilities.toml，在对应主题的 malice（恶意）或 witness（见证）下修改单项开关。49 项默认全部启用；设为 false 后，旅行日记同步调整该项说明。
 

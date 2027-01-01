@@ -95,7 +95,8 @@ For multiplayer, update both the client and server to this release and use match
 - Extra loot from the Abyss Witness now flies from the hook toward you like a regular catch.
 - List harmful effect IDs in `cleanseBlacklist` in `aspects/far_reach.toml` to keep them. **Heaven’s Seamless Robe** skips those effects without counting them toward the removal limit. The list is empty by default.
 
-- The default Flourishing structure pool includes the Celestial Jade Tree. The default Abyss pool includes the Mirage Dojo.
+- The default Flourishing structure pool includes the Celestial Jade Tree. The default Abyss pool includes the Mirage Dojo. When splitting legacy theme files, the upgrade updates only structure lists that exactly match their previous defaults. Custom lists and existing journeys stay unchanged.
+- Sun Chaser’s damage bonus per Looting level transfers automatically to Impermanence. Any existing setting for Impermanence takes priority.
 - Built-in random reward pools now use a total weight of 10,000 with unchanged drop rates. Offset an item's weight change against the empty entry to keep other chances intact.
 
 - Desert pyramid and desert well archaeology give a 10% chance of Underworld Essence and Far Reach Essence respectively. Both common and rare trail ruins tables give a 10% chance of Deep Valley Essence.

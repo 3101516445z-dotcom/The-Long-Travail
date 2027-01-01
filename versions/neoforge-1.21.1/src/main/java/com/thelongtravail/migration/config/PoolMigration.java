@@ -3,7 +3,7 @@ package com.thelongtravail.migration.config;
 import com.electronwill.nightconfig.core.CommentedConfig;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.config.PoolFiles;
-import com.thelongtravail.config.storage.ConfigFileIO;
+import com.thelongtravail.migration.config.ConfigUpgrade.FileState;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -15,17 +15,6 @@ import java.util.Map;
 
 // 旧主题文件拆分。先提交全部候选池，随后清理来源，允许中途退出后重试。
 final class PoolMigration {
-    private record FileState(Path path, byte[] original, CommentedConfig values) {
-        static FileState read(Path path) throws IOException {
-            byte[] original = Files.exists(path) ? Files.readAllBytes(path) : null;
-            return new FileState(path, original, ConfigFileIO.readForMigration(path, original));
-        }
-
-        void save() throws IOException {
-            ConfigFileIO.writeChecked(path, values, original);
-        }
-    }
-
     static void migrate(Path root) throws IOException {
         Map<String, FileState> targets = new LinkedHashMap<>();
         List<FileState> changed = new ArrayList<>();
@@ -35,7 +24,7 @@ final class PoolMigration {
             FileState source = FileState.read(path);
             var split = new PoolMigration(root, aspect.id(), source.values(), targets);
             split.move(PoolFiles.EXPLORATION, "travail.requirements.biomes", "biomes");
-            split.move(PoolFiles.EXPLORATION, "travail.requirements.structures", "structures");
+            split.structures(aspect);
             split.markers(PoolFiles.EXPLORATION, "exploration", "requirements");
             switch (aspect) {
                 case ABYSS -> {
@@ -75,6 +64,24 @@ final class PoolMigration {
         this.aspect = aspect;
         this.source = source;
         this.targets = targets;
+    }
+
+    // 只在拆分时识别旧版原样名单，留空的键由现行配置规范补齐。新文件里的显式值不动。
+    private void structures(TravailAspect theme) throws IOException {
+        String key = "travail.requirements.structures";
+        Object value = source.getRaw(key);
+        if (value == null) return;
+        boolean useDefault = switch (theme) {
+            case FLOURISHING -> List.of(
+                    "minecraft:village_plains|@structure.minecraft.village_plains|1",
+                    "minecraft:mansion|@structure.minecraft.mansion|1").equals(value);
+            case ABYSS -> List.of(
+                    "minecraft:monument|@structure.minecraft.monument|1",
+                    "minecraft:ruined_portal_ocean|@structure.minecraft.ruined_portal_ocean|1").equals(value);
+            default -> false;
+        };
+        if (useDefault) changed |= ConfigUpgrade.removeKey(source, key);
+        else move(PoolFiles.EXPLORATION, key, "structures");
     }
 
     private void witness(String file, String key) throws IOException {

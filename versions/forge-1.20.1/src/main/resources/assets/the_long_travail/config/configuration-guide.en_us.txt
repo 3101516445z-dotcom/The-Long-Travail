@@ -101,6 +101,8 @@ pools/rewards.toml lists Witness rewards and aquatic creatures. See aspects/abys
 pools/effects.toml lists beneficial effects. See aspects/far_reach.toml and aspects/deep_valley.toml for Witness settings.
 The presets sections at the end of each pool file track compatibility. See [P01] to retry or skip presets.
 Upgrades move lists and preset records automatically and back up affected theme files in a before-pool-split- directory. Existing destination values take priority, including [] and false.
+When splitting legacy theme files, the upgrade adds the Celestial Jade Tree to Flourishing and the Mirage Dojo to Abyss only if the respective structure list matches its old default exactly, including order, names and weights. Custom lists and existing journeys stay unchanged.
+The damage bonus per Looting level moves from items.sun_chaser.lootingBonusPerLevel in aspects/far_reach.toml to items.wuchang.lootingBonusPerLevel in aspects/underworld.toml. Any existing value for Impermanence takes priority, including 0.
 
 To toggle an individual diary ability, open travail_abilities.toml and find its theme and malice or witness section. All 49 abilities default to true. Set an ability to false to disable it; the diary updates its description accordingly.
 

@@ -394,18 +394,66 @@ public final class ConfigRecoveryTest {
         expect(!Files.exists(rewards), "Do not restore retired keys");
     }
 
+    private static void aspectUpgrade(Path root) throws Exception {
+        Path aspects = Files.createDirectories(root.resolve("aspects"));
+        Path far = aspects.resolve("far_reach.toml");
+        Path underworld = aspects.resolve("underworld.toml");
+        String oldKey = "items.sun_chaser.lootingBonusPerLevel";
+        String newKey = "items.wuchang.lootingBonusPerLevel";
+        for (boolean modern : List.of(false, true)) {
+            for (double value : List.of(.05, .073, 0.0)) {
+                var old = parse("");
+                old.set(oldKey, value);
+                if (modern) old.set("items.sun_chaser.strikeCooldownSeconds", 3.0);
+                ConfigFileIO.write(far, old);
+                ConfigFileIO.write(underworld, parse("items.wuchang.treasureChance = 0.2"));
+                ConfigUpgrade.beforeRegistration(root);
+                var current = ConfigFileIO.read(underworld);
+                double expected = !modern && value == .05 ? .025 : value;
+                expect(Double.valueOf(expected).equals(current.get(newKey))
+                        && Double.valueOf(.2).equals(current.get("items.wuchang.treasureChance")),
+                        "Looting moved without changing other Wuchang settings");
+                var remaining = ConfigFileIO.read(far);
+                expect(!remaining.contains(oldKey)
+                        && modern == remaining.contains("items.sun_chaser.strikeCooldownSeconds"),
+                        "Only the old Looting key retired");
+            }
+        }
+        Files.writeString(far, oldKey + " = 0.073");
+        Files.writeString(aspects.resolve("flourishing.toml"), """
+                [travail.requirements]
+                structures = ["minecraft:village_plains|@structure.minecraft.village_plains|1",
+                              "minecraft:mansion|@structure.minecraft.mansion|1"]
+                """);
+        Files.writeString(aspects.resolve("abyss.toml"), """
+                [travail.requirements]
+                structures = ["minecraft:monument|@structure.minecraft.monument|2",
+                              "minecraft:ruined_portal_ocean|@structure.minecraft.ruined_portal_ocean|1"]
+                """);
+        ConfigUpgrade.beforeRegistration(root);
+        expect(Double.valueOf(0).equals(ConfigFileIO.read(underworld).get(newKey)),
+                "Explicit zero wins over old Looting");
+        Path path = root.resolve("pools/exploration.toml");
+        var pool = ConfigFileIO.read(path);
+        expect(!pool.contains("flourishing.structures"), "Use the current Flourishing default");
+        expect(List.of("minecraft:monument|@structure.minecraft.monument|2",
+                "minecraft:ruined_portal_ocean|@structure.minecraft.ruined_portal_ocean|1")
+                .equals(pool.getRaw("abyss.structures")), "Custom Abyss weight retained");
+        pool.set("flourishing.structures", List.of(
+                "minecraft:village_plains|@structure.minecraft.village_plains|1",
+                "minecraft:mansion|@structure.minecraft.mansion|1"));
+        ConfigFileIO.write(path, pool);
+        byte[] once = Files.readAllBytes(path);
+        ConfigUpgrade.beforeRegistration(root);
+        expect(Arrays.equals(once, Files.readAllBytes(path)), "Never re-add a removed structure");
+    }
+
     public static void main(String[] args) throws Exception {
         Path root = Files.createTempDirectory(Path.of(args[0]), "config-recovery-");
         poolSplit(root.resolve("pool-split"));
         fixedAccessorySlots(root);
         fireSettings(root);
-        balanceDefaults(
-                root,
-                "items.sun_chaser.lootingBonusPerLevel",
-                .05,
-                .025,
-                "items.sun_chaser.strikeCooldownSeconds",
-                1);
+        aspectUpgrade(root.resolve("aspect-upgrade"));
         balanceDefaults(
                 root, "items.kagotsurube.insight", 15, 12, "items.kagotsurube.physicalBonus", .10);
         presetMigration(root);
