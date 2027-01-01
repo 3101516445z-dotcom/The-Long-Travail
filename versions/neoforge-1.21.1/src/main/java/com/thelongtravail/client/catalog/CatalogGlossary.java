@@ -1,28 +1,30 @@
 package com.thelongtravail.client.catalog;
 
 import com.thelongtravail.boundless.delay.TimeAcceleration;
-import com.thelongtravail.flourishing.newworld.NewWorldExchange;
 import com.thelongtravail.farreach.PrimeMover;
+import com.thelongtravail.flourishing.newworld.NewWorldExchange;
 import com.thelongtravail.valley.canopy.CanopyBlock;
 import com.thelongtravail.valley.canopy.CanopySpawning;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.level.block.Block;
-import java.util.function.Predicate;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.network.chat.Style;
 import net.minecraft.util.StringDecomposer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.level.block.Block;
 
 import java.util.*;
+import java.util.function.Predicate;
 import java.util.regex.Pattern;
 
 // 按详情页标记术语，与段落语义染色分别处理。
@@ -48,6 +50,8 @@ public final class CatalogGlossary {
                     "flower_repeat",
                     "evergreen",
                     "abyss_night",
+                    "clear_weather",
+                    "sky_obstruction",
                     "sea_salt_erosion",
                     "holiday_carnival",
                     "random_potion",
@@ -66,13 +70,14 @@ public final class CatalogGlossary {
                     "treasure",
                     "acceleration_exemption",
                     "recordable_blocks",
+                    "recording_exemption",
                     "exchange_exemption",
                     "canopy_modes",
                     "canopy_exemption",
                     "forced_knockback",
+                    "remaining_knockback_distance",
                     "knockback_exemption",
                     "safe_landing",
-                    "high_altitude",
                     "magic_damage",
                     "physical_damage",
                     "independent_invulnerability",
@@ -194,9 +199,11 @@ public final class CatalogGlossary {
             case "solar_flame" -> item.equals("icarus");
             case "raging_environment" ->
                     item.equals("sun_chaser") || item.equals("demon_king_of_the_sixth_heaven");
-            case "forced_knockback", "knockback_exemption" -> item.equals("prime_mover");
+            case "forced_knockback", "remaining_knockback_distance", "knockback_exemption" ->
+                    item.equals("prime_mover");
             case "canopy_modes", "canopy_exemption" -> item.equals(CanopyBlock.ID);
-            case "recordable_blocks", "exchange_exemption" -> item.equals("from_the_new_world");
+            case "recordable_blocks", "recording_exemption", "exchange_exemption" ->
+                    item.equals("from_the_new_world");
             case "acceleration_exemption" -> item.equals("lords_delay");
             case "safe_landing" -> item.equals("free_and_easy_wandering");
             case "magic_damage" -> item.equals("sea_in_a_bottle") || item.equals("icarus");
@@ -241,9 +248,10 @@ public final class CatalogGlossary {
             case "lantern_alone", "lantern_enemies", "lantern_undead", "lantern_combat" ->
                     item.equals("sword_and_lantern");
             case "eligible_attributes" -> item.equals("phosphophyllite");
-            case "high_altitude" -> item.equals("free_and_easy_wandering");
             case "treasure" -> item.equals("wuchang");
             case "souls" -> item.equals("myriad_souls_banner");
+            case "clear_weather", "sky_obstruction" ->
+                    item.equals("icarus") || item.equals("midnight_lafite");
             case "daytime" -> item.equals("icarus");
             case "size_ratio" -> item.equals("don_quixote");
             case "gold_panning", "delicacy" -> item.equals("golden_age");
@@ -269,8 +277,7 @@ public final class CatalogGlossary {
             return Component.translatable(
                     PREFIX + "death_stance.body",
                     com.thelongtravail.item.LongTravailItem.witnessAbsorptionCap());
-        if (id.equals("sea_salt_erosion") || id.equals("holiday_carnival"))
-            return CatalogAbyssDetails.holidayCard(id);
+        if (id.equals("sea_salt_erosion")) return CatalogAbyssDetails.erosionCard();
         if (id.equals("souls"))
             return com.thelongtravail.client.TooltipTranslations.text(
                     PREFIX + "souls.body", CatalogUnderworldDetails.soulExclusions());
@@ -280,6 +287,7 @@ public final class CatalogGlossary {
         if (id.equals("canopy_modes")) return canopyModes();
         if (id.equals("canopy_exemption")) return entityExemptions(id, CanopySpawning.EXCLUDE);
         if (id.equals("knockback_exemption")) return entityExemptions(id, PrimeMover.EXCLUDE);
+        if (id.equals("recording_exemption")) return recordingExemptions();
         if (id.equals("exchange_exemption")) return exchangeExemptions();
         if (id.equals("aquatic")) return aquaticBody();
         if (id.equals("safe_landing")) return CatalogBoundlessDetails.safeLandingCard();
@@ -426,10 +434,10 @@ public final class CatalogGlossary {
             if (categories.isEmpty() && blocks.isEmpty()) return Component.translatable(KEY + "empty");
             var body = Component.translatable(KEY + (ores && logs ? "body" : "general"));
             if (!categories.isEmpty()) {
-                body.append("\n\n");
+                body.append("\n");
                 appendGroup(body, Component.translatable(KEY + "categories"), categories, separator());
             }
-            if (!blocks.isEmpty()) body.append("\n\n").append(groupedNames(blocks));
+            if (!blocks.isEmpty()) body.append("\n").append(groupedNames(blocks));
             return body;
         }
     }
@@ -439,18 +447,21 @@ public final class CatalogGlossary {
         var body = Component.translatable(key + "body");
         for (var mode : CanopyBlock.Mode.values()) {
             if (mode == CanopyBlock.Mode.OTHER && !CanopyBlock.Mode.hasOther()) continue;
-            body.append("\n- ").append(Component.translatable(key + mode.getSerializedName(), mode.label()));
+            body.append("\n- ")
+                    .append(Component.translatable(key + mode.getSerializedName(), mode.label()));
         }
-        return body.append("\n\n").append(Component.translatable(key + "overlap"));
+        return body.append("\n").append(Component.translatable(key + "overlap"));
     }
 
     private static Component entityExemptions(String id, TagKey<EntityType<?>> tag) {
         var types = taggedNames(BuiltInRegistries.ENTITY_TYPE, tag,
                 EntityType::getDescriptionId, type -> true);
         String key = PREFIX + id + ".";
-        var body = Component.translatable(key + "body").append("\n\n");
+        var body = Component.translatable(key + "body").append("\n");
         if (types.isEmpty()) return body.append(Component.translatable(key + "empty"));
-        return body.append(Component.translatable(key + "excluded")).append("\n\n").append(groupedNames(types));
+        return body.append(Component.translatable(key + "excluded"))
+                .append("\n")
+                .append(groupedNames(types));
     }
 
     static EntityType<?> maidType() {
@@ -458,23 +469,28 @@ public final class CatalogGlossary {
                 net.minecraft.resources.ResourceLocation.tryParse("touhou_little_maid:maid")).orElse(null);
     }
 
-    private static Component exchangeExemptions() {
-        var types = BuiltInRegistries.ENTITY_TYPE;
-        // 女仆单独说明，避免在两个数据包名单中重复列出。
+    private static Component recordingExemptions() {
+        String key = PREFIX + "recording_exemption.";
         var maid = maidType();
-        var protectedTypes = taggedNames(types, NewWorldExchange.PROTECTED, EntityType::getDescriptionId,
-                type -> type != maid && NewWorldExchange.allowed(type));
-        var excluded = taggedNames(types, NewWorldExchange.EXCLUDE, EntityType::getDescriptionId,
-                type -> type != maid);
-        String key = PREFIX + "exchange_exemption.";
-        var body = Component.translatable(key + "body").append("\n\n")
-                .append(Component.translatable(key + (maid == null ? "immune" : "immune_maid")));
-        if (!protectedTypes.isEmpty())
-            body.append("\n\n").append(Component.translatable(key + "protected"))
-                    .append("\n\n").append(groupedNames(protectedTypes));
+        var body = Component.translatable(key + (maid == null ? "body" : "body_maid"));
+        // 女仆已在正文列出，不重复显示在数据包名单里。
+        var excluded = taggedNames(BuiltInRegistries.ENTITY_TYPE, NewWorldExchange.EXCLUDE,
+                EntityType::getDescriptionId, type -> type != maid);
         if (!excluded.isEmpty())
-            body.append("\n\n").append(Component.translatable(key + "excluded"))
-                    .append("\n\n").append(groupedNames(excluded));
+            body.append("\n").append(Component.translatable(key + "excluded"))
+                    .append("\n").append(groupedNames(excluded));
+        return body;
+    }
+
+    private static Component exchangeExemptions() {
+        String key = PREFIX + "exchange_exemption.";
+        var body = Component.translatable(key + "body");
+        var maid = maidType();
+        var protectedTypes = taggedNames(BuiltInRegistries.ENTITY_TYPE, NewWorldExchange.PROTECTED,
+                EntityType::getDescriptionId, type -> type != maid && NewWorldExchange.allowed(type));
+        if (!protectedTypes.isEmpty())
+            body.append("\n").append(Component.translatable(key + "protected"))
+                    .append("\n").append(groupedNames(protectedTypes));
         return body;
     }
 
@@ -483,14 +499,12 @@ public final class CatalogGlossary {
         String key = PREFIX + "acceleration_exemption.";
         var body = Component.translatable(key + (maidType() == null ? "body" : "body_maid"));
         if (blocks.isEmpty() && entities.isEmpty())
-            return body.append("\n\n").append(Component.translatable(key + "empty"));
-        body.append("\n\n").append(Component.translatable(key + "extra"));
+            return body.append("\n").append(Component.translatable(key + "empty"));
+        body.append("\n").append(Component.translatable(key + "extra"));
         if (!blocks.isEmpty())
-            body.append("\n\n").append(Component.translatable(key + "blocks"))
-                    .append("\n").append(groupedNames(blocks));
+            body.append("\n").append(groupedNames(blocks, key + "blocks"));
         if (!entities.isEmpty())
-            body.append("\n\n").append(Component.translatable(key + "entities"))
-                    .append("\n").append(groupedNames(entities));
+            body.append("\n").append(groupedNames(entities, key + "entities"));
         return body;
     }
 
@@ -499,21 +513,27 @@ public final class CatalogGlossary {
     }
 
     private static Component groupedNames(Map<String, List<String>> groups) {
+        return groupedNames(groups, null);
+    }
+
+    private static Component groupedNames(
+            Map<String, List<String>> groups, String categoryKey) {
         String separator = separator();
         var body = Component.empty();
         var vanilla = groups.get("minecraft");
-        if (vanilla != null) appendGroup(body, "minecraft", vanilla, separator);
+        if (vanilla != null) appendModGroup(body, "minecraft", vanilla, separator, categoryKey);
         groups.forEach((mod, names) -> {
-            if (!mod.equals("minecraft")) appendGroup(body, mod, names, separator);
+            if (!mod.equals("minecraft")) appendModGroup(body, mod, names, separator, categoryKey);
         });
         return body;
     }
 
-    private static void appendGroup(
+    private static void appendModGroup(
             MutableComponent body,
             String mod,
             List<String> names,
-            String separator) {
+            String separator,
+            String categoryKey) {
         String titleKey = PREFIX + "aquatic.mod." + mod;
         Component title =
                 net.minecraft.locale.Language.getInstance().has(titleKey)
@@ -523,7 +543,8 @@ public final class CatalogGlossary {
                                         .getModContainerById(mod)
                                         .map(container -> container.getModInfo().getDisplayName())
                                         .orElse(mod));
-        if (!body.getSiblings().isEmpty()) body.append("\n\n");
+        if (categoryKey != null) title = Component.translatable(categoryKey, title);
+        if (!body.getSiblings().isEmpty()) body.append("\n");
         appendGroup(body, title, names, separator);
     }
 
@@ -539,6 +560,8 @@ public final class CatalogGlossary {
     private static final int CARD_WIDTH = 280;
     private static final int CARD_HEIGHT = 120;
     private static final int PADDING = 10;
+    private static final int EFFECT_ICON_SIZE = 16;
+    private static final int EFFECT_ICON_GAP = 5;
     private static final int LINE_HEIGHT = 12;
     private static final int SCROLL_DELAY_MS = 1500;
     private static final int SCROLL_MS_PER_PIXEL = 65;
@@ -590,10 +613,15 @@ public final class CatalogGlossary {
         var content = body(id);
         String text = content.getString();
         if (id.equals("safe_landing")) text = wrapLandingDistance(font, text, textWidth);
+        // 分组名单的来源标题带有颜色，直接按组件换行以保留样式。
         boolean structured =
-                !id.equals("aquatic") && !id.equals("acceleration_exemption")
-                        && !id.equals("recordable_blocks") && !id.equals("exchange_exemption")
-                        && !id.equals("canopy_exemption") && !id.equals("knockback_exemption")
+                !id.equals("aquatic")
+                        && !id.equals("acceleration_exemption")
+                        && !id.equals("recordable_blocks")
+                        && !id.equals("recording_exemption")
+                        && !id.equals("exchange_exemption")
+                        && !id.equals("canopy_exemption")
+                        && !id.equals("knockback_exemption")
                         && (text.contains("\n") || text.startsWith("- "));
         if (structured) {
             for (String paragraph : text.split("\n", -1)) {
@@ -620,6 +648,14 @@ public final class CatalogGlossary {
         return new CardBody(lines, indents, bulletRows);
     }
 
+    // 与状态效果同名的术语共用游戏图集，资源包替换后也能显示当前图标。
+    private static TextureAtlasSprite effectIcon(String id) {
+        var key = ResourceLocation.tryParse("the_long_travail:" + id);
+        if (key == null) return null;
+        var effect = BuiltInRegistries.MOB_EFFECT.getHolder(key).orElse(null);
+        return effect == null ? null : Minecraft.getInstance().getMobEffectTextures().get(effect);
+    }
+
     public static void render(
             GuiGraphics g,
             Font font,
@@ -632,9 +668,13 @@ public final class CatalogGlossary {
             Scroll scroll) {
         int boxWidth = Math.min(CARD_WIDTH, (int) ((width - 8) / scale));
         int textWidth = Math.max(1, boxWidth - PADDING * 2);
-        int bodyTop = PADDING + font.lineHeight + 10;
         int cardLimit = Math.min(CARD_HEIGHT, (int) ((height - 8) / scale));
         var title = com.thelongtravail.client.TooltipTranslations.text(PREFIX + id + ".title");
+        var icon = effectIcon(id);
+        if (icon != null && font.width(title) + EFFECT_ICON_SIZE + EFFECT_ICON_GAP > textWidth)
+            icon = null;
+        int titleHeight = icon == null ? font.lineHeight : Math.max(font.lineHeight, EFFECT_ICON_SIZE);
+        int bodyTop = PADDING + titleHeight + 10;
         CardBody body = layoutBody(font, id, textWidth);
         int bodyHeight = Math.min(body.height(font), Math.max(0, cardLimit - bodyTop - PADDING));
         int boxHeight = bodyTop + bodyHeight + PADDING;
@@ -655,8 +695,14 @@ public final class CatalogGlossary {
         CatalogFrame.rect(g, 0, 0, boxWidth, boxHeight, 0xFF35312C);
         CatalogFrame.outline(g, 0, 0, boxWidth, boxHeight, 0xFF796B56);
         CatalogFrame.outline(g, 1, 1, boxWidth - 2, boxHeight - 2, 0xFF211E1A);
-        g.drawString(font, title, PADDING, PADDING, 0xC5B695, false);
-        CatalogFrame.rect(g, PADDING, PADDING + font.lineHeight + 4, textWidth, 1, 0xFF625747);
+        int titleX = PADDING;
+        if (icon != null) {
+            g.blit(PADDING, PADDING + (titleHeight - EFFECT_ICON_SIZE) / 2, 0,
+                    EFFECT_ICON_SIZE, EFFECT_ICON_SIZE, icon);
+            titleX += EFFECT_ICON_SIZE + EFFECT_ICON_GAP;
+        }
+        g.drawString(font, title, titleX, PADDING + (titleHeight - font.lineHeight) / 2, 0xC5B695, false);
+        CatalogFrame.rect(g, PADDING, PADDING + titleHeight + 4, textWidth, 1, 0xFF625747);
         g.pose().popPose();
 
         int clipTop = y + (int) Math.ceil(bodyTop * scale);

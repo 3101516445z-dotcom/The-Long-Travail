@@ -164,7 +164,7 @@ public final class CatalogFlourishingDetails {
                 worldSection(out, "gestation", "mistletoe", "hatch", "missing");
                 worldSection(out, "exchange", "entity", "block", "result", "separate");
                 out.add(line("world.example"));
-                worldSection(out, "limits", "blank", "protected", "placement", "failure");
+                worldSection(out, "limits", "blank", "recording", "protected", "placement", "failure");
                 out.add(Component.empty());
                 out.add(line("world.warning").copy().withStyle(s -> s.withColor(CatalogTextStyle.WARNING)));
             }

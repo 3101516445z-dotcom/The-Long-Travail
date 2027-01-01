@@ -80,6 +80,13 @@ For multiplayer, update both the client and server to this release and use match
 - Fletchers accept Elytra in place of Icarus for **Sun Chaser** while Icarus is unavailable. Existing offers switch back when you enable Icarus and retain their use counts.
 - Recipe advancements for Ancient Strange Tales, Immortal Bud, Liquefied Abundance and High Frequency Tremor follow the built-in acquisition switch for each result.
 
+## Shiyi Catalogue and item artwork
+
+- Status effect cards now show the effect icon beside the title. Glossary entries use tighter spacing. **The Lord's Delay** groups blocks and mobs with Acceleration Immunity by their source mod.
+- **The Prime Mover** has separate entries for Forced Knockback and Remaining Knockback Distance. **From the New World** distinguishes Recording Immunity from Swap Immunity. **Icarus** and **Midnight Lafite** explain Clear Weather and Sky Access.
+- See **Sea Salt Holiday** in the catalogue for the conditions, durations and cooldowns of its random effects. The cards for Sea Salt Erosion and Holiday Carnival describe what each status effect does.
+- **Living Flesh** blinks and looks from side to side. Light travels outwards along the violet crystal edges of **Voice of the Stars**. **Free and Easy Wandering** has a new icon, and **The Little Prince** has a starlit paper plane icon and new flavor text.
+
 ## Combat balance and status effects
 
 - Updated the defaults for Malice, Witness and items across the six aspects. Existing settings are preserved. The figures below apply to new configurations.

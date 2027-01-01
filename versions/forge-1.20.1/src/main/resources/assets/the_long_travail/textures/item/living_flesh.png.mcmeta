@@ -1,0 +1,69 @@
+{
+  "animation": {
+    "frametime": 1,
+    "interpolate": false,
+    "frames": [
+      {
+        "index": 0,
+        "time": 19
+      },
+      1,
+      2,
+      {
+        "index": 3,
+        "time": 2
+      },
+      2,
+      1,
+      {
+        "index": 0,
+        "time": 6
+      },
+      {
+        "index": 4,
+        "time": 17
+      },
+      {
+        "index": 0,
+        "time": 6
+      },
+      {
+        "index": 4,
+        "time": 3
+      },
+      0,
+      {
+        "index": 5,
+        "time": 22
+      },
+      {
+        "index": 0,
+        "time": 4
+      },
+      {
+        "index": 5,
+        "time": 7
+      },
+      6,
+      7,
+      {
+        "index": 3,
+        "time": 2
+      },
+      2,
+      1,
+      {
+        "index": 0,
+        "time": 6
+      },
+      {
+        "index": 4,
+        "time": 6
+      },
+      {
+        "index": 0,
+        "time": 11
+      }
+    ]
+  }
+}

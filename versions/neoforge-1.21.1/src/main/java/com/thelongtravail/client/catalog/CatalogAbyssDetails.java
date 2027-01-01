@@ -57,15 +57,10 @@ public final class CatalogAbyssDetails {
         return number(TooltipConfigSync.decimal("holiday." + key, fallback));
     }
 
-    static Component holidayCard(String id) {
-        String key = "gui.the_long_travail.catalog.glossary." + id + ".body";
-        if (id.equals("sea_salt_erosion"))
-            return com.thelongtravail.client.TooltipTranslations.text(
-                    key,
-                    percent(TooltipConfigSync.decimal("holiday.slow", HolidayConfig.SLOWNESS.get())),
-                    holiday("debuff", HolidayConfig.DEBUFF.get()));
+    static Component erosionCard() {
         return com.thelongtravail.client.TooltipTranslations.text(
-                key, holiday("buff", HolidayConfig.BUFF.get()), holiday("extra", HolidayConfig.EXTRA.get()));
+                "gui.the_long_travail.catalog.glossary.sea_salt_erosion.body",
+                percent(TooltipConfigSync.decimal("holiday.slow", HolidayConfig.SLOWNESS.get())));
     }
 
     private static void holidayDetails(List<Component> out) {
@@ -94,17 +89,25 @@ public final class CatalogAbyssDetails {
                         percent(TooltipConfigSync.decimal("holiday.speed", HolidayConfig.SPEED.get())))));
         out.add(Component.empty());
         out.add(heading("lafite.malice"));
-        out.add(line("holiday.erosion",
-                holiday("harmful", HolidayConfig.HARMFUL.get()),
-                holiday("pulse", HolidayConfig.PULSE.get()),
-                holiday("radius", HolidayConfig.RADIUS.get()),
-                holiday("erosion", HolidayConfig.EROSION.get())));
+        bullets(out, List.of(
+                line("holiday.erosion",
+                        holiday("harmful", HolidayConfig.HARMFUL.get()),
+                        holiday("pulse", HolidayConfig.PULSE.get()),
+                        holiday("radius", HolidayConfig.RADIUS.get()),
+                        holiday("erosion", HolidayConfig.EROSION.get())),
+                line("holiday.debuff", holiday("debuff", HolidayConfig.DEBUFF.get())),
+                line("holiday.immunity"),
+                line("holiday.independent")));
         out.add(Component.empty());
         out.add(heading("lafite.witness"));
-        out.add(line("holiday.carnival",
-                holiday("beneficial", HolidayConfig.BENEFICIAL.get()),
-                holiday("carnival", HolidayConfig.CARNIVAL.get()),
-                holiday("cooldown", HolidayConfig.COOLDOWN.get())));
+        bullets(out, List.of(
+                line("holiday.carnival",
+                        holiday("beneficial", HolidayConfig.BENEFICIAL.get()),
+                        holiday("carnival", HolidayConfig.CARNIVAL.get()),
+                        holiday("cooldown", HolidayConfig.COOLDOWN.get())),
+                line("holiday.buff", holiday("buff", HolidayConfig.BUFF.get())),
+                line("holiday.duration", holiday("extra", HolidayConfig.EXTRA.get())),
+                line("holiday.refresh")));
     }
 
     public static List<Component> details(String id) {

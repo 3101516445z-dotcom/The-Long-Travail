@@ -97,6 +97,6 @@
   "gui.the_long_travail.catalog.glossary.canopy_exemption.title": "Spawn Exemption",
   "gui.the_long_travail.catalog.glossary.canopy_exemption.aliases": "spawn exemption",
   "gui.the_long_travail.catalog.glossary.canopy_exemption.body": "Mobs with a spawn exemption cannot be spawned by Treasure Beneath the Canopy, even during targeted spawning.",
-  "gui.the_long_travail.catalog.glossary.canopy_exemption.excluded": "The following mobs have a spawn exemption.",
+  "gui.the_long_travail.catalog.glossary.canopy_exemption.excluded": "The following mobs have a spawn exemption:",
   "gui.the_long_travail.catalog.glossary.canopy_exemption.empty": "No mobs currently have a spawn exemption."
 }

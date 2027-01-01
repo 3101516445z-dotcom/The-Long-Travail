@@ -87,7 +87,7 @@
   "gui.the_long_travail.catalog.valley.canopy.load": "同时运作的「帐下秘宝」过多或游戏负载较高时，生成可能减慢或暂停。",
   "gui.the_long_travail.catalog.glossary.canopy_modes.title": "生成模式",
   "gui.the_long_travail.catalog.glossary.canopy_modes.aliases": "生成模式",
-  "gui.the_long_travail.catalog.glossary.canopy_modes.body": "决定「帐下秘宝」可生成的生物类别。",
+  "gui.the_long_travail.catalog.glossary.canopy_modes.body": "决定帐下秘宝可生成的生物类别。",
   "gui.the_long_travail.catalog.glossary.canopy_modes.monster": "%s：僵尸、骷髅等怪物。",
   "gui.the_long_travail.catalog.glossary.canopy_modes.animal": "%s：牛、羊等动物，以及蝙蝠等环境生物。",
   "gui.the_long_travail.catalog.glossary.canopy_modes.water": "%s：鱼、鱿鱼等水生动物，以及其他需要在水中生成的生物。",
@@ -96,7 +96,7 @@
   "gui.the_long_travail.catalog.glossary.canopy_modes.overlap": "部分生物适用于多种生成模式，如溺尸可在怪物和水生模式下生成。",
   "gui.the_long_travail.catalog.glossary.canopy_exemption.title": "生成豁免",
   "gui.the_long_travail.catalog.glossary.canopy_exemption.aliases": "生成豁免",
-  "gui.the_long_travail.catalog.glossary.canopy_exemption.body": "具有生成豁免的生物无法通过「帐下秘宝」生成，定向生成时同样如此。",
-  "gui.the_long_travail.catalog.glossary.canopy_exemption.excluded": "以下生物具有生成豁免。",
+  "gui.the_long_travail.catalog.glossary.canopy_exemption.body": "具有生成豁免的生物无法通过帐下秘宝生成，定向生成时同样如此。",
+  "gui.the_long_travail.catalog.glossary.canopy_exemption.excluded": "以下生物具有生成豁免：",
   "gui.the_long_travail.catalog.glossary.canopy_exemption.empty": "当前没有具有生成豁免的生物。"
 }
