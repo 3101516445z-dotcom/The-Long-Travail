@@ -127,7 +127,7 @@ public final class FarReachItemsConfig {
         n(
                 b,
                 "icarus.malicePeak",
-                .5,
+                .25,
                 .01,
                 1000,
                 "穷遐之恶意生效时，未同时满足露天和晴天条件的环境中，正午时的伤害加成比例；0.5表示提高50%。夜晚不提供此项加成。\n"
@@ -137,7 +137,7 @@ public final class FarReachItemsConfig {
         n(
                 b,
                 "icarus.sunnyExtraPeak",
-                .25,
+                .15,
                 .01,
                 1000,
                 "穷遐之恶意生效时，露天且晴天时，在普通环境正午伤害加成之上额外增加的比例；\n"

@@ -1,5 +1,6 @@
 package com.thelongtravail.mixin.effects;
 
+import com.thelongtravail.config.EffectConfig;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.thelongtravail.combat.EffectCombatRules;
@@ -60,7 +61,7 @@ public abstract class CombatEffectHealthMixin {
         }
         if (++travail$maraTicks >= 20) {
             travail$maraTicks = 0;
-            HealthLoss.nonlethalFraction(self, .05);
+            HealthLoss.nonlethalFraction(self, EffectConfig.MARA_LOSS.get());
         }
     }
 

@@ -228,6 +228,21 @@ public final class ConfigLayoutTest {
                 "Keep each Star Voice state together");
     }
 
+    private static void checkLegacyPeak(String file, String item, String oldKey, String extraKey) {
+        var spec = TravailConfig.SPECS.get("aspects/" + file + ".toml");
+        String prefix = "items." + item + ".";
+        var partial = parse(prefix + oldKey + " = 0.80\n");
+        ConfigValidation.validate(partial, spec, null);
+        expect(Double.valueOf(.25).equals(partial.get(prefix + "malicePeak"))
+                        && Double.valueOf(.55).equals(partial.get(prefix + extraKey)),
+                item + " preserves the total peak with an omitted base");
+
+        var custom = parse(prefix + oldKey + " = 0.80\n" + prefix + "malicePeak = 0.35\n");
+        ConfigValidation.validate(custom, spec, null);
+        expect(Double.valueOf(.45).equals(custom.get(prefix + extraKey)),
+                item + " respects the explicit base");
+    }
+
     public static void main(String[] args) throws Exception {
         Path directory = Path.of(args[0]);
         Files.createDirectories(directory);
@@ -287,6 +302,9 @@ public final class ConfigLayoutTest {
             }
         }
         com.thelongtravail.config.ConfigFilesTest.verify(directory, specs.keySet());
+        checkLegacyPeak("far_reach", "icarus", "sunnyPeak", "sunnyExtraPeak");
+        checkLegacyPeak("abyss", "midnight_lafite", "shelteredNonClearPeak", "shelteredNonClearExtraPeak");
+        com.thelongtravail.network.EffectSyncTest.verify(directory);
         var items = ConfigLayout.arrange(Path.of("aspects/flourishing.toml"),
                 parse("items.spring_corner.x = 1\nitems.other.x = 2\n"));
         CommentedConfig section = items.get("items");

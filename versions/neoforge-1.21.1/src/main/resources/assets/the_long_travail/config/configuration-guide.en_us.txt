@@ -9,6 +9,7 @@ Find a setting
 - Adjust values, trigger chances or cooldowns → theme files under aspects/
 - Change exploration targets → pools/exploration.toml
 - Change draw counts, carrying checks or server limits → general.toml
+- Adjust status effect strengths and rules → effects.toml
 - Edit fishing, phantom and aquatic rewards or eligible creatures → pools/rewards.toml
 - Edit random beneficial effects for Far Reach and Deep Valley → pools/effects.toml
 - Configure the Wayguide → utility_items.toml
@@ -70,6 +71,9 @@ Editing configuration
 ------------------------------------------------
 general.toml: shared rules, exploration draw counts, Essence use limits, and carrying location switches.
 For shared and per-item carrying switches, see [C03].
+effects.toml groups shared status effect rules by registry path. For example, solar_flame.fireWeaknessMultiplier applies to level I from any source. Icarus duration stays in aspects/far_reach.toml. Physical and Magic Purification each have a per-level reduction and a cap.
+Visual Deprivation appearance and fades belong to visual_deprivation. Deep Valley controls application duration. Stiff has no separate strength setting. Sea Salt Holiday rolls the random benefit on activation, so its durations and lists stay in aspects/abyss.toml.
+On upgrade, Among All Things, Mistletoe, Sea Salt Erosion and Visual Deprivation settings migrate automatically. Explicit destination values take priority. Originals are saved under before-effect-split- directories. pools/effects.toml only stores pools and preset records.
 utility_items.toml: general-purpose items such as the Wayguide.
 client.toml: local display preferences only.
 aspects/ stores theme and item settings, including trigger chances and quantity limits. A Corner of Spring appears last among the items in flourishing.toml.
@@ -83,6 +87,7 @@ Common settings (file → full key)
 general.toml → requirements.biomeDrawCount
 general.toml → requirements.structureDrawCount
 general.toml → requirements.essenceUseLimit
+effects.toml → solar_flame.fireWeaknessMultiplier
 aspects/abyss.toml → travail.witness.fishing.fishingSpecialItemChance
 aspects/abyss.toml → travail.witness.aquatic.killChance
 pools/rewards.toml → abyss.fishing.fishingSpecialItems
@@ -428,12 +433,12 @@ Neither execution attempts nor execution chance can accumulate.
 0.025 means 2.5%.
 
 items.azrael.targetChance
-With Deep Valley Witness active, the chance to execute the target on each roll.
+With Deep Valley Witness active, each roll has a default chance of 0.0005 (0.05%) to execute the target.
 Executing the target and executing the wearer are mutually exclusive outcomes of the same roll.
 If their chances total more than 1, they are scaled proportionally to total 1.
 
 items.azrael.selfChance
-With Deep Valley Witness active, the chance to execute the wearer on each roll; the default, 0.005, means 0.5%.
+With Deep Valley Witness active, each roll has a default chance of 0.00002 (0.002%) to execute the wearer.
 
 Execution stages and fallbacks
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -572,7 +577,7 @@ High Frequency Tremor: aspects/deep_valley.toml → items.high_frequency_tremor
 - An empty list permits breaking bedrock but does not invent a bedrock item drop. Protection and cancelled break events remain effective.
 
 Icarus and Midnight Lafite: aspects/far_reach.toml, aspects/abyss.toml
-- Icarus sunnyExtraPeak and Midnight Lafite shelteredNonClearExtraPeak are added to malicePeak, default 0.25. malicePeak defaults to 0.5 and witnessBonus to 0.2; all have a minimum of 0.01. Legacy total peaks migrate to max(0.01, old peak - ordinary peak), with the original configuration archived by the recovery flow.
+- Icarus sunnyExtraPeak and Midnight Lafite shelteredNonClearExtraPeak each add 0.15 to malicePeak by default. The defaults for malicePeak and witnessBonus are 0.25 and 0.2. All three settings have a minimum of 0.01. Legacy total peaks migrate to max(0.01, old peak - ordinary peak), with the original configuration archived by the recovery flow.
 
 Impermanence: aspects/underworld.toml → items.wuchang
 - soulCollectionDefault sets the initial state of Soul Gathering. Configure the Looting damage bonus and treasure chance separately. Each wearer has one chance per target.
@@ -580,9 +585,10 @@ Impermanence: aspects/underworld.toml → items.wuchang
 - suppressionSeconds sets the duration of healing suppression. The setting of the same name for Sun Chaser applies only to invulnerability frames. Both use seconds.
 
 Sea Salt Holiday: aspects/abyss.toml → items.sea_salt_holiday
-- Each distinct effect counts once. damagePerEffect and speedPerEffect each grant 1% per collected effect by default.
+- Each distinct effect counts once. By default, damagePerEffect grants 1% damage and speedPerEffect grants 0.5% movement speed per collected effect.
 - By default, erosionThreshold requires 8 harmful effects and carnivalThreshold requires 10 beneficial effects. Each pair of lists filters the collection for both counting and random selection. An empty whitelist allows all. The blacklist takes priority. Excluded records still contribute to both stat bonuses.
-- By default, Sea Salt Erosion lasts 6 seconds and pulses every 5 seconds with a 5-second random debuff. Holiday Carnival lasts 6 seconds with a 20-second cooldown. Its random buff lasts 10 seconds plus 5 seconds per Carnival level above I.
+- By default, Sea Salt Erosion lasts 5 seconds and pulses every 6 seconds with a 5-second random debuff. Adjust its 15% slowdown per level with sea_salt_erosion.slowdownPerLevel in effects.toml.
+- Holiday Carnival lasts 6 seconds with a 25-second cooldown. Its random buff lasts 8 seconds plus 5 seconds per Carnival level above I.
 - With Goety installed, Witch’s Brew can also add or remove effects. Brew-exclusive effects appear under “Other”.
 
 The Lord's Delay: aspects/boundless.toml → items.boundless.delay
@@ -595,12 +601,12 @@ Treasure Beneath the Canopy: aspects/deep_valley.toml → items.canopy
 - Targeted spawning uses only the spawner's mob type. The treasure's own settings still determine the spawn rate and nearby mob limit.
 
 The Prime Mover: aspects/far_reach.toml → items.prime_mover
-- At full draw, the default distance is 6 blocks plus 2 per point of arrow knockback. maxDistance defaults to 16 blocks and accepts 0 to 64. Set it to 0 to disable forced knockback.
-- With Malice, the calculated sum of the original and extra damage doubles for every doublingDistance blocks traveled. With Witness, hitting a block adds a fraction of the target's maximum health per remaining block. impactFraction defaults to 0.0075 (0.75%).
+- At full draw, the default distance is 6 blocks plus 2 per point of arrow knockback. maxDistance defaults to 12 blocks and accepts 0 to 64. Set it to 0 to disable forced knockback.
+- With Malice, the calculated sum of the original and extra damage doubles for every doublingDistance blocks traveled. With Witness, hitting a block adds a fraction of the target's maximum health per remaining block. impactFraction defaults to 0.006 (0.6%).
 
 [M07] Among All Things and standard kill protection
 ------------------------------------------------
-In general.toml, effects.amongAllThings.immuneToKill defaults to true. Enable it to block all standard kill damage; disable it to allow that damage while retaining other damage and health-loss protection.
+In effects.toml, among_all_things.immuneToKill defaults to true. Enable it to block standard kill damage. Disable it to allow that damage while retaining other damage and health-loss protection.
 The three combat effects have fixed strength regardless of their amplifier.
 
 [M08] Six themed item parameters

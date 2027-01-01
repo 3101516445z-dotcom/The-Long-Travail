@@ -177,7 +177,7 @@ public final class FlourishingItemsConfig {
                 b,
                 "pitcher_plant",
                 "cooldownSeconds",
-                3,
+                5,
                 0,
                 1000000,
                 "击杀恢复的冷却，单位：秒；0表示无冷却。\n"
@@ -185,7 +185,7 @@ public final class FlourishingItemsConfig {
         affinity(
                 b,
                 "servantDamageBonus",
-                1.0,
+                0.6,
                 0,
                 1000,
                 "绑定的伙伴生物可获得的最大伤害加成比例；实际加成随佩戴者已损失生命值占最大生命值的比例线性提高。\n"
@@ -195,7 +195,7 @@ public final class FlourishingItemsConfig {
         affinity(
                 b,
                 "servantDamageReduction",
-                .5,
+                .35,
                 0,
                 1,
                 "绑定的伙伴生物可获得的最大伤害减免比例；实际减免随佩戴者已损失生命值占最大生命值的比例线性提高。\n"
@@ -205,7 +205,7 @@ public final class FlourishingItemsConfig {
         affinity(
                 b,
                 "playerDamageBonus",
-                .4,
+                .3,
                 0,
                 1000,
                 "佩戴者可获得的最大伤害加成比例；实际加成随绑定的伙伴生物已损失生命值占最大生命值的比例线性提高。\n"
@@ -215,7 +215,7 @@ public final class FlourishingItemsConfig {
         affinity(
                 b,
                 "playerDamageReduction",
-                .3,
+                .2,
                 0,
                 1,
                 "佩戴者可获得的最大伤害减免比例；实际减免随绑定的伙伴生物已损失生命值占最大生命值的比例线性提高。\n"
@@ -225,7 +225,7 @@ public final class FlourishingItemsConfig {
         affinity(
                 b,
                 "playerSpeedBonus",
-                .75,
+                .45,
                 0,
                 1000,
                 "佩戴者可获得的最大移动速度加成比例；实际加成随绑定的伙伴生物已损失生命值占最大生命值的比例线性提高。\n"

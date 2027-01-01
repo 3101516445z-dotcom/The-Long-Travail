@@ -1,5 +1,6 @@
 package com.thelongtravail.config;
 
+import com.thelongtravail.effect.EffectAttributes;
 import com.thelongtravail.config.storage.ConfigFiles;
 
 import com.thelongtravail.abyss.rain.RainEvents;
@@ -23,6 +24,8 @@ public final class ConfigReloadCoordinator {
                         if (server.isStopped()) return;
                         DeepValleyItemsConfig.checkTremorBlacklist();
                         RuntimePools.reload();
+                        if (spec == TravailConfig.SPECS.get("effects.toml"))
+                            EffectAttributes.refresh(server);
                         com.thelongtravail.abyss.abundance.LiquefiedAbundance.reload();
                         GoldenAgeActions.reload();
                         Affection.resetAll();

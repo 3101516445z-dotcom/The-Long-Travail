@@ -61,7 +61,7 @@ record FlourishingDefinition(
                 decimal(
                         builder,
                         "travail.malice.incomingDamageMultiplier",
-                        2.0D,
+                        1.8D,
                         0.0D,
                         1_000_000.0D,
                         "生命值比例高于 doubleDamageHealthThreshold 时，受到的伤害倍率。",
@@ -89,7 +89,7 @@ record FlourishingDefinition(
                 decimal(
                         builder,
                         "travail.witness.healingBonusPerStep",
-                        0.10D,
+                        0.05D,
                         0.0D,
                         1_000_000.0D,
                         "每档受治疗量加成；0.1表示额外增加10%。",

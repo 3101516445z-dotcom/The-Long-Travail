@@ -85,15 +85,35 @@ public final class ConfigFilesDescription {
                 section(
                         builder,
                         "far_reach",
-                        "苦旅本体能力开关。true 启用，false 关闭。数值见 aspects/，奖励池见 pools/rewards.toml，效果池见 pools/effects.toml。\n"
-                                + "Set an ability to true to enable it or false to disable it. See aspects/ for values,"
-                                + " pools/rewards.toml for rewards and pools/effects.toml for effects.\n"
+                        "苦旅本体能力开关。true 启用，false 关闭。主题数值见 aspects/，药水效果本身见 effects.toml"
+                                + "，奖励池见 pools/rewards.toml，效果池见 pools/effects.toml。\n"
+                                + "Set an ability to true to enable it or false to disable it."
+                                + " See aspects/ for theme values, effects.toml for status effect rules,"
+                                + " pools/rewards.toml for rewards"
+                                + " and pools/effects.toml for effect pools.\n"
                                 + "穷遐 / Far Reach");
                 section(builder, "deep_valley", "幽谷 / Deep Valley");
                 section(builder, "boundless", "无垠 / Boundless");
                 section(builder, "abyss", "归墟 / Abyss");
                 section(builder, "flourishing", "繁茂 / Flourishing");
                 section(builder, "underworld", "冥府 / Underworld");
+            }
+            case "effects.toml" -> {
+                section(builder, "solar_flame",
+                        "The Long Travail / 苦旅 — effects.toml\n"
+                                + "药水效果本身的规则，适用于所有来源。施加参数见 aspects/，随机效果池见 pools/effects.toml。\n"
+                                + "Status effect rules for all sources."
+                                + " See aspects/ for application settings and pools/effects.toml for pools.\n"
+                                + "阳炎侵蚀 / Solar Flame Erosion");
+                section(builder, "sea_salt_erosion", "海盐侵蚀 / Sea Salt Erosion");
+                section(builder, "mistletoe", "槲寄生 / Mistletoe");
+                section(builder, "physical_purification", "物理肃正 / Physical Purification");
+                section(builder, "magic_purification", "魔法肃正 / Magic Purification");
+                section(builder, "mara_transformation", "波旬变生 / Mara Transformation");
+                section(builder, "hatred_fire", "恨火 / Hatred Fire");
+                section(builder, "revival", "还魂 / Revival");
+                section(builder, "among_all_things", "我于万物之中 / Among All Things");
+                section(builder, "visual_deprivation", "视觉剥夺 / Visual Deprivation");
             }
             case "general.toml" -> {
                 section(
@@ -261,9 +281,9 @@ public final class ConfigFilesDescription {
                 section(
                         builder,
                         "travail.visualDeprivation",
-                        "视觉剥夺：持续时间、过渡与画面样式；触发概率见 travail.malice。\n"
-                                + "Visual Deprivation: duration, transitions, and appearance. Trigger"
-                                + " chance is under travail.malice.");
+                        "幽谷施加视觉剥夺的持续时间。触发概率见 travail.malice，画面设置见 ../effects.toml。\n"
+                                + "Duration applied by Deep Valley. See travail.malice for chance"
+                                + " and ../effects.toml for visuals.");
                 section(builder, "items", "幽谷主题物品\n" + "Deep Valley items");
                 section(builder, "items.high_frequency_tremor", itemLabel("high_frequency_tremor"));
                 section(builder, "items.azrael", itemLabel("azrael"));

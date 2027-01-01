@@ -12,7 +12,10 @@ import java.util.List;
 
 final class ConfigLayout {
     static CommentedConfig arrange(Path file, UnmodifiableCommentedConfig source) {
-        return arrange(file.getFileName().toString(), List.of(), source);
+        String name = file.endsWith("pools/effects.toml")
+                ? "pools/effects.toml"
+                : file.getFileName().toString();
+        return arrange(name, List.of(), source);
     }
 
     private static CommentedConfig arrange(
@@ -48,7 +51,11 @@ final class ConfigLayout {
                 case "exploration.toml" ->
                         List.of("flourishing", "abyss", "far_reach", "deep_valley", "underworld", "boundless");
                 case "rewards.toml" -> List.of("abyss", "boundless");
-                case "effects.toml" -> List.of("far_reach", "deep_valley");
+                case "pools/effects.toml" -> List.of("far_reach", "deep_valley");
+                case "effects.toml" -> List.of(
+                        "solar_flame", "sea_salt_erosion", "mistletoe", "physical_purification",
+                        "magic_purification", "mara_transformation", "hatred_fire", "revival",
+                        "among_all_things", "visual_deprivation");
                 case "general.toml" ->
                         List.of(
                                 "starter",
@@ -59,8 +66,7 @@ final class ConfigLayout {
                                 "journeyDetection",
                                 "effectLimits",
                                 "rewardDelivery",
-                                "compatibility",
-                                "effects");
+                                "compatibility");
                 case "client.toml" ->
                         List.of("nameEffects", "visualDeprivation", "messages", "timeStop");
                 default -> List.of("travail", "items", "presets");

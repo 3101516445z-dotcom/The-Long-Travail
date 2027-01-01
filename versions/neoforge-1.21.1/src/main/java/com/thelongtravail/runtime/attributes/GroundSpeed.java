@@ -1,5 +1,7 @@
 package com.thelongtravail.runtime.attributes;
 
+import com.thelongtravail.network.TooltipConfigSync;
+import com.thelongtravail.config.EffectConfig;
 import com.thelongtravail.abyss.rain.RainState;
 import com.thelongtravail.combat.EffectCombatRules;
 import com.thelongtravail.registry.ModAttributes;
@@ -43,7 +45,11 @@ public final class GroundSpeed {
 
     public static float limit(LivingEntity entity) {
         float altitude = entity instanceof Player player ? AltitudePenalty.factor(player) : 1;
-        return EffectCombatRules.revival(entity) ? altitude * .5F : altitude;
+        if (!EffectCombatRules.revival(entity)) return altitude;
+        double reduction = EffectConfig.REVIVAL_SPEED.get();
+        if (entity.level().isClientSide)
+            reduction = TooltipConfigSync.decimal("effects.revival.speedReduction", reduction);
+        return (float) (altitude * (1 - reduction));
     }
 
     private GroundSpeed() {}

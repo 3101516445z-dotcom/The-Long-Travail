@@ -9,6 +9,7 @@
 - 调整数值、触发概率或冷却 → aspects/ 下的主题文件
 - 修改探索目标 → pools/exploration.toml
 - 修改抽取数量、携带检测或全服限制 → general.toml
+- 调整药水效果本身的强度和规则 → effects.toml
 - 调整钓鱼、幻翼、水生击杀奖励和水生生物名单 → pools/rewards.toml
 - 调整穷遐和幽谷的随机增益效果 → pools/effects.toml
 - 修改路引 → utility_items.toml
@@ -70,6 +71,9 @@
 ------------------------------------------------
 general.toml：跨主题公共规则、探索抽取数量、精粹使用上限及 carrying 携带位置开关。
 全局与物品独立携带开关的关系见 [C03]。
+effects.toml 按效果注册路径分组，规则适用于所有施加来源。例如 solar_flame.fireWeaknessMultiplier 只调整阳炎侵蚀Ⅰ的弱火倍率，伊卡洛斯的施加时长仍在 aspects/far_reach.toml。物理肃正和魔法肃正各自设置每级减伤及上限。
+视觉剥夺的画面与过渡参数在 visual_deprivation，幽谷施加的持续时间留在主题文件。僵硬的定身规则没有额外强度参数。假日狂欢触发时的随机增益由海盐假日抽取，相关时间和名单留在 aspects/abyss.toml。
+升级时，旧配置中的我于万物之中、槲寄生、海盐侵蚀和视觉剥夺参数自动迁移，新文件的同名目标键优先。原文备份在 before-effect-split- 开头的目录。pools/effects.toml 只存候选池及预设记录。
 utility_items.toml：路引等通用功能物品。
 client.toml：仅影响本客户端的显示偏好。
 aspects/ 保存六个主题的苦旅和物品参数，包括触发概率与数量限制。春日一隅位于 flourishing.toml 的物品区末尾。
@@ -83,6 +87,7 @@ aspects/ 保存六个主题的苦旅和物品参数，包括触发概率与数�
 general.toml → requirements.biomeDrawCount
 general.toml → requirements.structureDrawCount
 general.toml → requirements.essenceUseLimit
+effects.toml → solar_flame.fireWeaknessMultiplier
 aspects/abyss.toml → travail.witness.fishing.fishingSpecialItemChance
 aspects/abyss.toml → travail.witness.aquatic.killChance
 pools/rewards.toml → abyss.fishing.fishingSpecialItems
@@ -433,12 +438,12 @@ items.azrael.maliceChance
 0.025表示2.5%。
 
 items.azrael.targetChance
-幽谷之见证生效时，每次判定中处决目标的概率。
+幽谷之见证生效时，每次判定处决目标的概率。默认 0.0005，即 0.05%。
 处决目标与处决佩戴者不会在同一次判定中同时发生；
 两项概率之和超过1时，按原比例缩放至合计1。
 
 items.azrael.selfChance
-幽谷之见证生效时，每次判定中处决佩戴者的概率；默认值0.005表示0.5%。
+幽谷之见证生效时，每次判定处决佩戴者的概率。默认 0.00002，即 0.002%。
 
 处决步骤与后备处理
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -577,7 +582,7 @@ timeStop.boundaryLevel
 - 清空名单允许破坏基岩，但按正常战利品规则不会生成基岩物品；领地保护与取消破坏事件仍然有效。
 
 伊卡洛斯与午夜拉菲：aspects/far_reach.toml、aspects/abyss.toml
-- 伊卡洛斯 sunnyExtraPeak 与午夜拉菲 shelteredNonClearExtraPeak 为普通 malicePeak 之上的额外增量，默认0.25。malicePeak 默认0.5，witnessBonus 默认0.2；三项下限均为0.01。旧环境总峰值迁移为 max(0.01, 旧峰值 - 普通峰值)，迁移前配置按现有恢复流程归档。
+- 伊卡洛斯 sunnyExtraPeak 与午夜拉菲 shelteredNonClearExtraPeak 为普通 malicePeak 之上的额外增量，默认 0.15。malicePeak 默认 0.25，witnessBonus 默认0.2；三项下限均为0.01。旧环境总峰值迁移为 max(0.01, 旧峰值 - 普通峰值)，迁移前配置按现有恢复流程归档。
 
 无常：aspects/underworld.toml → items.wuchang
 - soulCollectionDefault 决定未切换过的无常是否开启勾魂。抢夺增伤与财宝概率分别设置。每名佩戴者对同一目标只有一次获取财宝的机会。
@@ -585,9 +590,10 @@ timeStop.boundaryLevel
 - suppressionSeconds 控制禁疗时间。逐日的同名参数仅控制受伤冷却抑制时间，两者单位均为秒。
 
 海盐假日：aspects/abyss.toml → items.sea_salt_holiday
-- 每种已收集效果只计一次。damagePerEffect 与 speedPerEffect 按总数计算，默认每种分别提高 1% 伤害与移动速度。
+- 每种已收集效果只计一次。damagePerEffect 与 speedPerEffect 按总数计算，默认每种提高 1% 伤害和 0.5% 移动速度。
 - erosionThreshold 默认需要 8 种减益，carnivalThreshold 默认需要 10 种增益。两组名单分别筛选已收集效果，白名单为空时不限，黑名单优先。筛选同时影响门槛计数和随机抽取，未入选的记录仍计入属性加成。
-- 默认每 5 秒施加一次海盐侵蚀，持续 6 秒，随机减益持续 5 秒。假日狂欢默认冷却 20 秒，持续 6 秒，随机增益持续 10 秒，狂欢每升一级额外延长 5 秒。
+- 默认每 6 秒施加一次海盐侵蚀，持续 5 秒，随机减益持续 5 秒。海盐侵蚀每级减速 15%，可在 effects.toml 的 sea_salt_erosion.slowdownPerLevel 调整。
+- 假日狂欢默认冷却 25 秒，持续 6 秒，随机增益持续 8 秒，狂欢每升一级额外延长 5 秒。
 - 安装诡厄巫法后，女巫精酿也可用于收集和移除效果。精酿独有的效果归入「其他」。
 
 主之耽延：aspects/boundless.toml → items.boundless.delay
@@ -600,12 +606,12 @@ timeStop.boundaryLevel
 - 定向生成仅使用刷怪笼的生物类型，生成频率和数量上限仍由帐下秘宝自身的配置决定。
 
 第一推动力：aspects/far_reach.toml → items.prime_mover
-- 满弓默认推动 6 格，每点箭矢击退强度增加 2 格。maxDistance 默认为 16 格，可设为 0～64 格，0 关闭强制击退。
-- 恶意下，实际推动距离每增加 doublingDistance 格，原伤害与追加伤害的计算总额翻倍。见证下，撞击方块时每剩余一格按目标最大生命值的 impactFraction 追加伤害，默认 0.0075 即 0.75%。
+- 满弓默认推动 6 格，每点箭矢击退强度增加 2 格。maxDistance 默认为 12 格，可设为 0～64 格，0 关闭强制击退。
+- 恶意下，实际推动距离每增加 doublingDistance 格，原伤害与追加伤害的计算总额翻倍。见证下，撞击方块时每剩余一格按目标最大生命值的 impactFraction 追加伤害，默认 0.006，即 0.6%。
 
 [M07] 我于万物之中的标准 kill 保护
 ------------------------------------------------
-general.toml 的 effects.amongAllThings.immuneToKill 默认为 true：开启时阻止所有标准 kill；关闭时放行标准 kill 伤害，其他伤害和 SH 保护不变。
+effects.toml 中的 among_all_things.immuneToKill 默认为 true。开启时阻止标准 kill 伤害，关闭时放行该伤害，其他伤害和直接扣血保护不变。
 三个战斗效果的强度固定，不随药水等级增强。
 
 [M08] 六主题物品参数

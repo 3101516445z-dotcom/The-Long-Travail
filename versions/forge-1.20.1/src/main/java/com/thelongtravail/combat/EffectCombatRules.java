@@ -1,5 +1,6 @@
 package com.thelongtravail.combat;
 
+import com.thelongtravail.config.EffectConfig;
 import com.thelongtravail.registry.ModAttributes;
 import com.thelongtravail.registry.ModRegistry;
 import com.thelongtravail.runtime.effects.EffectInsertion;
@@ -53,11 +54,11 @@ public final class EffectCombatRules {
     }
 
     public static double bonus(DamageSource source) {
-        return mara(actor(source)) ? .15 : 0;
+        return mara(actor(source)) ? EffectConfig.MARA_DAMAGE.get() : 0;
     }
 
     public static double remaining(DamageSource source) {
-        return revival(actor(source)) ? .01 : 1;
+        return revival(actor(source)) ? 1 - EffectConfig.REVIVAL_DAMAGE.get() : 1;
     }
 
     public static void confirmed(LivingEntity target, DamageSource source) {
@@ -65,9 +66,13 @@ public final class EffectCombatRules {
         if (actor == null || !target.isAlive()) return;
         if (mara(actor))
             EffectInsertion.addOrGet(
-                    target, new MobEffectInstance(MobEffects.WITHER, 100, 1), actor);
+                    target,
+                    new MobEffectInstance(MobEffects.WITHER,
+                            EffectConfig.MARA_WITHER_SECONDS.get() * 20,
+                            EffectConfig.MARA_WITHER_LEVEL.get() - 1),
+                    actor);
         if (actor.hasEffect(ModRegistry.HATRED_FIRE.get())) {
-            int seconds = 4;
+            int seconds = EffectConfig.HATRED_SECONDS.get();
             target.setSecondsOnFire(seconds);
             EffectInsertion.addOrGet(
                     target, new MobEffectInstance(MobEffects.WITHER, seconds * 20), actor);

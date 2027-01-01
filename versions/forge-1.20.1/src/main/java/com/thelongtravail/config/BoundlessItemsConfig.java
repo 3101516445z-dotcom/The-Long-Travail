@@ -71,14 +71,14 @@ public final class BoundlessItemsConfig {
         n(
                 b,
                 "lorentz.pierce",
-                3,
+                2,
                 0,
                 127,
                 "洛伦兹幻想：箭矢额外获得的穿透等级。\nLorentz Fantasy: additional arrow piercing levels.");
         n(
                 b,
                 "lorentz.critical",
-                .10,
+                .05,
                 0,
                 1,
                 "洛伦兹幻想：恶意状态下，通用必杀概率的增加量。\nLorentz Fantasy: amount added to the general "
@@ -86,14 +86,14 @@ public final class BoundlessItemsConfig {
         n(
                 b,
                 "lorentz.damage",
-                .50,
+                .25,
                 0,
                 100,
                 "洛伦兹幻想：恶意状态下，投射物伤害的加成比例。\nLorentz Fantasy: fractional projectile damage bonus while Malice is active.");
         n(
                 b,
                 "lorentz.headshot",
-                .40,
+                .25,
                 0,
                 100,
                 "洛伦兹幻想：恶意状态下，箭矢爆头的额外伤害加成比例，与普通伤害加成相加。\nLorentz Fantasy: additional "
@@ -117,7 +117,7 @@ public final class BoundlessItemsConfig {
         n(
                 b,
                 "lorentz.interval",
-                .5,
+                1.0,
                 .05,
                 3600,
                 "同一射手对同一目标进行见证判定的间隔，单位：秒。\nInterval between Witness rolls for the same "
@@ -135,7 +135,7 @@ public final class BoundlessItemsConfig {
         n(
                 b,
                 "dream.cooldown",
-                30,
+                45,
                 0,
                 86400,
                 "入梦成功后开始计算的技能冷却时间，单位：秒。每名玩家单独计时，离线时暂停。\nSkill cooldown starting after a "
@@ -170,7 +170,7 @@ public final class BoundlessItemsConfig {
         n(
                 b,
                 "star.maliceInterval",
-                .2,
+                .5,
                 0,
                 3600,
                 "无垠之恶意每次受击判定后的隐藏冷却时间，单位：秒；无论是否触发时停，均进入此冷却。\nHidden cooldown after each "
@@ -194,7 +194,7 @@ public final class BoundlessItemsConfig {
         n(
                 b,
                 "star.witnessDuration",
-                5,
+                4,
                 .05,
                 3600,
                 "无垠之见证触发的时停持续时间，单位：秒。\nDuration of a time stop triggered by Boundless Witness, in seconds.");
@@ -210,7 +210,7 @@ public final class BoundlessItemsConfig {
         n(
                 b,
                 "star.witnessCooldown",
-                5,
+                8,
                 0,
                 86400,
                 "见证时停结束后的额外判定冷却，单位：秒。\n时停发生合并时，从整个时停组结束后开始计时。离线时暂停。\nAdditional roll "

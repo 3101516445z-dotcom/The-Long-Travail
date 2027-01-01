@@ -14,14 +14,14 @@ public final class ThemeItemConfig {
         var b = builders.get("aspects/flourishing.toml");
         food(b, "moon_toad_pastry", 10, 10);
         effect(b, "moon_toad_pastry", "magic", 15, 2);
-        effect(b, "moon_toad_pastry", "resistance", 15, 2);
-        effect(b, "moon_toad_pastry", "saturation", 90, 1);
+        effect(b, "moon_toad_pastry", "resistance", 15, 1);
+        effect(b, "moon_toad_pastry", "saturation", 45, 1);
         effect(b, "moon_toad_pastry", "luck", 120, 2);
         b = builders.get("aspects/abyss.toml");
         number(
                 b,
                 "sea_in_a_bottle.healingBonus",
-                .25,
+                .2,
                 0,
                 100,
                 "受到的治疗量提高的比例；0.25 表示提高 25%。\n"
@@ -29,7 +29,7 @@ public final class ThemeItemConfig {
         number(
                 b,
                 "sea_in_a_bottle.magicBonus",
-                .3,
+                .2,
                 0,
                 100,
                 "造成的魔法类伤害提高的比例；0.3 表示提高 30%。\n"
@@ -82,7 +82,7 @@ public final class ThemeItemConfig {
         number(
                 b,
                 "horizon_theory.heightDamageBonus",
-                .3,
+                .2,
                 0,
                 100,
                 "穷遐见证状态下，满足高度差条件时的伤害增幅；0.3 表示增加 30%。\n"
@@ -120,7 +120,7 @@ public final class ThemeItemConfig {
         number(
                 b,
                 "living_flesh.maraSeconds",
-                15,
+                12,
                 0,
                 1000000,
                 "食用后获得的波旬变生效果持续时间，单位：秒；0 表示不获得该效果。\n"

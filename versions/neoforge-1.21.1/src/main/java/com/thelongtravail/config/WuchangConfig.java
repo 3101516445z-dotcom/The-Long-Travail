@@ -11,13 +11,13 @@ public final class WuchangConfig {
         COLLECTION = b.comment("默认开启勾魂，吸引掉落物和经验球 / Collect drops and experience orbs by default")
                 .define("items.wuchang.soulCollectionDefault", true);
         DAMAGE = b.comment("每级抢夺的伤害加成 / Damage bonus per Looting level")
-                .defineInRange("items.wuchang.lootingBonusPerLevel", .025, 0, 100);
+                .defineInRange("items.wuchang.lootingBonusPerLevel", .02, 0, 100);
         CHANCE = b.comment("获得财宝的基础概率 / Base treasure chance")
-                .defineInRange("items.wuchang.treasureChance", .1, 0, 1);
+                .defineInRange("items.wuchang.treasureChance", .08, 0, 1);
         PER_LEVEL = b.comment("每级抢夺额外获得财宝的概率 / Additional treasure chance per Looting level")
-                .defineInRange("items.wuchang.treasureChancePerLevel", .02, 0, 1);
+                .defineInRange("items.wuchang.treasureChancePerLevel", .01, 0, 1);
         CAP = b.comment("获得财宝的概率上限 / Maximum treasure chance")
-                .defineInRange("items.wuchang.treasureChanceCap", .3, 0, 1);
+                .defineInRange("items.wuchang.treasureChanceCap", .20, 0, 1);
         SECONDS = b.comment("禁疗时间（秒） / Healing suppression in seconds")
                 .defineInRange("items.wuchang.suppressionSeconds", 10.0, 0, 3600);
         NUGGET = weight(b, "goldNugget", 500, "金粒（1～5） / Gold nuggets (1–5)");

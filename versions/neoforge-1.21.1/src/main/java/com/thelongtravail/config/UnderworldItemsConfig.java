@@ -65,10 +65,10 @@ public final class UnderworldItemsConfig {
     public static void define(ModConfigSpec.Builder b) {
         SunBladeConfig.blade(b);
         WuchangConfig.define(b);
-        relic(b, "king.ragingEnvironmentBonus", .30, 1000);
+        relic(b, "king.ragingEnvironmentBonus", .2, 1000);
         relic(b, "king.lifesteal", .05, 1);
         relic(b, "king.undeadReduction", .25, 1);
-        relic(b, "king.overlord", .10, 1);
+        relic(b, "king.overlord", .06, 1);
         relic(b, "king.environmentBonus", .15, 1000);
         SOUL_CAPACITY =
                 b.comment(
@@ -77,15 +77,15 @@ public final class UnderworldItemsConfig {
                                         + " limits the number of souls that take effect without"
                                         + " deleting stored souls.")
                         .defineInRange("items.relics.banner.capacity", 10000, 1, 1000000000);
-        relic(b, "banner.maliceCriticalPerSoul", .00005, 1);
-        relic(b, "banner.witnessCriticalPerSoul", .00002, 1);
+        relic(b, "banner.maliceCriticalPerSoul", .00003, 1);
+        relic(b, "banner.witnessCriticalPerSoul", .000015, 1);
         relic(b, "banner.insightPerSoul", .001, 1000000);
         relic(b, "banner.insightCap", 10, 1000000);
         WITHER_BONUS =
                 b.comment(
                                 "每级凋零提供的伤害加成比例；0.3 表示提高 30%。\n"
                                         + "Fractional damage bonus per Wither level; 0.3 means 30%.")
-                        .defineInRange("items.thousandYears.witherBonusPerLevel", .30, 0, 1000000);
+                        .defineInRange("items.thousandYears.witherBonusPerLevel", .2, 0, 1000000);
         KILL_THRESHOLD =
                 b.comment(
                                 "死者之书：generic_kill伤害在减免前达到此值时，无法触发死者苏生与冥府之见证。\n"

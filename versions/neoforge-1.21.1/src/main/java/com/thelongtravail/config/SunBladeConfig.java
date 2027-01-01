@@ -13,13 +13,13 @@ public final class SunBladeConfig {
         define(
                 b,
                 "sun_chaser.projectileBonus",
-                .50,
+                .2,
                 100,
                 "造成的弹射物伤害提高的比例；0.5 表示提高 50%。\nFractional projectile damage bonus; 0.5 means 50%.");
         define(
                 b,
                 "sun_chaser.ragingEnvironmentBonus",
-                .30,
+                .1,
                 100,
                 "对处于狂烈环境的目标造成伤害时，额外提高的伤害比例；0.3 表示提高 30%。\n"
                         + "Additional damage bonus against targets in a Raging Environment; 0.3 means 30%.");
@@ -76,7 +76,7 @@ public final class SunBladeConfig {
         define(
                 b,
                 "kagotsurube.overlord",
-                .1,
+                .06,
                 100,
                 "冥府见证状态下，增加的霸主属性点数；0.1 表示增加 0.1 点，不是提高 10%。\n"
                         + "Flat Overlord bonus with Underworld Witness; 0.1 adds 0.1 points, not 10%.");

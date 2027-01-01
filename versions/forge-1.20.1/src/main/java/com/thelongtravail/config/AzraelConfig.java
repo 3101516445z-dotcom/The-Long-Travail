@@ -27,13 +27,13 @@ public final class AzraelConfig {
                                         + "Witness chance to execute the target; if this and selfChance"
                                         + " total more than 1, both are scaled proportionally to total"
                                         + " 1.")
-                        .defineInRange("items.azrael.targetChance", .005, 0, 1);
+                        .defineInRange("items.azrael.targetChance", .0005, 0, 1);
         SELF =
                 b.comment(
-                                "幽谷之见证生效时，每次判定中处决佩戴者的概率；默认值0.005表示0.5%。\n"
+                                "幽谷之见证生效时，每次判定中处决佩戴者的概率；默认值0.00002表示0.002%。\n"
                                         + "With Deep Valley Witness active, the chance to execute the"
-                                        + " wearer on each roll; the default, 0.005, means 0.5%.")
-                        .defineInRange("items.azrael.selfChance", .005, 0, 1);
+                                        + " wearer on each roll; the default, 0.00002, means 0.002%.")
+                        .defineInRange("items.azrael.selfChance", .00002, 0, 1);
         ATTEMPTS =
                 b.comment(
                                 "处决时最多尝试造成伤害的次数；成功后停止。\n"

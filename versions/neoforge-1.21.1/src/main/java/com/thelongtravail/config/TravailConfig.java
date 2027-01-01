@@ -149,7 +149,9 @@ public final class TravailConfig {
                 GeneralConfigDefinition.define(
                         builders.computeIfAbsent(
                                 "general.toml", key -> new ModConfigSpec.Builder()));
-        AMONG_ALL_THINGS_IMMUNE_TO_KILL = general.amongAllThingsImmuneToKill();
+        var statusEffects = new ModConfigSpec.Builder();
+        builders.put("effects.toml", statusEffects);
+        AMONG_ALL_THINGS_IMMUNE_TO_KILL = EffectConfig.define(statusEffects);
         PROTECT_ARCHAEOLOGY_LOOT = general.protectArchaeologyLoot();
         MUTE_BENEFICIAL_EFFECT_GAIN_SOUNDS = general.muteBeneficialEffectGainSounds();
         GIVE_STARTER_ITEM = general.giveStarterItem();
@@ -263,8 +265,6 @@ public final class TravailConfig {
         VALLEY_VISUAL_DEPRIVATION_CHANCE = deepValley.valleyVisualDeprivationChance();
         VALLEY_VISUAL_DEPRIVATION_DURATION_SECONDS =
                 deepValley.valleyVisualDeprivationDurationSeconds();
-        VALLEY_VISUAL_DEPRIVATION_FADE_IN_TICKS = deepValley.valleyVisualDeprivationFadeInTicks();
-        VALLEY_VISUAL_DEPRIVATION_FADE_OUT_TICKS = deepValley.valleyVisualDeprivationFadeOutTicks();
         VALLEY_HEIGHT = deepValley.undergroundHeightThreshold();
         VALLEY_SPEED = deepValley.undergroundSpeedBonus();
         VALLEY_HELMET_WEAR_MULTIPLIER = deepValley.helmetWearMultiplier();
@@ -312,10 +312,9 @@ public final class TravailConfig {
         PHANTOM_CHECK_INTERVAL_SECONDS = boundless.phantomCheckIntervalSeconds();
         PHANTOM_MAX_KILLS = boundless.phantomMaxKills();
         PHANTOM_DROPS = boundless.phantomDrops();
-        var visual =
-                VisualDeprivationDefinition.define(
-                        builders.computeIfAbsent(
-                                "aspects/deep_valley.toml", key -> new ModConfigSpec.Builder()));
+        var visual = VisualDeprivationDefinition.define(statusEffects);
+        VALLEY_VISUAL_DEPRIVATION_FADE_IN_TICKS = visual.valleyVisualDeprivationFadeInTicks();
+        VALLEY_VISUAL_DEPRIVATION_FADE_OUT_TICKS = visual.valleyVisualDeprivationFadeOutTicks();
         VISUAL_DARKENING = visual.visualDarkening();
         VISUAL_OPACITY = visual.visualOpacity();
         VISUAL_RADIUS = visual.visualRadius();

@@ -10,7 +10,6 @@ import java.util.List;
 
 // 通用规则与探索抽取数量。
 record GeneralConfigDefinition(
-        ForgeConfigSpec.BooleanValue amongAllThingsImmuneToKill,
         ForgeConfigSpec.BooleanValue protectArchaeologyLoot,
         ForgeConfigSpec.BooleanValue muteBeneficialEffectGainSounds,
         ForgeConfigSpec.BooleanValue giveStarterItem,
@@ -23,11 +22,6 @@ record GeneralConfigDefinition(
         ForgeConfigSpec.ConfigValue<List<? extends String>> receivedExclusions) {
     static GeneralConfigDefinition define(ForgeConfigSpec.Builder builder) {
         JourneyDetectionConfig.define(builder);
-        ForgeConfigSpec.BooleanValue amongAllThingsImmuneToKill =
-                builder.comment(
-                                "“我于万物之中”是否免疫标准 kill 伤害。\n"
-                                        + "Whether Among All Things blocks standard kill damage.")
-                        .define("effects.amongAllThings.immuneToKill", true);
         ForgeConfigSpec.BooleanValue protectArchaeologyLoot =
                 builder.comment(
                                 "是否阻止全局战利品修改器改动考古战利品；开启后仅按战利品表抽取。\n"
@@ -123,7 +117,6 @@ record GeneralConfigDefinition(
                                                                 .tryParse(id)
                                                         != null);
         return new GeneralConfigDefinition(
-                amongAllThingsImmuneToKill,
                 protectArchaeologyLoot,
                 muteBeneficialEffectGainSounds,
                 giveStarterItem,

@@ -1,5 +1,6 @@
 package com.thelongtravail.abyss.holiday;
 
+import com.thelongtravail.effect.EffectAttributes;
 import com.thelongtravail.config.HolidayConfig;
 import com.thelongtravail.network.TooltipConfigSync;
 import com.thelongtravail.registry.ModRegistry;
@@ -20,7 +21,6 @@ import java.util.Map;
 
 public final class HolidayEffects {
     // 配置加载前查询属性模板时使用默认减速比例。
-    private static double slowdown = HolidayConfig.DEFAULT_SLOWNESS;
     private static Pools server = new Pools(Map.of());
     private static Pools client;
     private static long revision = -1;
@@ -36,7 +36,7 @@ public final class HolidayEffects {
         return new MobEffect(MobEffectCategory.HARMFUL, 0x78BDCC) {
             @Override
             public double getAttributeModifierValue(int amplifier, AttributeModifier modifier) {
-                return slow(amplifier);
+                return EffectAttributes.erosion(amplifier);
             }
         }.addAttributeModifier(
                 Attributes.MOVEMENT_SPEED,
@@ -44,12 +44,7 @@ public final class HolidayEffects {
                 AttributeModifier.Operation.MULTIPLY_TOTAL);
     }
 
-    private static double slow(int amplifier) {
-        return -Math.min(1, (1.0 + amplifier) * slowdown);
-    }
-
     public static void reload() {
-        slowdown = HolidayConfig.SLOWNESS.get();
         server = pools(HolidayConfig.EROSION_ALLOW.get(), HolidayConfig.EROSION_DENY.get(),
                 HolidayConfig.CARNIVAL_ALLOW.get(), HolidayConfig.CARNIVAL_DENY.get());
     }

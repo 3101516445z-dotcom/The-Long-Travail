@@ -30,7 +30,7 @@ record UnderworldDefinition(
                 decimal(
                         builder,
                         "travail.malice.environmentClearIntervalSeconds",
-                        0.5D,
+                        1.0D,
                         0.0D,
                         1_000_000.0D,
                         "受阳炎侵蚀、燃烧、接触火焰或岩浆块、身处岩浆时随机清除自身一个增益的间隔，单位：秒；进入后等待完整间隔，离开后重新计时；0表示每游戏刻。",

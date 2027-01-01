@@ -80,6 +80,15 @@ For multiplayer, update both the client and server to this release and use match
 - Fletchers accept Elytra in place of Icarus for **Sun Chaser** while Icarus is unavailable. Existing offers switch back when you enable Icarus and retain their use counts.
 - Recipe advancements for Ancient Strange Tales, Immortal Bud, Liquefied Abundance and High Frequency Tremor follow the built-in acquisition switch for each result.
 
+## Combat balance and status effects
+
+- Updated the defaults for Malice, Witness and items across the six aspects. Existing settings are preserved. The figures below apply to new configurations.
+- **Solar Flame Erosion** now multiplies Fire Weakness by 2.5 at level I. At level II and above, the multiplier remains 10 times the effect level. **Sun Chaser** still clears the target’s invulnerability frames. Its Witness bonus deals 1% of the target’s maximum health as Direct Strike damage, at most once per second for each attacker and target pair.
+- **The Prime Mover** now pushes targets up to 12 blocks. With Witness, a collision with a block deals extra Direct Strike damage equal to 0.6% of the target’s maximum health per block of unused knockback.
+- With Deep Valley Witness, each **Azrael** roll has a 0.05% chance to execute the target and a 0.002% chance to execute the wearer. Each distinct effect collected by **Sea Salt Holiday** grants 1% damage and 0.5% movement speed. Sea Salt Erosion slows movement by 15% per level.
+- Use `effects.toml` to set effect strength, damage reduction caps and visual settings. Existing settings for Mistletoe, Sea Salt Erosion, Visual Deprivation and Among All Things migrate automatically. Values already in the new file take priority. Backups are saved in a directory starting with `before-effect-split-`.
+- Application conditions and durations stay under `aspects/`. Far Reach and Deep Valley still draw random beneficial effects from `pools/effects.toml`. The catalog shows the server’s effect settings.
+
 ## Exploration rewards and configuration
 
 - Extra loot from the Abyss Witness now flies from the hook toward you like a regular catch.
@@ -93,7 +102,7 @@ For multiplayer, update both the client and server to this release and use match
 - A Corner of Spring no longer appears in exploration loot. Jungle temples no longer offer Flourishing Essence or Holy Fool. Farmers no longer give Flourishing Essence to village heroes. End city and desert pyramid chests no longer contain Holy Fool. Nether fortress chests no longer contain Golden Age.
 - Fishing treasure no longer includes Eki, The Fifty-three Stations of the Tokaido or Perfect Fluid. Shipwrecks no longer contain Perfect Fluid. Buried treasure and ocean ruin archaeology no longer yield Abyss Essence. You can still brush for Perfect Fluid in ocean ruins and the Mirage Dojo.
 - Use [data packs](../structures.md) to change chest, block and single-roll rewards. Convert custom loot settings from the old `general.toml` to data packs.
-- Exploration lists, Witness rewards, beneficial effects and their preset records move automatically to `pools/`. Trigger chances and item settings remain under `aspects/`. A Corner of Spring comes last in the Flourishing item section.
+- Exploration lists, Witness reward pools, random beneficial effect lists and their preset records move automatically to `pools/`. Trigger chances and item settings remain under `aspects/`. A Corner of Spring comes last in the Flourishing item section.
 
 ## Absorption
 

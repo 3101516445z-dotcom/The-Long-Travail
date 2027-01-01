@@ -448,8 +448,122 @@ public final class ConfigRecoveryTest {
         expect(Arrays.equals(once, Files.readAllBytes(path)), "Never re-add a removed structure");
     }
 
+    private static void effectSplit(Path root) throws Exception {
+        Files.createDirectories(root.resolve("aspects"));
+        Files.createDirectories(root.resolve("pools"));
+        var original = Map.of(
+                "general.toml", "[effects.amongAllThings]\nimmuneToKill = false\n",
+                "aspects/abyss.toml", """
+                        [items.sea_salt_holiday]
+                        erosionSlowdown = 0.32
+                        erosionDurationSeconds = 13.0
+                        """,
+                "aspects/flourishing.toml", """
+                        [items.mistletoe]
+                        durationSeconds = 57.0
+                        maxLevel = 23
+                        speedBonusPerLevel = 0.04
+                        damageBonusPerLevel = 0.13
+                        damageReductionPerLevel = 0.07
+                        expiryDamagePerLevel = 0.08
+                        lootChancePerLevel = 0.12
+                        """,
+                "aspects/deep_valley.toml", """
+                        [travail.visualDeprivation]
+                        visualDeprivationDurationSeconds = 17.0
+                        visualDeprivationFadeInTicks = 23
+                        visualDeprivationFadeOutTicks = 24
+                        worldDarkening = 0.52
+                        peripheralOpacity = 0.8
+                        clearRadius = 0.27
+                        edgeSoftness = 0.38
+                        distanceVeilStart = 1.5
+                        distanceVeilEnd = 4.2
+                        pulsePeriodSeconds = 2.5
+                        pulseDepth = 0.3
+                        distanceVeilEnabled = false
+                        pulseAffectsRadius = true
+                        refreshBlendTicks = 8
+                        clearFadeOutTicks = 9
+                        """);
+        for (var file : original.entrySet())
+            Files.writeString(root.resolve(file.getKey()), file.getValue());
+        Path pool = root.resolve("pools/effects.toml");
+        String poolText = "# Independent selection pool\n[custom]\nkeep = true\n";
+        Files.writeString(pool, poolText);
+        ConfigUpgrade.beforeRegistration(root);
+        var target = root.resolve("effects.toml");
+        var expected = parse("""
+                [among_all_things]
+                immuneToKill = false
+                [sea_salt_erosion]
+                slowdownPerLevel = 0.32
+                """);
+        var actual = ConfigFileIO.read(target);
+        for (String key : List.of("among_all_things.immuneToKill", "sea_salt_erosion.slowdownPerLevel"))
+            expect(expected.getRaw(key).equals(actual.getRaw(key)), "Migrated " + key);
+        for (var file : original.entrySet()) {
+            var before = parse(file.getValue());
+            var after = ConfigFileIO.read(root.resolve(file.getKey()));
+            for (var section : List.of("items.mistletoe", "travail.visualDeprivation",
+                    "items.sea_salt_holiday", "effects.amongAllThings")) {
+                if (!(before.getRaw(section) instanceof CommentedConfig group)) continue;
+                for (String field : group.valueMap().keySet()) {
+                    String path = section + "." + field;
+                    Object oldValue = before.getRaw(path);
+                    if (field.equals("durationSeconds") || field.endsWith("DurationSeconds")) {
+                        expect(oldValue.equals(after.getRaw(path)), "Source keeps " + path);
+                        continue;
+                    }
+                    expect(!after.contains(path), "Removed legacy " + path);
+                    if (section.equals("items.mistletoe") || section.equals("travail.visualDeprivation")) {
+                        String migrated = section.equals("items.mistletoe") ? "mistletoe." + field
+                                : "visual_deprivation." + field.replace("visualDeprivationFade", "fade");
+                        expect(oldValue.equals(actual.getRaw(migrated)), "Migrated " + migrated);
+                    }
+                }
+            }
+        }
+        String first = Files.readString(target);
+        ConfigUpgrade.beforeRegistration(root);
+        expect(first.equals(Files.readString(target)), "Idempotent effect migration");
+        expect(poolText.equals(Files.readString(pool)), "Effect pool is independent");
+        try (var files = Files.list(root)) {
+            var backups = files.filter(f -> f.getFileName().toString().startsWith("before-effect-split-"))
+                    .toList();
+            expect(backups.size() == 1, "Only one backup after restart");
+            for (var file : original.entrySet())
+                expect(file.getValue().equals(Files.readString(backups.get(0).resolve(file.getKey()))),
+                        "Original bytes preserved for " + file.getKey());
+        }
+        Files.writeString(target, """
+                [among_all_things]
+                immuneToKill = false
+                [sea_salt_erosion]
+                slowdownPerLevel = 0.0
+                [solar_flame]
+                fireWeaknessMultiplier = 3.75
+                """);
+        Files.writeString(root.resolve("general.toml"), "[effects.amongAllThings]\nimmuneToKill = true\n");
+        Files.writeString(root.resolve("aspects/abyss.toml"), original.get("aspects/abyss.toml"));
+        ConfigUpgrade.beforeRegistration(root);
+        actual = ConfigFileIO.read(target);
+        expect(Boolean.FALSE.equals(actual.get("among_all_things.immuneToKill")), "Explicit false wins");
+        expect(Double.valueOf(0).equals(actual.get("sea_salt_erosion.slowdownPerLevel")),
+                "Explicit zero wins");
+        expect(Double.valueOf(3.75).equals(actual.get("solar_flame.fireWeaknessMultiplier")),
+                "Keep new settings");
+        Files.writeString(target, "[broken");
+        Files.writeString(root.resolve("general.toml"), original.get("general.toml"));
+        ConfigUpgrade.beforeRegistration(root);
+        expect(Boolean.FALSE.equals(ConfigFileIO.read(target).get("among_all_things.immuneToKill")),
+                "Migrate into repaired effects");
+        expect(Files.isDirectory(root.resolve("invalid")), "Invalid target archived at config root");
+    }
+
     public static void main(String[] args) throws Exception {
         Path root = Files.createTempDirectory(Path.of(args[0]), "config-recovery-");
+        effectSplit(root.resolve("effect-split"));
         poolSplit(root.resolve("pool-split"));
         fixedAccessorySlots(root);
         fireSettings(root);

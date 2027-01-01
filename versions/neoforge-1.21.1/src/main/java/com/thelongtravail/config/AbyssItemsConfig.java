@@ -112,7 +112,7 @@ public final class AbyssItemsConfig {
         number(
                 b,
                 "malicePeak",
-                .5,
+                .25,
                 .01,
                 1000,
                 "恶意状态下，普通环境中午夜时的伤害加成比例；0.5 表示提高 50%。",
@@ -121,7 +121,7 @@ public final class AbyssItemsConfig {
         number(
                 b,
                 "shelteredNonClearExtraPeak",
-                .25,
+                .15,
                 .01,
                 1000,
                 "未处于露天环境且天气非晴朗时，恶意状态下在普通环境午夜峰值上额外增加的比例；最终峰值为malicePeak加本项。末地始终视为晴天，下界始终不视为晴天。",

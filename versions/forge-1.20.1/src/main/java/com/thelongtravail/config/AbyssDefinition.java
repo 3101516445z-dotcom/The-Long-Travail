@@ -66,7 +66,7 @@ record AbyssDefinition(
                 decimal(
                         builder,
                         "travail.malice.environmentDamageMultiplier",
-                        10.0D,
+                        8.0D,
                         0.0D,
                         1_000_000.0D,
                         "窒息、挤压、溺水与冻结伤害倍率。",
@@ -76,7 +76,7 @@ record AbyssDefinition(
                 decimal(
                         builder,
                         "travail.witness.fluidDamageCancelChance",
-                        0.50D,
+                        0.35D,
                         0.0D,
                         1.0D,
                         "归墟之见证生效时，身处流体中取消伤害的概率。",
@@ -160,7 +160,7 @@ record AbyssDefinition(
                 TravailDefinitionSupport.decimal(
                         builder,
                         "travail.malice.attackChargeReduction",
-                        0.5,
+                        0.4,
                         0,
                         0.99,
                         "攻击蓄力速度削减比例，最大值为0.99。",

@@ -22,8 +22,6 @@ record DeepValleyDefinition(
         ForgeConfigSpec.DoubleValue valleyAttackHurtCooldownClearChance,
         ForgeConfigSpec.DoubleValue valleyVisualDeprivationChance,
         ForgeConfigSpec.DoubleValue valleyVisualDeprivationDurationSeconds,
-        ForgeConfigSpec.IntValue valleyVisualDeprivationFadeInTicks,
-        ForgeConfigSpec.IntValue valleyVisualDeprivationFadeOutTicks,
         ForgeConfigSpec.DoubleValue valleyStiffChance,
         ForgeConfigSpec.DoubleValue valleyStiffDurationSeconds,
         ForgeConfigSpec.DoubleValue valleySwiftnessDurationSeconds,
@@ -76,28 +74,6 @@ record DeepValleyDefinition(
                         1_000_000.0D,
                         "视觉剥夺的持续时间，单位：秒。",
                         "Visual Deprivation duration, in seconds.");
-        ForgeConfigSpec.IntValue valleyVisualDeprivationFadeInTicks =
-                integer(
-                        builder,
-                        "travail.visualDeprivation.visualDeprivationFadeInTicks",
-                        30,
-                        0,
-                        100,
-                        "视觉剥夺的淡入时间，单位：游戏刻；淡入与淡出时间之和超过总持续时间时，按比例缩短。",
-                        "Visual Deprivation fade-in duration, in game ticks. If fade-in and"
-                                + " fade-out together exceed the total duration, both are shortened"
-                                + " proportionally.");
-        ForgeConfigSpec.IntValue valleyVisualDeprivationFadeOutTicks =
-                integer(
-                        builder,
-                        "travail.visualDeprivation.visualDeprivationFadeOutTicks",
-                        30,
-                        0,
-                        100,
-                        "视觉剥夺的淡出时间，单位：游戏刻；淡入与淡出时间之和超过总持续时间时，按比例缩短。",
-                        "Visual Deprivation fade-out duration, in game ticks. If fade-in and"
-                                + " fade-out together exceed the total duration, both are shortened"
-                                + " proportionally.");
         ForgeConfigSpec.DoubleValue valleyStiffChance =
                 decimal(
                         builder,
@@ -111,7 +87,7 @@ record DeepValleyDefinition(
                 decimal(
                         builder,
                         "travail.malice.stiffDurationSeconds",
-                        1.5D,
+                        1.0D,
                         0.0D,
                         1_000_000.0D,
                         "僵硬效果的持续时间，单位：秒。",
@@ -168,7 +144,7 @@ record DeepValleyDefinition(
                 decimal(
                         builder,
                         "travail.witness.randomEffectCooldownSeconds",
-                        1.0D,
+                        2.0D,
                         0.0D,
                         1_000_000.0D,
                         "幽谷之见证通过造成伤害触发随机增益的冷却时间，单位：秒；0表示无冷却。",
@@ -217,8 +193,6 @@ record DeepValleyDefinition(
                 valleyAttackHurtCooldownClearChance,
                 valleyVisualDeprivationChance,
                 valleyVisualDeprivationDurationSeconds,
-                valleyVisualDeprivationFadeInTicks,
-                valleyVisualDeprivationFadeOutTicks,
                 valleyStiffChance,
                 valleyStiffDurationSeconds,
                 valleySwiftnessDurationSeconds,

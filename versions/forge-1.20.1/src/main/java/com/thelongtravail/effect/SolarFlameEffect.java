@@ -11,7 +11,6 @@ public final class SolarFlameEffect extends MobEffect {
 
     @Override
     public double getAttributeModifierValue(int amplifier, AttributeModifier modifier) {
-        // 总值乘算会先给修饰量加 1。
-        return 10.0 * (amplifier + 1) - 1.0;
+        return EffectAttributes.solar(amplifier);
     }
 }

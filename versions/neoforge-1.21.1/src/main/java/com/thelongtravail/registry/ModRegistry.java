@@ -1,5 +1,6 @@
 package com.thelongtravail.registry;
 
+import com.thelongtravail.effect.EffectAttributes;
 import com.thelongtravail.TheLongTravail;
 import com.thelongtravail.TravailAspect;
 import com.thelongtravail.abyss.abundance.LiquefiedAbundanceRecipe;
@@ -140,7 +141,7 @@ public final class ModRegistry {
                                             net.minecraft.world.entity.ai.attributes
                                                     .AttributeModifier.Operation
                                                     .ADD_MULTIPLIED_TOTAL,
-                                            amplifier -> 10.0 * (amplifier + 1) - 1.0));
+                                            EffectAttributes::solar));
     public static final DeferredHolder<MobEffect, MobEffect> HATRED_FIRE =
             EFFECTS.register(
                     "hatred_fire",

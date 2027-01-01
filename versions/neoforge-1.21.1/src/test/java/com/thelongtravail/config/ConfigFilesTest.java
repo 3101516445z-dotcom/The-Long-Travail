@@ -20,7 +20,8 @@ public final class ConfigFilesTest {
 
     public static void verify(Path root, Set<String> files) throws IOException {
         var expected = new HashSet<>(List.of(
-                "general.toml", "travail_abilities.toml", "utility_items.toml", "client.toml",
+                "general.toml", "effects.toml", "travail_abilities.toml",
+                "utility_items.toml", "client.toml",
                 "pools/exploration.toml", "pools/effects.toml", "pools/rewards.toml"));
         for (String theme : THEMES) expected.add("aspects/" + theme + ".toml");
         require(files.equals(expected), "Unexpected config layout " + files);
@@ -38,7 +39,7 @@ public final class ConfigFilesTest {
             });
             expected.add(name);
         }
-        require(expected.size() == 15, "File count");
+        require(expected.size() == 16, "File count");
         for (String guide : List.of(ConfigFilesDescription.GUIDE, ConfigFilesDescription.GUIDE_EN)) {
             for (String file : expected) require(guide.contains(file), "Missing guide path " + file);
             var paths = Pattern.compile("(?:pools|aspects)/[a-z_]+\\.toml").matcher(guide);
@@ -57,7 +58,7 @@ public final class ConfigFilesTest {
                 require(ConfigFileIO.read(root.resolve(keys.group(1))).contains(keys.group(2)), keys.group());
                 checked++;
             }
-            require(checked == 11, "Common settings index");
+            require(checked == 12, "Common settings index");
             require(guide.contains("general.toml → requirements.essenceUseLimit"), "Essence limit index");
         }
 

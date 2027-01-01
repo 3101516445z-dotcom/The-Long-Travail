@@ -264,6 +264,7 @@ public final class CatalogGlossary {
     }
 
     public static Component body(String id) {
+        if (id.equals("among_all_things")) return EffectCards.amongAllThings(PREFIX + id);
         if (id.equals("death_stance"))
             return Component.translatable(
                     PREFIX + "death_stance.body",
@@ -288,7 +289,8 @@ public final class CatalogGlossary {
             return CatalogFarReachCards.body(id);
         return id.equals("growth")
                 ? CatalogFlourishingDetails.growthCard()
-                : com.thelongtravail.client.TooltipTranslations.text(PREFIX + id + ".body");
+                : com.thelongtravail.client.TooltipTranslations.text(
+                        PREFIX + id + ".body", EffectCards.arguments(id));
     }
 
     public static String term(Style style) {

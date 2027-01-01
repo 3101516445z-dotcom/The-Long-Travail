@@ -15,17 +15,17 @@ public final class FarReachRelicsConfig {
                 "满弓基础推动距离（格） / Base distance at full draw in blocks");
         n(b, "prime_mover.distancePerKnockback", 2, 0, 64,
                 "每点箭矢击退强度增加的距离（格） / Blocks per point of arrow knockback");
-        n(b, "prime_mover.maxDistance", 16, 0, 64,
+        n(b, "prime_mover.maxDistance", 12, 0, 64,
                 "满弓最大推动距离（格），0 关闭强制击退 / "
                         + "Maximum distance at full draw in blocks. Set to 0 to disable forced knockback.");
         n(b, "prime_mover.doublingDistance", 8, 1, 128,
                 "恶意：伤害翻倍所需的推动距离（格） / Malice: blocks per damage doubling");
-        n(b, "prime_mover.impactFraction", .0075, 0, 1,
+        n(b, "prime_mover.impactFraction", .006, 0, 1,
                 "见证：撞击时每剩余一格追加的最大生命值比例 / Witness: fraction of maximum health per remaining block on impact");
         n(
                 b,
                 "don_quixote.sizeFactor",
-                .40,
+                .3,
                 0,
                 100,
                 "综合尺寸每比标准玩家多出一倍时，增加的伤害加成比例。\n"
@@ -34,7 +34,7 @@ public final class FarReachRelicsConfig {
         n(
                 b,
                 "don_quixote.maxBonus",
-                2,
+                1.5,
                 0,
                 100,
                 "体型增伤的上限；1表示增加100%。\n"
@@ -51,7 +51,7 @@ public final class FarReachRelicsConfig {
         n(
                 b,
                 "don_quixote.trueFraction",
-                .04,
+                .025,
                 0,
                 1,
                 "追加直击伤害占原攻击结算前目标当前生命的比例，不重复获得输出加成。\n"
@@ -69,7 +69,7 @@ public final class FarReachRelicsConfig {
         n(
                 b,
                 "don_quixote.witnessThreshold",
-                .05,
+                .01,
                 0,
                 1,
                 "原攻击单次实际造成的伤害须严格大于目标最大生命值乘以此比例。\n"
@@ -78,7 +78,7 @@ public final class FarReachRelicsConfig {
         n(
                 b,
                 "don_quixote.reduction",
-                .6,
+                .4,
                 0,
                 1,
                 "见证防护期间，来自对应目标的伤害减免比例。\n"

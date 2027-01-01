@@ -47,7 +47,7 @@ public final class RainConfig {
                 number(
                         b,
                         "items.eki.damageBonus",
-                        .4,
+                        .25,
                         0,
                         1000,
                         "最终有效伤害的增加比例；0.4 表示提高 40%，0 表示不提供加成。\n"
@@ -57,7 +57,7 @@ public final class RainConfig {
                 number(
                         b,
                         "items.eki.speedBonus",
-                        .2,
+                        .15,
                         0,
                         100,
                         "移动速度的增加比例，与无垠的速度倍率相乘。\n"
@@ -67,7 +67,7 @@ public final class RainConfig {
                 number(
                         b,
                         "items.eki.immunityChance",
-                        .40,
+                        .25,
                         0,
                         1,
                         "归墟之见证生效时，駅额外取消伤害的概率。\n"

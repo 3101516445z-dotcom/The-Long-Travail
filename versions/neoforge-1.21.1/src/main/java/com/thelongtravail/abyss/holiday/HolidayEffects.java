@@ -1,5 +1,6 @@
 package com.thelongtravail.abyss.holiday;
 
+import com.thelongtravail.effect.EffectAttributes;
 import com.thelongtravail.config.HolidayConfig;
 import com.thelongtravail.network.TooltipConfigSync;
 import com.thelongtravail.registry.ModRegistry;
@@ -21,7 +22,6 @@ import java.util.Map;
 
 public final class HolidayEffects {
     // NeoForge 注册属性模板时会提前求一次 0 级数值，此时配置尚未加载。
-    private static double slowdown = HolidayConfig.DEFAULT_SLOWNESS;
     private static Pools server = new Pools(Map.of());
     private static Pools client;
     private static long revision = -1;
@@ -37,15 +37,10 @@ public final class HolidayEffects {
         return new MobEffect(MobEffectCategory.HARMFUL, 0x78BDCC) {}.addAttributeModifier(
                 Attributes.MOVEMENT_SPEED,
                 ResourceLocation.fromNamespaceAndPath("the_long_travail", "sea_salt_erosion"),
-                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, HolidayEffects::slow);
-    }
-
-    private static double slow(int amplifier) {
-        return -Math.min(1, (1.0 + amplifier) * slowdown);
+                AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EffectAttributes::erosion);
     }
 
     public static void reload() {
-        slowdown = HolidayConfig.SLOWNESS.get();
         server = pools(HolidayConfig.EROSION_ALLOW.get(), HolidayConfig.EROSION_DENY.get(),
                 HolidayConfig.CARNIVAL_ALLOW.get(), HolidayConfig.CARNIVAL_DENY.get());
     }

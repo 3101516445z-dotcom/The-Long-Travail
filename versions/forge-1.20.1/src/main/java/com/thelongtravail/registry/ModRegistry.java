@@ -479,7 +479,7 @@ public final class ModRegistry {
                                 .addAttributeModifier(
                                         ModAttributes.FIRE_WEAKNESS.get(),
                                         "2942958a-f465-4787-a832-34612d95cc43",
-                                        9.0,
+                                        com.thelongtravail.config.EffectConfig.DEFAULT_FIRE_WEAKNESS - 1,
                                         net.minecraft.world.entity.ai.attributes.AttributeModifier
                                                 .Operation.MULTIPLY_TOTAL));
     }

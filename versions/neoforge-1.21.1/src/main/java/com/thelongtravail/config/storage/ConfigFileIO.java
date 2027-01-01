@@ -21,13 +21,18 @@ public final class ConfigFileIO {
     }
 
     public static CommentedConfig readForMigration(Path path, byte[] original) throws IOException {
+        return readForMigration(path.getParent().getParent(), path, original);
+    }
+
+    public static CommentedConfig readForMigration(
+            Path root, Path path, byte[] original) throws IOException {
         if (original == null) return parse(new byte[0]);
         try {
             return parse(original);
         } catch (com.electronwill.nightconfig.core.io.ParsingException invalid) {
             // 迁移可能先于正常恢复流程写入目标文件，先保存无法解析的原文。
             ConfigRecovery.archive(
-                    path.getParent().getParent(),
+                    root,
                     path,
                     original,
                     java.util.List.of(

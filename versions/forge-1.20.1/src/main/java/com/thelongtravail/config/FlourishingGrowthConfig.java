@@ -6,10 +6,57 @@ public final class FlourishingGrowthConfig {
     public static ForgeConfigSpec.IntValue MAX_LEVEL, RADIUS, HEIGHT, INTERVAL, RESISTANCE_LEVEL;
     public static ForgeConfigSpec.BooleanValue GROWTH, DEFAULT_GROWTH;
 
-    public static void define(ForgeConfigSpec.Builder b) {
+    static void defineMistletoe(ForgeConfigSpec.Builder b) {
         MAX_LEVEL =
                 b.comment("槲寄生的最高等级；每次使用提升一级。\nMaximum Mistletoe level; each use adds one level.")
-                        .defineInRange("items.mistletoe.maxLevel", 10, 1, 256);
+                        .defineInRange("mistletoe.maxLevel", 10, 1, 256);
+        effectNumber(
+                b,
+                "mistletoe.speedBonusPerLevel",
+                .03,
+                0,
+                1000,
+                "每级槲寄生提供的移动速度加成比例。\nFractional movement speed bonus per Mistletoe level.");
+        effectNumber(
+                b,
+                "mistletoe.damageBonusPerLevel",
+                .1,
+                0,
+                1000,
+                "每级槲寄生提供的伤害加成比例。\nFractional damage bonus per Mistletoe level.");
+        effectNumber(
+                b,
+                "mistletoe.damageReductionPerLevel",
+                .05,
+                0,
+                1,
+                "每级槲寄生提供的伤害减免比例；总减免比例最高为 100%。\nFractional damage reduction per Mistletoe "
+                        + "level, capped at 100% in total.");
+        effectNumber(
+                b,
+                "mistletoe.expiryDamagePerLevel",
+                .02,
+                0,
+                1,
+                "槲寄生到期时，每级效果造成的花信风伤害占最大生命值的比例。\nFloral Wind damage dealt when Mistletoe expires, "
+                        + "per effect level, as a fraction of maximum health.");
+        effectNumber(
+                b,
+                "mistletoe.lootChancePerLevel",
+                .05,
+                0,
+                1,
+                "每级槲寄生增加的整套战利品掉落概率；总概率最高为 100%。\nChance per Mistletoe level to drop the "
+                        + "full loot table, capped at 100% in total.");
+    }
+
+    // 沿用既有同步键 floral.mistletoe.*，配置文件归属独立于网络键。
+    private static void effectNumber(
+            ForgeConfigSpec.Builder b, String key, double value, double min, double max, String comment) {
+        FlourishingItemsConfig.NUMBERS.put(key, b.comment(comment).defineInRange(key, value, min, max));
+    }
+
+    public static void define(ForgeConfigSpec.Builder b) {
         number(
                 b,
                 "mistletoe.durationSeconds",
@@ -18,44 +65,6 @@ public final class FlourishingGrowthConfig {
                 1000000,
                 "每次使用槲寄生增加的持续时间，单位：秒；首次使用也采用此时长。\nDuration added by each use of Mistletoe, "
                         + "in seconds. Also used for the first application.");
-        number(
-                b,
-                "mistletoe.speedBonusPerLevel",
-                .05,
-                0,
-                1000,
-                "每级槲寄生提供的移动速度加成比例。\nFractional movement speed bonus per Mistletoe level.");
-        number(
-                b,
-                "mistletoe.damageBonusPerLevel",
-                .2,
-                0,
-                1000,
-                "每级槲寄生提供的伤害加成比例。\nFractional damage bonus per Mistletoe level.");
-        number(
-                b,
-                "mistletoe.damageReductionPerLevel",
-                .1,
-                0,
-                1,
-                "每级槲寄生提供的伤害减免比例；总减免比例最高为 100%。\nFractional damage reduction per Mistletoe "
-                        + "level, capped at 100% in total.");
-        number(
-                b,
-                "mistletoe.expiryDamagePerLevel",
-                .05,
-                0,
-                1,
-                "槲寄生到期时，每级效果造成的花信风伤害占最大生命值的比例。\nFloral Wind damage dealt when Mistletoe expires, "
-                        + "per effect level, as a fraction of maximum health.");
-        number(
-                b,
-                "mistletoe.lootChancePerLevel",
-                .1,
-                0,
-                1,
-                "每级槲寄生增加的整套战利品掉落概率；总概率最高为 100%。\nChance per Mistletoe level to drop the "
-                        + "full loot table, capped at 100% in total.");
         GROWTH =
                 b.comment(
                                 "是否允许无穷花在服务端催生植物。\nAllow Everlasting Flower to accelerate plant growth on the server.")
@@ -93,21 +102,21 @@ public final class FlourishingGrowthConfig {
         number(
                 b,
                 "everlasting_flower.malice.damageReduction",
-                .3,
+                .2,
                 0,
                 1,
                 "位于花卉群系时，受到的伤害减免比例。\nFractional damage reduction in flower biomes.");
         number(
                 b,
                 "everlasting_flower.malice.resistanceChance",
-                .2,
+                .15,
                 0,
                 1,
                 "实际造成伤害后，获得抗性提升效果的概率。\nChance to gain Resistance after actually dealing damage.");
         number(
                 b,
                 "everlasting_flower.malice.resistanceSeconds",
-                10,
+                6,
                 .05,
                 1000000,
                 "抗性提升效果的持续时间，单位：秒。\nDuration of the Resistance effect, in seconds.");
@@ -118,14 +127,14 @@ public final class FlourishingGrowthConfig {
         number(
                 b,
                 "everlasting_flower.witness.damageBonus",
-                .20,
+                .15,
                 0,
                 1000,
                 "位于花卉群系时，造成的伤害加成比例。\nFractional damage bonus in flower biomes.");
         number(
                 b,
                 "everlasting_flower.witness.repeatChance",
-                .2,
+                .12,
                 0,
                 1,
                 "触发追加伤害的概率；每次续接均使用此概率。\nChance to trigger an extra hit, also used for each "

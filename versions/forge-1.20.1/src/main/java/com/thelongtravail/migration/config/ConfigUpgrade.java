@@ -14,8 +14,12 @@ import java.util.*;
 public final class ConfigUpgrade {
     record FileState(Path path, byte[] original, CommentedConfig values) {
         static FileState read(Path path) throws IOException {
+            return read(path.getParent().getParent(), path);
+        }
+
+        static FileState read(Path root, Path path) throws IOException {
             byte[] original = Files.exists(path) ? Files.readAllBytes(path) : null;
-            return new FileState(path, original, ConfigFileIO.readForMigration(path, original));
+            return new FileState(path, original, ConfigFileIO.readForMigration(root, path, original));
         }
 
         void save() throws IOException {
@@ -25,6 +29,7 @@ public final class ConfigUpgrade {
 
     public static void beforeRegistration(Path root) throws IOException {
         witnessRewards(root.resolve("aspects"));
+        EffectMigration.migrate(root);
         PoolMigration.migrate(root);
         migrateLooting(root.resolve("aspects"));
     }
@@ -197,7 +202,13 @@ public final class ConfigUpgrade {
         try {
             double peak = ConfigValidation.number(config.getRaw(prefix + oldKey)).doubleValue();
             Object base = config.getRaw(prefix + "malicePeak");
-            double ordinary = base == null ? .5 : ConfigValidation.number(base).doubleValue();
+            // 旧文件可能只设置了环境总峰值。缺失的基础值与校验阶段补入的默认值保持一致。
+            if (base == null) {
+                var definition = spec.getSpec().getRaw(prefix + "malicePeak");
+                if (!(definition instanceof ForgeConfigSpec.ValueSpec value)) return;
+                base = value.getDefault();
+            }
+            double ordinary = ConfigValidation.number(base).doubleValue();
             double extra =
                     BigDecimal.valueOf(peak).subtract(BigDecimal.valueOf(ordinary)).doubleValue();
             config.set(prefix + newKey, Math.max(.01, Math.min(1000, extra)));

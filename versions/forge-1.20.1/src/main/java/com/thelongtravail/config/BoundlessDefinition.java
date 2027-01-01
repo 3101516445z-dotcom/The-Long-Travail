@@ -121,7 +121,7 @@ record BoundlessDefinition(
                 TravailDefinitionSupport.decimal(
                         builder,
                         "travail.witness.hurtCooldownBonus",
-                        2,
+                        1.5,
                         0,
                         100,
                         "原版无敌帧有效时长的延长比例。2 表示延长 200%。",

@@ -1,5 +1,6 @@
 package com.thelongtravail.network;
 
+import com.thelongtravail.config.EffectConfig;
 import com.thelongtravail.config.BoundlessItemsConfig;
 import com.thelongtravail.config.ItemAcquisitionConfig;
 import com.thelongtravail.TravailAspect;
@@ -105,6 +106,7 @@ public final class TooltipConfigSync {
     static Map<String, Double> serverValues() {
         Map<String, Double> values = new LinkedHashMap<>();
         com.thelongtravail.config.Ability.appendSettings(values);
+        EffectConfig.appendSettings(values);
         values.put(
                 "receivedMalice.requiresHealthLoss",
                 TravailConfig.RECEIVED_TRIGGER.get() == TravailConfig.ReceivedTrigger.HEALTH_LOSS
