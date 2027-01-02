@@ -86,6 +86,7 @@ For multiplayer, update both the client and server to this release and use match
 - **The Prime Mover** has separate entries for Forced Knockback and Remaining Knockback Distance. **From the New World** distinguishes Recording Immunity from Swap Immunity. **Icarus** and **Midnight Lafite** explain Clear Weather and Sky Access.
 - See **Sea Salt Holiday** in the catalogue for the conditions, durations and cooldowns of its random effects. The cards for Sea Salt Erosion and Holiday Carnival describe what each status effect does.
 - **Living Flesh** blinks and looks from side to side. Light travels outwards along the violet crystal edges of **Voice of the Stars**. **Free and Easy Wandering** has a new icon, and **The Little Prince** has a starlit paper plane icon and new flavor text.
+- The blue-violet petals of **Everlasting Flower** unfurl in sequence. As light ripples across them, their tips turn the same jade green as the center.
 
 ## Combat balance and status effects
 
